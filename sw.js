@@ -1,8 +1,8 @@
 // Offline support. Bump VERSION (and ?v= in index.html) on every change so iPads pick it up.
-const VERSION = 'man-places-7';
-const FILES = ['./', 'index.html', 'styles.css?v=7', 'config.js?v=7', 'manifest.webmanifest',
-  'data/geo.js?v=7', 'data/places.js?v=7', 'data/places-states.js?v=7', 'data/places-physical.js?v=7',
-  'data/places-cities.js?v=7', 'data/topics.js?v=7', 'js/mapotaur.js?v=7', 'js/map.js?v=7', 'js/srs.js?v=7', 'js/app.js?v=7', 'js/history.js?v=7', 'js/characters.js?v=7', 'data/animals.js?v=7', 'js/cast.js?v=7', 'voices.md', 'data/history-events.js?v=7', 'data/history.js?v=7',
+const VERSION = 'man-places-8';
+const FILES = ['./', 'index.html', 'styles.css?v=8', 'config.js?v=8', 'manifest.webmanifest',
+  'data/geo.js?v=8', 'data/places.js?v=8', 'data/places-states.js?v=8', 'data/places-physical.js?v=8',
+  'data/places-cities.js?v=8', 'data/topics.js?v=8', 'js/mapotaur.js?v=8', 'js/map.js?v=8', 'js/srs.js?v=8', 'js/app.js?v=8', 'js/history.js?v=8', 'js/characters.js?v=8', 'data/animals.js?v=8', 'js/cast.js?v=8', 'voices.md', 'data/history-events.js?v=8', 'data/history.js?v=8',
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

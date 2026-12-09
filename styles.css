@@ -277,9 +277,9 @@ body[data-look="kid"] .btn.tile.wide { grid-column: 1 / -1; background: #fde7f3;
 body[data-look="kid"] .card { border-radius: 18px; }
 body[data-look="kid"] .screen-title { color: #2b3a67; }
 .ani { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; }
-.ani img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 14px; border: 3px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.15); background: #eee; }
+.ani img { width: 100%; aspect-ratio: 1; object-fit: contain; border-radius: 14px; border: 3px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.15); background: #fff; }
 .ani figcaption { font-size: .8rem; text-align: center; line-height: 1.15; }
-.ani.big img { aspect-ratio: 4 / 3; border-radius: 18px; }
+.ani.big img { aspect-ratio: auto; height: auto; max-height: 46vh; width: auto; max-width: 100%; border-radius: 18px; }
 .ani.big figcaption { font-size: 1rem; font-weight: 600; }
 .zoo { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 10px; margin: 6px 0 10px; }
 .zoo-h { margin-top: 12px; }
