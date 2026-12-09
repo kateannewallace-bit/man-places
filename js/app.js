@@ -103,6 +103,7 @@
     panel.hidden = false;
     panel.innerHTML = html;
     panel.scrollTop = 0;
+    Cast.bindDoug(panel); Cast.startDuke(panel);
     relayout();
     // The panel's new height changes how much map is visible: refit what we were showing.
     requestAnimationFrame(() => {
@@ -122,6 +123,7 @@
     map.fitAll(true);
     const ps = db.players.filter(p => !p.removed);
     show(`
+      ${Cast.dougHTML()}
       <h1 class="screen-title">Who’s playing?</h1>
       <div class="players">
         ${ps.map(p => `<button class="player" data-id="${p.id}"><span class="pname">${esc(p.name)}</span><span class="pmeta">${p.look === 'kid' ? 'Mapotaur' : 'Man, <i>Places</i>'}</span></button>`).join('')}
@@ -210,12 +212,17 @@
   }
   // Award stars that are newly earned; returns their names for the round's end.
   function checkStars() {
-    const now = Date.now(), earned = [];
+    const now = Date.now(), earned = [], kept = [];
     for (const t of Object.values(TOPIC)) {
       const s = topicStatus(t, now);
       if (s.star && !player.stars[t.id]) { player.stars[t.id] = { at: now }; earned.push(t.name); }
-      if (s.star && player.stars[t.id]) player.stars[t.id].kept = now;
+      if (s.star && player.stars[t.id]) {
+        const st = player.stars[t.id];
+        st.kept = now;
+        if (now - (st.toasted || st.at) > KEEP) { st.toasted = now; kept.push(t.name); }
+      }
     }
+    checkStars.kept = kept;
     return earned;
   }
 
@@ -551,6 +558,12 @@
     $('#next').onclick = () => { round.i++; step(); };
   }
 
+  // Gold stars: the Duke throws grown-ups a party; kids get the plain star line (Mapotaur has already spoken).
+  function celebrate(stars, kept = []) {
+    if (!stars.length && !kept.length) return '';
+    const what = [stars.length ? `★ Gold star: ${stars.map(esc).join(', ')}` : '', kept.length ? `★ Still gold after 3 months: ${kept.map(esc).join(', ')}` : ''].filter(Boolean).join('<br>');
+    return kid() ? `<p class="star-won">${what}</p>` : Cast.dukeHTML(what);
+  }
   function endRound() {
     const r = round;
     const stars = checkStars();
@@ -563,7 +576,8 @@
       ${kid() ? mapotaurSays(closeLine(r)) : ''}
       <h1 class="screen-title">${kid() ? 'Round done' : 'Done'}</h1>
       <p class="score"><b>${r.right}</b> of ${total} right${r.newIds.length ? ` · ${r.newIds.length} new place${r.newIds.length > 1 ? 's' : ''}` : ''}</p>
-      ${stars.length ? `<p class="star-won">★ Gold star: ${stars.map(esc).join(', ')}</p>` : ''}
+      ${celebrate(stars, checkStars.kept || [])}
+      ${kid() && Cast.hasLetters() && player.letterDay !== SRS.dayKey() && Math.random() < 0.5 ? (player.letterDay = SRS.dayKey(), Cast.letter()) : ''}
       ${missed.length ? `<p class="fine">Coming back soon: ${missed.map(esc).join(', ')}</p>` : ''}
       <button class="btn primary big" id="home">Home</button>`);
     $('#home').onclick = renderHome;
@@ -719,7 +733,7 @@
     show(`${kid() ? mapotaurSays(won ? 'Swift as the wind. The map holds no secrets from you here.' : 'Time ran out, but the map will wait for you.') : ''}
       <h1 class="screen-title">${won ? 'Speed run complete' : 'Time’s up'}</h1>
       <p class="score">${won ? `All ${speed.found.length} in ${secs} seconds${speed.wrong ? `, ${speed.wrong} wrong tap${speed.wrong > 1 ? 's' : ''}` : ''}.` : `${speed.found.length} of ${speed.found.length + speed.queue.length} found.`}</p>
-      ${won ? '<p class="star-won">⚡ Speed mastery for ' + esc(t.name) + '. Good for 3 months.</p>' : ''}
+      ${won ? (kid() ? '<p class="star-won">⚡ Speed mastery for ' + esc(t.name) + '. Good for 3 months.</p>' : Cast.dukeHTML('⚡ Speed mastery for ' + esc(t.name) + '. Good for 3 months.')) : ''}
       <div class="row"><button class="btn primary" id="again">Try again</button><button class="btn" id="back">Back</button></div>`);
     const tid = speed.tid; speed = null;
     $('#again').onclick = () => startSpeed(tid);
@@ -785,7 +799,7 @@
     player: () => player, kid, age, small: () => age() < 8, panel: () => panel,
     setScreen: s => { screen = s; }, home: renderHome, topics: () => renderTopics(null),
     exploreLayer: l => { explore.layers = l; explore.sel = null; renderExplore(); },
-    starHTML: names => `<p class="star-won">★ Gold star: ${names.map(esc).join(', ')}</p>`,
+    starHTML: names => celebrate(names),
   });
 
   // ---------- start ----------

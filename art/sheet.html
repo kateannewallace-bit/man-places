@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cast sheet: draft</title>
+<style>
+  body { margin: 0; background: #f6f1e6; color: #25211b; font-family: "Avenir Next", Avenir, system-ui, sans-serif; }
+  h1 { font-family: "Iowan Old Style", Palatino, Georgia, serif; font-weight: 600; text-align: center; margin: 22px 0 4px; }
+  .note { text-align: center; color: #5b5246; margin: 0 0 18px; font-size: 15px; }
+  .row { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; padding: 0 18px 24px; }
+  .c { background: #fbf8f1; border: 1px solid #ddd3c1; border-radius: 16px; padding: 16px; width: 300px; }
+  .c svg { width: 100%; height: auto; display: block; }
+  h2 { font-family: "Iowan Old Style", Palatino, Georgia, serif; margin: 10px 0 0; font-size: 24px; }
+  .role { color: #5b5246; font-style: italic; font-family: "Iowan Old Style", Palatino, Georgia, serif; margin: 2px 0 10px; }
+  .says { margin: 8px 0; padding: 9px 12px; background: #fff; border: 1px solid #e6dcc7; border-radius: 12px; font-family: "Iowan Old Style", Palatino, Georgia, serif; font-style: italic; font-size: 15.5px; line-height: 1.35; }
+  .when { font-style: normal; font-family: "Avenir Next", Avenir, sans-serif; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #a8442a; display: block; margin-bottom: 2px; }
+</style></head><body>
+<h1>The cast · draft for approval</h1>
+<p class="note">Names, looks and voices are all up for change.</p>
+<div class="row">
+  <div class="c"><div id="p"></div>
+    <h2>Mapotaur</h2><p class="role">Kids’ guide. The original wise minotaur, unchanged. New lines: dry, kind, always holding a cup of tea.</p>
+    <p class="says"><span class="when">Opening a round</span>Hello. I’ve made tea. It isn’t for you, but I’ve made it. Fifteen questions.</p>
+    <p class="says"><span class="when">Meeting a new place</span>This is Ohio. It’s been here the whole time, apparently.</p>
+    <p class="says"><span class="when">Middle of a round, on a streak</span>Five in a row. I’m going to have to sit down.</p>
+    <p class="says"><span class="when">A hard round</span>I mixed up Nevada and Utah for most of the 1980s. We all have our seasons.</p>
+    <p class="says"><span class="when">A great round</span>Very good. I’d clap, but I’m holding a cup.</p>
+  </div>
+  <div class="c"><div id="d"></div>
+    <h2>Doug</h2><p class="role">A cat who lay down on a map in 2019 and has not seen a reason to get up. Lives on the “Who’s playing?” screen. Says something when tapped; never cheers up for long.</p>
+    <p class="says"><span class="when">Tapped</span>I just lay down on Kansas in 2019<br>Kansas has been real good to me</p>
+    <p class="says"><span class="when">Tapped</span>Some years the Rio Grande just doesn&#x27;t make it to the ocean<br>Nobody yells at it<br>That&#x27;s all I want</p>
+    <p class="says"><span class="when">Tapped</span>The Great Lakes hold a fifth of the fresh water on Earth and they&#x27;re just lyin&#x27; there<br>Like me<br>But USEFUL</p>
+    <p class="says"><span class="when">Tapped</span>Tap me again<br>I dare you<br>No<br>Sorry<br>Tap me whenever<br>It&#x27;s fine</p>
+    <p class="says"><span class="when">Tapped</span>Gold star<br>Okay<br>I&#x27;ll be happy about it from down here<br>On the floor</p>
+    </div>
+  <div class="c"><div id="g"></div>
+    <h2>Guillaume</h2><p class="role">A young puppy, about six, who writes to Mapotaur. Very earnest. Kids sometimes find one of his letters at the end of a round, with Mapotaur’s reply. Draft letters below; yours to rewrite.</p>
+    <p class="says"><span class="when">A letter</span>Dear Mapotaur, I found Lake Superior. It is the biggest one. I looked at it for a long time. Is it bigger than you. From Guillaume</p>
+    <p class="says"><span class="when">A letter</span>Dear Mapotaur, how do the fish know which country they are in. I asked my dad and he said they don't. I think somebody should tell them. From Guillaume</p>
+    <p class="says"><span class="when">A letter</span>Dear Mapotaur, I tried to find Delaware and it was very small. I think it is still good. From Guillaume</p>
+    <p class="says"><span class="when">A letter</span>Dear Mapotaur, the cat on the map says the map is a little bit wrong. Is that true. Which part. From Guillaume P.S. I drew you a horse</p>
+  </div>
+  <div class="c"><div id="k"></div>
+    <h2>The Duke of Tuskington</h2><p class="role">A walrus in a fur coat the size of a small cottage and spectacles the size of two peas. Enormous means, no restraint, throws you a party when you master a topic. Grown-ups only. Wildly, sincerely proud of you.</p>
+    <p class="says"><span class="when">Gold star</span>Gold star, dude! Somebody get this person a cake shaped like Lake Michigan. No, bigger. Real size. A Tuskington don&#x27;t sign for small cake.</p>
+    <p class="says"><span class="when">Gold star</span>Gold star. I&#x27;m having it framed. I&#x27;m having the frame framed. I got a guy for frames and a second guy for the first guy.</p>
+    <p class="says"><span class="when">Gold star</span>You mastered Central America, and all I mastered today was a very difficult sandwich. Four layers. One was structural.</p>
+    <p class="says"><span class="when">Gold star</span>Three months and you still know it. Most of my marriages ain&#x27;t hold up that well.</p>
+    <p class="says"><span class="when">Gold star</span>Champagne for the whole house! The fish too. Especially the fish. They been through a lot.</p>
+    </div>
+</div>
+<script src="../js/mapotaur.js"></script>
+<script src="../js/characters.js"></script>
+<script>p.innerHTML = MAPOTAUR_SVG; g.innerHTML = CAST.guillaume; d.innerHTML = CAST.cat; k.innerHTML = CAST.duke;</script>
+</body></html>

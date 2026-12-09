@@ -244,3 +244,21 @@ svg[data-layers="history"] .layer-phys, svg[data-layers="history"] .layer-river 
 .choose input, .incl input { width: 22px; height: 22px; accent-color: var(--ok); }
 .choose input:disabled + * , .choose input:disabled { opacity: .4; }
 .incl { display: flex; align-items: center; gap: 10px; margin: 14px 0 4px; }
+
+/* ---------- the cast ---------- */
+.cast { display: flex; gap: 12px; align-items: flex-start; margin: 2px 0 10px; }
+.cast-art { flex: none; background: none; border: 0; padding: 0; cursor: pointer; }
+.cast-art svg { display: block; width: 100%; height: auto; }
+.doug .cast-art { width: 132px; }
+.duke .cast-art { width: 112px; cursor: default; }
+.bubbles { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-height: 8px; padding-top: 4px; }
+.bubble { margin: 0; background: #fff; border: 1.6px solid #1d1a16; border-radius: 14px; padding: 7px 11px; font-size: .95rem; line-height: 1.3; max-width: 100%; animation: pop .18s ease-out; }
+.doug-b { font-family: var(--sans); }
+.duke-b { font-family: var(--serif); font-size: 1.02rem; }
+@keyframes pop { from { opacity: 0; transform: translateY(4px) scale(.97); } to { opacity: 1; transform: none; } }
+.duke .star-won { margin: 4px 0 4px; }
+.letter { display: flex; gap: 12px; align-items: flex-start; margin: 14px 0 6px; }
+.cast-art.small { width: 86px; cursor: default; }
+.letter .paper { background: #fffdf7; border: 1px solid #ddd3c1; border-radius: 4px; padding: 10px 14px; box-shadow: 0 1px 0 #ddd3c1, 0 3px 8px rgba(0,0,0,.05); font-family: var(--serif); }
+.letter .paper p { margin: 4px 0; }
+.letter .reply { color: var(--ink-2); font-style: italic; }
