@@ -63,3 +63,11 @@ All their lines are in `voices.md`. Edit that file and publish to change them. I
 ## Kids: animal cards
 Kids see big animal photos on fact cards, win an animal card for a place when they get it right, and collect them in "Animal cards" on the home screen. Mapotaur cheers streaks of 3, 5, 8, 12 and 20. Tap a collected card to flip it and read two facts about the animal; the facts are in `data/animal-facts.js`.
 Photos come from Wikimedia Commons under Creative Commons or public-domain licenses, credited under each place ("Photo credits") and on each card. `python3 -I tools/fetch_animals.py` fetches any new animals added to the content; animals without a free photo just show as words.
+
+## South America
+
+The home screen has a North America / South America switch; each player remembers their choice, and Today's round, Topics, Explore and speed runs stay in that region. History is North America only.
+
+- `data/geo-sa.js`: the South America map, built with `python3 -I tools/build_geo.py <naturalearth-dir> sa` (centered on 60°W, 22°S).
+- `data/sa-places.js` (countries), `sa-states.js` (Brazil's states, Argentina's provinces, Chile's regions), `sa-physical.js`, `sa-cities.js`, `sa-topics.js` (topics and teaching order).
+- Every place's first fact is a "Where it is" memory hook for finding it on the map.

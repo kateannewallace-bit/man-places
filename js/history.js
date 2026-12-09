@@ -77,9 +77,17 @@
 
   // ---------- painting ----------
   function ensureLayer() {
-    if (group) return;
+    if (group && group.isConnected) return;
     const svg = map.svg;
     const defs = svg.querySelector('defs');
+    if (svg.querySelector('#landclip')) {
+      // The map was redrawn (back from another continent): only the layer needs making again.
+      group = document.createElementNS(NS, 'g');
+      group.setAttribute('class', 'layer-hist');
+      group.setAttribute('clip-path', 'url(#landclip)');
+      map.layers.land.after(group);
+      return;
+    }
     const clip = document.createElementNS(NS, 'clipPath'); clip.id = 'landclip';
     const p = document.createElementNS(NS, 'path');
     p.setAttribute('d', GEO.context + Object.values(GEO.f).filter(f => f.k === 'country').map(f => f.d).join(''));

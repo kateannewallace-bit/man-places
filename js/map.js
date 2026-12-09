@@ -16,7 +16,7 @@
   class MapView {
     constructor(host) {
       this.host = host;
-      this.svg = el('svg', { class: 'map', 'aria-label': 'Map of North America' }, host);
+      this.svg = el('svg', { class: 'map', 'aria-label': 'Map' }, host);
       const defs = el('defs', {}, this.svg);
       // Gentle textures so mountains and deserts read as land, not as borders.
       const hatch = el('pattern', { id: 'pat-range', width: 6, height: 6, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(35)' }, defs);
@@ -26,7 +26,20 @@
 
       this.world = el('g', { class: 'world' }, this.svg);
       this.labelLayer = el('g', { class: 'labels' }, this.svg);
-      const G = window.GEO;
+      this.load(window.GEO);
+      this.k = 1; this.tx = 0; this.ty = 0;
+      this.mode = 'explore';
+      this.onTap = null;
+      this.labels = [];
+      this._pointers = new Map();
+      this._bind();
+      this.resize();
+      new ResizeObserver(() => this.resize()).observe(host);
+    }
+
+    // Draws a region's map data (each continent has its own, in its own projection).
+    load(G) {
+      this.world.innerHTML = '';
       this.W = G.w; this.H = G.h;
       el('rect', { x: -400, y: -400, width: G.w + 800, height: G.h + 800, class: 'ocean' }, this.world);
       this.layers = {};
@@ -34,7 +47,6 @@
         this.layers[name] = el('g', { class: 'layer-' + name }, this.world);
       el('path', { d: G.context, class: 'ctx' }, this.layers.ctx);
       el('path', { d: G.lakes, class: 'lake-all' }, this.layers.lake);
-
       this.nodes = {};
       for (const id in G.f) {
         const f = G.f[id];
@@ -48,17 +60,11 @@
       this.borders = el('g', { class: 'layer-borders' }, this.world);
       for (const id in G.f) if (G.f[id].k === 'country') el('path', { d: G.f[id].d, class: 'border' }, this.borders);
       this.layers.point.parentNode.appendChild(this.layers.point);
-      this.cityNodes = {};
-
-      this.k = 1; this.tx = 0; this.ty = 0;
-      this.mode = 'explore';
-      this.onTap = null;
-      this.labels = [];
-      this._pointers = new Map();
-      this._bind();
-      this.resize();
-      new ResizeObserver(() => this.resize()).observe(host);
+      this.cityNodes = {}; this._cityF = {};
+      this.labels = []; if (this.labelLayer) this.labelLayer.innerHTML = '';
+      this._lastFit = null;
     }
+    setGeo(G) { this.load(G); this.fitAll(false); }
 
     // ---------- view ----------
     resize() {

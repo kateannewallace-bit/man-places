@@ -7,34 +7,40 @@
 
   // ---------- content ----------
   const ITEMS = {};
+  // Each continent has its own map, in its own projection. A place belongs to the map its shape is on.
+  const GEOS = window.GEOS || { na: GEO };
+  const REGIONS = [{ id: 'na', name: 'North America' }, { id: 'sa', name: 'South America' }].filter(r => GEOS[r.id]);
   const cityIndex = {};
-  for (const c of GEO.cities) {
+  for (const r in GEOS) for (const c of GEOS[r].cities) {
     const k = c.n + '|' + c.a3;
+    c.region = r;
     // Two cities can share a name (Charleston): the bigger one wins the short key.
     if (!cityIndex[k] || cityIndex[k].pop < c.pop) cityIndex[k] = c;
     cityIndex[k + '|' + c.adm1] = c;
   }
+  const geoOf = id => { for (const r in GEOS) if (GEOS[r].f[id]) return [r, GEOS[r].f[id]]; return [null, null]; };
   for (const id in PLACES) {
     const p = Object.assign({ id }, PLACES[id]);
     if (p.kind === 'city') {
       const c = cityIndex[p.at.join('|')];
       if (!c) { console.warn('No city point for', id, p.at); continue; }
       p.geo = { k: 'city', pt: c.pt, r: 1.2, c: c.pt, b: [c.pt[0] - 1.5, c.pt[1] - 1.5, c.pt[0] + 1.5, c.pt[1] + 1.5], a: 0 };
-      p.pop = c.pop;
+      p.pop = c.pop; p.region = c.region;
     } else {
-      p.geo = GEO.f[id];
+      [p.region, p.geo] = geoOf(id);
       if (!p.geo) { console.warn('No shape for', id); continue; }
       p.kind = p.kind || p.geo.k;
     }
     ITEMS[id] = p;
   }
-  for (const id in GEO.f) if (!ITEMS[id] && GEO.f[id].k !== 'state' && GEO.f[id].k !== 'country') console.info('Shape without content:', id);
+  for (const r in GEOS) for (const id in GEOS[r].f) if (!ITEMS[id] && GEOS[r].f[id].k !== 'state' && GEOS[r].f[id].k !== 'country') console.info('Shape without content:', id);
 
   // Topics: leaves hold items; branches hold children. Every item learns its first leaf.
   const TOPIC = {}, LEAVES = [];
   (function walk(list, parent) {
     for (const t of list) {
       t.parent = parent; TOPIC[t.id] = t;
+      t.region = parent ? parent.region : (t.region || 'na');
       if (t.children) walk(t.children, t);
       else {
         t.items = t.items.filter(id => ITEMS[id] || console.warn('Topic', t.id, 'missing', id));
@@ -67,6 +73,15 @@
   const map = new MapView($('#map'));
   const panel = $('#panel');
 
+  map.region = 'na';
+  // Switch the map to a continent (redraws it only when it changes).
+  function useRegion(r) {
+    if (!r || map.region === r || !GEOS[r]) return;
+    window.GEO = GEOS[r]; map.region = r; map.setGeo(GEO);
+  }
+  const homeRegion = () => (player && player.region && GEOS[player.region]) ? player.region : 'na';
+  const here = it => it.region === map.region;
+  const regionName = r => (REGIONS.find(x => x.id === r) || {}).name || r;
   const kid = () => player && player.look === 'kid';
   const age = () => (player && player.age) || 30;
   function brand() {
@@ -229,7 +244,7 @@
   // ---------- choosing today's questions ----------
   function introduced(id) { return !!player.seen[id]; }
   function nextNewItems(n, focus) {
-    const order = focus ? itemsUnder(TOPIC[focus]) : PATH.flatMap(tid => itemsUnder(TOPIC[tid])).filter(id => !itemOff(id));
+    const order = focus ? itemsUnder(TOPIC[focus]) : PATH.flatMap(tid => TOPIC[tid] ? itemsUnder(TOPIC[tid]) : []).filter(id => !itemOff(id) && ITEMS[id] && ITEMS[id].region === homeRegion());
     const out = [];
     for (const id of order) {
       if (out.length >= n) break;
@@ -241,7 +256,7 @@
     const now = Date.now();
     const size = roundSize();
     const scope = focus ? new Set(itemsUnder(TOPIC[focus])) : null;
-    const inScope = id => scope ? scope.has(id) : !itemOff(id);
+    const inScope = id => scope ? scope.has(id) : !itemOff(id) && ITEMS[id].region === homeRegion();
     const cards = Object.entries(player.cards).filter(([k]) => ITEMS[k.split('|')[0]] && inScope(k.split('|')[0]));
     const due = cards.filter(([, c]) => c.due <= now).sort((a, b) => SRS.R(a[1], now) - SRS.R(b[1], now));
     // Mastered items that are about to lapse come back for a check.
@@ -287,28 +302,32 @@
   function renderHome() {
     screen = 'home'; round = null; speed = null;
     brand();
+    useRegion(homeRegion());
     $('#who-chip').hidden = false;
     $('#who-chip').textContent = player.name;
     map.setLabels(politicalLabels()); map.clearMarks(); map.setLayerMode('political'); map.setFocus('');
     map.setCities(cityDots(40));
     const now = Date.now();
-    const due = Object.entries(player.cards).filter(([k, c]) => ITEMS[k.split('|')[0]] && c.due <= now).length;
+    const dueIn = r => Object.entries(player.cards).filter(([k, c]) => ITEMS[k.split('|')[0]] && ITEMS[k.split('|')[0]].region === r && c.due <= now).length;
+    const due = dueIn(homeRegion());
     const today = SRS.dayKey(now);
     const doneToday = (player.history || []).filter(h => h.day === today).length;
-    const stars = Object.values(TOPIC).filter(t => topicStatus(t, now).star);
-    const known = Object.keys(player.seen).length;
+    const stars = Object.values(TOPIC).filter(t => t.region === homeRegion() && topicStatus(t, now).star);
+    const known = Object.keys(player.seen).filter(id => ITEMS[id] && ITEMS[id].region === homeRegion()).length;
     show(`
       ${kid() ? mapotaurSays(homeLine(due, known)) : ''}
       <h1 class="screen-title">${kid() ? 'Hello, ' + esc(player.name) : esc(player.name)}</h1>
+      ${REGIONS.length > 1 ? `<div class="seg regions">${REGIONS.map(r => { const d = r.id === homeRegion() ? 0 : dueIn(r.id); return `<button class="${r.id === homeRegion() ? 'on' : ''}" data-r="${r.id}">${esc(r.name)}${d ? ` <span class="badge">${d}</span>` : ''}</button>`; }).join('')}</div>` : ''}
       <button class="btn primary big" id="go-daily">${doneToday ? 'Another round' : 'Today’s round'}<span class="sub">${roundSize()} questions${due ? ` · ${due} due for review` : ''}${player.off && Object.values(player.off).some(Boolean) ? ' · some topics off' : ''}</span></button>
       <div class="grid2">
         <button class="btn tile" id="go-topics"><b>Topics</b><span>${stars.length ? `${stars.length} ★` : 'Pick a region'}</span></button>
         <button class="btn tile" id="go-explore"><b>Explore</b><span>Tap any place</span></button>
         ${kid() ? `<button class="btn tile wide" id="go-zoo"><b>Animal cards</b><span>${Object.keys(zoo()).length} of ${allAnimals().length} collected</span></button>` : ''}
       </div>
-      <p class="stat">${known} places met · ${Object.values(ITEMS).filter(it => itemMastered(it.id, now)).length} mastered</p>
+      <p class="stat">${known} places met · ${Object.values(ITEMS).filter(it => it.region === homeRegion() && itemMastered(it.id, now)).length} mastered</p>
       <p class="fine"><button class="link" id="go-edit">Edit ${esc(player.name)}</button> · <button class="link" id="go-who">Switch player</button> · <button class="link" id="go-sync">Family sync</button></p>`);
     map.fitAll(true);
+    panel.querySelectorAll('.regions [data-r]').forEach(b => b.onclick = () => { player.region = b.dataset.r; SRS.touch(player); renderHome(); });
     $('#go-daily').onclick = () => startRound(null);
     $('#go-topics').onclick = () => renderTopics(null);
     $('#go-explore').onclick = renderExplore;
@@ -360,6 +379,7 @@
     const s = round.steps[round.i];
     map.clearMarks();
     map.setLabels([]);
+    useRegion(ITEMS[s.t === 'intro' ? s.id : s.card.split('|')[0]].region);
     if (s.t === 'intro') return showIntro(s.id);
     const [id, skill] = s.card.split('|');
     ask(id, skill, s);
@@ -396,11 +416,11 @@
   };
   function peers(it) {
     // Same kind of place: states with states, seas with seas, rivers with rivers.
-    return Object.values(ITEMS).filter(o => o.kind === it.kind && (it.kind !== 'country' || true));
+    return Object.values(ITEMS).filter(o => o.kind === it.kind && o.region === it.region);
   }
   function cityPeers(it) {
     // The cities on the map during a city question: the big ones nearby plus the target.
-    const near = Object.values(ITEMS).filter(o => o.kind === 'city')
+    const near = Object.values(ITEMS).filter(o => o.kind === 'city' && o.region === it.region)
       .map(o => [o, Math.hypot(o.geo.pt[0] - it.geo.pt[0], o.geo.pt[1] - it.geo.pt[1])])
       .sort((a, b) => a[1] - b[1]).slice(0, 14).map(x => x[0]);
     return near.includes(it) ? near : near.concat(it);
@@ -637,7 +657,7 @@
   }
 
   // ---------- fact card ----------
-  const TAG = { name: 'Name', native: 'In its own language', lang: 'Language', family: 'Language family', gov: 'Government',
+  const TAG = { where: 'Where it is', name: 'Name', native: 'In its own language', lang: 'Language', family: 'Language family', gov: 'Government',
     trade: 'Trade', next: 'Neighbors', water: 'Rivers & borders', people: 'People', history: 'History', nature: 'Nature',
     belongs: 'Belongs to', size: 'Size', fact: 'Did you know?', cap: 'Capital', geo: 'Geology' };
   function factCard(it, opt = {}) {
@@ -673,7 +693,8 @@
   function renderTopics(parentId) {
     screen = 'topics';
     const parent = parentId ? TOPIC[parentId] : null;
-    const list = parent ? parent.children : TOPICS;
+    const list = parent ? parent.children : TOPICS.filter(t => t.region === homeRegion());
+    useRegion(parent ? parent.region : homeRegion());
     const now = Date.now();
     map.clearMarks(); map.setLabels(parent ? [] : politicalLabels()); map.setCities([]);
     if (parent) {
@@ -697,13 +718,13 @@
       return `<li><button class="topic" data-hist><span class="tname">History: how the U.S. grew</span><span class="tmeta">${s.star ? '<span class="star">★</span>' : ''}<span class="bar"><span style="width:${pct}%"></span></span><span class="count">${s.done}/${s.total}</span></span></button></li>`; };
     show(`
       <div class="crumbs"><button class="link" id="t-up">${parent ? '‹ ' + esc(parent.parent ? parent.parent.name : 'All topics') : '‹ Home'}</button></div>
-      <h1 class="screen-title">${parent ? esc(parent.name) : 'Topics'}</h1>
+      <h1 class="screen-title">${parent ? esc(parent.name) : 'Topics' + (REGIONS.length > 1 ? ': ' + esc(regionName(homeRegion())) : '')}</h1>
       ${parent ? `<div class="row"><button class="btn primary" id="t-practice">Practice this</button>${leavesUnder(parent).length === 1 || itemsUnder(parent).length <= 60 ? `<button class="btn" id="t-speed">Speed run</button>` : ''}</div>` : '<p class="fine">A gold star means every place in it was answered right on 3 different days. Keep it up, or after 3 months it fades.</p>'}
-      ${parent && parent.items ? `<ul class="itemlist">${parent.items.map(id => `<li class="${itemMastered(id, now) ? 'm' : player.seen[id] ? 's' : ''}">${esc(ITEMS[id].name)}</li>`).join('')}</ul>` : `<ul class="topics">${list.map(row).join('')}${parent ? '' : histRow()}</ul>${parent ? '' : '<p class="fine"><button class="link" id="t-choose">Choose what’s in Today’s round</button></p>'}`}
+      ${parent && parent.items ? `<ul class="itemlist">${parent.items.map(id => `<li class="${itemMastered(id, now) ? 'm' : player.seen[id] ? 's' : ''}">${esc(ITEMS[id].name)}</li>`).join('')}</ul>` : `<ul class="topics">${list.map(row).join('')}${parent || homeRegion() !== 'na' ? '' : histRow()}</ul>${parent ? '' : '<p class="fine"><button class="link" id="t-choose">Choose what’s in Today’s round</button></p>'}`}
       ${parent ? `<label class="incl"><input type="checkbox" id="t-incl" ${topicOff(parent) ? '' : 'checked'} ${parent.parent && topicOff(parent.parent) ? 'disabled' : ''}> Include in Today’s round</label>` : ''}`);
     $('#t-up').onclick = () => parent ? renderTopics(parent.parent ? parent.parent.id : null) : renderHome();
     panel.querySelectorAll('.topic[data-id]').forEach(b => b.onclick = () => renderTopics(b.dataset.id));
-    const hb = $('[data-hist]', panel); if (hb) hb.onclick = () => History.topic();
+    const hb = $('[data-hist]', panel); if (hb) hb.onclick = () => { useRegion('na'); History.topic(); };
     const ch = $('#t-choose'); if (ch) ch.onclick = renderChoose;
     const inc = $('#t-incl'); if (inc) inc.onchange = () => { player.off = player.off || {}; player.off[parent.id] = !inc.checked; SRS.touch(player); };
     if (parent) {
@@ -722,7 +743,7 @@
       <div class="crumbs"><button class="link" id="c-back">‹ Topics</button></div>
       <h1 class="screen-title">Today’s round includes</h1>
       <p class="fine">Places you switch off stop coming up in Today’s round. You can still practice them from Topics.</p>
-      <ul class="choose">${TOPICS.map(t => box(t, 0)).join('')}</ul>
+      <ul class="choose">${TOPICS.filter(t => t.region === homeRegion()).map(t => box(t, 0)).join('')}</ul>
       <div class="row"><button class="btn" id="c-all">All on</button><button class="btn primary" id="c-done">Done</button></div>`);
     const sync = () => panel.querySelectorAll('.choose input').forEach(x => {
       const t = TOPIC[x.dataset.id];
@@ -767,7 +788,7 @@
       b.classList.toggle('flipped', on);
       const f = b.querySelector('.flip'); f.style.animation = 'none'; f.offsetWidth; f.style.animation = '';
       map.clearMarks();
-      if (on) { const it = ITEMS[b.dataset.p]; map.mark(it.id, 'mark'); map.fit(contextBox(it), 30); }
+      if (on) { const it = ITEMS[b.dataset.p]; useRegion(it.region); map.setLabels(politicalLabels()); map.mark(it.id, 'mark'); map.fit(contextBox(it), 30); }
     });
   }
 
@@ -777,6 +798,7 @@
     const t = TOPIC[tid];
     const ids = shuffle(itemsUnder(t));
     const limit = ids.length * SECS_PER_ITEM;
+    useRegion(t.region);
     screen = 'speed';
     const kinds = new Set(ids.map(id => ITEMS[id].kind));
     map.clearMarks(); map.setLabels([]);
@@ -840,6 +862,7 @@
     const L = [];
     for (const it of Object.values(ITEMS)) {
       const g = it.geo;
+      if (!here(it)) continue;
       if (it.kind === 'country') L.push({ x: g.c[0], y: g.c[1], text: it.short || it.name, size: 14, cls: 'country', rank: -g.a, fitW: g.b[2] - g.b[0], always: g.a > 3000 });
       else if (it.kind === 'state') L.push({ x: g.c[0], y: g.c[1], text: it.short || it.name, size: 12, cls: 'state', rank: 1e6 - g.a, fitW: g.b[2] - g.b[0], minZ: 1.6 });
       else if (it.kind === 'sea' && g.a > 400) L.push({ x: g.c[0], y: g.c[1], text: it.name, size: 13, cls: 'water', rank: 2e6 - g.a, minZ: g.a > 5000 ? 0 : 1.5 });
@@ -851,6 +874,7 @@
     const L = [];
     for (const it of Object.values(ITEMS)) {
       const g = it.geo;
+      if (!here(it)) continue;
       if (['range', 'desert', 'plain', 'peninsula', 'island'].includes(it.kind)) L.push({ x: g.c[0], y: g.c[1], text: it.name, size: 12.5, cls: 'phys ' + it.kind, rank: -g.a, minZ: g.a > 2000 ? 0 : g.a > 300 ? 1.6 : 2.8 });
       else if (it.kind === 'sea' || it.kind === 'lake') L.push({ x: g.c[0], y: g.c[1], text: it.name, size: 13, cls: 'water', rank: -g.a, minZ: g.a > 3000 ? 0 : g.a > 200 ? 1.5 : 2.6 });
       else if (it.kind === 'river') L.push({ x: g.c[0], y: g.c[1], text: it.name, size: 11.5, cls: 'water river', rank: 5000, minZ: 1.5 });
@@ -859,11 +883,12 @@
     return L;
   }
   function cityDots(n) {
-    return Object.values(ITEMS).filter(o => o.kind === 'city').sort((a, b) => (b.pop || 0) - (a.pop || 0)).slice(0, n)
+    return Object.values(ITEMS).filter(o => o.kind === 'city' && here(o)).sort((a, b) => (b.pop || 0) - (a.pop || 0)).slice(0, n)
       .map(c => ({ id: c.id, pt: c.geo.pt, cap: c.cap }));
   }
   function renderExplore() {
     screen = 'explore';
+    useRegion(homeRegion());
     map.clearMarks();
     const physical = explore.layers === 'physical';
     map.setLayerMode(explore.layers); map.setFocus('explore-' + explore.layers);
@@ -873,16 +898,16 @@
     if (sel) map.mark(sel.id, 'mark');
     show(`
       <div class="crumbs"><button class="link" id="x-home">‹ Home</button></div>
-      <div class="seg"><button class="${!physical ? 'on' : ''}" id="x-pol">Political</button><button class="${physical ? 'on' : ''}" id="x-phy">Physical</button><button id="x-his">History</button></div>
+      <div class="seg"><button class="${!physical ? 'on' : ''}" id="x-pol">Political</button><button class="${physical ? 'on' : ''}" id="x-phy">Physical</button>${map.region === 'na' ? '<button id="x-his">History</button>' : ''}</div>
       ${sel ? factCard(sel) : `<p class="hint">Tap any ${physical ? 'mountain range, river, lake, sea or desert' : 'country, state, province or city'} to learn about it.</p>`}`);
     $('#x-home').onclick = () => { explore.sel = null; renderHome(); };
     $('#x-pol').onclick = () => { explore.layers = 'political'; explore.sel = null; renderExplore(); };
     $('#x-phy').onclick = () => { explore.layers = 'physical'; explore.sel = null; renderExplore(); };
-    $('#x-his').onclick = () => { explore.sel = null; History.explore(); };
+    if ($('#x-his')) $('#x-his').onclick = () => { explore.sel = null; History.explore(); };
     const kinds = physical ? ['peak', 'river', 'lake', 'sea', 'range', 'desert', 'plain', 'peninsula', 'island'] : ['city', 'state', 'country', 'sea'];
     map.onTap = (mx, my) => {
       for (const k of kinds) {
-        const ids = k === 'city' ? cityDots(200).map(c => c.id) : Object.values(ITEMS).filter(o => o.kind === k).map(o => o.id);
+        const ids = k === 'city' ? cityDots(200).map(c => c.id) : Object.values(ITEMS).filter(o => o.kind === k && here(o)).map(o => o.id);
         const h = map.hit(mx, my, ids);
         if (h) { explore.sel = h; return renderExplore(); }
       }

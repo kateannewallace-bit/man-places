@@ -25,7 +25,7 @@ def api(host, params):
 # ---- the animals, as written in the content ----
 names = set()
 for fn in os.listdir(os.path.join(ROOT, 'data')):
-    if fn.startswith('places') and fn.endswith('.js'):
+    if (fn.startswith('places') or fn.startswith('sa-')) and fn.endswith('.js'):
         src = open(os.path.join(ROOT, 'data', fn), encoding='utf-8').read()
         for block in re.findall(r"animals: \[([^\]]*)\]", src):
             names.update(re.findall(r"'((?:[^'\\]|\\.)*)'", block))
@@ -39,14 +39,15 @@ SINGULAR = {'Sea turtles': 'Sea turtle', 'Monarch butterflies': 'Monarch butterf
             'Bahamian rock iguanas': 'Bahamian rock iguana', 'Aruban whiptail lizard': 'Aruban whiptail',
             'Saint Lucia whiptail lizard': 'Saint Lucia whiptail', 'Galliwasp lizard': 'Montserrat galliwasp',
             'Southern stingrays': 'Southern stingray', 'Swimming pigs of Big Major Cay': 'Swimming pigs',
-            'White-faced capuchin monkey': 'White-faced capuchin'}
+            'White-faced capuchin monkey': 'White-faced capuchin', 'Magellanic penguins': 'Magellanic penguin', 'King penguins': 'King penguin'}
 # Card name -> a chosen Commons photo, when the article's own picture is wrong for kids.
 PICK = {'Monarch butterfly': 'Monarch (Danaus plexippus) (6849736006).jpg', 'Southern stingray': 'Cayman stingray city sandbar.jpg'}
 # Card name -> Wikipedia article, where the plain name doesn't find a picture.
 TITLE = {'Bahamian rock iguana': 'Northern Bahamian rock iguana', 'Aruban whiptail': 'Aruban whiptail',
          'Saint Lucia whiptail': 'Cnemidophorus vanzoi', 'Montserrat galliwasp': 'Diploglossus montisserrati',
          'Southern stingray': 'Southern stingray', 'Swimming pigs': 'Pig Beach', 'White-faced capuchin': 'Panamanian white-faced capuchin',
-         'Cayman parrot': 'Cuban amazon', 'Fer-de-lance': 'Bothrops lanceolatus', 'Red-eyed tree frog': 'Agalychnis callidryas'}
+         'Cayman parrot': 'Cuban amazon', 'Pink river dolphin': 'Amazon river dolphin', 'Galápagos giant tortoise': 'Galápagos tortoise',
+         'Huemul': 'South Andean deer', 'Pudu': 'Southern pudú', 'Fer-de-lance': 'Bothrops lanceolatus', 'Red-eyed tree frog': 'Agalychnis callidryas'}
 def base(n):
     n = n.replace('’', "'")
     if n in SINGULAR: return SINGULAR[n]

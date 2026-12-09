@@ -308,3 +308,6 @@ body[data-look="kid"] .screen-title { color: #2b3a67; }
 .zc.have .back p { margin: 0 0 5px; }
 .zc.have .back .home-of { color: #a3741a; font-weight: 600; margin-top: 6px; }
 @media (prefers-reduced-motion: reduce) { .zc.have .flip { animation: none; } }
+.seg.regions { display: flex; margin: 2px 0 12px; }
+.seg.regions button { flex: 1; }
+.seg .badge { display: inline-block; min-width: 1.4em; padding: 0 5px; border-radius: 999px; background: var(--gold, #c9a227); color: #fff; font-size: .75em; line-height: 1.5; margin-left: 4px; }
