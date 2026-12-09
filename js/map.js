@@ -44,6 +44,7 @@
       this.k = 1; this.tx = 0; this.ty = 0;
       this.mode = 'explore';
       this.onTap = null;
+      if (document.fonts) document.fonts.ready.then(() => { this._tw = {}; if (this.labels.length) this.drawLabels(); });
       this.labels = [];
       this._pointers = new Map();
       this._bind();
@@ -269,6 +270,7 @@
         el('circle', { cx: c.pt[0], cy: c.pt[1], r: 1, class: 'city-dot' }, g);
         this.cityNodes[c.id] = g;
       }
+      if (this.labels && this.labels.length) this.drawLabels();
     }
 
     // ---------- highlights ----------
@@ -300,6 +302,21 @@
     // ---------- labels ----------
     // Text grows a little when you zoom in, but never balloons: size ∝ k^0.25, capped.
     setLabels(list) { this.labels = list || []; this.drawLabels(); }
+    // The real width of a label, measured once per name and style (small capitals are wider than a guess).
+    textWidth(text, cls, size) {
+      const key = (cls || '') + '|' + text;
+      this._tw = this._tw || {};
+      if (this._tw[key] == null) {
+        const t = el('text', { x: -9999, y: -9999, class: 'lbl ' + (cls || ''), 'font-size': 100 }, this.labelLayer);
+        t.textContent = text;
+        const len = t.getComputedTextLength();
+        t.remove();
+        if (!len) return text.length * size * 0.62; // not laid out yet: a generous guess, not cached
+        if (document.fonts && document.fonts.status !== 'loaded') return len / 100 * size; // fonts still loading: don't keep it
+        this._tw[key] = len / 100;
+      }
+      return this._tw[key] * size;
+    }
     drawLabels() {
       const g = this.labelLayer;
       g.innerHTML = '';
@@ -307,7 +324,13 @@
       const k0 = Math.min(this.vw / this.W, this.vh / this.H);
       const z = this.k / k0; // 1 = whole map on screen
       const grow = Math.min(1.45, Math.pow(Math.max(z, 1), 0.18));
-      const placed = [];
+      // City dots are obstacles too, so names never sit on top of them.
+      const placed = [], dots = [];
+      for (const id in this.cityNodes) {
+        const f = this._cityF[id]; if (!f) continue;
+        const [dx, dy] = this.toScreen(f.pt[0], f.pt[1]);
+        dots.push([dx - 4, dy - 4, dx + 4, dy + 4, dx, dy]);
+      }
       const sorted = this.labels.slice().sort((a, b) => (a.rank || 0) - (b.rank || 0));
       for (const L of sorted) {
         if (L.minZ && z < L.minZ) continue;
@@ -315,8 +338,8 @@
         if (sx < -50 || sy < -20 || sx > this.vw + 50 || sy > this.vh + 20) continue;
         const size = (L.size || 14) * grow;
         // A label only shows if its shape is big enough on screen to hold it.
-        const w = L.text.length * size * 0.52, h = size * 1.1;
-        let spots = [L.dot ? -size * 0.55 : 0];
+        const w = this.textWidth(L.text, L.cls, size) + 6, h = size * 1.4;
+        let spots = L.dot ? [-size * 0.6, size * 0.75] : [0]; // a city name goes above its dot, or below if above is taken
         if (L.fitW && L.fitW * this.k < w * 0.7 && !L.always) {
           // A small island or state gets its name just below it (or above, if below is taken), once the shape itself is visible.
           if (!L.small || Math.max(L.fitW, L.fitH || 0) * this.k < 6) continue;
@@ -326,7 +349,9 @@
         let box = null, dy = 0;
         for (const d of spots) {
           const bx = [sx - w / 2 - 3, sy + d - h / 2, sx + w / 2 + 3, sy + d + h / 2];
-          if (!placed.some(p => bx[0] < p[2] && bx[2] > p[0] && bx[1] < p[3] && bx[3] > p[1])) { box = bx; dy = d; break; }
+          const hits = p => bx[0] < p[2] && bx[2] > p[0] && bx[1] < p[3] && bx[3] > p[1];
+          const ownDot = p => p.length > 4 && Math.abs(p[4] - sx) < 1 && Math.abs(p[5] - sy) < 1;
+          if (!placed.some(hits) && !dots.some(p => !ownDot(p) && hits(p))) { box = bx; dy = d; break; }
         }
         if (!box) continue;
         placed.push(box);

@@ -86,6 +86,13 @@ Started 2026-12-09, at country level (no states or provinces yet). Each continen
 - Natural Earth's split-off pieces are joined into the country most maps show (Somaliland into Somalia, Northern Cyprus into Cyprus, Hong Kong and Macau into China). Vatican City is too small to draw, so it is a tiny diamond.
 - A tap inside the place asked for counts, even where a smaller place sits on top of it (the Libyan Desert inside the Sahara).
 
+## Europe's states, borders, labels
+
+- `data/eu-states.js`: states and regions of Germany, France, Spain, Italy, the UK, Poland and Ukraine. France, Spain, Italy and the UK come in Natural Earth as small pieces; the build merges them into regions (`dissolve()`).
+- Disputed land follows the UN: Crimea is drawn with Ukraine, the Golan Heights with Syria, and Palestine is shown as the State of Palestine (a UN observer state). The cards say who holds what.
+- Map labels never overlap: each name's real width is measured, city dots count as obstacles, and a city name drops below its dot when above is taken.
+- Grass Valley and Nevada City are added by hand in the build (`EXTRA_CITIES`); cities with `home: true` always get a dot.
+
 ## Settings (the grown-ups page)
 
 Home → Settings (called "For grown-ups" for kid players) opens a full-screen page, laid out like the grown-ups page in Tom's apps. Everything is per player, saved and synced with the player:

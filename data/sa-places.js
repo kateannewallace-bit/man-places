@@ -169,6 +169,7 @@ place('c-GUF', { name: 'French Guiana', kind: 'country', sub: 'Overseas region o
   facts: [
     ['where', 'The last of the three small places on the northeast coast, right next to Brazil. It isn’t a country: it is part of France.'],
     ['belongs', 'An overseas region of France, so it is part of the European Union and uses the euro.'],
+    ['fact', 'Part of the French DOM-TOM. DOM stands for département d’outre-mer, an overseas department: legally as much France as Paris, with the same laws, schools and elections. There are five: Guadeloupe, Martinique, French Guiana, Réunion and Mayotte. TOM, territoire d’outre-mer, is the old name for the overseas places with their own local rules; since 2003 they are officially collectivités d’outre-mer, but people still say DOM-TOM.'],
     ['lang', 'French. Many people also speak Guianese Creole.'],
     ['next', 'Suriname and Brazil.'],
     ['fact', 'Europe launches rockets from Kourou, near the equator, where the Earth’s spin gives rockets an extra push.'],

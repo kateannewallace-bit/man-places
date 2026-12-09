@@ -191,6 +191,7 @@
   C('SYR', 'Syria', 'Damascus', [
     ['where', 'On the Mediterranean, just below Türkiye.'],
     ['history', 'Damascus is one of the oldest cities in the world that people have always lived in.'],
+    ['belongs', 'The Golan Heights, in its southwest corner, is part of Syria by UN rulings. Israel has held it since the 1967 war.'],
   ]);
   C('LBN', 'Lebanon', 'Beirut', [
     ['where', 'The small strip on the Mediterranean between Syria and Israel.'],
@@ -198,13 +199,17 @@
   ]);
   C('ISR', 'Israel', 'Jerusalem', [
     ['where', 'The narrow one at the eastern end of the Mediterranean, next to Egypt’s Sinai.'],
+    ['gov', 'Israel calls Jerusalem its capital. The UN says the city’s status is still to be settled, so most countries keep their embassies in Tel Aviv.'],
+    ['belongs', 'Since the 1967 war Israel has occupied the West Bank, East Jerusalem and the Golan Heights. The UN and the European Union count these as occupied land, not part of Israel.'],
     ['nature', 'The Dead Sea, on its border with Jordan, is the lowest land on Earth.'],
     ['lang', 'Hebrew and Arabic.'],
   ]);
-  C('PSX', 'Palestinian Territories', null, [
+  C('PSX', 'Palestine', 'East Jerusalem', [
     ['where', 'Two separate pieces: the West Bank, west of the Jordan River, and the Gaza Strip on the coast by Egypt.'],
-    ['belongs', 'Their status is disputed. Palestinians seek an independent state there.'],
-  ], { sub: 'West Bank and Gaza', alt: ['Palestine', 'West Bank and Gaza'] });
+    ['belongs', 'The State of Palestine is a UN observer state, recognized by about three-quarters of the world’s countries. The UN counts its land as occupied by Israel.'],
+    ['gov', 'Palestine names East Jerusalem as its capital; its government works from Ramallah.'],
+    ['fact', 'The European Union does not recognize it as a bloc, but many EU members do, including Sweden, Spain, Ireland and France.'],
+  ], { sub: 'UN observer state', alt: ['State of Palestine', 'Palestinian Territories', 'West Bank and Gaza'], capAlt: ['Ramallah', 'Jerusalem'] });
   C('JOR', 'Jordan', 'Amman', [
     ['where', 'East of Israel, with a tiny bit of coast on the Red Sea’s Gulf of Aqaba.'],
     ['history', 'Petra, a city carved into rose-pink cliffs over 2,000 years ago.'],

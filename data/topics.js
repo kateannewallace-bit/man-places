@@ -56,13 +56,14 @@ window.TOPICS = [
   { id: 'cities', name: 'Cities', children: [
     { id: 'cities-big', name: 'The biggest cities', items: ['city-new-york', 'city-mexico-city', 'city-los-angeles', 'city-chicago', 'city-toronto', 'city-houston', 'city-miami', 'city-philadelphia', 'city-dallas', 'city-atlanta', 'city-washington', 'city-boston', 'city-guadalajara', 'city-montreal', 'city-monterrey', 'city-phoenix', 'city-detroit', 'city-san-francisco', 'city-seattle', 'city-san-diego'] },
     { id: 'cities-more', name: 'More big cities', items: ['city-minneapolis', 'city-vancouver', 'city-denver', 'city-san-juan', 'city-havana', 'city-santo-domingo', 'city-puebla', 'city-port-au-prince', 'city-guatemala-city', 'city-las-vegas', 'city-tijuana', 'city-san-salvador', 'city-san-jose-cr', 'city-panama-city', 'city-ottawa', 'city-calgary', 'city-edmonton', 'city-kingston', 'city-tegucigalpa', 'city-managua'] },
+    { id: 'cities-home', name: 'Close to home', items: ['city-grass-valley', 'city-nevada-city', 'city-sacramento', 'city-san-jose'] },
     { id: 'cities-culture', name: 'Famous cities of any size', items: ['city-new-orleans', 'city-quebec-city', 'city-santa-fe', 'city-honolulu', 'city-anchorage', 'city-nashville', 'city-merida', 'city-oaxaca', 'city-antigua-guatemala', 'city-nuuk', 'city-st-augustine', 'city-acapulco', 'city-halifax', 'city-charleston-sc', 'city-salt-lake-city', 'city-winnipeg'] },
   ] },
 ];
 
 // The order new places are taught in a daily round, when no topic is chosen:
 // a little of everything, biggest and most useful first.
-window.PATH = ['big3', 'oceans', 'great-lakes', 'us-west', 'central-america', 'big-rivers', 'ranges', 'cities-big', 'ca-provinces',
+window.PATH = ['big3', 'oceans', 'great-lakes', 'us-west', 'central-america', 'big-rivers', 'ranges', 'cities-big', 'cities-home', 'ca-provinces',
   'greater-antilles', 'us-south', 'gulfs', 'deserts', 'us-midwest', 'peaks', 'us-northeast', 'peninsulas', 'islands',
   'border-rivers', 'mx-center', 'lesser-antilles', 'far-north-atlantic', 'abc-islands', 'straits', 'mx-north', 'mx-south',
   'cities-more', 'lakes', 'more-rivers', 'cities-culture',

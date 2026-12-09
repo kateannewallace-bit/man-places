@@ -281,6 +281,38 @@ for f in countries:
     if polys: ctx.extend(polys)
 context_d = path_poly(ctx)
 
+if REGION == 'eu':
+    # Natural Earth draws Crimea as Russian; the United States (and this game) count it as Ukraine.
+    in_crimea = lambda poly: 32.3 < sum(q[0] for q in poly[0]) / len(poly[0]) < 36.3 and 44 < sum(q[1] for q in poly[0]) / len(poly[0]) < 46.3
+    rus = NA['RUS']['geometry']
+    crimea = [poly for poly in rings_of(rus) if in_crimea(poly)]
+    NA['RUS']['geometry'] = {'type': 'MultiPolygon', 'coordinates': [poly for poly in rings_of(rus) if not in_crimea(poly)]}
+    NA['UKR']['geometry'] = {'type': 'MultiPolygon', 'coordinates': rings_of(NA['UKR']['geometry']) + crimea}
+    print('  Crimea pieces moved to Ukraine:', len(crimea))
+if REGION == 'as':
+    # Natural Earth draws the Golan Heights as Israeli. The UN counts it as Syrian land occupied by Israel,
+    # so it is drawn as Syria. Everything Israel holds east of 35.63°E is the Golan.
+    def half(ring, keep_east, x0=35.63):
+        out = []
+        inside = lambda q: (q[0] >= x0) == keep_east
+        for i in range(len(ring)):
+            a, b = ring[i - 1], ring[i]
+            if inside(b):
+                if not inside(a): out.append([x0, a[1] + (b[1] - a[1]) * (x0 - a[0]) / (b[0] - a[0])])
+                out.append(list(b[:2]))
+            elif inside(a):
+                out.append([x0, a[1] + (b[1] - a[1]) * (x0 - a[0]) / (b[0] - a[0])])
+        if out and out[0] != out[-1]: out.append(out[0])
+        return out if len(out) > 3 else None
+    west, golan = [], []
+    for poly in rings_of(NA['ISR']['geometry']):
+        w, e = half(poly[0], False), half(poly[0], True)
+        if w: west.append([w])
+        if e: golan.append([e])
+    NA['ISR']['geometry'] = {'type': 'MultiPolygon', 'coordinates': west}
+    NA['SYR']['geometry'] = {'type': 'MultiPolygon', 'coordinates': rings_of(NA['SYR']['geometry']) + golan}
+    print('  Golan pieces moved to Syria:', len(golan))
+
 for a3 in na_codes:
     if a3 in SKIP_AS_ITEM: continue
     add_poly('c-' + a3, 'country', merged(a3), tol=0.15 if REGION != 'eu' else 0.12, min_area=0.01, tiny=True)
@@ -308,6 +340,53 @@ for f in adm1:
     # Bogotá and Lima city share codes with the regions around them; give them their own.
     iso = {('CO-CUN', 'Bogota'): 'CO-DC', ('PE-LIM', 'Lima Province'): 'PE-LMA'}.get((iso, p['name']), iso)
     add_poly('s-' + iso, 'state', f['geometry'], tol=0.15, min_area=0.01, tiny=True)
+
+# Europe's big countries. Germany, Poland and Ukraine come as states; France, Spain, Italy and the UK come as
+# small pieces (departments, provinces, counties) that are merged into their regions here.
+def dissolve(geoms):
+    """Joins touching polygons: edges shared by two pieces cancel, the rest chain into outlines."""
+    key = lambda q: (round(q[0], 5), round(q[1], 5))
+    count, edges = {}, []
+    for g in geoms:
+        for poly in rings_of(g):
+            for r in poly:
+                pts = [key(q) for q in r]
+                for i in range(len(pts) - 1):
+                    a, b = pts[i], pts[i + 1]
+                    if a == b: continue
+                    edges.append((a, b)); u = (a, b) if a < b else (b, a); count[u] = count.get(u, 0) + 1
+    out = {}
+    for a, b in edges:
+        if count[(a, b) if a < b else (b, a)] == 1: out.setdefault(a, []).append(b)
+    rings = []
+    while out:
+        start = next(iter(out)); ring = [start]; cur = start
+        while True:
+            nxt = out[cur].pop()
+            if not out[cur]: del out[cur]
+            ring.append(nxt); cur = nxt
+            if cur == start or cur not in out: break
+        if len(ring) > 3: rings.append([[list(q) for q in ring]])
+    return {'type': 'MultiPolygon', 'coordinates': rings}
+
+if REGION == 'eu':
+    GROUP = {'FRA': 'region_cod', 'ESP': 'region_cod', 'ITA': 'region_cod', 'GBR': 'geonunit'}
+    SKIP_REG = {'FR-GUF', 'FR-MTQ', 'FR-GLP', 'FR-GUA', 'FR-REU', 'FR-LRE', 'FR-MAY', 'FR-MYT', 'ES.CE', 'ES.ML'}
+    GB = {'England': 'GB-ENG', 'Scotland': 'GB-SCT', 'Wales': 'GB-WLS', 'Northern Ireland': 'GB-NIR'}
+    groups = {}
+    for f in adm1:
+        p = f['properties']; a3 = p['adm0_a3']
+        if p['iso_3166_2'] in ('UA-43', 'UA-40'): a3 = 'UKR'   # Crimea and Sevastopol: see the country note above
+        if a3 in ('DEU', 'POL', 'UKR'):
+            add_poly('s-' + p['iso_3166_2'], 'state', f['geometry'], tol=0.12, min_area=0.01, tiny=True)
+        elif a3 in GROUP:
+            k = (p.get(GROUP[a3]) or '').strip()
+            if not k or k in SKIP_REG or p['name'] in ('Ceuta', 'Melilla'): continue
+            k = GB.get(k, k).replace('.', '-')
+            groups.setdefault(k, []).append(f['geometry'])
+    for k, gs in sorted(groups.items()):
+        d = dissolve(gs)
+        add_poly('s-' + k, 'state', d, tol=0.12, min_area=0.01, tiny=True)
 
 # ---------- water ----------
 MARINE = {
@@ -547,6 +626,13 @@ for f in load('ne_10m_populated_places_simple'):
     cities.append({'n': p['name'], 'a3': p['adm0_a3'], 'adm1': p['adm1name'], 'pop': p['pop_max'],
                    'cap': 2 if p['adm0cap'] else (1 if p['featurecla'] == 'Admin-1 capital' else 0),
                    'pt': [round(x, 1), round(y, 1)]})
+
+# Home towns too small for Natural Earth: (name, country, state, lon, lat, population).
+EXTRA_CITIES = {'na': [('Grass Valley', 'USA', 'California', -121.0611, 39.2191, 14000),
+                       ('Nevada City', 'USA', 'California', -121.0161, 39.2616, 3200)]}
+for n, a3, adm1, lon, lat, pop in EXTRA_CITIES.get(REGION, []):
+    x, y = P(lon, lat)
+    cities.append({'n': n, 'a3': a3, 'adm1': adm1, 'pop': pop, 'cap': 0, 'pt': [round(x, 1), round(y, 1)]})
 
 js = ('// Generated by tools/build_geo.py from Natural Earth (public domain). Do not edit by hand.\n'
       '(window.GEOS = window.GEOS || {}).' + REGION + ' = ' + json.dumps({'w': round(W, 1), 'h': round(H, 1), 'context': context_d, 'lakes': lakes_d,

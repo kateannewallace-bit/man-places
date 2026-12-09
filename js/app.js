@@ -198,7 +198,7 @@
   const grownTitle = () => kid() ? 'For grown-ups' : 'Settings';
   function chooseTree() {
     player.off = player.off || {};
-    const box = (t, depth) => `<li class="d${depth}"><label><input type="checkbox" data-id="${t.id}" ${topicOff(t) ? '' : 'checked'}> ${esc(t.name)}${t.hard && depth === 0 ? ' <span class="hard">Hard</span>' : ''}</label>
+    const box = (t, depth) => `<li class="d${depth}"><label><input type="checkbox" data-id="${t.id}" ${topicOff(t) ? '' : 'checked'}> ${esc(t.name)}</label>
       ${t.children && depth < 2 ? `<ul>${t.children.map(c => box(c, depth + 1)).join('')}</ul>` : ''}</li>`;
     return `<ul class="choose">${TOPICS.filter(t => t.region === homeRegion()).map(t => box(t, 0)).join('')}</ul>`;
   }
@@ -221,7 +221,7 @@
       const met = ids.filter(id => player.seen[id]).length, mastered = ids.filter(id => player.seen[id] && itemMastered(id, now)).length;
       const stars = TOPICS.filter(t => t.region === r.id).map(t => [t, topicStatus(t, now)]);
       return `<h3>${esc(r.name)}</h3><p class="note">${met} of ${ids.length} places met · ${mastered} mastered</p>
-        <ul class="list">${stars.map(([t, st]) => `<li><span>${esc(t.name)}${t.hard ? ' <span class="hard">Hard</span>' : ''}</span><span>${st.star ? '★ ' : ''}${st.done}/${st.total}</span></li>`).join('')}</ul>`;
+        <ul class="list">${stars.map(([t, st]) => `<li><span>${esc(t.name)}</span><span>${st.star ? '★ ' : ''}${st.done}/${st.total}</span></li>`).join('')}</ul>`;
     }).join('');
     const s = SRS.sync;
     show(`<div class="gp">
@@ -869,7 +869,7 @@
       const s = topicStatus(t, now);
       const pct = s.total ? Math.round(100 * s.done / s.total) : 0;
       return `<li><button class="topic" data-id="${t.id}">
-        <span class="tname">${esc(t.name)}${t.hard ? ' <span class="hard">Hard</span>' : ''}</span>
+        <span class="tname">${esc(t.name)}</span>
         <span class="tmeta">${s.star ? '<span class="star" title="Gold star">★</span>' : s.lapsed ? '<span class="star lapsed" title="Star lapsed: practice to renew">☆</span>' : ''}${s.speed ? '<span class="laurel" title="Speed run">⚡</span>' : ''}
           <span class="bar"><span style="width:${pct}%"></span></span><span class="count">${s.done}/${s.total}</span></span>
       </button></li>`;
@@ -1019,7 +1019,7 @@
       if (it.kind === 'country') L.push({ x: g.c[0], y: g.c[1], text: it.short || it.name, size: 14, cls: 'country', rank: -g.a, fitW: g.b[2] - g.b[0], fitH, small, always: g.a > 3000 });
       else if (it.kind === 'state') L.push({ x: g.c[0], y: g.c[1], text: it.short || it.name, size: 12, cls: 'state', rank: 1e6 - g.a, fitW: g.b[2] - g.b[0], fitH, small, minZ: 1.6 });
       else if (it.kind === 'sea' && g.a > 400) L.push({ x: g.c[0], y: g.c[1], text: it.name, size: 13, cls: 'water', rank: 2e6 - g.a, minZ: g.a > 5000 ? 0 : 1.5 });
-      else if (it.kind === 'city') L.push({ x: g.pt[0], y: g.pt[1], text: it.name, size: 11.5, cls: 'city', rank: 3e6 - (it.pop || 0) / 1000, minZ: it.pop > 5e6 ? 1.3 : it.pop > 1.5e6 ? 2.2 : 3.5, dot: true });
+      else if (it.kind === 'city') L.push({ x: g.pt[0], y: g.pt[1], text: it.name, size: 11.5, cls: 'city', rank: it.home ? 0 : 3e6 - (it.pop || 0) / 1000, minZ: it.pop > 5e6 ? 1.3 : it.pop > 1.5e6 || it.home ? 2.2 : 3.5, dot: true });
     }
     return L;
   }
@@ -1036,8 +1036,9 @@
     return L;
   }
   function cityDots(n) {
-    return Object.values(ITEMS).filter(o => o.kind === 'city' && here(o)).sort((a, b) => (b.pop || 0) - (a.pop || 0)).slice(0, n)
-      .map(c => ({ id: c.id, pt: c.geo.pt, cap: c.cap }));
+    // The biggest n, plus the home towns, which always get a dot.
+    const all = Object.values(ITEMS).filter(o => o.kind === 'city' && here(o)).sort((a, b) => (b.pop || 0) - (a.pop || 0));
+    return [...new Set([...all.slice(0, n), ...all.filter(o => o.home)])].map(c => ({ id: c.id, pt: c.geo.pt, cap: c.cap }));
   }
   function renderExplore() {
     screen = 'explore';

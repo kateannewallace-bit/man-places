@@ -413,6 +413,7 @@ place('c-SXM', { name: 'Sint Maarten', kind: 'country', sub: 'Country within the
 place('c-MAF', { name: 'Saint Martin', short: 'St. Martin', alt: ['St. Martin', 'St Martin', 'Saint-Martin'], kind: 'country', sub: 'French overseas collectivity', cap: 'Marigot',
   facts: [
     ['belongs', 'The French northern half of the island; the southern half, Sint Maarten, is Dutch.'],
+    ['fact', 'Part of the French DOM-TOM, on the TOM side. TOM meant territoire d’outre-mer; since 2003 the official name is collectivité d’outre-mer (COM): French, with French citizens, but with its own local rules on things like taxes. The DOM, by contrast, are overseas departments run just like mainland France. Saint Martin was part of the department of Guadeloupe until 2007, when it chose to become a collectivity.'],
     ['name', 'Probably for Saint Martin of Tours.'],
     ['lang', 'French. English is widely spoken.'],
     ['trade', 'Tourism. It uses the euro.'],
@@ -422,6 +423,7 @@ place('c-MAF', { name: 'Saint Martin', short: 'St. Martin', alt: ['St. Martin', 
 place('c-BLM', { name: 'Saint Barthélemy', short: 'St. Barts', alt: ['Saint Barthelemy', 'St. Barts', 'St Barts', 'Saint Barts', 'St. Barth'], kind: 'country', sub: 'French overseas collectivity', cap: 'Gustavia',
   facts: [
     ['belongs', 'A French overseas collectivity. It uses the euro.'],
+    ['fact', 'Part of the French DOM-TOM, on the TOM side. TOM meant territoire d’outre-mer; since 2003 the official name is collectivité d’outre-mer (COM): French, with French citizens, but with its own local rules on things like taxes. The DOM, by contrast, are overseas departments run just like mainland France. Saint Barthélemy was part of the department of Guadeloupe until 2007, when it chose to become a collectivity.'],
     ['name', 'Named for Bartholomew Columbus, brother of Christopher.'],
     ['lang', 'French.'],
     ['trade', 'Luxury tourism.'],
@@ -431,6 +433,7 @@ place('c-BLM', { name: 'Saint Barthélemy', short: 'St. Barts', alt: ['Saint Bar
 place('c-GLP', { name: 'Guadeloupe', kind: 'country', sub: 'Overseas department of France', cap: 'Basse-Terre', capAlt: ['Basse Terre'],
   facts: [
     ['belongs', 'A full part of France, and so of the European Union; it uses the euro.'],
+    ['fact', 'Part of the French DOM-TOM. DOM stands for département d’outre-mer, an overseas department: legally as much France as Paris, with the same laws, schools and elections. There are five: Guadeloupe, Martinique, French Guiana, Réunion and Mayotte. TOM, territoire d’outre-mer, is the old name for the overseas places with their own local rules; since 2003 they are officially collectivités d’outre-mer, but people still say DOM-TOM.'],
     ['name', 'Columbus named it after a monastery in Spain, Santa María de Guadalupe.'],
     ['lang', 'French, a Romance language. Most people also speak Guadeloupean Creole, based on French.'],
     ['trade', 'Bananas, sugar, rum and tourism.'],
@@ -441,6 +444,7 @@ place('c-GLP', { name: 'Guadeloupe', kind: 'country', sub: 'Overseas department 
 place('c-MTQ', { name: 'Martinique', kind: 'country', sub: 'Overseas department of France', cap: 'Fort-de-France', capAlt: ['Fort de France'],
   facts: [
     ['belongs', 'A full part of France, and so of the European Union; it uses the euro.'],
+    ['fact', 'Part of the French DOM-TOM. DOM stands for département d’outre-mer, an overseas department: legally as much France as Paris, with the same laws, schools and elections. There are five: Guadeloupe, Martinique, French Guiana, Réunion and Mayotte. TOM, territoire d’outre-mer, is the old name for the overseas places with their own local rules; since 2003 they are officially collectivités d’outre-mer, but people still say DOM-TOM.'],
     ['name', 'Possibly from Madinina, an old name often translated “island of flowers.”'],
     ['lang', 'French, a Romance language. Most people also speak Martinican Creole, based on French.'],
     ['trade', 'Bananas, rum and tourism.'],
@@ -463,6 +467,7 @@ place('c-BES', { name: 'Caribbean Netherlands', alt: ['Bonaire', 'Bonaire, Sint 
 place('c-SPM', { name: 'Saint Pierre and Miquelon', short: 'St. Pierre & Miquelon', alt: ['St. Pierre and Miquelon', 'Saint-Pierre and Miquelon'], kind: 'country', sub: 'French overseas collectivity', cap: 'Saint-Pierre', capAlt: ['Saint Pierre', 'St. Pierre'],
   facts: [
     ['belongs', 'A French overseas collectivity, the last piece of New France. It uses the euro.'],
+    ['fact', 'Part of the French DOM-TOM, on the TOM side. TOM meant territoire d’outre-mer; since 2003 the official name is collectivité d’outre-mer (COM): French, with French citizens, but with its own local rules on things like taxes. The DOM, by contrast, are overseas departments run just like mainland France. Saint Pierre and Miquelon was itself a DOM from 1976 to 1985.'],
     ['name', 'Saint Pierre is Saint Peter, patron of fishermen. Miquelon may come from a Basque name.'],
     ['lang', 'French.'],
     ['trade', 'Fishing, and some tourism.'],
