@@ -74,4 +74,11 @@ The home screen has a North America / South America switch; each player remember
 
 ## Hard topics
 
-The states, provinces and departments of South America, Central America and Cuba are marked `hard: true` in the topic data and show a **Hard** tag. They are taught after everything else, and they start switched off in Today's round for kid players (Mapotaur). A kid's grown-up can switch one on from "Choose what's in Today's round".
+The states, provinces and departments of South America, Central America and Cuba are marked `hard: true` in the topic data and show a **Hard** tag. They are taught after everything else. Whether they're in Today's round is a switch in Settings (off by default on Easy, and for kids on By age).
+
+## Settings
+
+Home → Settings, per player (saved and synced with the player):
+- **Difficulty:** By age (the original age rules), Easy (always pick from four, 15 questions, 5 new a day), Normal (pick, then type names you know; 30 and 10), Hard (type every name; 40 and 15).
+- **Hard topics** in Today's round, on or off.
+- **Map** region, **Choose what's in Today's round**, **Edit name, age and look**, **Family sync**.

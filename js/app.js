@@ -52,12 +52,12 @@
   })(TOPICS, null);
   const leavesUnder = t => t.children ? t.children.flatMap(leavesUnder) : [t];
   // Topics a player has switched off for the daily round (a topic is off if it or any parent is).
-  // Hard topics start off for kids; switching one on (off[id] === false) brings it in.
+  // Hard topics follow the Settings switch; switching one on here (off[id] === false) brings it in anyway.
   const topicOff = t => {
     const off = (player && player.off) || {};
     let on = false;
     for (let x = t; x; x = x.parent) { if (off[x.id] === true) return true; if (off[x.id] === false) on = true; }
-    return !!(t.hard && !on && player && player.look === 'kid');
+    return !!(t.hard && !on && !hardIncluded());
   };
   // Hard topics come last in the teaching order.
   PATH.sort((a, b) => ((TOPIC[a] && TOPIC[a].hard) ? 1 : 0) - ((TOPIC[b] && TOPIC[b].hard) ? 1 : 0));
@@ -99,17 +99,41 @@
     document.title = kid() ? 'Mapotaur' : 'Man, Places';
   }
 
-  // How a question is asked depends on age and on how well the card is known.
+  // Difficulty. 'auto' follows age (the original rules); easy, normal and hard override it.
+  const LEVELS = [
+    { id: 'auto', name: 'By age' },
+    { id: 'easy', name: 'Easy', note: 'Always pick from four choices. 15 questions a round, 5 new places a day. Hard topics off.' },
+    { id: 'normal', name: 'Normal', note: 'Pick from choices at first, then type names you know. 30 questions a round, 10 new places a day.' },
+    { id: 'hard', name: 'Hard', note: 'Type every name. 40 questions a round, 15 new places a day.' },
+  ];
+  const level = () => (player && player.level) || 'auto';
+  // Hard topics (fine-grained states) are in Today's round unless switched off; by default off for Easy and for kids on By age.
+  const hardIncluded = () => {
+    if (!player) return true;
+    if (player.hardTopics != null) return player.hardTopics;
+    return level() === 'easy' ? false : level() === 'auto' ? player.look !== 'kid' : true;
+  };
+
+  // How a question is asked depends on the level (or age) and on how well the card is known.
   function askMode(skill, card) {
     if (skill === 'where') return 'find';
-    const a = age();
+    if (level() === 'easy') return 'pick';
+    if (level() === 'hard') return 'type';
+    const a = level() === 'normal' ? 30 : age();
     if (a < 9) return 'pick';
     const known = card && card.s ? card.s : 0;
     if (a < 12) return known >= 7 ? 'type' : 'pick';
     return known >= 2 || (card && card.n >= 2) ? 'type' : 'pick';
   }
-  const newPerDay = () => age() < 8 ? 5 : age() < 12 ? 8 : 10;
-  const roundSize = () => age() < 8 ? 15 : age() < 10 ? 20 : 30;
+  const BY_LEVEL = { easy: [5, 15], normal: [10, 30], hard: [15, 40] };
+  const newPerDay = () => BY_LEVEL[level()] ? BY_LEVEL[level()][0] : age() < 8 ? 5 : age() < 12 ? 8 : 10;
+  const roundSize = () => BY_LEVEL[level()] ? BY_LEVEL[level()][1] : age() < 8 ? 15 : age() < 10 ? 20 : 30;
+  // What "By age" means for this player right now, in words.
+  function autoNote() {
+    const a = age();
+    const how = a < 9 ? 'Pick from four choices' : a < 12 ? 'Pick from choices until a place is well known, then type' : 'Pick at first, then type names you know';
+    return `${how}. ${a < 8 ? 15 : a < 10 ? 20 : 30} questions a round, ${a < 8 ? 5 : a < 12 ? 8 : 10} new places a day.`;
+  }
 
   // ---------- layout ----------
   function panelInsets() {
@@ -163,6 +187,37 @@
     player = db.players.find(p => p.id === id);
     db.current = id; SRS.saveLocal();
     renderHome();
+  }
+  // One place for a player's settings: difficulty, Hard topics, region, what's in Today's round, profile and sync.
+  function renderSettings() {
+    screen = 'settings';
+    const L = level();
+    show(`
+      <div class="crumbs"><button class="link" id="s-back">‹ Home</button></div>
+      <h1 class="screen-title">Settings for ${esc(player.name)}</h1>
+      <fieldset class="field look levels"><legend>Difficulty</legend>
+        ${LEVELS.map(l => `<label><input type="radio" name="level" value="${l.id}" ${L === l.id ? 'checked' : ''}> ${l.name}
+          <span class="fine">${l.id === 'auto' ? `For age ${age()}: ${autoNote()}` : l.note}</span></label>`).join('')}
+      </fieldset>
+      <fieldset class="field look"><legend>Hard topics</legend>
+        <label><input type="checkbox" id="s-hard" ${hardIncluded() ? 'checked' : ''}> Include Hard topics in Today’s round
+          <span class="fine">The states, provinces and departments of South America, Central America and Cuba. They come after everything else.</span></label>
+      </fieldset>
+      ${REGIONS.length > 1 ? `<fieldset class="field look"><legend>Map</legend><div class="seg regions">${REGIONS.map(r => `<button class="${r.id === homeRegion() ? 'on' : ''}" data-r="${r.id}">${esc(r.name)}</button>`).join('')}</div></fieldset>` : ''}
+      <p><button class="btn" id="s-choose">Choose what’s in Today’s round</button></p>
+      <p class="fine"><button class="link" id="s-edit">Edit name, age and look</button> · <button class="link" id="s-sync">Family sync</button></p>
+      <div class="row"><button class="btn primary" id="s-done">Done</button></div>`);
+    panel.querySelectorAll('input[name=level]').forEach(x => x.onchange = () => {
+      player.level = x.value === 'auto' ? undefined : x.value;
+      delete player.hardTopics; // the Hard topics switch follows the new level until it is changed by hand
+      SRS.touch(player); renderSettings();
+    });
+    $('#s-hard').onchange = e => { player.hardTopics = e.target.checked; SRS.touch(player); };
+    panel.querySelectorAll('.regions [data-r]').forEach(b => b.onclick = () => { player.region = b.dataset.r; SRS.touch(player); useRegion(homeRegion()); renderSettings(); });
+    $('#s-choose').onclick = renderChoose;
+    $('#s-edit').onclick = () => renderEditPlayer(player);
+    $('#s-sync').onclick = renderSync;
+    $('#s-back').onclick = $('#s-done').onclick = renderHome;
   }
   function renderEditPlayer(p) {
     show(`
@@ -334,16 +389,15 @@
         ${kid() ? `<button class="btn tile wide" id="go-zoo"><b>Animal cards</b><span>${Object.keys(zoo()).length} of ${allAnimals().length} collected</span></button>` : ''}
       </div>
       <p class="stat">${known} places met · ${Object.values(ITEMS).filter(it => it.region === homeRegion() && itemMastered(it.id, now)).length} mastered</p>
-      <p class="fine"><button class="link" id="go-edit">Edit ${esc(player.name)}</button> · <button class="link" id="go-who">Switch player</button> · <button class="link" id="go-sync">Family sync</button></p>`);
+      <p class="fine"><button class="link" id="go-settings">Settings</button> · <button class="link" id="go-who">Switch player</button></p>`);
     map.fitAll(true);
     panel.querySelectorAll('.regions [data-r]').forEach(b => b.onclick = () => { player.region = b.dataset.r; SRS.touch(player); renderHome(); });
     $('#go-daily').onclick = () => startRound(null);
     $('#go-topics').onclick = () => renderTopics(null);
     $('#go-explore').onclick = renderExplore;
     if ($('#go-zoo')) $('#go-zoo').onclick = renderZoo;
-    $('#go-edit').onclick = () => renderEditPlayer(player);
+    $('#go-settings').onclick = renderSettings;
     $('#go-who').onclick = renderWho;
-    $('#go-sync').onclick = renderSync;
   }
 
   // ---------- Mapotaur ----------

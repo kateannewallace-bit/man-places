@@ -314,3 +314,5 @@ body[data-look="kid"] .screen-title { color: #2b3a67; }
 /* Tiny pieces show when zoomed in, or whenever they are the marked answer. */
 g.fine > .mark, g.fine > .mark-ok, g.fine > .mark-wrong, g.fine > .mark-pick { visibility: visible; }
 .hard { display: inline-block; vertical-align: middle; margin-left: 6px; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--accent); color: var(--accent); font-family: var(--sans, system-ui); font-size: .62rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+fieldset.look label > .fine { display: block; margin: 2px 0 4px 1.7em; }
+fieldset.look + fieldset.look { margin-top: 12px; }
