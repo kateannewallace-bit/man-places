@@ -153,6 +153,7 @@
 
   function show(html) {
     panel.hidden = false;
+    panel.classList.remove('full');
     panel.innerHTML = html;
     panel.scrollTop = 0;
     Cast.bindDoug(panel); Cast.startDuke(panel);
@@ -192,41 +193,125 @@
     db.current = id; SRS.saveLocal();
     renderHome();
   }
-  // One place for a player's settings: difficulty, Hard topics, region, what's in Today's round, profile and sync.
-  function renderSettings() {
-    screen = 'settings';
-    const L = level();
-    show(`
-      <div class="crumbs"><button class="link" id="s-back">‹ Home</button></div>
-      <h1 class="screen-title">Settings for ${esc(player.name)}</h1>
-      <fieldset class="field look levels"><legend>Difficulty</legend>
-        ${LEVELS.map(l => `<label><input type="radio" name="level" value="${l.id}" ${L === l.id ? 'checked' : ''}> ${l.name}
-          <span class="fine">${l.id === 'auto' ? `For age ${age()}: ${autoNote()}` : l.note}</span></label>`).join('')}
-      </fieldset>
-      <fieldset class="field look"><legend>Questions per round</legend>
-        <div class="seg sizes"><button class="${player.roundSize ? '' : 'on'}" data-n="">Auto (${levelRound()})</button>${ROUND_SIZES.map(n => `<button class="${player.roundSize === n ? 'on' : ''}" data-n="${n}">${n}</button>`).join('')}</div>
-        <p class="fine">Auto follows the difficulty.</p>
-      </fieldset>
-      <fieldset class="field look"><legend>Hard topics</legend>
-        <label><input type="checkbox" id="s-hard" ${hardIncluded() ? 'checked' : ''}> Include Hard topics in Today’s round
-          <span class="fine">The states, provinces and departments of South America, Central America and Cuba. They come after everything else.</span></label>
-      </fieldset>
-      ${REGIONS.length > 1 ? `<fieldset class="field look"><legend>Map</legend><div class="seg regions">${REGIONS.map(r => `<button class="${r.id === homeRegion() ? 'on' : ''}" data-r="${r.id}">${esc(r.name)}</button>`).join('')}</div></fieldset>` : ''}
-      <p><button class="btn" id="s-choose">Choose what’s in Today’s round</button></p>
-      <p class="fine"><button class="link" id="s-edit">Edit name, age and look</button> · <button class="link" id="s-sync">Family sync</button></p>
-      <div class="row"><button class="btn primary" id="s-done">Done</button></div>`);
-    panel.querySelectorAll('input[name=level]').forEach(x => x.onchange = () => {
-      player.level = x.value === 'auto' ? undefined : x.value;
-      delete player.hardTopics; // the Hard topics switch follows the new level until it is changed by hand
-      SRS.touch(player); renderSettings();
+  // The grown-ups page: every setting for this player in one full-screen page, like the one in Tom's apps.
+  let gConfirm = null; // which risky button is waiting for a second tap: 'remove' | 'wipe'
+  const grownTitle = () => kid() ? 'For grown-ups' : 'Settings';
+  function chooseTree() {
+    player.off = player.off || {};
+    const box = (t, depth) => `<li class="d${depth}"><label><input type="checkbox" data-id="${t.id}" ${topicOff(t) ? '' : 'checked'}> ${esc(t.name)}${t.hard && depth === 0 ? ' <span class="hard">Hard</span>' : ''}</label>
+      ${t.children && depth < 2 ? `<ul>${t.children.map(c => box(c, depth + 1)).join('')}</ul>` : ''}</li>`;
+    return `<ul class="choose">${TOPICS.filter(t => t.region === homeRegion()).map(t => box(t, 0)).join('')}</ul>`;
+  }
+  function bindChooseTree(after) {
+    const sync = () => panel.querySelectorAll('.choose input').forEach(x => {
+      const t = TOPIC[x.dataset.id];
+      x.disabled = !!(t.parent && topicOff(t.parent));
     });
-    panel.querySelectorAll('.sizes [data-n]').forEach(b => b.onclick = () => { player.roundSize = b.dataset.n ? +b.dataset.n : undefined; SRS.touch(player); renderSettings(); });
-    $('#s-hard').onchange = e => { player.hardTopics = e.target.checked; SRS.touch(player); };
-    panel.querySelectorAll('.regions [data-r]').forEach(b => b.onclick = () => { player.region = b.dataset.r; SRS.touch(player); useRegion(homeRegion()); renderSettings(); });
-    $('#s-choose').onclick = renderChoose;
-    $('#s-edit').onclick = () => renderEditPlayer(player);
-    $('#s-sync').onclick = renderSync;
-    $('#s-back').onclick = $('#s-done').onclick = renderHome;
+    panel.querySelectorAll('.choose input').forEach(x => x.onchange = () => { player.off[x.dataset.id] = !x.checked; SRS.touch(player); sync(); if (after) after(); });
+    sync();
+  }
+  function renderSettings() { renderGrownups(); }
+  function renderGrownups() {
+    screen = 'settings';
+    const L = level(), now = Date.now();
+    const seg = (name, opts, cur) => `<div class="seg">${opts.map(([v, t]) => `<button data-${name}="${v}" class="${String(cur) === String(v) ? 'on' : ''}">${t}</button>`).join('')}</div>`;
+    const levelNote = L === 'auto' ? `For age ${age()}: ${autoNote()}` : LEVELS.find(l => l.id === L).note;
+    const progress = REGIONS.map(r => {
+      const ids = Object.keys(ITEMS).filter(id => ITEMS[id].region === r.id);
+      const met = ids.filter(id => player.seen[id]).length, mastered = ids.filter(id => player.seen[id] && itemMastered(id, now)).length;
+      const stars = TOPICS.filter(t => t.region === r.id).map(t => [t, topicStatus(t, now)]);
+      return `<h3>${esc(r.name)}</h3><p class="note">${met} of ${ids.length} places met · ${mastered} mastered</p>
+        <ul class="list">${stars.map(([t, st]) => `<li><span>${esc(t.name)}${t.hard ? ' <span class="hard">Hard</span>' : ''}</span><span>${st.star ? '★ ' : ''}${st.done}/${st.total}</span></li>`).join('')}</ul>`;
+    }).join('');
+    const s = SRS.sync;
+    show(`<div class="gp">
+      <header class="gp-top"><h1 class="screen-title">${grownTitle()}</h1><button class="btn" id="g-back">Back to ${esc(player.name)}</button></header>
+
+      <section>
+        <h2>Player</h2>
+        <label class="field">Name<input id="g-name" value="${esc(player.name)}" autocomplete="off" autocapitalize="words"></label>
+        <label class="field">Age<input id="g-age" type="number" inputmode="numeric" min="3" max="120" value="${player.age || ''}"></label>
+        <div class="setrow"><span class="lab">Look</span>${seg('look', [['kid', 'Mapotaur (kids)'], ['adult', 'Man, <i>Places</i> (grown-ups)']], player.look)}</div>
+        <div class="row"><button class="btn primary" id="g-save">Save name and age</button><span class="note" id="g-saved"></span></div>
+      </section>
+
+      <section>
+        <h2>Difficulty</h2>
+        <div class="setrow">${seg('level', LEVELS.map(l => [l.id, l.name]), L)}</div>
+        <p class="note">${esc(levelNote)}</p>
+        <div class="setrow"><span class="lab">Questions per round</span>${seg('size', [['', `Auto (${levelRound()})`], ...ROUND_SIZES.map(n => [n, n])], player.roundSize || '')}</div>
+        <p class="note">Auto follows the difficulty. New places are never more than half a round, so short rounds still review what’s been learned.</p>
+        <div class="setrow"><span class="lab">Hard topics</span>${seg('hardt', [['1', 'On'], ['0', 'Off']], hardIncluded() ? '1' : '0')}</div>
+        <p class="note">Hard topics are the states, provinces and departments of South America, Central America and Cuba. When on, they come after everything else.</p>
+      </section>
+
+      <section>
+        <h2>Today’s round</h2>
+        ${REGIONS.length > 1 ? `<div class="setrow"><span class="lab">Map</span>${seg('region', REGIONS.map(r => [r.id, esc(r.name)]), homeRegion())}</div>` : ''}
+        <p class="note">Topics switched off stop coming up in Today’s round for ${esc(regionName(homeRegion()))}. They can still be practiced from Topics.</p>
+        ${chooseTree()}
+        <div class="row"><button class="btn" id="g-allon">All on</button></div>
+      </section>
+
+      <section>
+        <h2>Progress</h2>
+        ${progress}
+      </section>
+
+      <section>
+        <h2>Sync between iPads</h2>
+        <p class="note">Progress is saved on this iPad. Sync shares every player’s progress between your iPads through a private family code.</p>
+        ${s.code ? `<div class="setrow"><span class="lab">This iPad’s code</span><b class="code">${esc(s.code)}</b></div><p class="note">Status: ${esc(s.status)}${s.error ? ' — ' + esc(s.error) : ''}</p>
+          <div class="row"><button class="btn" id="g-snow">Sync now</button><button class="btn" id="g-soff">Turn off on this iPad</button></div>`
+          : `<div class="row"><button class="btn" id="g-snew">Make a family code</button></div>
+             <label class="field">Or type the code from another iPad<input id="g-scode" autocomplete="off" autocapitalize="none" placeholder="abcd-efgh-jkmn"></label>
+             <div class="row"><button class="btn" id="g-sjoin">Join</button></div>`}
+      </section>
+
+      <section>
+        <h2>Start over</h2>
+        <p class="note">Clears ${esc(player.name)}’s places, stars, speed runs and history. Keeps the name and settings.${s.code ? ' Synced iPads will start over too.' : ''}</p>
+        <div class="row">${gConfirm === 'wipe' ? `<button class="btn danger" id="g-wipe-yes">Yes, erase ${esc(player.name)}’s progress</button><button class="btn" id="g-cancel">Cancel</button>` : `<button class="btn danger" id="g-wipe">Reset all progress</button>`}</div>
+        <p class="note">Removing a player hides them from Who’s playing. Their progress stays saved.</p>
+        <div class="row">${gConfirm === 'remove' ? `<button class="btn danger" id="g-rm-yes">Yes, remove ${esc(player.name)}</button><button class="btn" id="g-cancel">Cancel</button>` : `<button class="btn danger" id="g-rm">Remove this player</button>`}<button class="btn" id="g-who">Switch player</button></div>
+      </section>
+    </div>`);
+    panel.classList.add('full');
+    const redo = () => { SRS.touch(player); renderGrownups(); };
+    $('#g-back').onclick = () => { gConfirm = null; renderHome(); };
+    $('#g-save').onclick = () => {
+      const name = $('#g-name').value.trim(), a = parseInt($('#g-age').value, 10);
+      if (!name || !a) { $('#g-name').focus(); return; }
+      Object.assign(player, { name, age: a }); SRS.touchRoster(); SRS.touch(player); brand();
+      $('#g-saved').textContent = 'Saved.';
+    };
+    panel.querySelectorAll('[data-look]').forEach(b => b.onclick = () => { player.look = b.dataset.look; SRS.touchRoster(); brand(); redo(); });
+    panel.querySelectorAll('[data-level]').forEach(b => b.onclick = () => {
+      player.level = b.dataset.level === 'auto' ? undefined : b.dataset.level;
+      delete player.hardTopics; // the Hard topics switch follows the new level until it is changed by hand
+      redo();
+    });
+    panel.querySelectorAll('[data-size]').forEach(b => b.onclick = () => { player.roundSize = b.dataset.size ? +b.dataset.size : undefined; redo(); });
+    panel.querySelectorAll('[data-hardt]').forEach(b => b.onclick = () => { player.hardTopics = b.dataset.hardt === '1'; redo(); });
+    panel.querySelectorAll('[data-region]').forEach(b => b.onclick = () => { player.region = b.dataset.region; useRegion(homeRegion()); redo(); });
+    bindChooseTree();
+    $('#g-allon').onclick = () => { player.off = {}; redo(); };
+    if (s.code) {
+      $('#g-snow').onclick = async () => { await SRS.pullRemote(); renderGrownups(); };
+      $('#g-soff').onclick = () => { SRS.stopSync(); renderGrownups(); };
+    } else {
+      $('#g-snew').onclick = async () => { await SRS.startSync(SRS.makeCode()); for (const q of SRS.db().players) SRS.touch(q); renderGrownups(); };
+      $('#g-sjoin').onclick = async () => { const c = $('#g-scode').value.trim(); if (c.length >= 12) { await SRS.startSync(c); renderGrownups(); } };
+    }
+    const cancel = $('#g-cancel'); if (cancel) cancel.onclick = () => { gConfirm = null; renderGrownups(); };
+    if ($('#g-wipe')) $('#g-wipe').onclick = () => { gConfirm = 'wipe'; renderGrownups(); };
+    if ($('#g-rm')) $('#g-rm').onclick = () => { gConfirm = 'remove'; renderGrownups(); };
+    if ($('#g-wipe-yes')) $('#g-wipe-yes').onclick = () => {
+      Object.assign(player, { cards: {}, stars: {}, speed: {}, seen: {}, daily: null, history: [] });
+      gConfirm = null; redo();
+    };
+    if ($('#g-rm-yes')) $('#g-rm-yes').onclick = () => { player.removed = true; SRS.touchRoster(); gConfirm = null; player = null; renderWho(); };
+    $('#g-who').onclick = () => { gConfirm = null; renderWho(); };
   }
   function renderEditPlayer(p) {
     show(`
@@ -398,7 +483,7 @@
         ${kid() ? `<button class="btn tile wide" id="go-zoo"><b>Animal cards</b><span>${Object.keys(zoo()).length} of ${allAnimals().length} collected</span></button>` : ''}
       </div>
       <p class="stat">${known} places met · ${Object.values(ITEMS).filter(it => it.region === homeRegion() && itemMastered(it.id, now)).length} mastered</p>
-      <p class="fine"><button class="link" id="go-settings">Settings</button> · <button class="link" id="go-who">Switch player</button></p>`);
+      <p class="fine"><button class="link" id="go-settings">${grownTitle()}</button> · <button class="link" id="go-who">Switch player</button></p>`);
     map.fitAll(true);
     panel.querySelectorAll('.regions [data-r]').forEach(b => b.onclick = () => { player.region = b.dataset.r; SRS.touch(player); renderHome(); });
     $('#go-daily').onclick = () => startRound(null);
@@ -808,21 +893,13 @@
   // Pick the topics that feed Today's round: whole branches or the parts inside them.
   function renderChoose() {
     screen = 'topics';
-    player.off = player.off || {};
-    const box = (t, depth) => `<li class="d${depth}"><label><input type="checkbox" data-id="${t.id}" ${topicOff(t) ? '' : 'checked'}> ${esc(t.name)}${t.hard && depth === 0 ? ' <span class="hard">Hard</span>' : ''}</label>
-      ${t.children && depth < 2 ? `<ul>${t.children.map(c => box(c, depth + 1)).join('')}</ul>` : ''}</li>`;
     show(`
       <div class="crumbs"><button class="link" id="c-back">‹ Topics</button></div>
       <h1 class="screen-title">Today’s round includes</h1>
       <p class="fine">Places you switch off stop coming up in Today’s round. You can still practice them from Topics.</p>
-      <ul class="choose">${TOPICS.filter(t => t.region === homeRegion()).map(t => box(t, 0)).join('')}</ul>
+      ${chooseTree()}
       <div class="row"><button class="btn" id="c-all">All on</button><button class="btn primary" id="c-done">Done</button></div>`);
-    const sync = () => panel.querySelectorAll('.choose input').forEach(x => {
-      const t = TOPIC[x.dataset.id];
-      x.disabled = !!(t.parent && topicOff(t.parent));
-    });
-    panel.querySelectorAll('.choose input').forEach(x => x.onchange = () => { player.off[x.dataset.id] = !x.checked; SRS.touch(player); sync(); });
-    sync();
+    bindChooseTree();
     $('#c-all').onclick = () => { player.off = {}; SRS.touch(player); renderChoose(); };
     $('#c-back').onclick = () => renderTopics(null);
     $('#c-done').onclick = renderHome;

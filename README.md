@@ -76,10 +76,12 @@ The home screen has a North America / South America switch; each player remember
 
 The states, provinces and departments of South America, Central America and Cuba are marked `hard: true` in the topic data and show a **Hard** tag. They are taught after everything else. Whether they're in Today's round is a switch in Settings (off by default on Easy, and for kids on By age).
 
-## Settings
+## Settings (the grown-ups page)
 
-Home → Settings, per player (saved and synced with the player):
+Home → Settings (called "For grown-ups" for kid players) opens a full-screen page, laid out like the grown-ups page in Tom's apps. Everything is per player, saved and synced with the player:
+- **Player:** name, age, look (Mapotaur or Man, *Places*).
 - **Difficulty:** By age (the original age rules), Easy (always pick from four, 15 questions, 5 new a day), Normal (pick, then type names you know; 30 and 10), Hard (type every name; 40 and 15).
 - **Questions per round:** Auto (follows the difficulty) or 10, 15, 20, 30, 40. New places a day never exceed half a round.
-- **Hard topics** in Today's round, on or off.
-- **Map** region, **Choose what's in Today's round**, **Edit name, age and look**, **Family sync**.
+- **Hard topics** on or off.
+- **Today's round:** map region and which topics are in it.
+- **Progress** per region and topic, **Sync between iPads**, **Start over** (reset progress, with a second tap to confirm), **Remove this player**, **Switch player**.

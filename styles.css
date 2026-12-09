@@ -319,3 +319,18 @@ fieldset.look + fieldset.look { margin-top: 12px; }
 .seg.sizes { display: flex; margin: 4px 0; }
 .seg.sizes button { flex: 1; padding-left: 4px; padding-right: 4px; }
 fieldset.look input[type=checkbox], fieldset.look input[type=radio] { width: auto; display: inline-block; margin: 0 6px 0 0; padding: 0; vertical-align: middle; }
+
+/* ---------- the grown-ups page (full screen, like Tom's apps) ---------- */
+#panel.full, body.wide #panel.full { background: #fbf8f1; top: 0; left: 0; right: 0; width: auto; max-height: none; border-radius: 0; border: 0; z-index: 20;
+  padding-top: calc(env(safe-area-inset-top) + 18px); }
+.gp { max-width: 720px; margin: 0 auto; }
+.gp-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.gp section { border-top: 1px solid var(--line); padding: 14px 0 6px; }
+.gp h2 { font-family: var(--serif); font-size: 1.25rem; font-weight: 600; margin: 0 0 8px; }
+.gp h3 { font-size: 1rem; margin: 12px 0 2px; }
+.gp .note { color: var(--ink-2); font-size: .88rem; margin: 4px 0 10px; }
+.setrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 8px 0; }
+.setrow .lab { min-width: 10em; font-weight: 600; }
+.setrow .seg { margin: 0; flex-wrap: wrap; }
+.gp .list { list-style: none; padding: 0; margin: 4px 0 8px; }
+.gp .list li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--line); }
