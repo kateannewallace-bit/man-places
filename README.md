@@ -41,3 +41,14 @@ This app uses the Chalkboard's Supabase functions (`chalkboard_get` / `chalkboar
 
 ## Changing things
 After every change, run `tools/bump.sh`. It bumps the `?v=` numbers and the service worker version, so iPads load the new files.
+
+## History: how the U.S. grew
+- **Explore → History:** a year slider from 1783 to 1959. The ‹ › buttons jump between the 20 big changes. Tap any area to see who held it.
+- **Topics → History:** quiz on 20 items in three eras. Question types: find it on the old map, who the U.S. got it from, which year, and who claimed an area in a given year.
+- **Maps:** U.S. state and territory borders for every date come from the Newberry Library's [Atlas of Historical County Boundaries](https://digital.newberry.org/ahcb/), which is free for any lawful use. `tools/build_history.py` turns them into `data/history.js` (about 750 KB, loaded only when history opens). Land held by other countries (Spain, France, Britain, Mexico, Russia) is listed in `data/history-events.js`. It's drawn underneath the U.S. using those same outlines, or the modern country shapes.
+- **Simplifications:** Canada is shown all one color before and after 1867. Central America and most of the Caribbean are left uncolored after Spain leaves. The Confederacy isn't shown.
+
+## Today's round
+Topics → "Choose what's in Today's round" switches whole branches or their parts on and off.
+
+A card with 3 right answers only comes back when spaced repetition says it's due. Grown-ups get new places, not repeats, when a round has room.

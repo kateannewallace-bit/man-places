@@ -196,3 +196,51 @@ form.typed input { flex: 1; font: inherit; font-family: var(--serif); font-size:
 .mt-say::before { content: ""; position: absolute; left: -8px; top: 50%; width: 14px; height: 14px; background: #fff; border-left: 1px solid var(--line); border-bottom: 1px solid var(--line); transform: translateY(-50%) rotate(45deg); }
 /* When states are the question, their borders need to be clear enough to aim at. */
 svg[data-focus="state"] .k-state { stroke: #9c8a6c; stroke-width: 1px; }
+
+/* ---------- history ---------- */
+.layer-hist { display: none; }
+svg[data-layers="history"] .layer-hist { display: inline; }
+svg[data-layers="history"] .layer-state, svg[data-layers="history"] .layer-borders,
+svg[data-layers="history"] .layer-phys, svg[data-layers="history"] .layer-river { display: none; }
+.hr { stroke: #6f6453; stroke-width: .7px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.h-us, .sw.h-us { fill: #a9c79b; background: #a9c79b; }
+.h-us.h-t-terr { fill: #c6dab8; }
+.h-us.h-t-unorg { fill: #dce8d1; }
+.h-britain, .sw.h-britain { fill: #e6b9ae; background: #e6b9ae; }
+.h-canada, .sw.h-canada { fill: #dea79b; background: #dea79b; }
+.h-spain, .sw.h-spain { fill: #ecd08b; background: #ecd08b; }
+.h-france, .sw.h-france { fill: #b9b5e0; background: #b9b5e0; }
+.h-mexico, .sw.h-mexico { fill: #e9a982; background: #e9a982; }
+.h-russia, .sw.h-russia { fill: #cdb2c9; background: #cdb2c9; }
+.h-indep, .sw.h-indep { fill: #a9d3c6; background: #a9d3c6; }
+.h-shared { fill: url(#pat-shared); }
+.sw.h-shared { background: repeating-linear-gradient(45deg, #a9c79b 0 4px, #e6b9ae 4px 8px); }
+.h-contested, .h-disputed { fill: url(#pat-contested); }
+.sw.h-contested, .sw.h-disputed { background: repeating-linear-gradient(-45deg, #ece6da 0 4px, #9c9283 4px 5px); }
+.h-sh-a { fill: #a9c79b; } .h-sh-b { fill: #e6b9ae; }
+.h-ct-a { fill: #ece6da; } .h-ct-b { fill: #9c9283; }
+.h-mark, .h-sel, .h-ok, .h-wrong { vector-effect: non-scaling-stroke; stroke-linejoin: round; pointer-events: none; }
+.h-mark { fill: rgba(37, 33, 27, .16); stroke: var(--ink); stroke-width: 3px; }
+.h-sel { fill: rgba(37, 33, 27, .10); stroke: var(--ink); stroke-width: 2.5px; }
+.h-ok { fill: rgba(47, 107, 58, .22); stroke: var(--ok); stroke-width: 3px; }
+.h-wrong { fill: rgba(107, 90, 168, .22); stroke: var(--wrong); stroke-width: 2px; }
+.lbl.hist.country { font-variant: small-caps; letter-spacing: .06em; }
+.hist-ctl { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 4px 0 2px; }
+.hist-year { font-family: var(--serif); font-size: 2.6rem; font-weight: 600; font-variant-numeric: lining-nums tabular-nums; }
+.btn.round { width: 52px; height: 52px; border-radius: 50%; padding: 0; font-size: 1.6rem; line-height: 1; }
+#h-slider { width: 100%; height: 44px; accent-color: var(--ink); margin: 0; }
+.hist-ticks { position: relative; height: 8px; margin: -10px 12px 8px; }
+.hist-ticks span { position: absolute; width: 2px; height: 8px; background: var(--ink-2); opacity: .5; transform: translateX(-1px); }
+.hist-title { font-family: var(--serif); font-size: 1.35rem; margin: 6px 0 4px; }
+.people { color: var(--ink-2); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 12px; margin: 10px 0 4px; font-size: .85rem; }
+.chip { display: inline-flex; align-items: center; gap: 6px; }
+.sw { display: inline-block; width: 16px; height: 12px; border-radius: 3px; border: 1px solid #6f6453; }
+/* choosing topics */
+.choose, .choose ul { list-style: none; padding-left: 0; margin: 6px 0; }
+.choose ul { padding-left: 26px; }
+.choose label { display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 1rem; }
+.choose .d0 > label { font-weight: 700; font-family: var(--serif); font-size: 1.1rem; }
+.choose input, .incl input { width: 22px; height: 22px; accent-color: var(--ok); }
+.choose input:disabled + * , .choose input:disabled { opacity: .4; }
+.incl { display: flex; align-items: center; gap: 10px; margin: 14px 0 4px; }

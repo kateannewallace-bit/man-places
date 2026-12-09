@@ -1,0 +1,223 @@
+// "How the U.S. grew": stops on the time slider, who claimed the land around the U.S., and quiz items.
+// U.S. state and territory shapes come from data/history.js (Newberry Library). Numbers like 73 are its record IDs.
+// Dates are written yyyymmdd.
+
+// Who could hold land, and the name a map key shows.
+window.HIST_WHO = {
+  us: 'United States', britain: 'Britain', canada: 'Canada', spain: 'Spain', france: 'France', mexico: 'Mexico',
+  russia: 'Russia', indep: 'Independent country', shared: 'Shared by the U.S. and Britain',
+  contested: 'Claimed by several countries', disputed: 'Disputed border',
+};
+
+// Land outside the U.S., drawn underneath it. Later entries paint over earlier ones; the U.S. paints over all.
+// shape: 'nb:<record>' borrows a Newberry outline, 'geo:<id>' a country from the main map, 'box:<name>' a hand-drawn area.
+window.HIST_CLAIMS = [
+  { shape: 'geo:c-CAN', who: 'britain', from: 17830101, to: 18670630, name: 'British North America',
+    note: 'British colonies and the Hudson’s Bay Company’s Rupert’s Land. Canada as a country began in 1867 with four provinces and grew to fill this area by 1949; this map colors it all one way.' },
+  { shape: 'geo:c-CAN', who: 'canada', from: 18670701, to: 99999999, name: 'Canada',
+    note: 'The Dominion of Canada began on July 1, 1867, with Ontario, Quebec, Nova Scotia and New Brunswick. Rupert’s Land joined in 1870, British Columbia in 1871 and Newfoundland only in 1949.' },
+  { shape: 'nb:1', who: 'russia', from: 17830101, to: 18670329, name: 'Russian America',
+    note: 'Russian fur traders worked the coasts from the 1740s; the Russian-American Company ran the colony from 1799. Russia never controlled most of the interior, which stayed in the hands of Alaska Native peoples.' },
+  { shape: 'geo:c-MEX', who: 'spain', from: 17830101, to: 18210927, name: 'New Spain',
+    note: 'The Viceroyalty of New Spain, ruled from Mexico City for three centuries.' },
+  { shape: 'geo:c-MEX', who: 'mexico', from: 18210928, to: 99999999, name: 'Mexico',
+    note: 'Mexico won independence from Spain in 1821.' },
+  { shape: ['geo:c-GTM', 'geo:c-SLV', 'geo:c-HND', 'geo:c-NIC', 'geo:c-CRI'], who: 'spain', from: 17830101, to: 18210927, name: 'Captaincy General of Guatemala',
+    note: 'Spain’s Central American lands. They broke away in 1821, joined Mexico briefly, then formed the Federal Republic of Central America (1823–1841).' },
+  { shape: 'nb:114', who: 'spain', from: 17830101, to: 18210927, name: 'New Spain: California and New Mexico',
+    note: 'Spain’s far north: missions and forts along the California coast (from 1769) and old settlements along the Rio Grande around Santa Fe (founded about 1610).' },
+  { shape: 'nb:114', who: 'mexico', from: 18210928, to: 18480703, name: 'Mexico: Alta California and New Mexico',
+    note: 'The northern part of Mexico, home to far more Native people than Mexican settlers.' },
+  { shape: 'nb:45', who: 'spain', from: 17830101, to: 18210927, name: 'New Spain', note: '' },
+  { shape: 'nb:45', who: 'mexico', from: 18210928, to: 18531229, name: 'Mexico', note: 'Sold to the United States in the Gadsden Purchase, 1853.' },
+  { shape: 'nb:165', who: 'spain', from: 17830101, to: 18210927, name: 'Spanish Texas', note: 'A thinly settled frontier province of New Spain.' },
+  { shape: 'nb:165', who: 'mexico', from: 18210928, to: 18360301, name: 'Mexican Texas',
+    note: 'Part of the Mexican state of Coahuila y Tejas. Mexico invited American settlers in the 1820s; by 1835 they far outnumbered Mexican Tejanos.' },
+  { shape: 'nb:73', who: 'spain', from: 17830101, to: 18000930, name: 'Spanish Louisiana',
+    note: 'France gave Louisiana to Spain in 1762. Spain held it until a secret treaty returned it to France in 1800.' },
+  { shape: 'nb:73', who: 'france', from: 18001001, to: 18030429, name: 'French Louisiana',
+    note: 'Napoleon got Louisiana back from Spain in a secret treaty in 1800, hoping to rebuild a French empire in America. Spanish officials kept running it until 1803.' },
+  { shape: 'nb:41', who: 'spain', from: 17830903, to: 18190221, name: 'Spanish Florida',
+    note: 'Spain held Florida from 1565 to 1763, gave it to Britain, and got it back in 1783.' },
+  { shape: 'box:west-florida', who: 'spain', from: 17830903, to: 18130415, name: 'Spanish West Florida',
+    note: 'The Gulf coast between the Mississippi and Perdido rivers. The U.S. said it came with Louisiana; Spain disagreed. Americans took Baton Rouge in 1810 and Mobile in 1813.' },
+  { shape: 'nb:150', who: 'contested', from: 17830101, to: 18041000, name: 'The Pacific Northwest',
+    note: 'Spain, Britain, Russia and later the United States all claimed this coast. The people who actually lived there were Chinook, Coast Salish, Nez Perce, Cayuse and many other nations.' },
+  { shape: 'nb:169', who: 'disputed', from: 17830101, to: 18041000, name: 'The Red River country',
+    note: 'Where Louisiana ended and British land began was unclear until 1818, when the 49th parallel was agreed. Ojibwe, Dakota, Cree and Métis people lived here.' },
+  { shape: 'nb:46', who: 'indep', from: 18100101, to: 18930116, name: 'Kingdom of Hawaii',
+    note: 'Kamehameha I united the islands by 1810. The kingdom was an independent country with treaties and embassies abroad.' },
+  { shape: 'nb:46', who: 'indep', from: 18930117, to: 18980706, name: 'Republic of Hawaii',
+    note: 'In 1893 American and European businessmen, backed by U.S. Marines, overthrew Queen Liliʻuokalani. They declared a republic in 1894 and asked to join the United States.' },
+  { shape: 'geo:c-CUB', who: 'spain', from: 17830101, to: 18981209, name: 'Spanish Cuba', note: 'Spanish from 1511 to 1898.' },
+  { shape: 'geo:c-PRI', who: 'spain', from: 17830101, to: 18981209, name: 'Spanish Puerto Rico', note: 'Spanish from 1508 to 1898.' },
+  { shape: 'geo:c-PRI', who: 'us', from: 18981210, to: 99999999, name: 'Puerto Rico',
+    note: 'Spain gave Puerto Rico to the United States after the Spanish–American War of 1898. Puerto Ricans have been U.S. citizens since 1917; it is a territory, not a state.' },
+];
+// Hand-drawn areas ('box:') are defined in tools/build_history.py.
+// How Newberry's "other" areas are shown.
+window.HIST_OTHER = {
+  150: date => date < 18181020 ? 'contested' : 'shared', // Oregon Country
+  165: () => 'indep',   // Republic of Texas
+  203: () => 'indep',   // Vermont Republic
+  169: () => 'disputed',
+  37: null,             // Deseret: a proposed state that overlaps Utah; left off
+};
+
+// Stops on the slider. The map is drawn as it stood on that date.
+window.HIST_STOPS = [
+  { date: 17830903, title: 'Treaty of Paris',
+    text: 'Britain recognizes the United States. The new country reaches west to the Mississippi River. Spain holds Florida and everything west of the Mississippi; Britain keeps Canada.',
+    people: 'Almost all the land west of the Appalachians was still Native country: Shawnee, Miami, Lenape (Delaware), Cherokee, Muscogee (Creek), Choctaw, Chickasaw and many more. The treaty was made without them.' },
+  { date: 17870713, title: 'The Northwest Territory',
+    text: 'Congress organizes the land north of the Ohio River and sets the rule that new states join as equals of the old ones. Slavery is banned there.',
+    people: 'The Shawnee, Miami and their allies defeated U.S. armies in 1790 and 1791, then lost at Fallen Timbers in 1794 and gave up most of Ohio in the Treaty of Greenville.' },
+  { date: 17910304, title: 'Vermont joins',
+    text: 'Vermont, an independent republic since 1777, becomes the 14th state: the first new one after the original thirteen.' },
+  { date: 18001001, title: 'Louisiana goes back to France',
+    text: 'In a secret treaty, Spain returns Louisiana to France. Napoleon dreams of a new French empire in America; Americans fear losing the port of New Orleans.' },
+  { date: 18031220, title: 'The Louisiana Purchase',
+    text: 'The United States buys Louisiana from France for $15 million, about 3 cents an acre, and doubles in size. Lewis and Clark set out to explore it in 1804.',
+    people: 'France sold its claim, not the land itself. Osage, Lakota, Pawnee, Cheyenne, Crow and dozens of other nations lived there; the U.S. took the land from them, by treaty and by force, over the next century.' },
+  { date: 18181020, title: 'The 49th parallel',
+    text: 'The U.S. and Britain agree on a border along the 49th parallel from Lake of the Woods to the Rocky Mountains, and agree to share the Oregon Country.' },
+  { date: 18190222, title: 'Spain gives up Florida',
+    text: 'In the Adams–Onís Treaty, Spain gives Florida to the United States and a border is drawn all the way to the Pacific. The U.S. gives up its claim to Texas.',
+    people: 'The Seminole fought three wars against removal from Florida. Some were never removed, and the Seminole Tribe of Florida is still there.' },
+  { date: 18210928, title: 'Mexico is independent',
+    text: 'Mexico wins its independence from Spain and inherits Spain’s lands from Texas to California. Missouri becomes a state the same summer.' },
+  { date: 18300528, title: 'The Indian Removal Act',
+    text: 'Congress lets President Andrew Jackson force Native nations in the East to move west of the Mississippi, to Indian Territory (now Oklahoma).',
+    people: 'The Cherokee, Muscogee (Creek), Seminole, Chickasaw and Choctaw were driven out of their homelands in the 1830s. Thousands died on the way, on what the Cherokee call the Trail of Tears.' },
+  { date: 18360421, title: 'The Republic of Texas',
+    text: 'Texas breaks away from Mexico. After the Alamo falls in March, Texans win at San Jacinto in April, and Texas becomes an independent country for nearly ten years.' },
+  { date: 18451229, title: 'Texas joins the U.S.',
+    text: 'Texas becomes the 28th state. Mexico had never accepted Texan independence, and a war follows within months.' },
+  { date: 18460615, title: 'The Oregon Treaty',
+    text: 'The U.S. and Britain split the Oregon Country along the 49th parallel to the Pacific. Settlers had been pouring in on the Oregon Trail.' },
+  { date: 18480704, title: 'The Mexican Cession',
+    text: 'After the Mexican–American War, Mexico gives up about half its land, including California, for $15 million. Gold had just been found in California.',
+    people: 'Tens of thousands of Mexicans woke up in a new country. Diné (Navajo), Apache, Ute, Paiute, Tohono O’odham and many California peoples lived on most of this land.' },
+  { date: 18531230, title: 'The Gadsden Purchase',
+    text: 'The U.S. buys a strip of desert from Mexico for $10 million, for a railroad route to California. The border with Mexico is now the one we know.' },
+  { date: 18610302, title: 'Territories fill the West',
+    text: 'As the Civil War begins, Congress creates the Dakota, Nevada and Colorado territories. (This map shows states and territories, not the Confederacy.)' },
+  { date: 18670701, title: 'Alaska, and Canada',
+    text: 'The U.S. buys Alaska from Russia for $7.2 million, about 2 cents an acre. Three months later, Canada becomes a country.',
+    people: 'Iñupiat, Yup’ik, Unangax̂ (Aleut), Tlingit, Haida and Athabascan peoples had lived in Alaska for thousands of years; Russia controlled only a few coastal posts.' },
+  { date: 18900710, title: 'Six new states',
+    text: 'North Dakota, South Dakota, Montana and Washington join in 1889; Idaho and Wyoming in 1890. Indian Territory is cut down to make Oklahoma Territory.' },
+  { date: 18981210, title: '1898: Hawaii, and an empire',
+    text: 'The U.S. annexes Hawaii in July. After the Spanish–American War, Spain gives up Cuba and hands Puerto Rico, Guam and the Philippines to the United States.' },
+  { date: 19120214, title: 'Forty-eight states',
+    text: 'New Mexico and Arizona become states, and the lower 48 are complete.' },
+  { date: 19590821, title: 'Fifty states',
+    text: 'Alaska (January) and Hawaii (August) become the 49th and 50th states.' },
+];
+
+// Quiz items. 'where' = find it on the map as it stood on `date`; 'from' = who the U.S. got it from; 'year' = when.
+// 'who' items ask who claimed a highlighted area on a date.
+window.HIST_ITEMS = {
+  'h-northwest-territory': { name: 'Northwest Territory', rec: 139, date: 17870713, year: 1787,
+    sub: 'Organized 1787', skills: ['where', 'year'],
+    facts: [
+      ['history', 'Britain gave up this land in 1783. Virginia, New York, Massachusetts and Connecticut had claimed parts of it and handed their claims to Congress.'],
+      ['law', 'The Northwest Ordinance of 1787 set the rule that new states would join as equals of the original thirteen, banned slavery here and encouraged public schools.'],
+      ['now', 'Ohio, Indiana, Illinois, Michigan, Wisconsin and part of Minnesota.'],
+      ['people', 'Shawnee, Miami, Lenape, Potawatomi, Ojibwe, Odawa, Wyandot, Ho-Chunk, Sauk and Meskwaki nations lived here and fought to keep it.'],
+    ] },
+  'h-louisiana': { name: 'Louisiana Purchase', rec: 73, date: 18031220, year: 1803, from: 'France',
+    sub: 'Bought from France · 1803', skills: ['where', 'from', 'year'],
+    facts: [
+      ['price', '$15 million for about 828,000 square miles: roughly 3 cents an acre.'],
+      ['history', 'Napoleon sold it after his army failed to retake Haiti and as war with Britain loomed. President Jefferson had only hoped to buy New Orleans.'],
+      ['now', 'All or part of 15 states, from Louisiana to Montana.'],
+      ['people', 'Osage, Lakota, Pawnee, Omaha, Kansa, Ioway, Cheyenne, Crow, Blackfeet and many other nations. France sold a claim; the land was still theirs.'],
+      ['fact', 'Lewis and Clark’s expedition (1804–1806) crossed it and went on to the Pacific, guided in part by Sacagawea, a Lemhi Shoshone woman.'],
+    ] },
+  'h-florida': { name: 'Florida', rec: 41, date: 18190222, year: 1819, from: 'Spain',
+    sub: 'From Spain · 1819', skills: ['where', 'from', 'year'],
+    facts: [
+      ['history', 'After Andrew Jackson’s army invaded in 1818, Spain gave up Florida in the Adams–Onís Treaty. The U.S. agreed to pay up to $5 million of its citizens’ claims against Spain.'],
+      ['border', 'The same treaty drew a border all the way to the Pacific, and the U.S. gave up any claim to Texas.'],
+      ['now', 'Florida, and the Gulf coast of Alabama and Mississippi taken earlier. Florida became a state in 1845.'],
+      ['people', 'The Seminole fought three wars against removal. Some were never removed, and the Seminole Tribe of Florida is still there.'],
+    ] },
+  'h-indian-territory': { name: 'Indian Territory', rec: 64, date: 18400701, year: 1830,
+    sub: 'Removal under the Act of 1830', skills: ['where', 'year'],
+    facts: [
+      ['history', 'The Indian Removal Act of 1830 let President Andrew Jackson force Native nations out of the Southeast to land west of Arkansas.'],
+      ['people', 'The Cherokee, Muscogee (Creek), Seminole, Chickasaw and Choctaw. Thousands died on the forced marches; the Cherokee call theirs the Trail of Tears (1838–39).'],
+      ['now', 'Eastern Oklahoma. The territory was cut down again and again, and became part of the state of Oklahoma in 1907.'],
+      ['name', '“Oklahoma” comes from the Choctaw words okla humma, “red people.”'],
+    ] },
+  'h-texas': { name: 'Republic of Texas', rec: 165, date: 18360421, year: 1836, from: 'Mexico',
+    fromQ: 'Texas broke away from which country?', sub: 'Independent 1836–1845', skills: ['where', 'from', 'year'],
+    facts: [
+      ['history', 'Texas declared independence on March 2, 1836. The Alamo fell four days later; Texans won at San Jacinto on April 21.'],
+      ['people', 'Most settlers had come from the U.S. South, many with enslaved people, and clashed with Mexico’s government over slavery, taxes and power. Tejanos fought on both sides.'],
+      ['history', 'Texas was its own country for nearly ten years, with Sam Houston as its first president, and joined the U.S. on December 29, 1845.'],
+      ['border', 'Texas claimed land all the way to the Rio Grande, including half of New Mexico. Mexico never agreed, and the dispute started the Mexican–American War.'],
+    ] },
+  'h-oregon-country': { name: 'Oregon Country', rec: 150, date: 18300701, year: 1818,
+    sub: 'Shared by the U.S. and Britain, 1818–1846', skills: ['where', 'shared', 'year'],
+    facts: [
+      ['history', 'Spain, Russia, Britain and the U.S. all claimed it. In 1818 the U.S. and Britain agreed to share it; Spain dropped out in 1819 and Russia in 1824.'],
+      ['history', 'Britain’s Hudson’s Bay Company ran the fur trade from Fort Vancouver. From the 1840s American farmers arrived on the Oregon Trail.'],
+      ['fact', '“Fifty-four forty or fight!” Some Americans wanted everything up to 54°40′ north. In the end the two countries split it at the 49th parallel.'],
+      ['people', 'Chinook, Coast Salish, Nez Perce, Cayuse, Shoshone and many other nations.'],
+    ] },
+  'h-oregon': { name: 'Oregon Treaty land', rec: 154, date: 18460615, year: 1846, from: 'Britain',
+    fromQ: 'Who split the Oregon Country with the U.S.?', sub: 'From the Oregon Treaty with Britain · 1846', skills: ['where', 'from', 'year'],
+    facts: [
+      ['history', 'The Oregon Treaty of June 15, 1846, ended the sharing. The U.S. got everything south of the 49th parallel except the tip of Vancouver Island.'],
+      ['now', 'Oregon, Washington, Idaho, and parts of Montana and Wyoming.'],
+      ['people', 'Nez Perce, Cayuse, Yakama, Chinook, Coast Salish and other nations, many of whom were later forced onto reservations.'],
+    ] },
+  'h-mexican-cession': { name: 'Mexican Cession', rec: 114, date: 18480704, year: 1848, from: 'Mexico',
+    sub: 'From Mexico after the Mexican–American War · 1848', skills: ['where', 'from', 'year'],
+    facts: [
+      ['history', 'The Treaty of Guadalupe Hidalgo ended the Mexican–American War (1846–1848). Mexico lost about half its land, counting Texas.'],
+      ['price', 'The U.S. paid $15 million and took on $3.25 million of Mexico’s debts to Americans.'],
+      ['now', 'California, Nevada and Utah, most of Arizona, and parts of New Mexico, Colorado and Wyoming.'],
+      ['fact', 'Gold was found at Sutter’s Mill in California nine days before the treaty was signed. Neither side knew.'],
+      ['people', 'Tens of thousands of Mexicans, and Diné (Navajo), Apache, Ute, Paiute, Chumash, Miwok and many other nations.'],
+    ] },
+  'h-gadsden': { name: 'Gadsden Purchase', rec: 45, date: 18531230, year: 1853, from: 'Mexico',
+    sub: 'Bought from Mexico · 1853', skills: ['where', 'from', 'year'],
+    facts: [
+      ['price', '$10 million for about 30,000 square miles.'],
+      ['history', 'The U.S. wanted flat land for a railroad to California along a southern route. James Gadsden, the American minister to Mexico, made the deal.'],
+      ['now', 'Southern Arizona, including Tucson, and the southwest corner of New Mexico.'],
+      ['people', 'The new border cut the Tohono O’odham homeland in two; it still does.'],
+    ] },
+  'h-alaska': { name: 'Alaska Purchase', rec: 1, date: 18670701, year: 1867, from: 'Russia',
+    sub: 'Bought from Russia · 1867', skills: ['where', 'from', 'year'],
+    facts: [
+      ['price', '$7.2 million: about 2 cents an acre.'],
+      ['history', 'Russia found the colony hard to defend and less and less profitable. Secretary of State William Seward made the deal; critics called it “Seward’s Folly.”'],
+      ['history', 'Gold was found in the 1890s, and Alaska became the 49th state on January 3, 1959.'],
+      ['people', 'Iñupiat, Yup’ik, Unangax̂ (Aleut), Tlingit, Haida and Athabascan peoples. Russia had controlled only a few posts on the coast.'],
+    ] },
+  'h-hawaii': { name: 'Hawaii', rec: 46, date: 18981210, year: 1898, from: 'Hawaii, an independent country',
+    fromQ: 'Before 1898, Hawaii belonged to…', sub: 'Annexed · 1898', skills: ['where', 'from', 'year'],
+    facts: [
+      ['history', 'Kamehameha I united the islands by 1810. In 1893 American and European businessmen, backed by U.S. Marines, overthrew Queen Liliʻuokalani.'],
+      ['history', 'Congress annexed Hawaii on July 7, 1898, during the Spanish–American War. In 1993 Congress formally apologized for the overthrow.'],
+      ['now', 'The 50th state, since August 21, 1959.'],
+    ] },
+  // Who claimed it?
+  'h-who-louisiana-1790': { name: 'The land west of the Mississippi, 1790', shape: 'nb:73', date: 17900701, year: 1790, who: 'spain', skills: ['who'] },
+  'h-who-ohio-1790': { name: 'The Ohio country, 1790', shape: 'nb:140', date: 17900701, year: 1790, who: 'us', skills: ['who'] },
+  'h-who-louisiana-1802': { name: 'Louisiana, 1802', shape: 'nb:73', date: 18020701, year: 1802, who: 'france', skills: ['who'] },
+  'h-who-florida-1810': { name: 'Florida, 1810', shape: 'nb:41', date: 18100701, year: 1810, who: 'spain', skills: ['who'] },
+  'h-who-california-1800': { name: 'California, 1800', shape: 'nb:114', date: 18000701, year: 1800, who: 'spain', skills: ['who'] },
+  'h-who-california-1840': { name: 'California, 1840', shape: 'nb:114', date: 18400701, year: 1840, who: 'mexico', skills: ['who'] },
+  'h-who-texas-1830': { name: 'Texas, 1830', shape: 'nb:165', date: 18300701, year: 1830, who: 'mexico', skills: ['who'] },
+  'h-who-alaska-1850': { name: 'Alaska, 1850', shape: 'nb:1', date: 18500701, year: 1850, who: 'russia', skills: ['who'] },
+  'h-who-canada-1850': { name: 'Canada, 1850', shape: 'geo:c-CAN', date: 18500701, year: 1850, who: 'britain', skills: ['who'] },
+};
+// The order new items are taught.
+window.HIST_PATH = ['h-who-louisiana-1790', 'h-northwest-territory', 'h-who-ohio-1790', 'h-louisiana', 'h-who-louisiana-1802',
+  'h-who-florida-1810', 'h-florida', 'h-who-california-1800', 'h-who-texas-1830', 'h-indian-territory', 'h-texas', 'h-oregon-country',
+  'h-who-california-1840', 'h-oregon', 'h-mexican-cession', 'h-gadsden', 'h-who-alaska-1850', 'h-who-canada-1850', 'h-alaska', 'h-hawaii'];

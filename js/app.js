@@ -44,6 +44,9 @@
     }
   })(TOPICS, null);
   const leavesUnder = t => t.children ? t.children.flatMap(leavesUnder) : [t];
+  // Topics a player has switched off for the daily round (a topic is off if it or any parent is).
+  const topicOff = t => { for (let x = t; x; x = x.parent) if (player && player.off && player.off[x.id]) return true; return false; };
+  const itemOff = id => { const t = TOPIC[ITEMS[id] && ITEMS[id].topic]; return t ? topicOff(t) : false; };
   const itemsUnder = t => [...new Set(leavesUnder(t).flatMap(l => l.items))];
 
   const POLITICAL = new Set(['country', 'state', 'city']);
@@ -219,7 +222,7 @@
   // ---------- choosing today's questions ----------
   function introduced(id) { return !!player.seen[id]; }
   function nextNewItems(n, focus) {
-    const order = focus ? itemsUnder(TOPIC[focus]) : PATH.flatMap(tid => itemsUnder(TOPIC[tid]));
+    const order = focus ? itemsUnder(TOPIC[focus]) : PATH.flatMap(tid => itemsUnder(TOPIC[tid])).filter(id => !itemOff(id));
     const out = [];
     for (const id of order) {
       if (out.length >= n) break;
@@ -231,24 +234,26 @@
     const now = Date.now();
     const size = roundSize();
     const scope = focus ? new Set(itemsUnder(TOPIC[focus])) : null;
-    const inScope = id => !scope || scope.has(id);
+    const inScope = id => scope ? scope.has(id) : !itemOff(id);
     const cards = Object.entries(player.cards).filter(([k]) => ITEMS[k.split('|')[0]] && inScope(k.split('|')[0]));
     const due = cards.filter(([, c]) => c.due <= now).sort((a, b) => SRS.R(a[1], now) - SRS.R(b[1], now));
     // Mastered items that are about to lapse come back for a check.
     const atRisk = cards.filter(([k, c]) => c.ok && now - c.ok > AT_RISK && c.due > now);
     const today = SRS.dayKey(now);
     const introducedToday = Object.values(player.seen).filter(d => d === today).length;
+    let picks = [...new Set([...due, ...atRisk].map(([k]) => k))];
+    // Extra practice only for cards still being learned: fewer than 3 right answers, and not already
+    // answered right today. A card with 3 right answers waits until spaced repetition says it's due.
+    const rightCount = c => c.right != null ? c.right : Math.max(0, (c.n || 0) - (c.lapses || 0));
+    const shaky = cards.filter(([k, c]) => !picks.includes(k) && rightCount(c) < 3 && !(c.ok && SRS.dayKey(c.ok) === today))
+      .sort((a, b) => SRS.R(a[1], now) - SRS.R(b[1], now)).map(([k]) => k);
     let newSlots = Math.max(0, newPerDay() - introducedToday);
     if (due.length > size * 0.8) newSlots = Math.min(newSlots, 2);
     if (focus) newSlots = Math.max(newSlots, 4);
+    // Grown-ups: room left in the round goes to new places rather than repeats.
+    if (age() >= 12) newSlots = Math.max(newSlots, Math.ceil((size - picks.length - shaky.length) / 2.5));
     const fresh = nextNewItems(newSlots, focus);
-    let picks = [...due, ...atRisk].map(([k]) => k);
-    picks = [...new Set(picks)];
-    // Not enough due? Practice the weakest known cards (lowest recall) so a round is never tiny.
-    if (picks.length + fresh.length * 2 < size) {
-      const extra = cards.filter(([k]) => !picks.includes(k)).sort((a, b) => SRS.R(a[1], now) - SRS.R(b[1], now));
-      picks = picks.concat(extra.slice(0, size - picks.length - fresh.length * 2).map(([k]) => k));
-    }
+    if (picks.length + fresh.length * 2 < size) picks = picks.concat(shaky.slice(0, size - picks.length - fresh.length * 2));
     picks = picks.slice(0, size - fresh.length * 2);
     // New places: meet one, then find it a couple of steps later, then name it later still.
     // Each step gets a position; reviews are spread evenly between them.
@@ -288,7 +293,7 @@
     show(`
       ${kid() ? mapotaurSays(homeLine(due, known)) : ''}
       <h1 class="screen-title">${kid() ? 'Hello, ' + esc(player.name) : esc(player.name)}</h1>
-      <button class="btn primary big" id="go-daily">${doneToday ? 'Another round' : 'Today’s round'}<span class="sub">${roundSize()} questions${due ? ` · ${due} due for review` : ''}</span></button>
+      <button class="btn primary big" id="go-daily">${doneToday ? 'Another round' : 'Today’s round'}<span class="sub">${roundSize()} questions${due ? ` · ${due} due for review` : ''}${player.off && Object.values(player.off).some(Boolean) ? ' · some topics off' : ''}</span></button>
       <div class="grid2">
         <button class="btn tile" id="go-topics"><b>Topics</b><span>${stars.length ? `${stars.length} ★` : 'Pick a region'}</span></button>
         <button class="btn tile" id="go-explore"><b>Explore</b><span>Tap any place</span></button>
@@ -615,17 +620,46 @@
           <span class="bar"><span style="width:${pct}%"></span></span><span class="count">${s.done}/${s.total}</span></span>
       </button></li>`;
     };
+    const histRow = () => { const s = History.status(player); const pct = Math.round(100 * s.done / Math.max(1, s.total));
+      return `<li><button class="topic" data-hist><span class="tname">History: how the U.S. grew</span><span class="tmeta">${s.star ? '<span class="star">★</span>' : ''}<span class="bar"><span style="width:${pct}%"></span></span><span class="count">${s.done}/${s.total}</span></span></button></li>`; };
     show(`
       <div class="crumbs"><button class="link" id="t-up">${parent ? '‹ ' + esc(parent.parent ? parent.parent.name : 'All topics') : '‹ Home'}</button></div>
       <h1 class="screen-title">${parent ? esc(parent.name) : 'Topics'}</h1>
       ${parent ? `<div class="row"><button class="btn primary" id="t-practice">Practice this</button>${leavesUnder(parent).length === 1 || itemsUnder(parent).length <= 60 ? `<button class="btn" id="t-speed">Speed run</button>` : ''}</div>` : '<p class="fine">A gold star means every place in it was answered right on 3 different days. Keep it up, or after 3 months it fades.</p>'}
-      ${parent && parent.items ? `<ul class="itemlist">${parent.items.map(id => `<li class="${itemMastered(id, now) ? 'm' : player.seen[id] ? 's' : ''}">${esc(ITEMS[id].name)}</li>`).join('')}</ul>` : `<ul class="topics">${list.map(row).join('')}</ul>`}`);
+      ${parent && parent.items ? `<ul class="itemlist">${parent.items.map(id => `<li class="${itemMastered(id, now) ? 'm' : player.seen[id] ? 's' : ''}">${esc(ITEMS[id].name)}</li>`).join('')}</ul>` : `<ul class="topics">${list.map(row).join('')}${parent ? '' : histRow()}</ul>${parent ? '' : '<p class="fine"><button class="link" id="t-choose">Choose what’s in Today’s round</button></p>'}`}
+      ${parent ? `<label class="incl"><input type="checkbox" id="t-incl" ${topicOff(parent) ? '' : 'checked'} ${parent.parent && topicOff(parent.parent) ? 'disabled' : ''}> Include in Today’s round</label>` : ''}`);
     $('#t-up').onclick = () => parent ? renderTopics(parent.parent ? parent.parent.id : null) : renderHome();
-    panel.querySelectorAll('.topic').forEach(b => b.onclick = () => renderTopics(b.dataset.id));
+    panel.querySelectorAll('.topic[data-id]').forEach(b => b.onclick = () => renderTopics(b.dataset.id));
+    const hb = $('[data-hist]', panel); if (hb) hb.onclick = () => History.topic();
+    const ch = $('#t-choose'); if (ch) ch.onclick = renderChoose;
+    const inc = $('#t-incl'); if (inc) inc.onchange = () => { player.off = player.off || {}; player.off[parent.id] = !inc.checked; SRS.touch(player); };
     if (parent) {
       $('#t-practice').onclick = () => startRound(parent.id);
       const sp = $('#t-speed'); if (sp) sp.onclick = () => startSpeed(parent.id);
     }
+  }
+
+  // Pick the topics that feed Today's round: whole branches or the parts inside them.
+  function renderChoose() {
+    screen = 'topics';
+    player.off = player.off || {};
+    const box = (t, depth) => `<li class="d${depth}"><label><input type="checkbox" data-id="${t.id}" ${player.off[t.id] ? '' : 'checked'}> ${esc(t.name)}</label>
+      ${t.children && depth < 2 ? `<ul>${t.children.map(c => box(c, depth + 1)).join('')}</ul>` : ''}</li>`;
+    show(`
+      <div class="crumbs"><button class="link" id="c-back">‹ Topics</button></div>
+      <h1 class="screen-title">Today’s round includes</h1>
+      <p class="fine">Places you switch off stop coming up in Today’s round. You can still practice them from Topics.</p>
+      <ul class="choose">${TOPICS.map(t => box(t, 0)).join('')}</ul>
+      <div class="row"><button class="btn" id="c-all">All on</button><button class="btn primary" id="c-done">Done</button></div>`);
+    const sync = () => panel.querySelectorAll('.choose input').forEach(x => {
+      const t = TOPIC[x.dataset.id];
+      x.disabled = !!(t.parent && topicOff(t.parent));
+    });
+    panel.querySelectorAll('.choose input').forEach(x => x.onchange = () => { player.off[x.dataset.id] = !x.checked; SRS.touch(player); sync(); });
+    sync();
+    $('#c-all').onclick = () => { player.off = {}; SRS.touch(player); renderChoose(); };
+    $('#c-back').onclick = () => renderTopics(null);
+    $('#c-done').onclick = renderHome;
   }
 
   // ---------- speed run: find every place in the topic before time runs out ----------
@@ -730,11 +764,12 @@
     if (sel) map.mark(sel.id, 'mark');
     show(`
       <div class="crumbs"><button class="link" id="x-home">‹ Home</button></div>
-      <div class="seg"><button class="${!physical ? 'on' : ''}" id="x-pol">Political</button><button class="${physical ? 'on' : ''}" id="x-phy">Physical</button></div>
+      <div class="seg"><button class="${!physical ? 'on' : ''}" id="x-pol">Political</button><button class="${physical ? 'on' : ''}" id="x-phy">Physical</button><button id="x-his">History</button></div>
       ${sel ? factCard(sel) : `<p class="hint">Tap any ${physical ? 'mountain range, river, lake, sea or desert' : 'country, state, province or city'} to learn about it.</p>`}`);
     $('#x-home').onclick = () => { explore.sel = null; renderHome(); };
     $('#x-pol').onclick = () => { explore.layers = 'political'; explore.sel = null; renderExplore(); };
     $('#x-phy').onclick = () => { explore.layers = 'physical'; explore.sel = null; renderExplore(); };
+    $('#x-his').onclick = () => { explore.sel = null; History.explore(); };
     const kinds = physical ? ['peak', 'river', 'lake', 'sea', 'range', 'desert', 'plain', 'peninsula', 'island'] : ['city', 'state', 'country', 'sea'];
     map.onTap = (mx, my) => {
       for (const k of kinds) {
@@ -744,6 +779,14 @@
       }
     };
   }
+
+  History.init({
+    map, show, esc, shuffle, pickLine, mapotaurSays,
+    player: () => player, kid, age, small: () => age() < 8, panel: () => panel,
+    setScreen: s => { screen = s; }, home: renderHome, topics: () => renderTopics(null),
+    exploreLayer: l => { explore.layers = l; explore.sel = null; renderExplore(); },
+    starHTML: names => `<p class="star-won">★ Gold star: ${names.map(esc).join(', ')}</p>`,
+  });
 
   // ---------- start ----------
   $('#who-chip').onclick = () => { if (screen === 'quiz' && round && !confirm('Leave this round?')) return; renderWho(); };

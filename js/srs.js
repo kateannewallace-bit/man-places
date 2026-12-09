@@ -35,6 +35,7 @@
       const day = dayKey(now);
       c.days = (c.days || []).filter(x => x !== day).concat(day).slice(-5);
       c.ok = now; // last correct
+      c.right = (c.right != null ? c.right : Math.max(0, (c.n || 1) - 1 - (c.lapses || 0))) + 1; // correct answers, ever
     }
     return c;
   }
