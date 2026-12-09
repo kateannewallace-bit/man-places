@@ -41,6 +41,7 @@
     for (const t of list) {
       t.parent = parent; TOPIC[t.id] = t;
       t.region = parent ? parent.region : (t.region || 'na');
+      t.hard = parent ? parent.hard : !!t.hard;
       if (t.children) walk(t.children, t);
       else {
         t.items = t.items.filter(id => ITEMS[id] || console.warn('Topic', t.id, 'missing', id));
@@ -51,7 +52,15 @@
   })(TOPICS, null);
   const leavesUnder = t => t.children ? t.children.flatMap(leavesUnder) : [t];
   // Topics a player has switched off for the daily round (a topic is off if it or any parent is).
-  const topicOff = t => { for (let x = t; x; x = x.parent) if (player && player.off && player.off[x.id]) return true; return false; };
+  // Hard topics start off for kids; switching one on (off[id] === false) brings it in.
+  const topicOff = t => {
+    const off = (player && player.off) || {};
+    let on = false;
+    for (let x = t; x; x = x.parent) { if (off[x.id] === true) return true; if (off[x.id] === false) on = true; }
+    return !!(t.hard && !on && player && player.look === 'kid');
+  };
+  // Hard topics come last in the teaching order.
+  PATH.sort((a, b) => ((TOPIC[a] && TOPIC[a].hard) ? 1 : 0) - ((TOPIC[b] && TOPIC[b].hard) ? 1 : 0));
   const itemOff = id => { const t = TOPIC[ITEMS[id] && ITEMS[id].topic]; return t ? topicOff(t) : false; };
   const itemsUnder = t => [...new Set(leavesUnder(t).flatMap(l => l.items))];
 
@@ -709,7 +718,7 @@
       const s = topicStatus(t, now);
       const pct = s.total ? Math.round(100 * s.done / s.total) : 0;
       return `<li><button class="topic" data-id="${t.id}">
-        <span class="tname">${esc(t.name)}</span>
+        <span class="tname">${esc(t.name)}${t.hard ? ' <span class="hard">Hard</span>' : ''}</span>
         <span class="tmeta">${s.star ? '<span class="star" title="Gold star">★</span>' : s.lapsed ? '<span class="star lapsed" title="Star lapsed: practice to renew">☆</span>' : ''}${s.speed ? '<span class="laurel" title="Speed run">⚡</span>' : ''}
           <span class="bar"><span style="width:${pct}%"></span></span><span class="count">${s.done}/${s.total}</span></span>
       </button></li>`;
@@ -737,7 +746,7 @@
   function renderChoose() {
     screen = 'topics';
     player.off = player.off || {};
-    const box = (t, depth) => `<li class="d${depth}"><label><input type="checkbox" data-id="${t.id}" ${player.off[t.id] ? '' : 'checked'}> ${esc(t.name)}</label>
+    const box = (t, depth) => `<li class="d${depth}"><label><input type="checkbox" data-id="${t.id}" ${topicOff(t) ? '' : 'checked'}> ${esc(t.name)}${t.hard && depth === 0 ? ' <span class="hard">Hard</span>' : ''}</label>
       ${t.children && depth < 2 ? `<ul>${t.children.map(c => box(c, depth + 1)).join('')}</ul>` : ''}</li>`;
     show(`
       <div class="crumbs"><button class="link" id="c-back">‹ Topics</button></div>

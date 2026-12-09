@@ -24,8 +24,8 @@ window.TOPICS = [
     { id: 'mx-center', name: 'Central Mexico', items: ['s-MX-DIF', 's-MX-MEX', 's-MX-JAL', 's-MX-PUE', 's-MX-VER', 's-MX-GUA', 's-MX-MIC', 's-MX-QUE', 's-MX-HID', 's-MX-MOR', 's-MX-TLA', 's-MX-ZAC', 's-MX-SLP', 's-MX-AGU', 's-MX-NAY', 's-MX-COL'] },
     { id: 'mx-south', name: 'Southern Mexico', items: ['s-MX-OAX', 's-MX-CHP', 's-MX-YUC', 's-MX-ROO', 's-MX-GRO', 's-MX-TAB', 's-MX-CAM'] },
   ] },
-  { id: 'cuba', name: 'Cuba', items: ['s-CU-01', 's-CU-15', 's-CU-03', 's-CU-16', 's-CU-04', 's-CU-06', 's-CU-05', 's-CU-07', 's-CU-08', 's-CU-09', 's-CU-10', 's-CU-11', 's-CU-12', 's-CU-13', 's-CU-14', 's-CU-99'] },
-  { id: 'ca-states', name: 'Central America', children: [
+  { id: 'cuba', hard: true, name: 'Cuba', items: ['s-CU-01', 's-CU-15', 's-CU-03', 's-CU-16', 's-CU-04', 's-CU-06', 's-CU-05', 's-CU-07', 's-CU-08', 's-CU-09', 's-CU-10', 's-CU-11', 's-CU-12', 's-CU-13', 's-CU-14', 's-CU-99'] },
+  { id: 'ca-states', hard: true, name: 'Central America', children: [
     { id: 'gt-depts', name: 'Guatemala', items: ['s-GT-PE', 's-GT-HU', 's-GT-QC', 's-GT-AV', 's-GT-BV', 's-GT-IZ', 's-GT-ZA', 's-GT-PR', 's-GT-CQ', 's-GT-JA', 's-GT-JU', 's-GT-SR', 's-GT-GU', 's-GT-SA', 's-GT-CM', 's-GT-ES', 's-GT-SO', 's-GT-TO', 's-GT-QZ', 's-GT-SM', 's-GT-RE', 's-GT-SU'] },
     { id: 'bz-districts', name: 'Belize', items: ['s-BZ-CZL', 's-BZ-OW', 's-BZ-BZ', 's-BZ-CY', 's-BZ-SC', 's-BZ-TOL'] },
     { id: 'hn-depts', name: 'Honduras', items: ['s-HN-CR', 's-HN-AT', 's-HN-IB', 's-HN-CL', 's-HN-GD', 's-HN-OL', 's-HN-YO', 's-HN-SB', 's-HN-CP', 's-HN-OC', 's-HN-LE', 's-HN-IN', 's-HN-LP', 's-HN-CM', 's-HN-FM', 's-HN-EP', 's-HN-CH', 's-HN-VA'] },

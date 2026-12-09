@@ -71,3 +71,7 @@ The home screen has a North America / South America switch; each player remember
 - `data/geo-sa.js`: the South America map, built with `python3 -I tools/build_geo.py <naturalearth-dir> sa` (centered on 60°W, 22°S).
 - `data/sa-places.js` (countries), `sa-states.js` (the states, provinces, departments and regions of every South American country that has them), `sa-physical.js`, `sa-cities.js`, `sa-topics.js` (topics and teaching order).
 - Every place's first fact is a "Where it is" memory hook for finding it on the map. North America's hooks live in `data/na-where.js`.
+
+## Hard topics
+
+The states, provinces and departments of South America, Central America and Cuba are marked `hard: true` in the topic data and show a **Hard** tag. They are taught after everything else, and they start switched off in Today's round for kid players (Mapotaur). A kid's grown-up can switch one on from "Choose what's in Today's round".
