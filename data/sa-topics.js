@@ -21,6 +21,17 @@ window.TOPICS.push(
     { id: 'cl-center', name: 'The Center', items: ['s-CL-VS', 's-CL-RM', 's-CL-LI', 's-CL-ML', 's-CL-NB', 's-CL-BI'] },
     { id: 'cl-south', name: 'The South', items: ['s-CL-AR', 's-CL-LR', 's-CL-LL', 's-CL-AI', 's-CL-MA'] },
   ] },
+  { id: 'colombia', region: 'sa', name: 'Colombia', children: [
+    { id: 'co-caribbean', name: 'The Caribbean coast', items: ['s-CO-LAG', 's-CO-MAG', 's-CO-ATL', 's-CO-BOL', 's-CO-SUC', 's-CO-COR', 's-CO-CES', 's-CO-SAP'] },
+    { id: 'co-andes', name: 'The Andes', items: ['s-CO-ANT', 's-CO-CAL', 's-CO-RIS', 's-CO-QUI', 's-CO-TOL', 's-CO-CUN', 's-CO-DC', 's-CO-BOY', 's-CO-SAN', 's-CO-NSA', 's-CO-HUI'] },
+    { id: 'co-pacific', name: 'The Pacific & southwest', items: ['s-CO-CHO', 's-CO-VAC', 's-CO-CAU', 's-CO-NAR', 's-CO-PUT'] },
+    { id: 'co-east', name: 'The plains & the Amazon', items: ['s-CO-ARA', 's-CO-CAS', 's-CO-MET', 's-CO-VID', 's-CO-GUA', 's-CO-GUV', 's-CO-VAU', 's-CO-CAQ', 's-CO-AMA'] },
+  ] },
+  { id: 'peru', region: 'sa', name: 'Peru', children: [
+    { id: 'pe-coast', name: 'The coast', items: ['s-PE-TUM', 's-PE-PIU', 's-PE-LAM', 's-PE-LAL', 's-PE-LIM', 's-PE-LMA', 's-PE-CAL', 's-PE-ICA', 's-PE-ARE', 's-PE-MOQ', 's-PE-TAC'] },
+    { id: 'pe-andes', name: 'The Andes', items: ['s-PE-CAJ', 's-PE-ANC', 's-PE-HUC', 's-PE-PAS', 's-PE-JUN', 's-PE-HUV', 's-PE-AYA', 's-PE-APU', 's-PE-CUS', 's-PE-PUN'] },
+    { id: 'pe-amazon', name: 'The Amazon', items: ['s-PE-LOR', 's-PE-AMA', 's-PE-SAM', 's-PE-UCA', 's-PE-MDD'] },
+  ] },
   { id: 'sa-water', region: 'sa', name: 'Oceans, seas & lakes', children: [
     { id: 'sa-seas', name: 'Oceans, seas & straits', items: ['w-south-atlantic-ocean', 'w-south-pacific-ocean', 'w-scotia-sea', 'w-drake-passage', 'w-strait-of-magellan', 'w-beagle-channel', 'w-rio-de-la-plata', 'w-gulf-of-guayaquil', 'w-gulf-of-san-jorge', 'w-gulf-of-san-matias', 'w-gulf-of-penas', 'w-lake-maracaibo', 'w-lagoa-dos-patos'] },
     { id: 'sa-lakes', name: 'Lakes', items: ['l-lake-titicaca', 'l-lake-poopo', 'l-lake-argentino', 'l-lake-viedma', 'l-nahuel-huapi-lake', 'l-general-carrera-lake', 'l-lake-llanquihue', 'l-itaipu-reservoir', 'l-guri-reservoir', 'l-mirim-lagoon', 'l-mar-chiquita'] },
@@ -44,4 +55,5 @@ window.TOPICS.push(
 // The order new South American places are introduced in.
 window.PATH.push('sa-andean', 'sa-southern-cone', 'sa-brazil-guianas', 'sa-seas', 'sa-big-rivers', 'sa-regions', 'sa-cities-big',
   'br-southeast-south', 'ar-center', 'cl-center', 'sa-wonders', 'sa-lakes', 'br-northeast', 'cl-north', 'sa-peaks', 'ar-patagonia',
-  'br-north', 'cl-south', 'sa-amazon-branches', 'sa-cities-more', 'ar-north', 'br-center-west', 'sa-more-rivers', 'sa-cities-famous');
+  'br-north', 'cl-south', 'sa-amazon-branches', 'sa-cities-more', 'ar-north', 'br-center-west', 'sa-more-rivers', 'sa-cities-famous',
+  'pe-coast', 'co-andes', 'co-caribbean', 'pe-andes', 'co-pacific', 'pe-amazon', 'co-east');

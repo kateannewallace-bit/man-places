@@ -69,5 +69,5 @@ Photos come from Wikimedia Commons under Creative Commons or public-domain licen
 The home screen has a North America / South America switch; each player remembers their choice, and Today's round, Topics, Explore and speed runs stay in that region. History is North America only.
 
 - `data/geo-sa.js`: the South America map, built with `python3 -I tools/build_geo.py <naturalearth-dir> sa` (centered on 60°W, 22°S).
-- `data/sa-places.js` (countries), `sa-states.js` (Brazil's states, Argentina's provinces, Chile's regions), `sa-physical.js`, `sa-cities.js`, `sa-topics.js` (topics and teaching order).
+- `data/sa-places.js` (countries), `sa-states.js` (Brazil's states, Argentina's provinces, Chile's regions, Colombia's departments, Peru's regions), `sa-physical.js`, `sa-cities.js`, `sa-topics.js` (topics and teaching order).
 - Every place's first fact is a "Where it is" memory hook for finding it on the map. North America's hooks live in `data/na-where.js`.
