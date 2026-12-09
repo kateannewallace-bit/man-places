@@ -304,6 +304,7 @@
       <div class="grid2">
         <button class="btn tile" id="go-topics"><b>Topics</b><span>${stars.length ? `${stars.length} ★` : 'Pick a region'}</span></button>
         <button class="btn tile" id="go-explore"><b>Explore</b><span>Tap any place</span></button>
+        ${kid() ? `<button class="btn tile wide" id="go-zoo"><b>Animal cards</b><span>${Object.keys(zoo()).length} of ${allAnimals().length} collected</span></button>` : ''}
       </div>
       <p class="stat">${known} places met · ${Object.values(ITEMS).filter(it => itemMastered(it.id, now)).length} mastered</p>
       <p class="fine"><button class="link" id="go-edit">Edit ${esc(player.name)}</button> · <button class="link" id="go-who">Switch player</button> · <button class="link" id="go-sync">Family sync</button></p>`);
@@ -311,6 +312,7 @@
     $('#go-daily').onclick = () => startRound(null);
     $('#go-topics').onclick = () => renderTopics(null);
     $('#go-explore').onclick = renderExplore;
+    if ($('#go-zoo')) $('#go-zoo').onclick = renderZoo;
     $('#go-edit').onclick = () => renderEditPlayer(player);
     $('#go-who').onclick = renderWho;
     $('#go-sync').onclick = renderSync;
@@ -508,6 +510,8 @@
     const grade = !ok ? 1 : (m && !m.exact) ? 2 : (s.mode === 'pick' || secs > 12) ? 3 : 4;
     player.cards[key] = SRS.review(player.cards[key] || {}, s.first && grade === 4 ? 3 : grade);
     round.asked++; ok ? round.right++ : round.wrong++;
+    round.streak = ok ? (round.streak || 0) + 1 : 0;
+    const got = ok ? earnAnimal(it) : null;
     if (!ok) round.misses.push(it.id);
     player.history = (player.history || []).concat({ day: SRS.dayKey(), id: key, ok }).slice(-400);
     SRS.touch(player);
@@ -522,8 +526,25 @@
     const head = ok
       ? `<p class="verdict ok">${pickLine(kid() ? ['Yes!', 'That’s it!', 'Right!', 'Well found!'] : ['Right.', 'Correct.', 'Yes.'])}${m && !m.exact ? ` <span class="fine">(spelled ${esc(skill === 'capital' ? it.cap : it.name)})</span>` : ''}</p>`
       : `<p class="verdict no">${tapped ? `That’s ${esc(tapped.name)}. ` : given ? `Not ${esc(given)}. ` : ''}This is <b>${esc(skill === 'capital' ? it.cap : it.name)}</b>${skill === 'capital' ? `, the capital of ${esc(it.name)}` : ''}.</p>`;
-    show(`${progressBar()}${head}${factCard(it, { brief: !ok })}<button class="btn primary big" id="next">Next</button>`);
+    const cheer = kid() && ok && STREAK[round.streak] ? mapotaurSays(STREAK[round.streak]) : '';
+    const card = got ? `<div class="newcard"><p class="eyebrow">New animal card!</p>${animalTile(got, { big: true })}</div>` : '';
+    show(`${progressBar()}${head}${cheer}${card}${factCard(it, { brief: !ok })}<button class="btn primary big" id="next">Next</button>`);
+    if (kid() && ok) confetti();
     $('#next').onclick = () => { round.i++; step(); };
+  }
+  // Mapotaur speaks up during a round only for a good streak.
+  const STREAK = { 3: 'Three in a row. The map is starting to trust you.', 5: 'Five! I have not seen footwork like that since the labyrinth.',
+    8: 'Eight in a row. You walk this map like it is your own house.', 12: 'Twelve. I am going to write this down.', 20: 'Twenty in a row. I have run out of things to say. That almost never happens.' };
+  function confetti() {
+    const box = document.createElement('div'); box.className = 'confetti';
+    const C = ['#e0573a', '#f2b632', '#3f9b6b', '#4b86c5', '#b462b0'];
+    for (let i = 0; i < 16; i++) {
+      const b = document.createElement('i');
+      b.style.left = (5 + Math.random() * 90) + '%'; b.style.background = C[i % C.length];
+      b.style.animationDelay = (Math.random() * .25) + 's'; b.style.transform = `rotate(${Math.random() * 360}deg)`;
+      box.appendChild(b);
+    }
+    panel.appendChild(box); setTimeout(() => box.remove(), 1600);
   }
   function labelAfter(it) {
     const L = [{ x: it.geo.c[0], y: it.geo.c[1], text: it.name, size: 17, cls: 'answer ' + it.kind, always: true, rank: -1, dot: !!it.geo.pt }];
@@ -584,6 +605,33 @@
     round = null;
   }
 
+  // ---------- animals: photos, and the cards kids collect ----------
+  const SINGULAR = { 'Sea turtles': 'Sea turtle', 'Monarch butterflies': 'Monarch butterfly', 'Bull sharks': 'Bull shark',
+    'Flamingos': 'American flamingo', 'Humpback whales': 'Humpback whale', 'Iguanas': 'Iguana', 'Parrots': 'Parrot' };
+  const animalBase = n => { const b = n.split(/\s*[,(]|\s+in the |\s+on the |\s+around /)[0].trim().replace(/’/g, "'"); return SINGULAR[b] || b; };
+  const photo = n => (window.ANIMALS || {})[animalBase(n)];
+  const zoo = () => (player.zoo = player.zoo || {});
+  // A right answer about a place with animals earns one new animal card from it.
+  function earnAnimal(it) {
+    if (!kid() || !it.animals) return null;
+    const n = it.animals.find(a => photo(a) && !zoo()[animalBase(a)]);
+    if (!n) return null;
+    zoo()[animalBase(n)] = { day: SRS.dayKey(), from: it.id };
+    SRS.touch(player);
+    return n;
+  }
+  const credit = a => `${esc(a.by)} · ${esc(a.lic)}`;
+  function animalTile(n, opt = {}) {
+    const a = photo(n);
+    if (!a) return '';
+    return `<figure class="ani${opt.big ? ' big' : ''}"><img src="${esc(a.img)}" alt="${esc(animalBase(n))}" loading="lazy"><figcaption>${esc(opt.full ? n : animalBase(n))}</figcaption></figure>`;
+  }
+  function credits(list) {
+    const as = [...new Set(list.map(animalBase))].map(b => [b, (window.ANIMALS || {})[b]]).filter(x => x[1]);
+    if (!as.length) return '';
+    return `<details class="credits"><summary>Photo credits</summary><ul>${as.map(([b, a]) => `<li>${esc(b)}: ${credit(a)} · <a href="${esc(a.src)}" target="_blank" rel="noopener">source</a></li>`).join('')}</ul></details>`;
+  }
+
   // ---------- fact card ----------
   const TAG = { name: 'Name', native: 'In its own language', lang: 'Language', family: 'Language family', gov: 'Government',
     trade: 'Trade', next: 'Neighbors', water: 'Rivers & borders', people: 'People', history: 'History', nature: 'Nature',
@@ -591,7 +639,7 @@
   function factCard(it, opt = {}) {
     let facts = (it.facts || []).slice();
     // Countries show the core five first, then a rotating extra; others show all they have.
-    const limit = opt.brief ? 2 : age() < 8 ? 3 : 6;
+    const limit = opt.brief ? (kid() ? 1 : 2) : kid() ? (age() < 8 ? 2 : 3) : 6;
     if (facts.length > limit) {
       const core = facts.slice(0, Math.min(5, limit));
       const rest = facts.slice(core.length);
@@ -600,8 +648,15 @@
       facts = core;
     }
     const sub = it.sub || '';
-    const animals = it.animals && kid() && !opt.brief ? `<details class="animals"><summary>Animals of ${esc(it.short || it.name)}</summary><ul>${it.animals.map(a => `<li>${esc(a)}</li>`).join('')}</ul></details>` : '';
+    // Kids: a big animal picture leads, then the animals of the place as pictures.
+    const pics = kid() && it.animals ? it.animals.filter(photo) : [];
+    const hero = pics.length && !opt.brief ? animalTile(pics[(player.seen['f:' + it.id] || 0) % pics.length], { big: true, full: true }) : '';
+    const animals = kid() && it.animals && !opt.brief
+      ? (pics.length ? `<p class="tag zoo-h">Animals of ${esc(it.short || it.name)}</p><div class="zoo">${pics.map(a => animalTile(a)).join('')}</div>${credits(pics)}`
+        : `<details class="animals"><summary>Animals of ${esc(it.short || it.name)}</summary><ul>${it.animals.map(a => `<li>${esc(a)}</li>`).join('')}</ul></details>`)
+      : (it.animals && !kid() ? '' : '');
     return `<article class="card">
+      ${hero}
       <h2 class="place">${esc(it.name)}</h2>
       ${sub ? `<p class="sub">${esc(sub)}</p>` : ''}
       ${it.cap && !opt.brief ? `<p class="capline"><span class="tag">Capital</span> ${esc(it.cap)}</p>` : ''}
@@ -674,6 +729,32 @@
     $('#c-all').onclick = () => { player.off = {}; SRS.touch(player); renderChoose(); };
     $('#c-back').onclick = () => renderTopics(null);
     $('#c-done').onclick = renderHome;
+  }
+
+  function allAnimals() {
+    return [...new Set(Object.values(ITEMS).flatMap(it => (it.animals || []).filter(photo).map(animalBase)))];
+  }
+  // The card book: every place with animals, collected cards shown, the rest waiting as question marks.
+  function renderZoo() {
+    screen = 'zoo';
+    map.clearMarks(); map.setLabels(politicalLabels()); map.setCities([]);
+    const places = Object.values(ITEMS).filter(it => it.animals && it.animals.some(photo));
+    const have = zoo();
+    const tile = (n, it) => have[animalBase(n)] ? `<button class="zc have" data-n="${esc(n)}" data-p="${it.id}">${animalTile(n)}</button>`
+      : `<div class="zc"><div class="q">?</div><span>${esc(it.short || it.name)}</span></div>`;
+    show(`
+      <div class="crumbs"><button class="link" id="z-home">‹ Home</button></div>
+      <h1 class="screen-title">Animal cards</h1>
+      <p class="fine">Get a place right to win one of its animals. ${Object.keys(have).length} of ${allAnimals().length} so far.</p>
+      ${places.map(it => `<h2 class="zh">${esc(it.name)}</h2><div class="zoo">${[...new Map(it.animals.filter(photo).map(a => [animalBase(a), a])).values()].map(a => tile(a, it)).join('')}</div>`).join('')}`);
+    $('#z-home').onclick = renderHome;
+    panel.querySelectorAll('.zc.have').forEach(b => b.onclick = () => {
+      const it = ITEMS[b.dataset.p], n = b.dataset.n, a = photo(n);
+      map.clearMarks(); map.mark(it.id, 'mark'); map.fit(contextBox(it), 30);
+      show(`<div class="crumbs"><button class="link" id="z-back">‹ Animal cards</button></div>${animalTile(n, { big: true, full: true })}
+        <p class="fine">Lives in ${esc(it.name)}.</p><p class="fine">Photo: ${credit(a)} · <a href="${esc(a.src)}" target="_blank" rel="noopener">source</a></p>`);
+      $('#z-back').onclick = renderZoo;
+    });
   }
 
   // ---------- speed run: find every place in the topic before time runs out ----------

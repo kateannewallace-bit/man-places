@@ -1,8 +1,8 @@
 // Offline support. Bump VERSION (and ?v= in index.html) on every change so iPads pick it up.
-const VERSION = 'man-places-6';
-const FILES = ['./', 'index.html', 'styles.css?v=6', 'config.js?v=6', 'manifest.webmanifest',
-  'data/geo.js?v=6', 'data/places.js?v=6', 'data/places-states.js?v=6', 'data/places-physical.js?v=6',
-  'data/places-cities.js?v=6', 'data/topics.js?v=6', 'js/mapotaur.js?v=6', 'js/map.js?v=6', 'js/srs.js?v=6', 'js/app.js?v=6', 'js/history.js?v=6', 'js/characters.js?v=6', 'js/cast.js?v=6', 'voices.md', 'data/history-events.js?v=6', 'data/history.js?v=6',
+const VERSION = 'man-places-7';
+const FILES = ['./', 'index.html', 'styles.css?v=7', 'config.js?v=7', 'manifest.webmanifest',
+  'data/geo.js?v=7', 'data/places.js?v=7', 'data/places-states.js?v=7', 'data/places-physical.js?v=7',
+  'data/places-cities.js?v=7', 'data/topics.js?v=7', 'js/mapotaur.js?v=7', 'js/map.js?v=7', 'js/srs.js?v=7', 'js/app.js?v=7', 'js/history.js?v=7', 'js/characters.js?v=7', 'data/animals.js?v=7', 'js/cast.js?v=7', 'voices.md', 'data/history-events.js?v=7', 'data/history.js?v=7',
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
@@ -18,5 +18,9 @@ self.addEventListener('fetch', e => {
     e.respondWith(fetch(e.request).then(r => { const copy = r.clone(); caches.open(VERSION).then(c => c.put('index.html', copy)); return r; }).catch(() => caches.match('index.html')));
     return;
   }
-  e.respondWith(caches.match(e.request).then(hit => hit || fetch(e.request)));
+  // Animal photos are kept once seen, so the card book works offline.
+  e.respondWith(caches.match(e.request).then(hit => hit || fetch(e.request).then(r => {
+    if (r.ok && url.pathname.includes('/img/animals/')) { const copy = r.clone(); caches.open(VERSION).then(c => c.put(e.request, copy)); }
+    return r;
+  })));
 });

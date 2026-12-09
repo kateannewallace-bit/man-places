@@ -59,3 +59,7 @@ A card with 3 right answers only comes back when spaced repetition says it's due
 - **Guillaume** (a puppy) sometimes leaves Mapotaur a letter at the end of a kid's round, at most once a day.
 
 All their lines are in `voices.md`. Edit that file and publish to change them. In a line, " / " starts a new speech bubble, and " >> " adds Mapotaur's reply to a letter. The drawings are in `js/characters.js`, and `art/sheet.html` shows them all together.
+
+## Kids: animal cards
+Kids see big animal photos on fact cards, win an animal card for a place when they get it right, and collect them in "Animal cards" on the home screen. Mapotaur cheers streaks of 3, 5, 8, 12 and 20.
+Photos come from Wikimedia Commons under Creative Commons or public-domain licenses, credited under each place ("Photo credits") and on each card. `python3 -I tools/fetch_animals.py` fetches any new animals added to the content; animals without a free photo just show as words.
