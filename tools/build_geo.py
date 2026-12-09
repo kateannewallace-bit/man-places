@@ -15,8 +15,8 @@ Pure Python on purpose: this Mac has no node, shapely or mapshaper.
 import json, math, os, sys
 
 SRC = sys.argv[1]
-REGION = sys.argv[2] if len(sys.argv) > 2 and sys.argv[2] in ('na', 'sa', 'eu', 'af', 'as', 'an') else 'na'
-NEW = REGION in ('eu', 'af', 'as', 'an')   # the four built from the WORLD table below
+REGION = sys.argv[2] if len(sys.argv) > 2 and sys.argv[2] in ('na', 'sa', 'eu', 'af', 'as', 'an', 'oc') else 'na'
+NEW = REGION in ('eu', 'af', 'as', 'an', 'oc')   # the four built from the WORLD table below
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'geo.js' if REGION == 'na' else 'geo-%s.js' % REGION)
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -27,11 +27,16 @@ def load(name):
         return json.load(f)['features']
 
 # ---------- projection: Lambert azimuthal equal-area centred on the continent ----------
-LON0, LAT0 = [math.radians(v) for v in {'na': (-100, 46), 'sa': (-60, -22), 'eu': (15, 53), 'af': (18, 1), 'as': (88, 27), 'an': (0, -90)}[REGION]]
+LON0, LAT0 = [math.radians(v) for v in {'na': (-100, 46), 'sa': (-60, -22), 'eu': (15, 53), 'af': (18, 1), 'as': (88, 27), 'an': (0, -90), 'oc': (-178, -14)}[REGION]]
 R = 1000 / 2.0  # scale chosen so the frame is about 1000 units wide
 
 def proj(lon, lat):
     if REGION == 'na' and lon > 60: lon -= 360   # the Aleutians and Chukotka sit across 180°
+    if REGION == 'oc':
+        # Oceania spans almost half the globe, so a familiar flat (equirectangular) map reads better:
+        # north straight up, Australia upright. Longitudes are measured from the map's middle, near Fiji.
+        d = (lon - math.degrees(LON0) + 180) % 360 - 180
+        return (math.radians(d) * math.cos(math.radians(20)) * R, -math.radians(lat) * R)
     l, p = math.radians(lon), math.radians(lat)
     k = 1 + math.sin(LAT0) * math.sin(p) + math.cos(LAT0) * math.cos(p) * math.cos(l - LON0)
     k = math.sqrt(2 / max(k, 1e-9))
@@ -50,7 +55,9 @@ pts = [proj(*p) for p in ({'na': [(172.5, 52.5), (-160, 18.5), (-77, 6.5), (-11.
                           # Asia: Turkey, Yemen, the Maldives, Java, Timor, Papua, Japan, Kazakhstan, Mongolia.
                           'as': [(26, 40.5), (26.5, 36), (43, 12.5), (54, 12.3), (73.2, -0.7), (105, -7), (127, -9.6), (141, -9.2), (146, 43.5), (145.5, 45.5), (69, 55.5), (100, 52.5), (130, 48)],
                           # Antarctica: the whole continent with South Georgia and the tip of South America at the edge.
-                          'an': [(-36.5, -54), (-68, -55), (-90, -62), (180, -60), (90, -60), (0, -60), (135, -60), (-135, -62), (45, -60)]}[REGION])]
+                          'an': [(-36.5, -54), (-68, -55), (-90, -62), (180, -60), (90, -60), (0, -60), (135, -60), (-135, -62), (45, -60)],
+                          # Oceania: Western Australia, Tasmania, New Zealand's south, the Chathams, Easter Island, Hawaii, the Marianas, Palau.
+                          'oc': [(113, -22), (115, -34.5), (146, -43.6), (166.5, -47), (-176.5, -44), (-109.4, -27.1), (-155, 19), (-160.5, 22.2), (145.8, 15.2), (134.3, 7.5), (130.8, -12.4)]}[REGION])]
 PAD = 25
 X0 = min(p[0] for p in pts) - PAD; X1 = max(p[0] for p in pts) + PAD
 Y0 = min(p[1] for p in pts) - PAD; Y1 = max(p[1] for p in pts) + PAD
@@ -146,9 +153,11 @@ def poly_rings(g, tol, min_area, dens=False):
         rs = []
         for ri, r in enumerate(poly):
             # Antarctica's outline runs down the 180° line to the pole and back: drop that seam.
-            if REGION == 'an': r = [q for q in r if q[1] > -89.9 and not (abs(abs(q[0]) - 180) < 1e-6 and q[1] < -60)]
+            r = [q for q in r if q[1] > -89.9 and not (abs(abs(q[0]) - 180) < 1e-6 and q[1] < -60)]  # (on every map: Oceania's sees it too)
             r = unwrap(r)
             if len(r) < 3: continue
+            # Land on the far side of the globe wraps around the map's edge in this projection: leave it out.
+            if any(math.sin(LAT0) * math.sin(math.radians(y)) + math.cos(LAT0) * math.cos(math.radians(y)) * math.cos(math.radians(x) - LON0) < -0.08 for x, y in r): continue
             if dens: r = densify(r)
             pr = clip_rect([P(x, y) for x, y in r])
             if len(pr) < 3: continue
@@ -219,7 +228,8 @@ BOUNDS = {'na': lambda lon, lat: (-180 < lon < -50 or lon > 170) and 5 < lat < 8
           'eu': lambda lon, lat: -32 < lon < 62 and 34.5 < lat < 82 and not (lon > 26 and lat < 41.5) and not (lon > 47 and lat < 45),
           'af': lambda lon, lat: -26 < lon < 60 and -36 < lat < 37.6 and not (lon > 32.5 and lat > 29.5) and not (lon > 42.5 and lat > 12.2) and not (lon > 37 and lat > 16),
           'as': lambda lon, lat: 26 < lon < 150 and -11 < lat < 56 and not (lon < 44 and lat < 29.5 and lon < 32.5) and not (lon < 42.5 and lat < 16) and not (lon < 41.5 and lat > 41.2) and not (lon < 50 and lat > 45),
-          'an': lambda lon, lat: lat < -53}[REGION]
+          'an': lambda lon, lat: lat < -53,
+          'oc': lambda lon, lat: (lon > 110 or lon < -100) and -50 < lat < 23.5 and not (0 < lon < 130 and lat > -10.5) and not (0 < lon < 141 and -9 < lat < 2) and not (-120 < lon < 0 and lat > 10)}[REGION]
 
 def add_poly(fid, kind, g, tol=0.18, min_area=0.02, dens=False, tiny=False):
     global keep_tiny
@@ -258,8 +268,8 @@ NA = {}
 for f in countries:
     p = f['properties']
     NA[p['ADM0_A3']] = f
-SKIP_AS_ITEM = {'USG', 'UMI', 'BJN', 'SER', 'BRI', 'SPI'}
-CONT = {'na': 'North America', 'sa': 'South America', 'eu': 'Europe', 'af': 'Africa', 'as': 'Asia', 'an': 'Antarctica'}[REGION]
+SKIP_AS_ITEM = {'USG', 'UMI', 'BJN', 'SER', 'BRI', 'SPI', 'ATC', 'CSI'}
+CONT = {'na': 'North America', 'sa': 'South America', 'eu': 'Europe', 'af': 'Africa', 'as': 'Asia', 'an': 'Antarctica', 'oc': 'Oceania'}[REGION]
 na_codes = [p['properties']['ADM0_A3'] for p in countries if p['properties']['CONTINENT'] == CONT]
 # Island nations Natural Earth files under "Seven seas", and the bits it splits off that most maps (and the US) draw as one country.
 na_codes += {'af': ['SYC', 'MUS'], 'as': ['MDV'], 'an': ['SGS']}.get(REGION, [])
@@ -277,7 +287,7 @@ for f in countries:
     if a3 in na_codes and a3 not in SKIP_AS_ITEM: continue
     if a3 in ('USA', 'CAN', 'MEX') and REGION == 'na': continue
     if NEW and any(a3 in MERGE.get(m, []) for m in na_codes): continue
-    polys = poly_rings(f['geometry'], 0.4 if NEW else 0.25, 0.15 if NEW else 0.05)
+    polys = poly_rings(f['geometry'], 0.4 if NEW else 0.25, 0.005 if REGION == 'oc' else 0.15 if NEW else 0.05)  # Oceania keeps its tiny islands (Easter Island, Hawaii's small ones)
     if polys: ctx.extend(polys)
 context_d = path_poly(ctx)
 
@@ -368,6 +378,19 @@ def dissolve(geoms):
             if cur == start or cur not in out: break
         if len(ring) > 3: rings.append([[list(q) for q in ring]])
     return {'type': 'MultiPolygon', 'coordinates': rings}
+
+if REGION == 'oc':
+    # Easter Island belongs to Chile, which is off this map: draw its own outline as a tappable island.
+    easter = [poly for poly in rings_of(NA['CHL']['geometry']) if poly[0][0][0] < -108]
+    add_poly('g-easter-island', 'island', {'type': 'MultiPolygon', 'coordinates': easter}, tol=0.02, min_area=0.001, tiny=True)
+    # Australia's six states and two big territories. Lord Howe Island is part of New South Wales.
+    aus = {}
+    for f in adm1:
+        p = f['properties']
+        if p['adm0_a3'] == 'AUS' and not p['iso_3166_2'].startswith('AU-X'):
+            aus.setdefault(p['iso_3166_2'], []).extend(rings_of(f['geometry']))
+    for iso, polys in aus.items():
+        add_poly('s-' + iso, 'state', {'type': 'MultiPolygon', 'coordinates': polys}, tol=0.15, min_area=0.01, tiny=True)
 
 if REGION == 'eu':
     GROUP = {'FRA': 'region_cod', 'ESP': 'region_cod', 'ITA': 'region_cod', 'GBR': 'geonunit'}
@@ -629,7 +652,10 @@ for f in load('ne_10m_populated_places_simple'):
 
 # Home towns too small for Natural Earth: (name, country, state, lon, lat, population).
 EXTRA_CITIES = {'na': [('Grass Valley', 'USA', 'California', -121.0611, 39.2191, 14000),
-                       ('Nevada City', 'USA', 'California', -121.0161, 39.2616, 3200)]}
+                       ('Nevada City', 'USA', 'California', -121.0161, 39.2616, 3200)],
+                'oc': [('Hobart', 'AUS', 'Tasmania', 147.33, -42.88, 250000), ('Darwin', 'AUS', 'Northern Territory', 130.84, -12.46, 150000),
+                       ('Alice Springs', 'AUS', 'Northern Territory', 133.88, -23.70, 26000), ('Papeete', 'PYF', '', -149.57, -17.54, 137000),
+                       ('Nouméa', 'NCL', '', 166.45, -22.27, 180000)]}
 for n, a3, adm1, lon, lat, pop in EXTRA_CITIES.get(REGION, []):
     x, y = P(lon, lat)
     cities.append({'n': n, 'a3': a3, 'adm1': adm1, 'pop': pop, 'cap': 0, 'pt': [round(x, 1), round(y, 1)]})

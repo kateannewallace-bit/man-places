@@ -336,7 +336,7 @@
   p('g-sumatra', 'Sumatra', 'Island', [['where', 'The long island at the western end of Indonesia.']]);
   p('g-java', 'Java', 'Island', [['where', 'The long island below Borneo, with Jakarta at its western end.'], ['people', 'The most crowded big island in the world.']]);
   p('g-sulawesi', 'Sulawesi', 'Island', [['where', 'The spidery island east of Borneo.']]);
-  p('g-new-guinea', 'New Guinea', 'Island', [['where', 'The big island at the far eastern end of Indonesia, shared with Papua New Guinea.'], ['size', 'The second-largest island in the world.']]);
+  p('g-new-guinea', 'New Guinea', 'Island', [['where', 'The big island at the far eastern end of Indonesia, shared with Papua New Guinea.'], ['size', 'The second-largest island in the world.'], ['history', 'The western half, once called Irian Jaya, belongs to Indonesia. Since 2022 it has been split into six provinces, most with Papua in their names. Many of its people want independence.']]);
   p('g-maluku-islands', 'Maluku Islands', 'Islands', [['where', 'Islands between Sulawesi and New Guinea.'], ['history', 'The Spice Islands: the only place cloves and nutmeg grew, sought by Europe’s explorers.']], { alt: ['Moluccas', 'Spice Islands'] });
   p('g-honshu', 'Honshu', 'Island', [['where', 'Japan’s biggest island, in the middle of the chain.'], ['fact', 'Tokyo and Mount Fuji are on it.']]);
   p('g-hokkaido', 'Hokkaido', 'Island', [['where', 'Japan’s northern island.']]);

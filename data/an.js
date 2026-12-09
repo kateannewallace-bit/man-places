@@ -7,7 +7,7 @@
     ['where', 'The big round continent around the South Pole, with one arm pointing up at South America.'],
     ['size', 'The fifth-largest continent, bigger than the United States and Mexico together.'],
     ['nature', 'Almost all of it is buried under ice, on average about 2 km (over a mile) thick. It holds most of the world’s fresh water.'],
-    ['gov', 'No country owns it. Under the Antarctic Treaty of 1959 it is kept for peace and science.'],
+    ['gov', 'Seven countries claim slices of it: Argentina, Australia, Chile, France, New Zealand, Norway and the United Kingdom. The Antarctic Treaty of 1959 froze those claims, and most countries, including the United States, don’t recognize them. The whole continent is kept for peace and science.'],
     ['people', 'Nobody lives there for good: a few thousand scientists in summer, about a thousand in winter.'],
     ['fact', 'The coldest, windiest and driest continent. The coldest temperature ever measured, −89.2 °C (−128.6 °F), was at Vostok Station.'],
   ] });
@@ -34,7 +34,7 @@
   p('g-east-antarctica', 'East Antarctica', 'Region', [['where', 'The big round main part of the continent, on the Indian Ocean side.'], ['nature', 'Its ice is up to 4.8 km (3 miles) thick.']]);
   p('g-west-antarctica', 'West Antarctica', 'Region', [['where', 'The smaller part on the Pacific side, toward the peninsula.']]);
   p('g-ellsworth-mountains', 'Ellsworth Mountains', 'Mountain range', [['where', 'At the base of the Antarctic Peninsula, by the Ronne Ice Shelf.'], ['fact', 'Home of Vinson Massif, Antarctica’s highest mountain.']]);
-  p('g-queen-maud-land', 'Queen Maud Land', 'Region', [['where', 'The coast facing Africa.'], ['belongs', 'Claimed by Norway.']]);
+  p('g-queen-maud-land', 'Queen Maud Land', 'Region', [['where', 'The coast facing Africa.'], ['belongs', 'Claimed by Norway. Under the Antarctic Treaty the claim is frozen, and most countries don’t recognize it.']]);
   p('g-marie-byrd-land', 'Marie Byrd Land', 'Region', [['where', 'In West Antarctica, by the Amundsen Sea.'], ['fact', 'The largest land on Earth that no country claims.']]);
   p('g-victoria-land', 'Victoria Land', 'Region', [['where', 'Along the western side of the Ross Sea.'], ['nature', 'Its Dry Valleys have had no snow or ice for millions of years.']]);
   p('g-wilkes-land', 'Wilkes Land', 'Region', [['where', 'The long coast of East Antarctica facing Australia.']]);

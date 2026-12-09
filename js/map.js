@@ -339,7 +339,7 @@
         const size = (L.size || 14) * grow;
         // A label only shows if its shape is big enough on screen to hold it.
         const w = this.textWidth(L.text, L.cls, size) + 6, h = size * 1.4;
-        let spots = L.dot ? [-size * 0.6, size * 0.75] : [0]; // a city name goes above its dot, or below if above is taken
+        let spots = L.dot ? [-size * 0.6, size * 0.75] : [0, -h, h]; // a city name goes above its dot, or below; others shift a line if blocked
         if (L.fitW && L.fitW * this.k < w * 0.7 && !L.always) {
           // A small island or state gets its name just below it (or above, if below is taken), once the shape itself is visible.
           if (!L.small || Math.max(L.fitW, L.fitH || 0) * this.k < 6) continue;

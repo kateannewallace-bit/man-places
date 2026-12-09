@@ -93,6 +93,14 @@ Started 2026-12-09, at country level (no states or provinces yet). Each continen
 - Map labels never overlap: each name's real width is measured, city dots count as obstacles, and a city name drops below its dot when above is taken.
 - Grass Valley and Nevada City are added by hand in the build (`EXTRA_CITIES`); cities with `home: true` always get a dot.
 
+## Oceania
+
+`data/oc.js` and `data/geo-oc.js` (`build_geo.py ... oc`): Australia (with its 8 states and territories), New Zealand, Papua New Guinea and the Pacific nations and territories, out to Hawaii and Easter Island.
+- Unlike the other maps, Oceania uses a flat (equirectangular) projection centered near Fiji, so north is straight up and Australia looks upright. The others use Lambert azimuthal equal-area.
+- On every map, land more than about 95° from the center is left out (it would wrap around the edge). Oceania also keeps tiny islands in its background land.
+- Polynesia is taught as the Polynesian Triangle (Hawaii, New Zealand, Easter Island), with Melanesia and Micronesia. Hawaii here is `g-hawaiian-islands-oc`; North America has its own `g-hawaiian-islands`.
+- Places with `mapLabel: true` (Easter Island, Hawaii, Tahiti, Rarotonga) show their names in the Political view too.
+
 ## Settings (the grown-ups page)
 
 Home → Settings (called "For grown-ups" for kid players) opens a full-screen page, laid out like the grown-ups page in Tom's apps. Everything is per player, saved and synced with the player:
