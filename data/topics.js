@@ -24,6 +24,16 @@ window.TOPICS = [
     { id: 'mx-center', name: 'Central Mexico', items: ['s-MX-DIF', 's-MX-MEX', 's-MX-JAL', 's-MX-PUE', 's-MX-VER', 's-MX-GUA', 's-MX-MIC', 's-MX-QUE', 's-MX-HID', 's-MX-MOR', 's-MX-TLA', 's-MX-ZAC', 's-MX-SLP', 's-MX-AGU', 's-MX-NAY', 's-MX-COL'] },
     { id: 'mx-south', name: 'Southern Mexico', items: ['s-MX-OAX', 's-MX-CHP', 's-MX-YUC', 's-MX-ROO', 's-MX-GRO', 's-MX-TAB', 's-MX-CAM'] },
   ] },
+  { id: 'cuba', name: 'Cuba', items: ['s-CU-01', 's-CU-15', 's-CU-03', 's-CU-16', 's-CU-04', 's-CU-06', 's-CU-05', 's-CU-07', 's-CU-08', 's-CU-09', 's-CU-10', 's-CU-11', 's-CU-12', 's-CU-13', 's-CU-14', 's-CU-99'] },
+  { id: 'ca-states', name: 'Central America', children: [
+    { id: 'gt-depts', name: 'Guatemala', items: ['s-GT-PE', 's-GT-HU', 's-GT-QC', 's-GT-AV', 's-GT-BV', 's-GT-IZ', 's-GT-ZA', 's-GT-PR', 's-GT-CQ', 's-GT-JA', 's-GT-JU', 's-GT-SR', 's-GT-GU', 's-GT-SA', 's-GT-CM', 's-GT-ES', 's-GT-SO', 's-GT-TO', 's-GT-QZ', 's-GT-SM', 's-GT-RE', 's-GT-SU'] },
+    { id: 'bz-districts', name: 'Belize', items: ['s-BZ-CZL', 's-BZ-OW', 's-BZ-BZ', 's-BZ-CY', 's-BZ-SC', 's-BZ-TOL'] },
+    { id: 'hn-depts', name: 'Honduras', items: ['s-HN-CR', 's-HN-AT', 's-HN-IB', 's-HN-CL', 's-HN-GD', 's-HN-OL', 's-HN-YO', 's-HN-SB', 's-HN-CP', 's-HN-OC', 's-HN-LE', 's-HN-IN', 's-HN-LP', 's-HN-CM', 's-HN-FM', 's-HN-EP', 's-HN-CH', 's-HN-VA'] },
+    { id: 'sv-depts', name: 'El Salvador', items: ['s-SV-AH', 's-SV-SA', 's-SV-SO', 's-SV-CH', 's-SV-LI', 's-SV-SS', 's-SV-CU', 's-SV-CA', 's-SV-PA', 's-SV-SV', 's-SV-US', 's-SV-SM', 's-SV-MO', 's-SV-UN'] },
+    { id: 'ni-depts', name: 'Nicaragua', items: ['s-NI-CI', 's-NI-LE', 's-NI-MN', 's-NI-MS', 's-NI-GR', 's-NI-CA', 's-NI-RI', 's-NI-SJ', 's-NI-NS', 's-NI-MD', 's-NI-ES', 's-NI-JI', 's-NI-MT', 's-NI-BO', 's-NI-CO', 's-NI-AN', 's-NI-AS'] },
+    { id: 'cr-provinces', name: 'Costa Rica', items: ['s-CR-G', 's-CR-A', 's-CR-H', 's-CR-SJ', 's-CR-C', 's-CR-L', 's-CR-P'] },
+    { id: 'pa-provinces', name: 'Panama', items: ['s-PA-1', 's-PA-4', 's-PA-NB', 's-PA-9', 's-PA-2', 's-PA-6', 's-PA-7', 's-PA-3', 's-PA-8', 's-PA-KY', 's-PA-5', 's-PA-EM'] },
+  ] },
   { id: 'water', name: 'Oceans, seas & bays', children: [
     { id: 'oceans', name: 'Oceans & great seas', items: ['w-pacific-ocean', 'w-atlantic-ocean', 'w-arctic-ocean', 'w-gulf-of-mexico', 'w-caribbean-sea', 'w-hudson-bay', 'w-gulf-of-alaska', 'w-bering-sea', 'w-labrador-sea', 'w-beaufort-sea', 'w-baffin-bay', 'w-sargasso-sea', 'w-chukchi-sea'] },
     { id: 'gulfs', name: 'Gulfs & bays', items: ['w-gulf-of-california', 'w-chesapeake-bay', 'w-gulf-of-st-lawrence', 'w-bay-of-fundy', 'w-san-francisco-bay', 'w-james-bay', 'w-bay-of-campeche', 'w-gulf-of-maine', 'w-gulf-of-honduras', 'w-gulf-of-panama', 'w-gulf-of-tehuantepec', 'w-ungava-bay', 'w-foxe-basin', 'w-bristol-bay', 'w-cook-inlet', 'w-delaware-bay', 'w-massachusetts-bay', 'w-monterey-bay', 'w-gulf-of-fonseca'] },
@@ -55,4 +65,5 @@ window.TOPICS = [
 window.PATH = ['big3', 'oceans', 'great-lakes', 'us-west', 'central-america', 'big-rivers', 'ranges', 'cities-big', 'ca-provinces',
   'greater-antilles', 'us-south', 'gulfs', 'deserts', 'us-midwest', 'peaks', 'us-northeast', 'peninsulas', 'islands',
   'border-rivers', 'mx-center', 'lesser-antilles', 'far-north-atlantic', 'abc-islands', 'straits', 'mx-north', 'mx-south',
-  'cities-more', 'lakes', 'more-rivers', 'cities-culture'];
+  'cities-more', 'lakes', 'more-rivers', 'cities-culture',
+  'cuba', 'cr-provinces', 'pa-provinces', 'bz-districts', 'gt-depts', 'sv-depts', 'hn-depts', 'ni-depts'];

@@ -1,8 +1,8 @@
 // Offline support. Bump VERSION (and ?v= in index.html) on every change so iPads pick it up.
-const VERSION = 'man-places-16';
-const FILES = ['./', 'index.html', 'styles.css?v=16', 'config.js?v=16', 'manifest.webmanifest',
-  'data/geo.js?v=16', 'data/places.js?v=16', 'data/places-states.js?v=16', 'data/places-physical.js?v=16',
-  'data/places-cities.js?v=16', 'data/topics.js?v=16', 'data/geo-sa.js?v=16', 'data/sa-places.js?v=16', 'data/sa-states.js?v=16', 'data/sa-physical.js?v=16', 'data/sa-cities.js?v=16', 'data/sa-topics.js?v=16', 'data/na-where.js?v=16', 'js/mapotaur.js?v=16', 'js/map.js?v=16', 'js/srs.js?v=16', 'js/app.js?v=16', 'js/history.js?v=16', 'js/characters.js?v=16', 'data/animals.js?v=16', 'data/animal-facts.js?v=16', 'js/cast.js?v=16', 'voices.md', 'data/history-events.js?v=16', 'data/history.js?v=16',
+const VERSION = 'man-places-17';
+const FILES = ['./', 'index.html', 'styles.css?v=17', 'config.js?v=17', 'manifest.webmanifest',
+  'data/geo.js?v=17', 'data/places.js?v=17', 'data/places-states.js?v=17', 'data/places-physical.js?v=17',
+  'data/places-cities.js?v=17', 'data/topics.js?v=17', 'data/geo-sa.js?v=17', 'data/sa-places.js?v=17', 'data/sa-states.js?v=17', 'data/sa-physical.js?v=17', 'data/sa-cities.js?v=17', 'data/sa-topics.js?v=17', 'data/na-where.js?v=17', 'js/mapotaur.js?v=17', 'js/map.js?v=17', 'js/srs.js?v=17', 'js/app.js?v=17', 'js/history.js?v=17', 'js/characters.js?v=17', 'data/animals.js?v=17', 'data/animal-facts.js?v=17', 'js/cast.js?v=17', 'voices.md', 'data/history-events.js?v=17', 'data/history.js?v=17',
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

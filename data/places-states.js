@@ -1,4 +1,4 @@
-// U.S. states, Canadian provinces and territories, and Mexican states.
+// U.S. states, Canadian provinces and territories, Mexican states, and the provinces and departments of Cuba and Central America.
 // s(code, name, capital, sub, facts, extra)
 (function () {
   const s = (id, name, cap, sub, facts, extra) => place(id, Object.assign({ name, cap, kind: 'state', sub, facts }, extra || {}));
@@ -105,4 +105,134 @@
   s('s-MX-VER', 'Veracruz', 'Xalapa', MX, [['name', 'Short for Villa Rica de la Vera Cruz, “rich town of the True Cross,” founded by Cortés on Good Friday, 1519.'], ['nature', 'Pico de Orizaba, 5,636 m (18,491 ft), is the highest mountain in Mexico.'], ['history', 'Vanilla was first grown here by the Totonac people.']], { capAlt: ['Jalapa'] });
   s('s-MX-YUC', 'Yucatán', 'Mérida', MX, [['name', 'A famous legend says it comes from a Maya reply meaning “I don’t understand you.” That story is probably not true; the real origin is unknown.'], ['history', 'Chichén Itzá, with its great pyramid El Castillo, was a Maya capital.'], ['geo', 'The crater of the asteroid that killed the dinosaurs lies under Chicxulub, on its coast. Its edge is ringed by cenotes.']], { alt: ['Yucatan'], capAlt: ['Merida'] });
   s('s-MX-ZAC', 'Zacatecas', 'Zacatecas', MX, [['name', 'From Nahuatl, “where zacate grass grows.”'], ['trade', 'One of the richest silver regions in the world for nearly 500 years.']]);
+
+  // ---------- Cuba ----------
+  const CU = 'Province of Cuba', GT = 'Department of Guatemala', BZ = 'District of Belize', HN = 'Department of Honduras';
+  s('s-CU-01', 'Pinar del Río', 'Pinar del Río', CU, [['where', 'The western tip of Cuba, the alligator’s tail end.'], ['trade', 'Some of the world’s most famous cigar tobacco grows in its Vuelta Abajo fields.'], ['nature', 'The Viñales Valley has steep round limestone hills called mogotes.']], { alt: ['Pinar del Rio'] });
+  s('s-CU-15', 'Artemisa', 'Artemisa', CU, [['where', 'Just west of Havana, between Havana and Pinar del Río.'], ['history', 'One of Cuba’s two newest provinces, created in 2011.']]);
+  s('s-CU-03', 'Havana Province', null, 'Capital province of Cuba', [['where', 'The small province on the north coast that is the city of Havana, facing Florida.'], ['people', 'About one in five Cubans lives here.'], ['fact', 'Old cars from the 1950s still work as taxis in its streets.']], { alt: ['La Habana', 'Havana', 'Ciudad de la Habana'] });
+  s('s-CU-16', 'Mayabeque', 'San José de las Lajas', CU, [['where', 'Just east of Havana, stretching from the north coast to the south.'], ['history', 'Created in 2011, along with Artemisa.']]);
+  s('s-CU-04', 'Matanzas', 'Matanzas', CU, [['where', 'East of Havana; the biggest province in the west, with the Zapata Swamp on its south coast.'], ['history', 'The Bay of Pigs, where a U.S.-backed invasion failed in 1961, is on its south coast.'], ['fact', 'Varadero, on a long thin peninsula, is Cuba’s best-known beach.']]);
+  s('s-CU-06', 'Cienfuegos', 'Cienfuegos', CU, [['where', 'On the south coast in the middle of Cuba, around a round bay.'], ['history', 'Founded by French settlers in 1819; its old town is a World Heritage Site.']]);
+  s('s-CU-05', 'Villa Clara', 'Santa Clara', CU, [['where', 'In the middle of Cuba, on the north coast east of Matanzas.'], ['history', 'Che Guevara is buried at a memorial in Santa Clara, where he won a key battle in 1958.']]);
+  s('s-CU-07', 'Sancti Spíritus', 'Sancti Spíritus', CU, [['where', 'In the middle of Cuba, between Villa Clara and Ciego de Ávila.'], ['history', 'Trinidad, on its south coast, is a colorful old sugar town and a World Heritage Site.']], { alt: ['Sancti Spiritus'] });
+  s('s-CU-08', 'Ciego de Ávila', 'Ciego de Ávila', CU, [['where', 'Where Cuba is narrowest, east of Sancti Spíritus.'], ['nature', 'Its northern keys, like Cayo Coco, are lined with white beaches and flamingos.']], { alt: ['Ciego de Avila'] });
+  s('s-CU-09', 'Camagüey', 'Camagüey', CU, [['where', 'The biggest province, in the wide eastern middle of Cuba.'], ['fact', 'Camagüey’s twisting streets were laid out like a maze, said to confuse pirates.']], { alt: ['Camaguey'] });
+  s('s-CU-10', 'Las Tunas', 'Las Tunas', CU, [['where', 'In the east, between Camagüey and Holguín.'], ['fact', 'Its capital calls itself the city of sculptures.']]);
+  s('s-CU-11', 'Holguín', 'Holguín', CU, [['where', 'On the northeast coast, east of Las Tunas.'], ['history', 'Christopher Columbus first landed in Cuba near here in 1492.']], { alt: ['Holguin'] });
+  s('s-CU-12', 'Granma', 'Bayamo', CU, [['where', 'In the southeast, on the Gulf of Guacanayabo, west of Santiago de Cuba.'], ['name', 'Named after the Granma, the boat that carried Fidel Castro and his rebels from Mexico in 1956.'], ['history', 'Cuba’s national anthem was first sung in Bayamo in 1868.']]);
+  s('s-CU-13', 'Santiago de Cuba', 'Santiago de Cuba', CU, [['where', 'On the southeast coast, in Cuba’s mountainous east.'], ['nature', 'Pico Turquino, Cuba’s highest mountain, rises in its Sierra Maestra.'], ['people', 'The birthplace of son, the music salsa grew from.']]);
+  s('s-CU-14', 'Guantánamo', 'Guantánamo', CU, [['where', 'The eastern tip of Cuba, the alligator’s nose, closest to Haiti.'], ['history', 'The United States has had a naval base at Guantánamo Bay since 1903.'], ['history', 'Baracoa, Cuba’s first Spanish town (1511), is on its north coast.']], { alt: ['Guantanamo'] });
+  s('s-CU-99', 'Isla de la Juventud', 'Nueva Gerona', 'Special municipality of Cuba', [['where', 'The big round island off Cuba’s southwest coast.'], ['name', '“Isle of Youth”; it used to be called the Isle of Pines.'], ['fact', 'Pirates used it as a hideout, and it is said to have inspired Treasure Island.']], { alt: ['Isle of Youth', 'Isle of Pines'] });
+
+  // ---------- Guatemala ----------
+  s('s-GT-PE', 'Petén', 'Flores', GT, [['where', 'The big square at the top of Guatemala, poking up into Mexico, next to Belize.'], ['size', 'About a third of Guatemala.'], ['history', 'Tikal, one of the greatest Maya cities, rises out of its jungle.']], { alt: ['Peten'] });
+  s('s-GT-HU', 'Huehuetenango', 'Huehuetenango', GT, [['where', 'The northwest corner, in the mountains against Mexico.'], ['trade', 'Famous for its high-mountain coffee.']]);
+  s('s-GT-QC', 'Quiché', 'Santa Cruz del Quiché', GT, [['where', 'In the northern highlands, east of Huehuetenango.'], ['people', 'Named after the K’iche’ Maya, whose sacred book, the Popol Vuh, tells how the world was made.']], { alt: ['Quiche', 'El Quiché'] });
+  s('s-GT-AV', 'Alta Verapaz', 'Cobán', GT, [['where', 'In the north-center, just south of Petén.'], ['nature', 'Semuc Champey has turquoise pools stacked on a limestone bridge over a river.'], ['nature', 'The quetzal, Guatemala’s national bird, lives in its cloud forests.']]);
+  s('s-GT-BV', 'Baja Verapaz', 'Salamá', GT, [['where', 'In the middle of Guatemala, just south of Alta Verapaz.'], ['nature', 'A quetzal reserve protects the national bird here.']]);
+  s('s-GT-IZ', 'Izabal', 'Puerto Barrios', GT, [['where', 'Guatemala’s little bit of Caribbean coast, next to Belize and Honduras.'], ['water', 'Lake Izabal, the country’s biggest lake, is here.'], ['people', 'Livingston is home to the Garifuna people.']]);
+  s('s-GT-ZA', 'Zacapa', 'Zacapa', GT, [['where', 'In the east, between El Progreso and Chiquimula.'], ['nature', 'Its Motagua valley is one of the driest places in Central America.']]);
+  s('s-GT-PR', 'El Progreso', 'Guastatoya', GT, [['where', 'A small department northeast of Guatemala City.'], ['name', '“Progress.”']]);
+  s('s-GT-CQ', 'Chiquimula', 'Chiquimula', GT, [['where', 'In the east, against Honduras and El Salvador.'], ['fact', 'Esquipulas, here, has a famous Black Christ statue that draws pilgrims from all over Central America.']]);
+  s('s-GT-JA', 'Jalapa', 'Jalapa', GT, [['where', 'A small department in the southeast, east of Guatemala City.'], ['trade', 'Cheese and dairy farms in the hills.']]);
+  s('s-GT-JU', 'Jutiapa', 'Jutiapa', GT, [['where', 'The southeast corner of Guatemala, against El Salvador.'], ['trade', 'Cattle ranches on its hills.']]);
+  s('s-GT-SR', 'Santa Rosa', 'Cuilapa', GT, [['where', 'On the Pacific coast, between Escuintla and Jutiapa.'], ['fact', 'Cuilapa calls itself the center of the Americas.']]);
+  s('s-GT-GU', 'Guatemala Department', null, 'Capital department of Guatemala', [['where', 'In the southern highlands, around Guatemala City.'], ['people', 'About one in five Guatemalans lives here.']], { alt: ['Guatemala', 'Guatemala City'] });
+  s('s-GT-SA', 'Sacatepéquez', 'Antigua Guatemala', GT, [['where', 'A tiny department just west of Guatemala City.'], ['history', 'Antigua, the old Spanish capital, sits below three volcanoes.']], { alt: ['Sacatepequez'] });
+  s('s-GT-CM', 'Chimaltenango', 'Chimaltenango', GT, [['where', 'In the highlands, just west of Sacatepéquez.'], ['history', 'The Maya city of Iximché was the capital of the Kaqchikel kingdom.']]);
+  s('s-GT-ES', 'Escuintla', 'Escuintla', GT, [['where', 'On the Pacific coast, straight south of Guatemala City.'], ['trade', 'Sugar cane fields and Guatemala’s main Pacific port.']]);
+  s('s-GT-SO', 'Sololá', 'Sololá', GT, [['where', 'A small highland department west of Chimaltenango, around Lake Atitlán.'], ['nature', 'Lake Atitlán is ringed by three volcanoes and Maya villages.']], { alt: ['Solola'] });
+  s('s-GT-TO', 'Totonicapán', 'Totonicapán', GT, [['where', 'A small highland department north of Sololá.'], ['people', 'Almost everyone here is K’iche’ Maya.']], { alt: ['Totonicapan'] });
+  s('s-GT-QZ', 'Quetzaltenango', 'Quetzaltenango', GT, [['where', 'In the western highlands, between San Marcos and Totonicapán.'], ['name', '“Place of the quetzal.” People call its capital Xela.']], { alt: ['Quezaltenango', 'Xela'] });
+  s('s-GT-SM', 'San Marcos', 'San Marcos', GT, [['where', 'The southwest corner of the highlands, against Mexico.'], ['nature', 'Tajumulco, the highest mountain in Central America, is here.']]);
+  s('s-GT-RE', 'Retalhuleu', 'Retalhuleu', GT, [['where', 'A small department on the Pacific coast, below Quetzaltenango.'], ['history', 'Tak’alik Ab’aj has ruins from both the Olmec and the Maya.']]);
+  s('s-GT-SU', 'Suchitepéquez', 'Mazatenango', GT, [['where', 'On the Pacific coast, between Retalhuleu and Escuintla.'], ['trade', 'Cacao, coffee and rubber grow on its slopes.']], { alt: ['Suchitepequez'] });
+
+  // ---------- Belize ----------
+  s('s-BZ-CZL', 'Corozal', 'Corozal Town', BZ, [['where', 'The top corner of Belize, against Mexico.'], ['history', 'The Maya trading port of Santa Rita stood where Corozal Town is now.']]);
+  s('s-BZ-OW', 'Orange Walk', 'Orange Walk Town', BZ, [['where', 'In the north of Belize, against Mexico and Guatemala.'], ['history', 'Lamanai, a Maya city, was lived in for more than 3,000 years.']]);
+  s('s-BZ-BZ', 'Belize District', 'Belize City', BZ, [['where', 'The middle of Belize’s coast, around Belize City, plus the offshore keys.'], ['nature', 'The Belize Barrier Reef is the second-biggest reef in the world.'], ['nature', 'The Great Blue Hole is a round underwater sinkhole in the reef.']], { alt: ['Belize'] });
+  s('s-BZ-CY', 'Cayo', 'San Ignacio', BZ, [['where', 'The west of Belize, against Guatemala.'], ['fact', 'Belmopan, the capital of Belize, is here.'], ['history', 'Xunantunich and Caracol are big Maya ruins.']]);
+  s('s-BZ-SC', 'Stann Creek', 'Dangriga', BZ, [['where', 'On the southern-middle coast of Belize.'], ['nature', 'Cockscomb Basin was the world’s first jaguar reserve.']]);
+  s('s-BZ-TOL', 'Toledo', 'Punta Gorda', BZ, [['where', 'The southern tip of Belize, against Guatemala.'], ['people', 'Home to many Maya villages that grow cacao.']]);
+
+  // ---------- Honduras ----------
+  s('s-HN-CR', 'Cortés', 'San Pedro Sula', HN, [['where', 'In the northwest on the Caribbean, next to Guatemala.'], ['trade', 'San Pedro Sula is Honduras’s business center, and Puerto Cortés its biggest port.']], { alt: ['Cortes'] });
+  s('s-HN-AT', 'Atlántida', 'La Ceiba', HN, [['where', 'A strip of Caribbean coast in the middle of northern Honduras.'], ['people', 'La Ceiba has one of the biggest carnivals in Central America.']], { alt: ['Atlantida'] });
+  s('s-HN-IB', 'Bay Islands', 'Roatán', HN, [['where', 'A string of islands off Honduras’s north coast: Roatán, Utila and Guanaja.'], ['nature', 'Whale sharks visit the waters off Utila.'], ['people', 'Many islanders speak English.']], { alt: ['Islas de la Bahía', 'Islas de la Bahia'], capAlt: ['Roatan'] });
+  s('s-HN-CL', 'Colón (Honduras)', 'Trujillo', HN, [['where', 'On the Caribbean coast in the northeast, east of Atlántida.'], ['history', 'Columbus landed near Trujillo in 1502, on his fourth and last voyage.']], { alt: ['Colón', 'Colon'] });
+  s('s-HN-GD', 'Gracias a Dios', 'Puerto Lempira', HN, [['where', 'The far eastern corner of Honduras, the point on the Mosquito Coast.'], ['name', '“Thanks be to God,” what Columbus is said to have said after reaching calm water here in 1502.'], ['nature', 'The Río Plátano reserve is a World Heritage rainforest.']]);
+  s('s-HN-OL', 'Olancho', 'Juticalpa', HN, [['where', 'The biggest department, in the wild east.'], ['size', 'Bigger than El Salvador.']]);
+  s('s-HN-YO', 'Yoro', 'Yoro', HN, [['where', 'In the north-center, inland from Atlántida.'], ['fact', 'People in Yoro tell of a “rain of fish,” when small fish are found on the ground after big storms.']]);
+  s('s-HN-SB', 'Santa Bárbara', 'Santa Bárbara', HN, [['where', 'In the west, south of Cortés, by Lake Yojoa.'], ['trade', 'Known for hats and baskets woven from palm.']], { alt: ['Santa Barbara'] });
+  s('s-HN-CP', 'Copán', 'Santa Rosa de Copán', HN, [['where', 'In the west, against Guatemala.'], ['history', 'The ruins of Copán have some of the finest carved Maya stone monuments.']], { alt: ['Copan'] });
+  s('s-HN-OC', 'Ocotepeque', 'Ocotepeque', HN, [['where', 'The southwest corner of Honduras, where it meets Guatemala and El Salvador.'], ['nature', 'Montecristo Peak, where the three countries meet, is shared by all three.']]);
+  s('s-HN-LE', 'Lempira', 'Gracias', HN, [['where', 'In the west, against El Salvador.'], ['name', 'Named after Lempira, a Lenca chief who fought the Spanish; the Honduran money is named after him too.'], ['nature', 'Celaque, Honduras’s highest mountain, is here.']]);
+  s('s-HN-IN', 'Intibucá', 'La Esperanza', HN, [['where', 'In the southwest highlands, against El Salvador.'], ['people', 'Home of many Lenca people.']], { alt: ['Intibuca'] });
+  s('s-HN-LP', 'La Paz (Honduras)', 'La Paz', HN, [['where', 'A small department in the south-center, west of Tegucigalpa.'], ['name', '“Peace.”']], { alt: ['La Paz'] });
+  s('s-HN-CM', 'Comayagua', 'Comayagua', HN, [['where', 'In the middle of Honduras, northwest of Tegucigalpa.'], ['history', 'Comayagua was the capital until 1880. Its cathedral clock is one of the oldest in the Americas.'], ['water', 'Lake Yojoa, the country’s biggest lake, is on its edge.']]);
+  s('s-HN-FM', 'Francisco Morazán', 'Tegucigalpa', HN, [['where', 'In the south-center, around Tegucigalpa, the capital.'], ['name', 'Named after Francisco Morazán, who led the Federal Republic of Central America in the 1830s.']], { alt: ['Francisco Morazan'] });
+  s('s-HN-EP', 'El Paraíso', 'Yuscarán', HN, [['where', 'In the southeast, against Nicaragua.'], ['trade', 'Cigar factories in Danlí.']], { alt: ['El Paraiso'] });
+  s('s-HN-CH', 'Choluteca', 'Choluteca', HN, [['where', 'In the south, on the Gulf of Fonseca, against Nicaragua.'], ['nature', 'One of the hottest places in Honduras.']]);
+  s('s-HN-VA', 'Valle', 'Nacaome', HN, [['where', 'A small department in the south, on the Gulf of Fonseca, against El Salvador.'], ['fact', 'Amapala, on an island in the gulf, was once Honduras’s Pacific port.']]);
+
+  // ---------- El Salvador ----------
+  const SV = 'Department of El Salvador', NI = 'Department of Nicaragua', CR = 'Province of Costa Rica', PA = 'Province of Panama';
+  s('s-SV-AH', 'Ahuachapán', 'Ahuachapán', SV, [['where', 'The western corner of El Salvador, against Guatemala.'], ['nature', 'Its hot springs and steaming ground, called ausoles, power an electric plant.']], { alt: ['Ahuachapan'] });
+  s('s-SV-SA', 'Santa Ana', 'Santa Ana', SV, [['where', 'In the northwest, against Guatemala and Honduras.'], ['nature', 'Santa Ana Volcano, the country’s highest, has a green lake in its crater.'], ['history', 'Joya de Cerén, a Maya village buried by ash, is called the Pompeii of the Americas.']]);
+  s('s-SV-SO', 'Sonsonate', 'Sonsonate', SV, [['where', 'On the western Pacific coast, south of Santa Ana.'], ['nature', 'Izalco Volcano erupted so often that sailors called it the Lighthouse of the Pacific.']]);
+  s('s-SV-CH', 'Chalatenango', 'Chalatenango', SV, [['where', 'The north of El Salvador, against Honduras.'], ['nature', 'El Pital, the country’s highest point, is here.']]);
+  s('s-SV-LI', 'La Libertad (El Salvador)', 'Santa Tecla', SV, [['where', 'On the Pacific coast just west of San Salvador.'], ['people', 'Its beaches, like El Tunco, are famous for surfing.']], { alt: ['La Libertad'] });
+  s('s-SV-SS', 'San Salvador Department', null, 'Capital department of El Salvador', [['where', 'The small department in the middle of the country around San Salvador, the capital.'], ['people', 'The most crowded department.']], { alt: ['San Salvador'] });
+  s('s-SV-CU', 'Cuscatlán', 'Cojutepeque', SV, [['where', 'A small department just east of San Salvador.'], ['history', 'Suchitoto, an old colonial town, looks over Lake Suchitlán.']], { alt: ['Cuscatlan'] });
+  s('s-SV-CA', 'Cabañas', 'Sensuntepeque', SV, [['where', 'In the north-center, against Honduras, along the Lempa River.'], ['trade', 'Ilobasco is known for its tiny clay figures.']], { alt: ['Cabanas'] });
+  s('s-SV-PA', 'La Paz (El Salvador)', 'Zacatecoluca', SV, [['where', 'On the Pacific coast south of San Salvador, home to the main airport.'], ['name', '“Peace.”']], { alt: ['La Paz'] });
+  s('s-SV-SV', 'San Vicente', 'San Vicente', SV, [['where', 'In the middle of El Salvador, east of La Paz.'], ['nature', 'Chichontepec, a twin-peaked volcano, stands over its capital.']]);
+  s('s-SV-US', 'Usulután', 'Usulután', SV, [['where', 'On the eastern Pacific coast, at the mouth of the Lempa River.'], ['nature', 'Jiquilisco Bay has mangroves where sea turtles nest.']], { alt: ['Usulutan'] });
+  s('s-SV-SM', 'San Miguel', 'San Miguel', SV, [['where', 'In the east, between Usulután and Morazán.'], ['nature', 'Chaparrastique, the San Miguel volcano, is one of the most active in the country.']]);
+  s('s-SV-MO', 'Morazán', 'San Francisco Gotera', SV, [['where', 'In the northeast, against Honduras.'], ['name', 'Named after Francisco Morazán, leader of the Federal Republic of Central America.']], { alt: ['Morazan'] });
+  s('s-SV-UN', 'La Unión', 'La Unión', SV, [['where', 'The eastern corner of El Salvador, on the Gulf of Fonseca.'], ['trade', 'A deep-water port faces the gulf islands.']], { alt: ['La Union'] });
+
+  // ---------- Nicaragua ----------
+  s('s-NI-CI', 'Chinandega', 'Chinandega', NI, [['where', 'The northwest corner of Nicaragua, on the Gulf of Fonseca and the Pacific.'], ['nature', 'San Cristóbal, Nicaragua’s highest volcano, is here.']]);
+  s('s-NI-LE', 'León', 'León', NI, [['where', 'On the Pacific coast, just south of Chinandega.'], ['history', 'León’s cathedral is the biggest in Central America and a World Heritage Site.'], ['fact', 'On Cerro Negro volcano, people slide down the black ash on boards.']], { alt: ['Leon'] });
+  s('s-NI-MN', 'Managua Department', null, 'Capital department of Nicaragua', [['where', 'On the Pacific side around Managua, the capital, on the shore of Lake Managua.'], ['history', 'Managua was badly damaged by an earthquake in 1972.']], { alt: ['Managua'] });
+  s('s-NI-MS', 'Masaya', 'Masaya', NI, [['where', 'A tiny department just southeast of Managua.'], ['nature', 'You can drive to the rim of Masaya Volcano and look down at glowing lava.']]);
+  s('s-NI-GR', 'Granada', 'Granada', NI, [['where', 'On the northwest shore of Lake Nicaragua, southeast of Masaya.'], ['history', 'Founded in 1524, one of the oldest Spanish cities on the mainland of the Americas.'], ['nature', 'Hundreds of little islands, the Isletas, dot the lake beside it.']]);
+  s('s-NI-CA', 'Carazo', 'Jinotepe', NI, [['where', 'A small department on the Pacific coast, south of Managua.'], ['people', 'Its Güegüense folk play, with masks and dance, is a World Heritage tradition.']]);
+  s('s-NI-RI', 'Rivas', 'Rivas', NI, [['where', 'The thin strip between Lake Nicaragua and the Pacific, against Costa Rica, plus Ometepe Island.'], ['nature', 'Ometepe Island in the lake is made of two volcanoes.']]);
+  s('s-NI-SJ', 'Río San Juan', 'San Carlos', NI, [['where', 'The southeast, along the San Juan River from Lake Nicaragua to the Caribbean, against Costa Rica.'], ['history', 'El Castillo, a Spanish fort on the river, held off British attacks.']], { alt: ['Rio San Juan'] });
+  s('s-NI-NS', 'Nueva Segovia', 'Ocotal', NI, [['where', 'The north tip of Nicaragua, against Honduras.'], ['trade', 'Pine forests and coffee.']]);
+  s('s-NI-MD', 'Madriz', 'Somoto', NI, [['where', 'A small department in the north, against Honduras, west of Nueva Segovia.'], ['nature', 'Somoto Canyon is a narrow gorge you can swim through.']]);
+  s('s-NI-ES', 'Estelí', 'Estelí', NI, [['where', 'In the northern highlands, south of Madriz.'], ['trade', 'Famous for cigars.']], { alt: ['Esteli'] });
+  s('s-NI-JI', 'Jinotega', 'Jinotega', NI, [['where', 'The big north-center department, against Honduras.'], ['trade', 'Grows much of Nicaragua’s coffee.'], ['water', 'Lake Apanás is a reservoir here.']]);
+  s('s-NI-MT', 'Matagalpa', 'Matagalpa', NI, [['where', 'In the middle of Nicaragua, south of Jinotega.'], ['trade', 'Coffee farms on misty hills.']]);
+  s('s-NI-BO', 'Boaco', 'Boaco', NI, [['where', 'In the middle of Nicaragua, east of Lake Managua.'], ['trade', 'Cattle country.']]);
+  s('s-NI-CO', 'Chontales', 'Juigalpa', NI, [['where', 'Along the northeast shore of Lake Nicaragua.'], ['trade', 'Cattle ranches and cheese.']]);
+  s('s-NI-AN', 'North Caribbean Coast', 'Bilwi', 'Autonomous region of Nicaragua', [['where', 'The northeast quarter of Nicaragua, on the Mosquito Coast, against Honduras.'], ['people', 'Home of the Miskito people, who govern it themselves.'], ['size', 'The biggest region in Nicaragua.']], { alt: ['Atlántico Norte', 'North Atlantic Autonomous Region', 'RACCN'], capAlt: ['Puerto Cabezas'] });
+  s('s-NI-AS', 'South Caribbean Coast', 'Bluefields', 'Autonomous region of Nicaragua', [['where', 'The southeast of Nicaragua on the Caribbean, below the North Caribbean Coast.'], ['people', 'Bluefields mixes English Creole, Miskito, Garifuna and Spanish speakers.'], ['nature', 'The Corn Islands lie offshore.']], { alt: ['Atlántico Sur', 'South Atlantic Autonomous Region', 'RACCS'] });
+
+  // ---------- Costa Rica ----------
+  s('s-CR-G', 'Guanacaste', 'Liberia', CR, [['where', 'The northwest corner of Costa Rica, on the Pacific, against Nicaragua.'], ['name', 'Named after the guanacaste tree, Costa Rica’s national tree.'], ['nature', 'Dry forest, beaches and the steaming Rincón de la Vieja volcano.']]);
+  s('s-CR-A', 'Alajuela', 'Alajuela', CR, [['where', 'The north-center of Costa Rica, against Nicaragua.'], ['nature', 'Arenal and Poás volcanoes are here; Poás has a crater lake of acid.'], ['trade', 'The main international airport is here.']]);
+  s('s-CR-H', 'Heredia', 'Heredia', CR, [['where', 'A narrow province reaching north from the Central Valley to the Nicaraguan border.'], ['nature', 'La Selva research station studies its rainforest.']]);
+  s('s-CR-SJ', 'San José Province', 'San José', CR, [['where', 'In the middle of Costa Rica, around San José, the capital.'], ['people', 'The most crowded province.']], { alt: ['San José', 'San Jose'] });
+  s('s-CR-C', 'Cartago', 'Cartago', CR, [['where', 'A small province just east of San José.'], ['history', 'Cartago was Costa Rica’s capital until 1823.'], ['nature', 'Irazú Volcano: from the top, on a clear day, you can see both oceans.']]);
+  s('s-CR-L', 'Limón', 'Limón', CR, [['where', 'Costa Rica’s whole Caribbean coast.'], ['nature', 'Green sea turtles nest by the thousands at Tortuguero.'], ['people', 'Many people here speak an English Creole and have Jamaican roots.']], { alt: ['Limon'] });
+  s('s-CR-P', 'Puntarenas', 'Puntarenas', CR, [['where', 'The long Pacific coast, from the Gulf of Nicoya down to Panama.'], ['nature', 'Corcovado, on the Osa Peninsula, is one of the most wildlife-packed places on Earth.'], ['fact', 'Cocos Island, far out in the Pacific, belongs to it.']]);
+
+  // ---------- Panama ----------
+  s('s-PA-1', 'Bocas del Toro', 'Bocas del Toro', PA, [['where', 'The northwest corner of Panama, on the Caribbean, against Costa Rica.'], ['nature', 'Tiny red poison dart frogs live on its islands.']]);
+  s('s-PA-4', 'Chiriquí', 'David', PA, [['where', 'The southwest corner of Panama, on the Pacific, against Costa Rica.'], ['nature', 'Barú Volcano, Panama’s highest point: from the top you can see both oceans.'], ['trade', 'Boquete grows some of the most expensive coffee in the world.']], { alt: ['Chiriqui'] });
+  s('s-PA-NB', 'Ngäbe-Buglé', 'Llano Tugrí', 'Indigenous region of Panama', [['where', 'In western Panama, between Bocas del Toro, Chiriquí and Veraguas.'], ['people', 'A homeland governed by the Ngäbe and Buglé peoples, the biggest Indigenous groups in Panama.']], { alt: ['Ngobe Bugle', 'Ngöbe-Buglé'] });
+  s('s-PA-9', 'Veraguas', 'Santiago de Veraguas', PA, [['where', 'The only province on both the Caribbean and the Pacific, in the middle of Panama.'], ['nature', 'Coiba Island, once a prison, is now a marine national park.']]);
+  s('s-PA-2', 'Coclé', 'Penonomé', PA, [['where', 'In the middle of Panama, on the Pacific side, east of Veraguas.'], ['nature', 'El Valle de Antón sits inside the crater of an old volcano.']], { alt: ['Cocle'] });
+  s('s-PA-6', 'Herrera', 'Chitré', PA, [['where', 'The north part of the Azuero Peninsula, the knob on Panama’s Pacific side.'], ['people', 'Famous for its festivals and masked dancers.']]);
+  s('s-PA-7', 'Los Santos', 'Las Tablas', PA, [['where', 'The southeast part of the Azuero Peninsula, below Herrera.'], ['history', 'Panama’s first cry for independence from Spain came from Villa de Los Santos in 1821.'], ['people', 'Las Tablas has the country’s most famous Carnival.']]);
+  s('s-PA-3', 'Colón (Panama)', 'Colón', PA, [['where', 'On the Caribbean coast, at the Atlantic end of the Panama Canal.'], ['trade', 'Its Free Zone is one of the biggest duty-free ports in the world.'], ['history', 'Portobelo’s forts guarded Spanish treasure ships.']], { alt: ['Colón', 'Colon'] });
+  s('s-PA-8', 'Panamá Province', null, PA, [['where', 'In the middle of Panama around Panama City, at the Pacific end of the canal.'], ['fact', 'In 2014 its western part became a new province, Panamá Oeste; this map still shows them together.']], { alt: ['Panamá', 'Panama Province'] });
+  s('s-PA-KY', 'Guna Yala', 'El Porvenir', 'Indigenous region of Panama', [['where', 'A long strip of Caribbean coast and islands in the northeast.'], ['people', 'The Guna people govern it themselves and sew bright layered cloth panels called molas.'], ['nature', 'About 365 islands, the San Blas Islands, lie off its coast.']], { alt: ['Kuna Yala', 'San Blas'] });
+  s('s-PA-5', 'Darién', 'La Palma', PA, [['where', 'The far east of Panama, against Colombia.'], ['nature', 'The Darién Gap: jungle so thick that the Pan-American Highway stops here and starts again in Colombia.']], { alt: ['Darien'] });
+  s('s-PA-EM', 'Emberá-Wounaan', 'Unión Chocó', 'Indigenous region of Panama', [['where', 'Two pieces of jungle inside Darién, in eastern Panama.'], ['people', 'Home of the Emberá and Wounaan peoples, known for baskets woven so tightly they hold water.']], { alt: ['Embera', 'Emberá'] });
 })();

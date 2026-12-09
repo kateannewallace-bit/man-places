@@ -254,7 +254,7 @@ else:
 adm1 = load('ne_10m_admin_1_states_provinces')
 for f in adm1:
     p = f['properties']
-    if p['adm0_a3'] not in {'na': ('USA', 'CAN', 'MEX'), 'sa': ('BRA', 'ARG', 'CHL', 'COL', 'PER', 'VEN', 'BOL', 'ECU', 'URY', 'PRY', 'GUY', 'SUR')}[REGION]: continue
+    if p['adm0_a3'] not in {'na': ('USA', 'CAN', 'MEX', 'CUB', 'GTM', 'BLZ', 'HND', 'SLV', 'NIC', 'CRI', 'PAN'), 'sa': ('BRA', 'ARG', 'CHL', 'COL', 'PER', 'VEN', 'BOL', 'ECU', 'URY', 'PRY', 'GUY', 'SUR')}[REGION]: continue
     iso = p['iso_3166_2']
     if not p['name'] or iso.endswith('~'): continue
     # Bogotá and Lima city share codes with the regions around them; give them their own.
