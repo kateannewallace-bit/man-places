@@ -13,6 +13,20 @@
   const LAYER = { sea: 'sea', lake: 'lake', country: 'land', state: 'state', range: 'phys', desert: 'phys', plain: 'phys',
     peninsula: 'phys', island: 'phys', river: 'river', peak: 'point', city: 'point' };
 
+  // A piece of land smaller than this on screen is dust: it stays hidden until you zoom in far enough.
+  const FINE_PX = 4;
+  function pieces(d) {
+    return d.split(/(?=M)/).filter(Boolean).map(sp => {
+      const n = sp.match(/-?[\d.]+/g).map(Number);
+      let a = 0;
+      for (let i = 0; i < n.length; i += 2) {
+        const j = (i + 2) % n.length;
+        a += n[i] * n[j + 1] - n[j] * n[i + 1];
+      }
+      return { d: sp, a: Math.abs(a) / 2 };
+    });
+  }
+
   class MapView {
     constructor(host) {
       this.host = host;
@@ -45,26 +59,49 @@
       this.layers = {};
       for (const name of ['sea', 'ctx', 'land', 'state', 'lake', 'phys', 'river', 'hl', 'point', 'hit'])
         this.layers[name] = el('g', { class: 'layer-' + name }, this.world);
-      el('path', { d: G.context, class: 'ctx' }, this.layers.ctx);
+      this.fine = []; this.parts = {};
+      this.split(G.context, { class: 'ctx' }, this.layers.ctx);
       el('path', { d: G.lakes, class: 'lake-all' }, this.layers.lake);
       this.nodes = {};
       for (const id in G.f) {
         const f = G.f[id];
         const layer = this.layers[LAYER[f.k] || 'phys'];
         let n;
-        if (f.d) n = el('path', { d: f.d, class: 'f k-' + f.k, 'data-id': id }, layer);
+        if (f.d && (f.k === 'country' || f.k === 'state')) {
+          const r = this.split(f.d, { class: 'f k-' + f.k, 'data-id': id }, layer);
+          n = r.main; this.parts[id] = r.parts;
+        } else if (f.d) n = el('path', { d: f.d, class: 'f k-' + f.k, 'data-id': id }, layer);
         else n = el('circle', { cx: f.pt[0], cy: f.pt[1], r: f.r, class: 'f k-' + f.k + ' pt', 'data-id': id }, layer);
         this.nodes[id] = n;
       }
       // Country outlines drawn again on top of the state lines, so national borders stay crisp.
       this.borders = el('g', { class: 'layer-borders' }, this.world);
-      for (const id in G.f) if (G.f[id].k === 'country') el('path', { d: G.f[id].d, class: 'border' }, this.borders);
+      for (const id in G.f) if (G.f[id].k === 'country') this.split(G.f[id].d, { class: 'border' }, this.borders);
       this.layers.point.parentNode.appendChild(this.layers.point);
       this.cityNodes = {}; this._cityF = {};
       this.labels = []; if (this.labelLayer) this.labelLayer.innerHTML = '';
       this._lastFit = null;
     }
     setGeo(G) { this.load(G); this.fitAll(false); }
+    // Draws a shape's big pieces in one path and its tiny pieces (islets, slivers) in groups
+    // that only show once the piece would be at least FINE_PX across on screen.
+    split(d, attrs, layer) {
+      const big = [], parts = [], byZoom = {};
+      for (const p of pieces(d || '')) {
+        const minK = FINE_PX / Math.sqrt(Math.max(p.a, 1e-6));
+        if (minK <= 0.25) { big.push(p.d); continue; }
+        const e = Math.ceil(Math.log2(minK));
+        (byZoom[e] = byZoom[e] || []).push(p.d);
+      }
+      const main = el('path', Object.assign({}, attrs, { d: big.join('') }), layer);
+      for (const e in byZoom) {
+        const key = '_fine' + e;
+        let g = layer[key];
+        if (!g) { g = layer[key] = el('g', { class: 'fine' }, layer); this.fine.push({ g, minK: Math.pow(2, +e) }); }
+        parts.push(el('path', Object.assign({}, attrs, { d: byZoom[e].join('') }), g));
+      }
+      return { main, parts };
+    }
 
     // ---------- view ----------
     resize() {
@@ -113,6 +150,7 @@
     apply() {
       this.world.setAttribute('transform', `translate(${this.tx},${this.ty}) scale(${this.k})`);
       this.svg.style.setProperty('--k', this.k);
+      for (const b of this.fine || []) b.g.style.visibility = this.k >= b.minK ? '' : 'hidden';
       this.drawLabels();
     }
     toMap(sx, sy) { return [(sx - this.tx) / this.k, (sy - this.ty) / this.k]; }
@@ -191,7 +229,7 @@
         else if (f.k === 'river') { d = this._strokeDist(id, pt, slop); }
         else {
           const n = this.nodes[id];
-          if (n.isPointInFill(pt)) d = 0;
+          if (n.isPointInFill(pt) || (this.parts[id] || []).some(q => q.isPointInFill(pt))) d = 0;
           else {
             // Only small shapes get the margin, so a near-miss on Texas is still a miss.
             const w = (b[2] - b[0]) * this.k, h = (b[3] - b[1]) * this.k;
@@ -243,6 +281,7 @@
       const n = this.nodes[id] || this.cityNodes[id];
       if (!n) return;
       n.classList.add(cls);
+      for (const q of (this.parts && this.parts[id]) || []) q.classList.add(cls);
       const f = GEO.f[id] || this.cityFeature(id);
       // Tiny places also get a ring so they can be seen at any zoom.
       if (f && cls !== 'mark-dim' && (f.pt || f.k === 'river' || Math.max(f.b[2] - f.b[0], f.b[3] - f.b[1]) * this.k < 26)) {
@@ -277,10 +316,19 @@
         const size = (L.size || 14) * grow;
         // A label only shows if its shape is big enough on screen to hold it.
         const w = L.text.length * size * 0.52, h = size * 1.1;
-        if (L.fitW && L.fitW * this.k < w * 0.7 && !L.always) continue;
-        const dy = L.dot ? -size * 0.55 : 0;
-        const box = [sx - w / 2 - 3, sy + dy - h / 2, sx + w / 2 + 3, sy + dy + h / 2];
-        if (placed.some(p => box[0] < p[2] && box[2] > p[0] && box[1] < p[3] && box[3] > p[1])) continue;
+        let spots = [L.dot ? -size * 0.55 : 0];
+        if (L.fitW && L.fitW * this.k < w * 0.7 && !L.always) {
+          // A small island or state gets its name just below it (or above, if below is taken), once the shape itself is visible.
+          if (!L.small || Math.max(L.fitW, L.fitH || 0) * this.k < 6) continue;
+          const off = (L.fitH || 0) * this.k / 2 + size * 0.75;
+          spots = [off, -off];
+        }
+        let box = null, dy = 0;
+        for (const d of spots) {
+          const bx = [sx - w / 2 - 3, sy + d - h / 2, sx + w / 2 + 3, sy + d + h / 2];
+          if (!placed.some(p => bx[0] < p[2] && bx[2] > p[0] && bx[1] < p[3] && bx[3] > p[1])) { box = bx; dy = d; break; }
+        }
+        if (!box) continue;
         placed.push(box);
         const t = el('text', { x: sx, y: sy + dy, class: 'lbl ' + (L.cls || ''), 'font-size': size.toFixed(1) }, g);
         t.textContent = L.text;

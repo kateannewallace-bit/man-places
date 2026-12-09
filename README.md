@@ -27,7 +27,7 @@ A family geography game for the iPad. Grown-ups see **Man, *Places***; kids see 
 
 ## Files
 - `index.html`, `styles.css`
-- `js/map.js`: SVG map with pinch zoom, tap targets with a finger-sized margin, and labels that grow only a little as you zoom.
+- `js/map.js`: SVG map with pinch zoom, tap targets with a finger-sized margin, and labels that grow only a little as you zoom. Tiny pieces of land (islets, slivers) stay hidden until they'd be at least 4 px across, and small islands get their name beside them once visible.
 - `js/srs.js`: players, FSRS, Supabase sync.
 - `js/app.js`: screens and game flow.
 - `js/mapotaur.js`: the Mapotaur drawing (a sample, waiting for Katie's approval).
@@ -69,5 +69,5 @@ Photos come from Wikimedia Commons under Creative Commons or public-domain licen
 The home screen has a North America / South America switch; each player remembers their choice, and Today's round, Topics, Explore and speed runs stay in that region. History is North America only.
 
 - `data/geo-sa.js`: the South America map, built with `python3 -I tools/build_geo.py <naturalearth-dir> sa` (centered on 60°W, 22°S).
-- `data/sa-places.js` (countries), `sa-states.js` (Brazil's states, Argentina's provinces, Chile's regions, Colombia's departments, Peru's regions), `sa-physical.js`, `sa-cities.js`, `sa-topics.js` (topics and teaching order).
+- `data/sa-places.js` (countries), `sa-states.js` (the states, provinces, departments and regions of every South American country that has them), `sa-physical.js`, `sa-cities.js`, `sa-topics.js` (topics and teaching order).
 - Every place's first fact is a "Where it is" memory hook for finding it on the map. North America's hooks live in `data/na-where.js`.
