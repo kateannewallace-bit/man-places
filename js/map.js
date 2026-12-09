@@ -1,0 +1,285 @@
+// The map: an SVG drawn from data/geo.js, with pinch zoom, pan, highlights and labels.
+// Map units come from tools/build_geo.py (already projected). Screen pixels are CSS pixels.
+(function () {
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs, parent) => {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  };
+
+  // Which layer each kind of feature sits in, bottom to top.
+  const LAYER = { sea: 'sea', lake: 'lake', country: 'land', state: 'state', range: 'phys', desert: 'phys', plain: 'phys',
+    peninsula: 'phys', island: 'phys', river: 'river', peak: 'point', city: 'point' };
+
+  class MapView {
+    constructor(host) {
+      this.host = host;
+      this.svg = el('svg', { class: 'map', 'aria-label': 'Map of North America' }, host);
+      const defs = el('defs', {}, this.svg);
+      // Gentle textures so mountains and deserts read as land, not as borders.
+      const hatch = el('pattern', { id: 'pat-range', width: 6, height: 6, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(35)' }, defs);
+      el('line', { x1: 0, y1: 0, x2: 0, y2: 6, class: 'pat-range-line' }, hatch);
+      const dots = el('pattern', { id: 'pat-desert', width: 5, height: 5, patternUnits: 'userSpaceOnUse' }, defs);
+      el('circle', { cx: 1.5, cy: 1.5, r: 0.55, class: 'pat-desert-dot' }, dots);
+
+      this.world = el('g', { class: 'world' }, this.svg);
+      this.labelLayer = el('g', { class: 'labels' }, this.svg);
+      const G = window.GEO;
+      this.W = G.w; this.H = G.h;
+      el('rect', { x: -400, y: -400, width: G.w + 800, height: G.h + 800, class: 'ocean' }, this.world);
+      this.layers = {};
+      for (const name of ['sea', 'ctx', 'land', 'state', 'lake', 'phys', 'river', 'hl', 'point', 'hit'])
+        this.layers[name] = el('g', { class: 'layer-' + name }, this.world);
+      el('path', { d: G.context, class: 'ctx' }, this.layers.ctx);
+      el('path', { d: G.lakes, class: 'lake-all' }, this.layers.lake);
+
+      this.nodes = {};
+      for (const id in G.f) {
+        const f = G.f[id];
+        const layer = this.layers[LAYER[f.k] || 'phys'];
+        let n;
+        if (f.d) n = el('path', { d: f.d, class: 'f k-' + f.k, 'data-id': id }, layer);
+        else n = el('circle', { cx: f.pt[0], cy: f.pt[1], r: f.r, class: 'f k-' + f.k + ' pt', 'data-id': id }, layer);
+        this.nodes[id] = n;
+      }
+      // Country outlines drawn again on top of the state lines, so national borders stay crisp.
+      this.borders = el('g', { class: 'layer-borders' }, this.world);
+      for (const id in G.f) if (G.f[id].k === 'country') el('path', { d: G.f[id].d, class: 'border' }, this.borders);
+      this.layers.point.parentNode.appendChild(this.layers.point);
+      this.cityNodes = {};
+
+      this.k = 1; this.tx = 0; this.ty = 0;
+      this.mode = 'explore';
+      this.onTap = null;
+      this.labels = [];
+      this._pointers = new Map();
+      this._bind();
+      this.resize();
+      new ResizeObserver(() => this.resize()).observe(host);
+    }
+
+    // ---------- view ----------
+    resize() {
+      const r = this.host.getBoundingClientRect();
+      const changed = r.width !== this.vw || r.height !== this.vh;
+      this.vw = r.width; this.vh = r.height;
+      this.svg.setAttribute('viewBox', `0 0 ${this.vw} ${this.vh}`);
+      if (changed && this._lastFit) this.fit(this._lastFit.box, this._lastFit.pad, false);
+      else this.apply();
+    }
+    // Room the bottom or side panel takes; fit() keeps places out from under it.
+    setInsets(ins) { this.insets = ins; }
+    fit(box, pad = 40, animate = true) {
+      this._lastFit = { box, pad };
+      const ins = Object.assign({ top: 0, right: 0, bottom: 0, left: 0 }, this.insets || {});
+      const aw = Math.max(80, this.vw - ins.left - ins.right - pad * 2);
+      const ah = Math.max(80, this.vh - ins.top - ins.bottom - pad * 2);
+      const bw = Math.max(box[2] - box[0], 1), bh = Math.max(box[3] - box[1], 1);
+      const k = Math.min(aw / bw, ah / bh, this.maxK());
+      const cx = (box[0] + box[2]) / 2, cy = (box[1] + box[3]) / 2;
+      const tx = ins.left + pad + aw / 2 - cx * k;
+      const ty = ins.top + pad + ah / 2 - cy * k;
+      this.animateTo(k, tx, ty, animate ? 450 : 0);
+    }
+    fitAll(animate) { this.fit([0, 0, this.W, this.H], 10, animate); }
+    minK() { return Math.min(this.vw / this.W, this.vh / this.H) * 0.7; }
+    maxK() { return Math.min(this.vw / this.W, this.vh / this.H) * 60; }
+    animateTo(k, tx, ty, ms) {
+      cancelAnimationFrame(this._anim);
+      if (!ms) { this.k = k; this.tx = tx; this.ty = ty; return this.apply(); }
+      const k0 = this.k, x0 = this.tx, y0 = this.ty, t0 = performance.now();
+      // Zoom in log space so it feels even.
+      const step = now => {
+        const t = Math.min(1, (now - t0) / ms), e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        const kk = Math.exp(Math.log(k0) + (Math.log(k) - Math.log(k0)) * e);
+        // keep the path straight on screen: interpolate the map point at the view centre
+        const cxs = this.vw / 2, cys = this.vh / 2;
+        const m0 = [(cxs - x0) / k0, (cys - y0) / k0], m1 = [(cxs - tx) / k, (cys - ty) / k];
+        const mx = m0[0] + (m1[0] - m0[0]) * e, my = m0[1] + (m1[1] - m0[1]) * e;
+        this.k = kk; this.tx = cxs - mx * kk; this.ty = cys - my * kk;
+        this.apply();
+        if (t < 1) this._anim = requestAnimationFrame(step);
+      };
+      this._anim = requestAnimationFrame(step);
+    }
+    apply() {
+      this.world.setAttribute('transform', `translate(${this.tx},${this.ty}) scale(${this.k})`);
+      this.svg.style.setProperty('--k', this.k);
+      this.drawLabels();
+    }
+    toMap(sx, sy) { return [(sx - this.tx) / this.k, (sy - this.ty) / this.k]; }
+    toScreen(mx, my) { return [mx * this.k + this.tx, my * this.k + this.ty]; }
+    zoomAt(sx, sy, factor) {
+      const k = Math.max(this.minK(), Math.min(this.maxK(), this.k * factor));
+      const [mx, my] = this.toMap(sx, sy);
+      this.k = k; this.tx = sx - mx * k; this.ty = sy - my * k;
+      this._lastFit = null;
+      this.apply();
+    }
+
+    // ---------- gestures ----------
+    _bind() {
+      const s = this.svg;
+      const pos = e => { const r = s.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+      s.addEventListener('pointerdown', e => {
+        s.setPointerCapture(e.pointerId);
+        this._pointers.set(e.pointerId, pos(e));
+        if (this._pointers.size === 1) this._tap = { p: pos(e), t: Date.now(), moved: false };
+        else this._tap = null;
+        cancelAnimationFrame(this._anim);
+      });
+      s.addEventListener('pointermove', e => {
+        if (!this._pointers.has(e.pointerId)) return;
+        const prev = [...this._pointers.values()];
+        const p = pos(e);
+        const old = this._pointers.get(e.pointerId);
+        this._pointers.set(e.pointerId, p);
+        if (this._tap && Math.hypot(p[0] - this._tap.p[0], p[1] - this._tap.p[1]) > 8) this._tap.moved = true;
+        if (this._pointers.size === 1) {
+          if (this._tap && !this._tap.moved) return;
+          this.tx += p[0] - old[0]; this.ty += p[1] - old[1]; this._lastFit = null; this.apply();
+        } else if (this._pointers.size === 2) {
+          const now = [...this._pointers.values()];
+          const d0 = Math.hypot(prev[0][0] - prev[1][0], prev[0][1] - prev[1][1]);
+          const d1 = Math.hypot(now[0][0] - now[1][0], now[0][1] - now[1][1]);
+          const c0 = [(prev[0][0] + prev[1][0]) / 2, (prev[0][1] + prev[1][1]) / 2];
+          const c1 = [(now[0][0] + now[1][0]) / 2, (now[0][1] + now[1][1]) / 2];
+          this.tx += c1[0] - c0[0]; this.ty += c1[1] - c0[1];
+          if (d0 > 0) this.zoomAt(c1[0], c1[1], d1 / d0); else this.apply();
+        }
+      });
+      const end = e => {
+        if (!this._pointers.has(e.pointerId)) return;
+        this._pointers.delete(e.pointerId);
+        if (this._tap && !this._tap.moved && Date.now() - this._tap.t < 600 && this.onTap) {
+          const [mx, my] = this.toMap(...this._tap.p);
+          this.onTap(mx, my, this._tap.p);
+        }
+        this._tap = null;
+      };
+      s.addEventListener('pointerup', end);
+      s.addEventListener('pointercancel', e => { this._pointers.delete(e.pointerId); this._tap = null; });
+      s.addEventListener('wheel', e => {
+        e.preventDefault();
+        const [sx, sy] = pos(e);
+        this.zoomAt(sx, sy, Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0025)));
+      }, { passive: false });
+      s.addEventListener('dblclick', e => { const [sx, sy] = pos(e); this.zoomAt(sx, sy, 2); });
+    }
+
+    // ---------- hit testing ----------
+    // Which of the candidate features is at this map point? Small places get a finger-sized margin.
+    hit(mx, my, ids) {
+      const slop = 16 / this.k; // about a fingertip, in map units
+      const pt = new DOMPoint(mx, my);
+      let best = null, bestD = Infinity;
+      for (const id of ids) {
+        const f = GEO.f[id] || this.cityFeature(id);
+        if (!f) continue;
+        const b = f.b;
+        if (mx < b[0] - slop || mx > b[2] + slop || my < b[1] - slop || my > b[3] + slop) continue;
+        let d;
+        if (f.pt) d = Math.max(0, Math.hypot(mx - f.pt[0], my - f.pt[1]) - f.r);
+        else if (f.k === 'river') { d = this._strokeDist(id, pt, slop); }
+        else {
+          const n = this.nodes[id];
+          if (n.isPointInFill(pt)) d = 0;
+          else {
+            // Only small shapes get the margin, so a near-miss on Texas is still a miss.
+            const w = (b[2] - b[0]) * this.k, h = (b[3] - b[1]) * this.k;
+            if (Math.max(w, h) > 60) continue;
+            const cx = Math.max(b[0], Math.min(b[2], mx)), cy = Math.max(b[1], Math.min(b[3], my));
+            d = Math.hypot(mx - cx, my - cy) + 0.001;
+          }
+        }
+        if (d <= slop && d < bestD) { bestD = d; best = id; }
+        else if (d === 0 && bestD === 0) {
+          // Overlapping shapes (an island inside a group): the smaller one wins.
+          if ((f.a || 0) < ((GEO.f[best] || {}).a || Infinity)) best = id;
+        }
+      }
+      return best;
+    }
+    _strokeDist(id, pt, slop) {
+      const n = this.nodes[id];
+      const w = n.style.strokeWidth;
+      n.style.strokeWidth = (slop * 2) + 'px';
+      n.style.vectorEffect = 'none';
+      const inside = n.isPointInStroke(pt);
+      n.style.strokeWidth = w; n.style.vectorEffect = '';
+      return inside ? slop * 0.5 : Infinity;
+    }
+
+    // ---------- cities ----------
+    cityFeature(id) { return this._cityF && this._cityF[id]; }
+    setCities(list) {
+      // list: [{id, pt, cap}] — dots for the cities in play.
+      this._cityF = {};
+      for (const id in this.cityNodes) this.cityNodes[id].remove();
+      this.cityNodes = {};
+      for (const c of list) {
+        this._cityF[c.id] = { k: 'city', pt: c.pt, r: 1.2, c: c.pt, b: [c.pt[0] - 1.2, c.pt[1] - 1.2, c.pt[0] + 1.2, c.pt[1] + 1.2], a: 0 };
+        const g = el('g', { class: 'city' + (c.cap === 2 ? ' cap' : ''), 'data-id': c.id }, this.layers.point);
+        el('circle', { cx: c.pt[0], cy: c.pt[1], r: 1, class: 'city-dot' }, g);
+        this.cityNodes[c.id] = g;
+      }
+    }
+
+    // ---------- highlights ----------
+    clearMarks() {
+      for (const n of this.svg.querySelectorAll('.mark, .mark-wrong, .mark-pick, .mark-dim, .mark-ok'))
+        n.classList.remove('mark', 'mark-wrong', 'mark-pick', 'mark-dim', 'mark-ok');
+      this.layers.hl.innerHTML = '';
+    }
+    mark(id, cls = 'mark') {
+      const n = this.nodes[id] || this.cityNodes[id];
+      if (!n) return;
+      n.classList.add(cls);
+      const f = GEO.f[id] || this.cityFeature(id);
+      // Tiny places also get a ring so they can be seen at any zoom.
+      if (f && cls !== 'mark-dim' && (f.pt || f.k === 'river' || Math.max(f.b[2] - f.b[0], f.b[3] - f.b[1]) * this.k < 26)) {
+        const cx = f.pt ? f.pt[0] : (f.b[0] + f.b[2]) / 2, cy = f.pt ? f.pt[1] : (f.b[1] + f.b[3]) / 2;
+        if (f.k !== 'river') el('circle', { cx, cy, r: 1, class: 'ring ' + cls }, this.layers.hl);
+      }
+      // Draw the marked river / shape again on top so it isn't hidden under other layers.
+      if (f && f.d && f.k !== 'country' && f.k !== 'state') {
+        const copy = n.cloneNode(); copy.classList.add('hl-copy'); this.layers.hl.appendChild(copy);
+      }
+    }
+    // Shows only one kind of layer clearly (quiz on seas: land is calm, seas are tappable).
+    setFocus(kind) { this.svg.dataset.focus = kind || ''; }
+    setLayerMode(m) { this.svg.dataset.layers = m; } // 'political' | 'physical'
+
+    // ---------- labels ----------
+    // Text grows a little when you zoom in, but never balloons: size ∝ k^0.25, capped.
+    setLabels(list) { this.labels = list || []; this.drawLabels(); }
+    drawLabels() {
+      const g = this.labelLayer;
+      g.innerHTML = '';
+      if (!this.labels.length) return;
+      const k0 = Math.min(this.vw / this.W, this.vh / this.H);
+      const z = this.k / k0; // 1 = whole map on screen
+      const grow = Math.min(1.45, Math.pow(Math.max(z, 1), 0.18));
+      const placed = [];
+      const sorted = this.labels.slice().sort((a, b) => (a.rank || 0) - (b.rank || 0));
+      for (const L of sorted) {
+        if (L.minZ && z < L.minZ) continue;
+        const [sx, sy] = this.toScreen(L.x, L.y);
+        if (sx < -50 || sy < -20 || sx > this.vw + 50 || sy > this.vh + 20) continue;
+        const size = (L.size || 14) * grow;
+        // A label only shows if its shape is big enough on screen to hold it.
+        const w = L.text.length * size * 0.52, h = size * 1.1;
+        if (L.fitW && L.fitW * this.k < w * 0.7 && !L.always) continue;
+        const dy = L.dot ? -size * 0.55 : 0;
+        const box = [sx - w / 2 - 3, sy + dy - h / 2, sx + w / 2 + 3, sy + dy + h / 2];
+        if (placed.some(p => box[0] < p[2] && box[2] > p[0] && box[1] < p[3] && box[3] > p[1])) continue;
+        placed.push(box);
+        const t = el('text', { x: sx, y: sy + dy, class: 'lbl ' + (L.cls || ''), 'font-size': size.toFixed(1) }, g);
+        t.textContent = L.text;
+      }
+    }
+  }
+  window.MapView = MapView;
+})();

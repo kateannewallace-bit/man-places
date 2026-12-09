@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Man, Places">
+<meta name="theme-color" content="#f6f1e6">
+<title>Man, Places</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="styles.css?v=2">
+</head>
+<body>
+<div id="app">
+  <div id="map"></div>
+  <header id="top">
+    <button id="brand" class="brand">Man, <i>Places</i></button>
+    <button id="who-chip" class="chip" hidden></button>
+  </header>
+  <section id="panel" hidden></section>
+</div>
+<script src="config.js?v=2"></script>
+<script src="data/geo.js?v=2"></script>
+<script src="data/places.js?v=2"></script>
+<script src="data/places-states.js?v=2"></script>
+<script src="data/places-physical.js?v=2"></script>
+<script src="data/places-cities.js?v=2"></script>
+<script src="data/topics.js?v=2"></script>
+<script src="js/mapotaur.js?v=2"></script>
+<script src="js/map.js?v=2"></script>
+<script src="js/srs.js?v=2"></script>
+<script src="js/app.js?v=2"></script>
+<script>
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>

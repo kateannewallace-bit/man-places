@@ -1,0 +1,409 @@
+"""Builds data/geo.js: North America, already projected, as SVG path strings.
+
+Usage: python3 -I tools/build_geo.py <natural-earth-geojson-dir>
+
+The directory holds these Natural Earth 5.1.2 files (public domain), from
+https://github.com/nvkelso/natural-earth-vector/tree/v5.1.2/geojson :
+  ne_10m_admin_0_countries, ne_10m_admin_1_states_provinces,
+  ne_10m_geography_marine_polys, ne_10m_rivers_lake_centerlines, ne_10m_lakes,
+  ne_10m_geography_regions_polys, ne_10m_populated_places_simple,
+  ne_10m_geography_regions_elevation_points   (all .geojson)
+
+Pure Python on purpose: this Mac has no node, shapely or mapshaper.
+"""
+import json, math, os, sys
+
+SRC = sys.argv[1]
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'geo.js')
+
+def load(name):
+    with open(os.path.join(SRC, name + '.geojson'), encoding='utf-8') as f:
+        return json.load(f)['features']
+
+# ---------- projection: Lambert azimuthal equal-area centred on North America ----------
+LON0, LAT0 = math.radians(-100), math.radians(46)
+R = 1000 / 2.0  # scale chosen so the frame is about 1000 units wide
+
+def proj(lon, lat):
+    if lon > 60: lon -= 360            # the Aleutians and Chukotka sit across 180°
+    l, p = math.radians(lon), math.radians(lat)
+    k = 1 + math.sin(LAT0) * math.sin(p) + math.cos(LAT0) * math.cos(p) * math.cos(l - LON0)
+    k = math.sqrt(2 / max(k, 1e-9))
+    x = k * math.cos(p) * math.sin(l - LON0)
+    y = k * (math.cos(LAT0) * math.sin(p) - math.sin(LAT0) * math.cos(p) * math.cos(l - LON0))
+    return (x * R, -y * R)
+
+# Frame: Attu Island in the west, Greenland's east coast, Panama in the south, Ellesmere in the north.
+pts = [proj(*p) for p in [(172.5, 52.5), (-160, 18.5), (-77, 6.5), (-11.5, 70), (-20, 83.6), (-70, 83.2), (-60, 9.5)]]
+PAD = 25
+X0 = min(p[0] for p in pts) - PAD; X1 = max(p[0] for p in pts) + PAD
+Y0 = min(p[1] for p in pts) - PAD; Y1 = max(p[1] for p in pts) + PAD
+W, H = X1 - X0, Y1 - Y0
+
+def P(lon, lat):
+    x, y = proj(lon, lat)
+    return (x - X0, y - Y0)
+
+# ---------- geometry helpers ----------
+def rings_of(g):
+    if g is None: return []
+    if g['type'] == 'Polygon': return [g['coordinates']]
+    if g['type'] == 'MultiPolygon': return g['coordinates']
+    return []
+
+def lines_of(g):
+    if g is None: return []
+    if g['type'] == 'LineString': return [g['coordinates']]
+    if g['type'] == 'MultiLineString': return g['coordinates']
+    return []
+
+def unwrap(r):
+    out = [list(r[0])]
+    for x, y in r[1:]:
+        while x - out[-1][0] > 180: x -= 360
+        while x - out[-1][0] < -180: x += 360
+        out.append([x, y])
+    return out
+
+def clip_edge(pts, inside, inter):
+    out = []
+    for i in range(len(pts)):
+        a, b = pts[i - 1], pts[i]
+        ia, ib = inside(a), inside(b)
+        if ia != ib: out.append(inter(a, b))
+        if ib: out.append(b)
+    return out
+
+M = 60  # keep a margin beyond the frame so panning near the edge still shows land
+def clip_rect(pts):
+    def ix(x0):
+        return lambda a, b: (x0, a[1] + (x0 - a[0]) * (b[1] - a[1]) / (b[0] - a[0]))
+    def iy(y0):
+        return lambda a, b: (a[0] + (y0 - a[1]) * (b[0] - a[0]) / (b[1] - a[1]), y0)
+    for inside, inter in [(lambda p: p[0] >= -M, ix(-M)), (lambda p: p[0] <= W + M, ix(W + M)),
+                          (lambda p: p[1] >= -M, iy(-M)), (lambda p: p[1] <= H + M, iy(H + M))]:
+        if not pts: return pts
+        pts = clip_edge(pts, inside, inter)
+    return pts
+
+def densify(r, step=1.0):
+    """Long straight edges in lon/lat (ocean polygons) become curves after projection."""
+    out = []
+    for i in range(len(r) - 1):
+        a, b = r[i], r[i + 1]
+        n = max(1, int(max(abs(b[0] - a[0]), abs(b[1] - a[1])) / step))
+        for k in range(n):
+            out.append((a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n))
+    out.append(tuple(r[-1]))
+    return out
+
+def dp(pts, tol):
+    if len(pts) < 3: return pts
+    keep = [False] * len(pts); keep[0] = keep[-1] = True
+    stack = [(0, len(pts) - 1)]
+    t2 = tol * tol
+    while stack:
+        i, j = stack.pop()
+        ax, ay = pts[i]; bx, by = pts[j]
+        dx, dy = bx - ax, by - ay
+        L = dx * dx + dy * dy
+        best, bi = -1, -1
+        for k in range(i + 1, j):
+            px, py = pts[k]
+            if L == 0: d = (px - ax) ** 2 + (py - ay) ** 2
+            else:
+                t = max(0, min(1, ((px - ax) * dx + (py - ay) * dy) / L))
+                d = (ax + t * dx - px) ** 2 + (ay + t * dy - py) ** 2
+            if d > best: best, bi = d, k
+        if best > t2:
+            keep[bi] = True
+            stack += [(i, bi), (bi, j)]
+    return [p for p, k in zip(pts, keep) if k]
+
+def area(r):
+    return abs(sum(r[i - 1][0] * r[i][1] - r[i][0] * r[i - 1][1] for i in range(len(r)))) / 2
+
+def poly_rings(g, tol, min_area, dens=False):
+    """Projected, clipped, simplified rings, grouped per polygon (outer ring first)."""
+    out = []
+    for poly in rings_of(g):
+        rs = []
+        for ri, r in enumerate(poly):
+            r = unwrap(r)
+            if dens: r = densify(r)
+            pr = clip_rect([P(x, y) for x, y in r])
+            if len(pr) < 3: continue
+            pr = dp(pr + [pr[0]], tol)[:-1]
+            if len(pr) < 3: continue
+            a = area(pr)
+            if a < min_area and not (ri == 0 and a > min_area / 40 and keep_tiny): continue
+            rs.append(pr)
+        if rs: out.append(rs)
+    return out
+
+keep_tiny = False
+
+def fmt(v): return ('%.1f' % v).rstrip('0').rstrip('.')
+
+def path_poly(polys):
+    s = []
+    for poly in polys:
+        for r in poly:
+            s.append('M' + 'L'.join(fmt(x) + ',' + fmt(y) for x, y in r) + 'Z')
+    return ''.join(s)
+
+def path_lines(ls):
+    return ''.join('M' + 'L'.join(fmt(x) + ',' + fmt(y) for x, y in l) for l in ls)
+
+def bbox(points):
+    xs = [p[0] for p in points]; ys = [p[1] for p in points]
+    return [round(min(xs), 1), round(min(ys), 1), round(max(xs), 1), round(max(ys), 1)]
+
+def inside(pt, ring):
+    x, y = pt; c = False
+    for i in range(len(ring)):
+        (x1, y1), (x2, y2) = ring[i - 1], ring[i]
+        if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1) + x1: c = not c
+    return c
+
+def seg_dist(p, a, b):
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    L = dx * dx + dy * dy
+    t = 0 if L == 0 else max(0, min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L))
+    return math.hypot(a[0] + t * dx - p[0], a[1] + t * dy - p[1])
+
+def label_point(polys):
+    """A point well inside the largest polygon (coarse pole of inaccessibility)."""
+    poly = max(polys, key=lambda p: area(p[0]))
+    outer = poly[0]
+    x0, y0, x1, y1 = bbox(outer)
+    best, bp = -1, ((x0 + x1) / 2, (y0 + y1) / 2)
+    n = 24
+    for i in range(n + 1):
+        for j in range(n + 1):
+            p = (x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * j / n)
+            if not inside(p, outer) or any(inside(p, h) for h in poly[1:]): continue
+            d = min(seg_dist(p, outer[k - 1], outer[k]) for k in range(len(outer)))
+            if d > best: best, bp = d, p
+    return [round(bp[0], 1), round(bp[1], 1)]
+
+F = {}  # id -> feature
+
+def add_poly(fid, kind, g, tol=0.18, min_area=0.02, dens=False, tiny=False):
+    global keep_tiny
+    keep_tiny = tiny
+    polys = poly_rings(g, tol, min_area, dens)
+    if not polys:
+        print('  (empty)', fid); return
+    allpts = [p for poly in polys for p in poly[0]]
+    F[fid] = {'k': kind, 'd': path_poly(polys), 'c': label_point(polys), 'b': bbox(allpts),
+              'a': round(sum(area(poly[0]) for poly in polys), 1)}
+    return polys
+
+# ---------- countries and territories ----------
+countries = load('ne_10m_admin_0_countries')
+NA = {}
+for f in countries:
+    p = f['properties']
+    NA[p['ADM0_A3']] = f
+SKIP_AS_ITEM = {'USG', 'UMI', 'BJN', 'SER'}
+na_codes = [p['properties']['ADM0_A3'] for p in countries if p['properties']['CONTINENT'] == 'North America']
+
+# Context land: every other country that reaches into the frame, drawn grey and not tappable.
+ctx = []
+for f in countries:
+    a3 = f['properties']['ADM0_A3']
+    if a3 in na_codes and a3 not in SKIP_AS_ITEM: continue
+    if a3 in ('USA', 'CAN', 'MEX'): continue
+    polys = poly_rings(f['geometry'], 0.25, 0.05)
+    if polys: ctx.extend(polys)
+context_d = path_poly(ctx)
+
+for a3 in na_codes:
+    if a3 in SKIP_AS_ITEM: continue
+    add_poly('c-' + a3, 'country', NA[a3]['geometry'], tol=0.15, min_area=0.01, tiny=True)
+
+# French and Dutch Caribbean islands live inside France's and the Netherlands' shapes.
+def carve(a3, fid, box):
+    x0, y0, x1, y1 = box
+    polys = [poly for poly in rings_of(NA[a3]['geometry'])
+             if all(x0 <= x <= x1 and y0 <= y <= y1 for x, y in poly[0])]
+    add_poly(fid, 'country', {'type': 'MultiPolygon', 'coordinates': polys}, tol=0.1, min_area=0.005, tiny=True)
+carve('FRA', 'c-GLP', (-62, 15.8, -60.9, 16.6))
+carve('FRA', 'c-MTQ', (-61.3, 14.3, -60.7, 15.0))
+carve('NLD', 'c-BES', (-69, 11.9, -62.8, 17.8))
+
+# ---------- states, provinces and territories ----------
+adm1 = load('ne_10m_admin_1_states_provinces')
+for f in adm1:
+    p = f['properties']
+    if p['adm0_a3'] not in ('USA', 'CAN', 'MEX'): continue
+    iso = p['iso_3166_2']
+    add_poly('s-' + iso, 'state', f['geometry'], tol=0.15, min_area=0.01, tiny=True)
+
+# ---------- water ----------
+MARINE = {
+    'North Pacific Ocean': 'Pacific Ocean', 'North Atlantic Ocean': 'Atlantic Ocean', 'Arctic Ocean': 'Arctic Ocean',
+    'Gulf of Mexico': None, 'Caribbean Sea': None, 'Gulf of Alaska': None, 'Hudson Bay': None, 'James Bay': None,
+    'Baffin Bay': None, 'Labrador Sea': None, 'Beaufort Sea': None, 'Bering Sea': None, 'Chukchi Sea': None,
+    'Sargasso Sea': None, 'Golfo de California': 'Gulf of California', 'Bahía de Campeche': 'Bay of Campeche',
+    'Gulf of Saint Lawrence': 'Gulf of St. Lawrence', 'Bay of Fundy': None, 'Chesapeake Bay': None,
+    'Gulf of Honduras': None, 'Golfo de Panamá': 'Gulf of Panama', 'Golfo de Tehuantepec': 'Gulf of Tehuantepec',
+    'Gulf of Maine': None, 'Straits of Florida': None, 'Davis Strait': None,
+    'Hudson Strait': None, 'Salish Sea': None, 'Long Island Sound': None, 'Prince William Sound': None,
+    'Cook Inlet': None, 'Bristol Bay': None, 'San Francisco Bay': None, 'Delaware Bay': None, 'Pamlico Sound': None,
+    'Ungava Bay': None, 'Foxe Basin': None, 'The North Western Passages': 'Northwest Passage',
+    'Massachusetts Bay': None, 'Monterey Bay': None, 'Norton Sound': None, 'Strait of Belle Isle': None,
+    'Lake Pontchartrain': None,
+}
+for f in load('ne_10m_geography_marine_polys'):
+    n = f['properties']['name']
+    if n in MARINE and f['geometry']:
+        nice = MARINE[n] or n
+        fid = 'w-' + nice.lower().replace(' ', '-').replace('.', '')
+        if fid in F: continue
+        add_poly(fid, 'sea', f['geometry'], tol=0.3, min_area=0.05, dens=True)
+
+LAKES = ['Lake Superior', 'Lake Michigan', 'Lake Huron', 'Lake Erie', 'Lake Ontario', 'Great Bear Lake',
+         'Great Slave Lake', 'Lake Winnipeg', 'Great Salt Lake', 'Lago de Nicaragua', 'Lake Okeechobee',
+         'Lake Athabasca', 'Lake of the Woods', 'Lake Champlain', 'Lake Tahoe', 'Lake Manitoba', 'Reindeer Lake',
+         'Lago de Chapala', 'Lake Mead', 'Lake Powell', 'Lago Gatun', 'Salton Sea', 'Yellowstone Lake',
+         'Lake Saint Clair', 'Georgian Bay', 'Lake Nipigon', 'Lago de Managua', 'Flathead Lake']
+lakes_all = []
+for f in load('ne_10m_lakes'):
+    p = f['properties']; n = p['name']
+    polys = None
+    if n in LAKES:
+        nice = {'Lago de Nicaragua': 'Lake Nicaragua', 'Lago de Chapala': 'Lake Chapala', 'Lago Gatun': 'Gatun Lake',
+                'Lago de Managua': 'Lake Managua', 'Lake Saint Clair': 'Lake St. Clair'}.get(n, n)
+        fid = 'l-' + nice.lower().replace(' ', '-').replace('.', '')
+        if fid not in F:
+            polys = add_poly(fid, 'lake', f['geometry'], tol=0.12, min_area=0.01, tiny=True)
+    if p['scalerank'] <= 5:
+        pr = poly_rings(f['geometry'], 0.15, 0.05)
+        lakes_all.extend(pr)
+lakes_d = path_poly(lakes_all)
+
+RIVERS = {'Mississippi': None, 'Missouri': None, 'Ohio': None, 'Rio Grande': None, 'Colorado': None,
+          'Columbia': None, 'Yukon': None, 'Mackenzie': None, 'St. Lawrence': None, 'Arkansas': None,
+          'Tennessee': None, 'Snake': None, 'Hudson': None, 'Potomac': None, 'Red': None, 'Nelson': None,
+          'Fraser': None, 'Peace': None, 'Saskatchewan': None, 'Ottawa': None, 'Niagara': None,
+          'Sacramento': None, 'San Joaquin': None, 'Platte': None, 'Wabash': None, 'Savannah': None,
+          'Chattahoochee': None, 'Connecticut': None, 'Susquehanna': None, 'Usumacinta': None, 'San Juan': None,
+          'Coco': None, 'Lempa': None, 'Pecos': None, 'Yellowstone': None, 'Saint John': None, 'Brazos': None,
+          'Gila': None, 'Willamette': None, 'Panama Canal': None, 'Churchill': None, 'Athabasca': None}
+river_parts = {}
+for f in load('ne_10m_rivers_lake_centerlines'):
+    p = f['properties']; n = p.get('name')
+    if n not in RIVERS: continue
+    for l in lines_of(f['geometry']):
+        if not l: continue
+        if not (-180 < l[0][0] < -50 and 5 < l[0][1] < 75): continue
+        pl = dp([P(x, y) for x, y in l], 0.15)
+        river_parts.setdefault(n, []).append(pl)
+for n, ls in river_parts.items():
+    nice = {'St. Lawrence': 'St. Lawrence River', 'Panama Canal': 'Panama Canal', 'Red': 'Red River',
+            'Coco': 'Coco River', 'San Juan': 'San Juan River', 'Saint John': 'Saint John River',
+            'Rio Grande': 'Rio Grande'}.get(n, n + ' River')
+    if n == 'Red':
+        # Natural Earth has the Red River of the South only in the south; drop the northern one.
+        ls = [l for l in ls if l[0][1] > P(-97, 40)[1]]
+    pts = [p for l in ls for p in l]
+    mid = max(ls, key=len); c = mid[len(mid) // 2]
+    F['r-' + nice.lower().replace(' ', '-').replace('.', '')] = {'k': 'river', 'd': path_lines(ls), 'c': [round(c[0], 1), round(c[1], 1)], 'b': bbox(pts), 'a': 0}
+
+# ---------- land regions: ranges, deserts, plains, peninsulas, islands ----------
+REGIONS = {
+    'ROCKY MOUNTAINS': 'Rocky Mountains', 'APPALACHIAN MTS.': 'Appalachian Mountains', 'SIERRA NEVADA': 'Sierra Nevada',
+    'CASCADE RANGE': 'Cascade Range', 'ALASKA RANGE': 'Alaska Range', 'BROOKS RANGE': 'Brooks Range',
+    'COAST MOUNTAINS': 'Coast Mountains', 'SIERRA MADRE OCCIDENTAL': 'Sierra Madre Occidental',
+    'SIERRA MADRE ORIENTAL': 'Sierra Madre Oriental', 'Sierra Madre del Sur': 'Sierra Madre del Sur',
+    'MACKENZIE MTS.': 'Mackenzie Mountains', 'Ozark Plateau': 'Ozark Plateau', 'Black Hills': 'Black Hills',
+    'Adirondack Mts.': 'Adirondack Mountains', 'Blue Ridge': 'Blue Ridge Mountains',
+    'SONORAN DESERT': 'Sonoran Desert', 'CHIHUAHUAN DESERT': 'Chihuahuan Desert', 'GREAT BASIN': 'Great Basin',
+    'GREAT PLAINS': 'Great Plains', 'CANADIAN SHIELD': 'Canadian Shield', 'COLORADO PLATEAU': 'Colorado Plateau',
+    'Grand Canyon': 'Grand Canyon', 'Central Valley': 'Central Valley', 'Mississippi Delta': 'Mississippi Delta',
+    'ALTI-PLANICIE MEXICANA': 'Mexican Plateau', 'COASTAL PLAIN': 'Atlantic and Gulf Coastal Plain',
+    'BAJA CALIFORNIA': 'Baja California Peninsula', 'FLORIDA': 'Florida Peninsula',
+    'PEN. DE YUCATÁN': 'Yucatán Peninsula', 'ALASKA PENINSULA': 'Alaska Peninsula', 'LABRADOR': 'Labrador Peninsula',
+    'Seward Peninsula': 'Seward Peninsula', 'Kenai Peninsula': 'Kenai Peninsula',
+    'BAFFIN ISLAND': 'Baffin Island', 'VICTORIA ISLAND': 'Victoria Island', 'ELLESMERE  ISLAND': 'Ellesmere Island',
+    'ISLAND OF NEWFOUNDLAND': 'Newfoundland', 'Vancouver Island': 'Vancouver Island', 'CUBA': None,
+    'HISPANIOLA': 'Hispaniola', 'Prince Edward I.': None, 'Cape Breton Island': 'Cape Breton Island',
+    'Kodiak Island': 'Kodiak Island', 'Long I.': 'Long Island', 'Devon Island': 'Devon Island',
+    'ARCTIC ARCHIPELAGO': 'Arctic Archipelago', 'HAWAIIAN ISLANDS': 'Hawaiian Islands',
+    'BAHAMA ISLANDS': None, 'GREATER ANTILLES': 'Greater Antilles', 'LESSER ANTILLES': 'Lesser Antilles',
+    'Channel Islands': 'Channel Islands', 'Haida Gwaii': 'Haida Gwaii', 'Alexander Archipelago': 'Alexander Archipelago',
+    'Is. de Panamá': 'Isthmus of Panama', 'Istmo de Tehuantepec': 'Isthmus of Tehuantepec',
+    'Costa de los Mosquitos': 'Mosquito Coast', 'Big Bend': None,
+}
+KIND = {'Range/mtn': 'range', 'Desert': 'desert', 'Basin': 'plain', 'Plain': 'plain', 'Plateau': 'plain',
+        'Tundra': 'plain', 'Gorge': 'plain', 'Valley': 'plain', 'Delta': 'plain', 'Pen/cape': 'peninsula',
+        'Isthmus': 'peninsula', 'Coast': 'peninsula', 'Island': 'island', 'Island group': 'island'}
+for f in load('ne_10m_geography_regions_polys'):
+    p = f['properties']; n = p['NAME']
+    if n not in REGIONS or REGIONS[n] is None: continue
+    if not f['geometry']: continue
+    fp = f['geometry']['coordinates']
+    while isinstance(fp[0], list): fp = fp[0]
+    if not (-180 < fp[0] < -50 or fp[0] > 170): continue
+    nice = REGIONS[n]
+    fid = 'g-' + nice.lower().replace(' ', '-').replace('.', '').replace('á', 'a')
+    if fid in F:
+        continue
+    add_poly(fid, KIND.get(p['FEATURECLA'], 'plain'), f['geometry'], tol=0.25, min_area=0.05)
+
+# Hand-placed features Natural Earth lacks: a point with a radius (in map units).
+POINTS = {
+    'g-mojave-desert': ('desert', -116.0, 35.1, 14, 'Mojave Desert'),
+    'w-bering-strait': ('sea', -168.9, 65.8, 6, 'Bering Strait'),
+    'g-death-valley': ('plain', -116.9, 36.5, 4, 'Death Valley'),
+    'g-yellowstone': ('plain', -110.6, 44.6, 5, 'Yellowstone'),
+    'w-puget-sound': ('sea', -122.45, 47.6, 3, 'Puget Sound'),
+    'w-strait-of-juan-de-fuca': ('sea', -123.9, 48.25, 3, 'Strait of Juan de Fuca'),
+    'w-cabot-strait': ('sea', -59.6, 47.4, 4, 'Cabot Strait'),
+    'w-windward-passage': ('sea', -73.8, 20.0, 4, 'Windward Passage'),
+    'w-mona-passage': ('sea', -67.8, 18.2, 3, 'Mona Passage'),
+    'w-gulf-of-fonseca': ('sea', -87.7, 13.2, 3, 'Gulf of Fonseca'),
+    'w-yucatan-channel': ('sea', -85.9, 21.7, 5, 'Yucatan Channel'),
+}
+for fid, (kind, lon, lat, rad, nm) in POINTS.items():
+    x, y = P(lon, lat)
+    F[fid] = {'k': kind, 'pt': [round(x, 1), round(y, 1)], 'r': rad, 'c': [round(x, 1), round(y, 1)],
+              'b': [round(x - rad, 1), round(y - rad, 1), round(x + rad, 1), round(y + rad, 1)], 'a': 0}
+
+# ---------- peaks ----------
+PEAKS = ['Denali', 'Mount Logan', 'Pico de Orizaba', 'Volcán Popocatépetl', 'Mount Whitney', 'Mount Elbert',
+         'Mount Rainier', 'Mount Shasta', 'Mauna Kea', 'Mount Robson', 'Volcán Tajumulco', 'Pico Duarte',
+         'Cerro Chirripó', 'Mount Hood', 'Grand Teton']
+for f in load('ne_10m_geography_regions_elevation_points'):
+    p = f['properties']; n = p.get('name')
+    if n in PEAKS and f['geometry']:
+        lon, lat = f['geometry']['coordinates']
+        if not (-180 < lon < -50): continue
+        x, y = P(lon, lat)
+        nice = {'Volcán Popocatépetl': 'Popocatépetl', 'Volcán Tajumulco': 'Tajumulco Volcano',
+                'Cerro Chirripó': 'Cerro Chirripó'}.get(n, n)
+        fid = 'm-' + nice.lower().replace(' ', '-').replace('é', 'e').replace('ó', 'o')
+        F[fid] = {'k': 'peak', 'pt': [round(x, 1), round(y, 1)], 'r': 2, 'c': [round(x, 1), round(y, 1)],
+                  'b': [round(x - 2, 1), round(y - 2, 1), round(x + 2, 1), round(y + 2, 1)], 'a': 0, 'el': p.get('elevation')}
+
+# ---------- cities ----------
+cities = []
+for f in load('ne_10m_populated_places_simple'):
+    p = f['properties']
+    if p['adm0_a3'] not in na_codes and p['adm0_a3'] not in ('FRA', 'NLD'): continue
+    lon, lat = p['longitude'], p['latitude']
+    if not (-180 < lon < -50 and 5 < lat < 84): continue
+    x, y = P(lon, lat)
+    cities.append({'n': p['name'], 'a3': p['adm0_a3'], 'adm1': p['adm1name'], 'pop': p['pop_max'],
+                   'cap': 2 if p['adm0cap'] else (1 if p['featurecla'] == 'Admin-1 capital' else 0),
+                   'pt': [round(x, 1), round(y, 1)]})
+
+js = ('// Generated by tools/build_geo.py from Natural Earth (public domain). Do not edit by hand.\n'
+      'window.GEO = ' + json.dumps({'w': round(W, 1), 'h': round(H, 1), 'context': context_d, 'lakes': lakes_d,
+                                    'f': F, 'cities': cities}, ensure_ascii=False, separators=(',', ':')) + ';\n')
+os.makedirs(os.path.dirname(OUT), exist_ok=True)
+with open(OUT, 'w', encoding='utf-8') as f:
+    f.write(js)
+print('features', len(F), 'cities', len(cities), 'bytes', len(js), 'frame', round(W), round(H))

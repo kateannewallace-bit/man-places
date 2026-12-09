@@ -1,0 +1,760 @@
+// Man, Places / Mapotaur — screens and game flow.
+(function () {
+  const $ = (s, r = document) => r.querySelector(s);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const DAY = SRS.DAY;
+
+  // ---------- content ----------
+  const ITEMS = {};
+  const cityIndex = {};
+  for (const c of GEO.cities) {
+    const k = c.n + '|' + c.a3;
+    // Two cities can share a name (Charleston): the bigger one wins the short key.
+    if (!cityIndex[k] || cityIndex[k].pop < c.pop) cityIndex[k] = c;
+    cityIndex[k + '|' + c.adm1] = c;
+  }
+  for (const id in PLACES) {
+    const p = Object.assign({ id }, PLACES[id]);
+    if (p.kind === 'city') {
+      const c = cityIndex[p.at.join('|')];
+      if (!c) { console.warn('No city point for', id, p.at); continue; }
+      p.geo = { k: 'city', pt: c.pt, r: 1.2, c: c.pt, b: [c.pt[0] - 1.5, c.pt[1] - 1.5, c.pt[0] + 1.5, c.pt[1] + 1.5], a: 0 };
+      p.pop = c.pop;
+    } else {
+      p.geo = GEO.f[id];
+      if (!p.geo) { console.warn('No shape for', id); continue; }
+      p.kind = p.kind || p.geo.k;
+    }
+    ITEMS[id] = p;
+  }
+  for (const id in GEO.f) if (!ITEMS[id] && GEO.f[id].k !== 'state' && GEO.f[id].k !== 'country') console.info('Shape without content:', id);
+
+  // Topics: leaves hold items; branches hold children. Every item learns its first leaf.
+  const TOPIC = {}, LEAVES = [];
+  (function walk(list, parent) {
+    for (const t of list) {
+      t.parent = parent; TOPIC[t.id] = t;
+      if (t.children) walk(t.children, t);
+      else {
+        t.items = t.items.filter(id => ITEMS[id] || console.warn('Topic', t.id, 'missing', id));
+        LEAVES.push(t);
+        for (const id of t.items) if (!ITEMS[id].topic) ITEMS[id].topic = t.id;
+      }
+    }
+  })(TOPICS, null);
+  const leavesUnder = t => t.children ? t.children.flatMap(leavesUnder) : [t];
+  const itemsUnder = t => [...new Set(leavesUnder(t).flatMap(l => l.items))];
+
+  const POLITICAL = new Set(['country', 'state', 'city']);
+  const skillsFor = it => {
+    const s = ['where', 'name'];
+    if (it.cap) s.push('capital');
+    return s;
+  };
+  const cardId = (id, skill) => id + '|' + skill;
+
+  // ---------- state ----------
+  let player = null;
+  let screen = 'who';
+  let round = null;     // the quiz in progress
+  let speed = null;     // the speed run in progress
+  let explore = { layers: 'political', sel: null };
+  const app = $('#app');
+  const map = new MapView($('#map'));
+  const panel = $('#panel');
+
+  const kid = () => player && player.look === 'kid';
+  const age = () => (player && player.age) || 30;
+  function brand() {
+    document.body.dataset.look = kid() ? 'kid' : 'adult';
+    $('#brand').innerHTML = kid() ? 'Mapotaur' : 'Man, <i>Places</i>';
+    document.title = kid() ? 'Mapotaur' : 'Man, Places';
+  }
+
+  // How a question is asked depends on age and on how well the card is known.
+  function askMode(skill, card) {
+    if (skill === 'where') return 'find';
+    const a = age();
+    if (a < 9) return 'pick';
+    const known = card && card.s ? card.s : 0;
+    if (a < 12) return known >= 7 ? 'type' : 'pick';
+    return known >= 2 || (card && card.n >= 2) ? 'type' : 'pick';
+  }
+  const newPerDay = () => age() < 8 ? 5 : age() < 12 ? 8 : 10;
+  const roundSize = () => age() < 8 ? 15 : age() < 10 ? 20 : 30;
+
+  // ---------- layout ----------
+  function panelInsets() {
+    const wide = window.innerWidth >= 900 && window.innerWidth > window.innerHeight;
+    document.body.classList.toggle('wide', wide);
+    const r = panel.getBoundingClientRect();
+    const top = $('#top').getBoundingClientRect().bottom;
+    if (panel.hidden) return { top };
+    return wide ? { top, right: window.innerWidth - r.left } : { top, bottom: window.innerHeight - r.top };
+  }
+  function relayout() { map.setInsets(panelInsets()); }
+  window.addEventListener('resize', () => { relayout(); });
+
+  function show(html) {
+    panel.hidden = false;
+    panel.innerHTML = html;
+    panel.scrollTop = 0;
+    relayout();
+    // The panel's new height changes how much map is visible: refit what we were showing.
+    requestAnimationFrame(() => {
+      relayout();
+      if (map._lastFit) map.fit(map._lastFit.box, map._lastFit.pad, true);
+    });
+  }
+
+  // ---------- who's playing ----------
+  function renderWho() {
+    screen = 'who';
+    const db = SRS.db();
+    document.body.dataset.look = 'adult';
+    $('#brand').innerHTML = 'Man, <i>Places</i>';
+    $('#who-chip').hidden = true;
+    map.setLabels([]); map.clearMarks(); map.setLayerMode('political'); map.setFocus('');
+    map.fitAll(true);
+    const ps = db.players.filter(p => !p.removed);
+    show(`
+      <h1 class="screen-title">Who’s playing?</h1>
+      <div class="players">
+        ${ps.map(p => `<button class="player" data-id="${p.id}"><span class="pname">${esc(p.name)}</span><span class="pmeta">${p.look === 'kid' ? 'Mapotaur' : 'Man, <i>Places</i>'}</span></button>`).join('')}
+        <button class="player add" data-add>+ Add a player</button>
+      </div>
+      <p class="fine"><button class="link" data-sync>Family sync</button></p>`);
+    panel.querySelectorAll('.player[data-id]').forEach(b => b.onclick = () => { selectPlayer(b.dataset.id); });
+    $('[data-add]', panel).onclick = () => renderEditPlayer(null);
+    $('[data-sync]', panel).onclick = renderSync;
+  }
+  function selectPlayer(id) {
+    const db = SRS.db();
+    player = db.players.find(p => p.id === id);
+    db.current = id; SRS.saveLocal();
+    renderHome();
+  }
+  function renderEditPlayer(p) {
+    show(`
+      <h1 class="screen-title">${p ? 'Edit player' : 'New player'}</h1>
+      <label class="field">Name<input id="pn" value="${esc(p ? p.name : '')}" autocomplete="off" autocapitalize="words"></label>
+      <label class="field">Age<input id="pa" type="number" inputmode="numeric" min="3" max="120" value="${p ? p.age : ''}"></label>
+      <fieldset class="field look"><legend>Look</legend>
+        <label><input type="radio" name="look" value="kid" ${p && p.look === 'kid' ? 'checked' : ''}> Mapotaur <span class="fine">(kids)</span></label>
+        <label><input type="radio" name="look" value="adult" ${p && p.look === 'adult' ? 'checked' : ''}> Man, <i>Places</i> <span class="fine">(grown-ups)</span></label>
+        <p class="fine">If you leave this, it is picked from the age.</p>
+      </fieldset>
+      <div class="row">
+        <button class="btn primary" id="psave">Save</button>
+        <button class="btn" id="pcancel">Cancel</button>
+        ${p ? '<button class="btn danger" id="pdel">Remove</button>' : ''}
+      </div>`);
+    $('#pn').focus();
+    $('#pcancel').onclick = () => p ? renderHome() : renderWho();
+    $('#psave').onclick = () => {
+      const name = $('#pn').value.trim(), a = parseInt($('#pa').value, 10);
+      if (!name || !a) { $('#pn').focus(); return; }
+      const lookSel = panel.querySelector('input[name=look]:checked');
+      const look = lookSel ? lookSel.value : (a < 13 ? 'kid' : 'adult');
+      const db = SRS.db();
+      if (p) Object.assign(p, { name, age: a, look });
+      else { p = SRS.newPlayer(name, a); p.look = look; db.players.push(p); }
+      SRS.touchRoster(); SRS.touch(p);
+      selectPlayer(p.id);
+    };
+    if (p) $('#pdel').onclick = () => {
+      if (!confirm(`Remove ${p.name}? Their progress stays saved, but they won’t be listed.`)) return;
+      p.removed = true; SRS.touchRoster(); player = null; renderWho();
+    };
+  }
+  function renderSync() {
+    const s = SRS.sync;
+    show(`
+      <h1 class="screen-title">Family sync</h1>
+      <p>Progress is saved on this iPad. Sync shares every player’s progress between your iPads through a private family code.</p>
+      ${s.code ? `<p>This iPad’s code: <b class="code">${esc(s.code)}</b></p><p class="fine">Status: ${esc(s.status)}${s.error ? ' — ' + esc(s.error) : ''}</p>
+        <div class="row"><button class="btn" id="snow">Sync now</button><button class="btn" id="soff">Turn off on this iPad</button></div>`
+        : `<div class="row"><button class="btn primary" id="snew">Make a family code</button></div>
+           <label class="field">Or type the code from another iPad<input id="scode" autocomplete="off" autocapitalize="none" placeholder="abcd-efgh-jkmn"></label>
+           <div class="row"><button class="btn" id="sjoin">Join</button></div>`}
+      <div class="row"><button class="btn" id="sback">Back</button></div>`);
+    $('#sback').onclick = () => player ? renderHome() : renderWho();
+    if (s.code) {
+      $('#snow').onclick = async () => { await SRS.pullRemote(); renderSync(); };
+      $('#soff').onclick = () => { SRS.stopSync(); renderSync(); };
+    } else {
+      $('#snew').onclick = async () => { await SRS.startSync(SRS.makeCode()); for (const p of SRS.db().players) SRS.touch(p); renderSync(); };
+      $('#sjoin').onclick = async () => { const c = $('#scode').value.trim(); if (c.length >= 12) { await SRS.startSync(c); renderSync(); } };
+    }
+  }
+
+  // ---------- mastery ----------
+  const MASTER_DAYS = 3, KEEP = 90 * DAY, AT_RISK = 75 * DAY;
+  function itemMastered(id, now = Date.now()) {
+    return skillsFor(ITEMS[id]).every(sk => {
+      const c = player.cards[cardId(id, sk)];
+      return c && (c.days || []).length >= MASTER_DAYS && c.ok && now - c.ok < KEEP;
+    });
+  }
+  function topicStatus(t, now = Date.now()) {
+    const items = itemsUnder(t);
+    const done = items.filter(id => itemMastered(id, now)).length;
+    const st = player.stars[t.id];
+    const sp = player.speed[t.id];
+    return { total: items.length, done, star: done === items.length && items.length > 0,
+      starAt: st && st.at, speed: sp && now - sp.at < KEEP, speedAt: sp && sp.at, lapsed: !!(st && done < items.length) };
+  }
+  // Award stars that are newly earned; returns their names for the round's end.
+  function checkStars() {
+    const now = Date.now(), earned = [];
+    for (const t of Object.values(TOPIC)) {
+      const s = topicStatus(t, now);
+      if (s.star && !player.stars[t.id]) { player.stars[t.id] = { at: now }; earned.push(t.name); }
+      if (s.star && player.stars[t.id]) player.stars[t.id].kept = now;
+    }
+    return earned;
+  }
+
+  // ---------- choosing today's questions ----------
+  function introduced(id) { return !!player.seen[id]; }
+  function nextNewItems(n, focus) {
+    const order = focus ? itemsUnder(TOPIC[focus]) : PATH.flatMap(tid => itemsUnder(TOPIC[tid]));
+    const out = [];
+    for (const id of order) {
+      if (out.length >= n) break;
+      if (ITEMS[id] && !introduced(id) && !out.includes(id)) out.push(id);
+    }
+    return out;
+  }
+  function buildRound(focus) {
+    const now = Date.now();
+    const size = roundSize();
+    const scope = focus ? new Set(itemsUnder(TOPIC[focus])) : null;
+    const inScope = id => !scope || scope.has(id);
+    const cards = Object.entries(player.cards).filter(([k]) => ITEMS[k.split('|')[0]] && inScope(k.split('|')[0]));
+    const due = cards.filter(([, c]) => c.due <= now).sort((a, b) => SRS.R(a[1], now) - SRS.R(b[1], now));
+    // Mastered items that are about to lapse come back for a check.
+    const atRisk = cards.filter(([k, c]) => c.ok && now - c.ok > AT_RISK && c.due > now);
+    const today = SRS.dayKey(now);
+    const introducedToday = Object.values(player.seen).filter(d => d === today).length;
+    let newSlots = Math.max(0, newPerDay() - introducedToday);
+    if (due.length > size * 0.8) newSlots = Math.min(newSlots, 2);
+    if (focus) newSlots = Math.max(newSlots, 4);
+    const fresh = nextNewItems(newSlots, focus);
+    let picks = [...due, ...atRisk].map(([k]) => k);
+    picks = [...new Set(picks)];
+    // Not enough due? Practise the weakest known cards (lowest recall) so a round is never tiny.
+    if (picks.length + fresh.length * 2 < size) {
+      const extra = cards.filter(([k]) => !picks.includes(k)).sort((a, b) => SRS.R(a[1], now) - SRS.R(b[1], now));
+      picks = picks.concat(extra.slice(0, size - picks.length - fresh.length * 2).map(([k]) => k));
+    }
+    picks = picks.slice(0, size - fresh.length * 2);
+    // New places: meet one, then find it a couple of steps later, then name it later still.
+    // Each step gets a position; reviews are spread evenly between them.
+    const ev = [];
+    fresh.forEach((id, i) => {
+      ev.push({ pos: i * 3, s: { t: 'intro', id } });
+      ev.push({ pos: i * 3 + 2.5, s: { t: 'q', card: cardId(id, 'where'), first: true } });
+      ev.push({ pos: i * 3 + 6.5, s: { t: 'q', card: cardId(id, 'name'), first: true } });
+    });
+    const span = Math.max(fresh.length * 3 + 7, picks.length);
+    shuffle(picks).forEach((k, j) => ev.push({ pos: (j + 0.5) * span / Math.max(1, picks.length) + 0.01, s: { t: 'q', card: k } }));
+    const steps = ev.sort((a, b) => a.pos - b.pos).map(e => e.s);
+    if (!steps.length) return null;
+    // Space out any two questions about the same place.
+    for (let i = 1; i < steps.length; i++) {
+      const a = steps[i - 1], b = steps[i];
+      const ia = a.t === 'intro' ? a.id : a.card.split('|')[0], ib = b.t === 'intro' ? b.id : b.card.split('|')[0];
+      if (ia === ib && !(a.t === 'intro') && i + 1 < steps.length) [steps[i], steps[i + 1]] = [steps[i + 1], steps[i]];
+    }
+    return { steps, i: 0, right: 0, wrong: 0, asked: 0, focus, misses: [], newIds: fresh, startedAt: now };
+  }
+
+  // ---------- home ----------
+  function renderHome() {
+    screen = 'home'; round = null; speed = null;
+    brand();
+    $('#who-chip').hidden = false;
+    $('#who-chip').textContent = player.name;
+    map.setLabels(politicalLabels()); map.clearMarks(); map.setLayerMode('political'); map.setFocus('');
+    map.setCities(cityDots(40));
+    const now = Date.now();
+    const due = Object.entries(player.cards).filter(([k, c]) => ITEMS[k.split('|')[0]] && c.due <= now).length;
+    const today = SRS.dayKey(now);
+    const doneToday = (player.history || []).filter(h => h.day === today).length;
+    const stars = Object.values(TOPIC).filter(t => topicStatus(t, now).star);
+    const known = Object.keys(player.seen).length;
+    show(`
+      ${kid() ? mapotaurSays(homeLine(due, known)) : ''}
+      <h1 class="screen-title">${kid() ? 'Hello, ' + esc(player.name) : esc(player.name)}</h1>
+      <button class="btn primary big" id="go-daily">${doneToday ? 'Another round' : 'Today’s round'}<span class="sub">${roundSize()} questions${due ? ` · ${due} due for review` : ''}</span></button>
+      <div class="grid2">
+        <button class="btn tile" id="go-topics"><b>Topics</b><span>${stars.length ? `${stars.length} ★` : 'Pick a region'}</span></button>
+        <button class="btn tile" id="go-explore"><b>Explore</b><span>Tap any place</span></button>
+      </div>
+      <p class="stat">${known} places met · ${Object.values(ITEMS).filter(it => itemMastered(it.id, now)).length} mastered</p>
+      <p class="fine"><button class="link" id="go-edit">Edit ${esc(player.name)}</button> · <button class="link" id="go-who">Switch player</button> · <button class="link" id="go-sync">Family sync</button></p>`);
+    map.fitAll(true);
+    $('#go-daily').onclick = () => startRound(null);
+    $('#go-topics').onclick = () => renderTopics(null);
+    $('#go-explore').onclick = renderExplore;
+    $('#go-edit').onclick = () => renderEditPlayer(player);
+    $('#go-who').onclick = renderWho;
+    $('#go-sync').onclick = renderSync;
+  }
+
+  // ---------- Mapotaur ----------
+  function mapotaurSays(text) {
+    return `<div class="mapotaur"><div class="mt-art">${window.MAPOTAUR_SVG || ''}</div><p class="mt-say">${esc(text)}</p></div>`;
+  }
+  const pickLine = arr => arr[Math.floor(Math.random() * arr.length)];
+  function homeLine(due, known) {
+    if (!known) return 'Every map begins with one place. Let us find our first.';
+    if (due > 10) return 'Some places are slipping from memory. We will call them back.';
+    return pickLine(['The world is wide, and we have all the time we need.', 'A good traveler knows where the rivers run.', 'Shall we walk the map today?']);
+  }
+  function openLine(r) {
+    const n = r.steps.filter(s => s.t === 'q').length;
+    if (r.newIds.length) return pickLine([`Today you will meet ${r.newIds.length === 1 ? 'a new place' : r.newIds.length + ' new places'}, and visit old friends. ${n} questions.`, `${n} questions. Look closely, and remember what you see.`]);
+    return pickLine([`${n} questions, all places you have met before. Let us see what stayed with you.`, `Old friends today. ${n} questions.`]);
+  }
+  function closeLine(r) {
+    const pct = r.right / Math.max(1, r.right + r.wrong);
+    if (pct >= 0.95) return pickLine(['Splendid. You walked the whole map without a stumble.', 'Not one wrong turn. I am impressed, and I am hard to impress.']);
+    if (pct >= 0.75) return pickLine(['Well traveled. The places you missed will come back to visit soon.', 'A fine journey. A few places hid from you, but not for long.']);
+    return pickLine(['A hard road today. That is how maps are learned: one wrong turn at a time.', 'The tricky ones will come back tomorrow, and you will know them better.']);
+  }
+
+  // ---------- quiz ----------
+  function startRound(focus) {
+    round = buildRound(focus);
+    if (!round) { show(`<p>Nothing to practise here yet.</p><button class="btn" id="back">Back</button>`); $('#back').onclick = renderHome; return; }
+    screen = 'quiz';
+    if (kid()) {
+      map.clearMarks(); map.setLabels([]);
+      show(`${mapotaurSays(openLine(round))}<button class="btn primary big" id="begin">Begin</button>`);
+      $('#begin').onclick = step;
+    } else step();
+  }
+  function progressBar() {
+    const total = round.steps.length, at = round.i;
+    return `<div class="progress"><div style="width:${(100 * at / total).toFixed(1)}%"></div></div>`;
+  }
+  function step() {
+    if (round.i >= round.steps.length) return endRound();
+    const s = round.steps[round.i];
+    map.clearMarks();
+    map.setLabels([]);
+    if (s.t === 'intro') return showIntro(s.id);
+    const [id, skill] = s.card.split('|');
+    ask(id, skill, s);
+  }
+
+  // Map set-up for a question: which layers show, which cities are dots, where we look.
+  function stage(it, framing) {
+    const k = it.kind;
+    map.setLayerMode(POLITICAL.has(k) ? 'political' : 'physical');
+    map.setFocus(k);
+    if (k === 'city') map.setCities(cityPeers(it).map(c => ({ id: c.id, pt: c.geo.pt, cap: c.cap })));
+    else map.setCities([]);
+    if (framing === 'scope') map.fit(scopeBox(it), 30);
+    else map.fit(contextBox(it), 30);
+  }
+  function scopeBox(it) {
+    const t = TOPIC[it.topic];
+    const ids = t ? t.items : [it.id];
+    return padBox(unionBox(ids.map(id => ITEMS[id].geo.b)), 0.08, 40);
+  }
+  function contextBox(it) {
+    // Show the place with enough around it to know where we are.
+    const b = it.geo.b, w = b[2] - b[0], h = b[3] - b[1];
+    const m = Math.max(w, h) * 1.6 + 30;
+    const cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2;
+    const s = Math.max(w, h) + m;
+    return [cx - s / 2, cy - s / 2, cx + s / 2, cy + s / 2];
+  }
+  const unionBox = bs => [Math.min(...bs.map(b => b[0])), Math.min(...bs.map(b => b[1])), Math.max(...bs.map(b => b[2])), Math.max(...bs.map(b => b[3]))];
+  const padBox = (b, f, min) => {
+    const w = b[2] - b[0], h = b[3] - b[1];
+    const px = Math.max(w * f, (min - w) / 2, 0), py = Math.max(h * f, (min - h) / 2, 0);
+    return [b[0] - px, b[1] - py, b[2] + px, b[3] + py];
+  };
+  function peers(it) {
+    // Same kind of place: states with states, seas with seas, rivers with rivers.
+    return Object.values(ITEMS).filter(o => o.kind === it.kind && (it.kind !== 'country' || true));
+  }
+  function cityPeers(it) {
+    // The cities on the map during a city question: the big ones nearby plus the target.
+    const near = Object.values(ITEMS).filter(o => o.kind === 'city')
+      .map(o => [o, Math.hypot(o.geo.pt[0] - it.geo.pt[0], o.geo.pt[1] - it.geo.pt[1])])
+      .sort((a, b) => a[1] - b[1]).slice(0, 14).map(x => x[0]);
+    return near.includes(it) ? near : near.concat(it);
+  }
+  function distractors(it, skill, n = 3) {
+    const pool = peers(it).filter(o => o.id !== it.id && (skill !== 'capital' || o.cap));
+    const d = o => Math.hypot(o.geo.c[0] - it.geo.c[0], o.geo.c[1] - it.geo.c[1]);
+    const near = pool.sort((a, b) => d(a) - d(b)).slice(0, 7);
+    return shuffle(near).slice(0, n);
+  }
+  function questionText(it, skill, mode) {
+    const what = it.kind === 'city' ? 'city' : it.qword || KIND_WORD[it.kind] || 'place';
+    if (skill === 'where') return `Find <b>${esc(it.name)}</b>`;
+    if (skill === 'capital') return `What is the capital of <b>${esc(it.name)}</b>?`;
+    return mode === 'type' ? `Name this ${what}` : `Which ${what} is this?`;
+  }
+  const KIND_WORD = { country: 'place', state: 'state or province', sea: 'body of water', lake: 'lake', river: 'river', range: 'mountain range',
+    desert: 'region', plain: 'region', peninsula: 'peninsula', island: 'island or island group', peak: 'mountain', city: 'city' };
+
+  function ask(id, skill, s) {
+    const it = ITEMS[id];
+    const card = player.cards[cardId(id, skill)];
+    const mode = askMode(skill, card);
+    s.mode = mode; s.t0 = Date.now();
+    if (skill === 'where') {
+      stage(it, 'scope');
+      show(`${progressBar()}<p class="prompt">${questionText(it, skill, mode)}</p><p class="hint">${it.kind === 'city' ? 'Tap its dot on the map.' : 'Tap it on the map.'} Pinch to zoom.</p>`);
+      const ids = it.kind === 'city' ? cityPeers(it).map(c => c.id) : peers(it).map(o => o.id);
+      map.onTap = (mx, my) => {
+        const hitId = map.hit(mx, my, ids);
+        if (!hitId) return; // tapped somewhere that isn't a candidate: ignore, no penalty
+        map.onTap = null;
+        answer(it, skill, hitId === id, hitId);
+      };
+      return;
+    }
+    stage(it, 'context');
+    map.mark(id, 'mark');
+    map.onTap = null;
+    const target = skill === 'capital' ? it.cap : it.name;
+    if (mode === 'pick') {
+      const opts = shuffle([it, ...distractors(it, skill)]).map(o => skill === 'capital' ? o.cap : o.name);
+      show(`${progressBar()}<p class="prompt">${questionText(it, skill, mode)}</p>
+        <div class="choices">${opts.map(o => `<button class="choice" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`);
+      panel.querySelectorAll('.choice').forEach(b => b.onclick = () => {
+        panel.querySelectorAll('.choice').forEach(x => x.disabled = true);
+        const ok = b.dataset.v === target;
+        b.classList.add(ok ? 'ok' : 'no');
+        if (!ok) panel.querySelector(`.choice[data-v="${CSS.escape(target)}"]`).classList.add('ok');
+        setTimeout(() => answer(it, skill, ok, null, b.dataset.v), ok ? 350 : 900);
+      });
+    } else {
+      show(`${progressBar()}<p class="prompt">${questionText(it, skill, mode)}</p>
+        <form class="typed" autocomplete="off"><input id="ans" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Type the name">
+        <button class="btn primary">Check</button></form>
+        <p class="fine"><button class="link" id="idk">I don’t know</button></p>`);
+      const inp = $('#ans');
+      setTimeout(() => inp.focus(), 50);
+      $('form.typed', panel).onsubmit = e => {
+        e.preventDefault();
+        const v = inp.value.trim();
+        if (!v) return;
+        const m = matchAnswer(v, it, skill);
+        answer(it, skill, m.ok, null, v, m);
+      };
+      $('#idk').onclick = () => answer(it, skill, false, null, '');
+    }
+  }
+
+  // ---------- typed answers: forgiving about accents, case, "St." and small typos ----------
+  function norm(s) {
+    return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+      .replace(/&/g, ' and ').replace(/\bst\.?\s/g, 'saint ').replace(/\bmt\.?\s/g, 'mount ').replace(/\bft\.?\s/g, 'fort ')
+      .replace(/^the\s+/, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+  function lev(a, b) {
+    const m = a.length, n = b.length; if (!m) return n; if (!n) return m;
+    let prev = Array.from({ length: n + 1 }, (_, j) => j);
+    for (let i = 1; i <= m; i++) {
+      const cur = [i];
+      for (let j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      prev = cur;
+    }
+    return prev[n];
+  }
+  // Words a typed answer may leave off: "Mississippi" for the Mississippi River.
+  const OPTIONAL = /\b(river|lake|mountains|mountain|mount|range|sea|bay|gulf of|gulf|ocean|strait of|strait|straits of|sound|desert|peninsula|island|islands|plateau|channel|passage|state|province|territory|city)\b/g;
+  function matchAnswer(v, it, skill) {
+    const answers = skill === 'capital' ? [it.cap, ...(it.capAlt || [])] : [it.name, ...(it.alt || [])];
+    const g = norm(v), g2 = g.replace(OPTIONAL, '').replace(/\s+/g, ' ').trim();
+    const exactly = answers.some(a => norm(a) === g);
+    // Naming a different real place is wrong, however close the spelling (Main → Maine is fine; Iowa ≠ Ohio).
+    if (!exactly && Object.values(ITEMS).some(o => o !== it && [o.name, ...(o.alt || []), o.cap || ''].some(a => a && norm(a) === g))) return { ok: false };
+    for (const a of answers) {
+      const t = norm(a), t2 = t.replace(OPTIONAL, '').replace(/\s+/g, ' ').trim();
+      if (g === t || (g2 && g2 === t2)) return { ok: true, exact: true };
+      const tol = t2.length <= 4 ? 0 : t2.length <= 7 ? 1 : 2;
+      if (lev(g2 || g, t2 || t) <= tol || lev(g, t) <= tol) return { ok: true, exact: false };
+    }
+    return { ok: false };
+  }
+
+  function answer(it, skill, ok, tappedId, given, m) {
+    const s = round.steps[round.i];
+    const key = cardId(it.id, skill);
+    const secs = (Date.now() - s.t0) / 1000;
+    const grade = !ok ? 1 : (m && !m.exact) ? 2 : (s.mode === 'pick' || secs > 12) ? 3 : 4;
+    player.cards[key] = SRS.review(player.cards[key] || {}, s.first && grade === 4 ? 3 : grade);
+    round.asked++; ok ? round.right++ : round.wrong++;
+    if (!ok) round.misses.push(it.id);
+    player.history = (player.history || []).concat({ day: SRS.dayKey(), id: key, ok }).slice(-400);
+    SRS.touch(player);
+    // A miss comes back once near the end of the round.
+    if (!ok && !s.retry) round.steps.splice(Math.min(round.steps.length, round.i + 5), 0, { t: 'q', card: key, retry: true });
+    map.clearMarks();
+    if (tappedId && !ok) map.mark(tappedId, 'mark-wrong');
+    map.mark(it.id, ok ? 'mark-ok' : 'mark');
+    if (skill === 'where' && !ok) map.fit(contextBox(it), 30);
+    labelAfter(it);
+    const tapped = tappedId && !ok ? ITEMS[tappedId] : null;
+    const head = ok
+      ? `<p class="verdict ok">${pickLine(kid() ? ['Yes!', 'That’s it!', 'Right!', 'Well found!'] : ['Right.', 'Correct.', 'Yes.'])}${m && !m.exact ? ` <span class="fine">(spelled ${esc(skill === 'capital' ? it.cap : it.name)})</span>` : ''}</p>`
+      : `<p class="verdict no">${tapped ? `That’s ${esc(tapped.name)}. ` : given ? `Not ${esc(given)}. ` : ''}This is <b>${esc(skill === 'capital' ? it.cap : it.name)}</b>${skill === 'capital' ? `, the capital of ${esc(it.name)}` : ''}.</p>`;
+    show(`${progressBar()}${head}${factCard(it, { brief: !ok })}<button class="btn primary big" id="next">Next</button>`);
+    $('#next').onclick = () => { round.i++; step(); };
+  }
+  function labelAfter(it) {
+    const L = [{ x: it.geo.c[0], y: it.geo.c[1], text: it.name, size: 17, cls: 'answer ' + it.kind, always: true, rank: -1, dot: !!it.geo.pt }];
+    if (it.cap) {
+      const pt = capitalPoint(it);
+      if (pt) {
+        map.setCities([{ id: 'cap-' + it.id, pt, cap: 2 }]);
+        L.push({ x: pt[0], y: pt[1], text: '★ ' + it.cap, size: 14, cls: 'city', always: true, rank: 0, dot: true });
+      }
+    }
+    map.setLabels(L);
+  }
+
+  // Where a capital is: a city we quiz on, or any city in the map data with that name inside the place.
+  function capitalPoint(it) {
+    const item = Object.values(ITEMS).find(c => c.kind === 'city' && (c.name === it.cap || (c.alt || []).includes(it.cap)));
+    const b = it.geo.b, inB = p => p[0] >= b[0] - 2 && p[0] <= b[2] + 2 && p[1] >= b[1] - 2 && p[1] <= b[3] + 2;
+    if (item && inB(item.geo.pt)) return item.geo.pt;
+    const names = [it.cap, ...(it.capAlt || [])].map(norm);
+    const hits = GEO.cities.filter(c => names.includes(norm(c.n)) && inB(c.pt)).sort((a, b) => b.cap - a.cap || b.pop - a.pop);
+    return hits.length ? hits[0].pt : null;
+  }
+
+  function showIntro(id) {
+    const it = ITEMS[id];
+    player.seen[id] = SRS.dayKey();
+    SRS.touch(player);
+    stage(it, 'context');
+    map.mark(id, 'mark');
+    labelAfter(it);
+    show(`${progressBar()}<p class="eyebrow">${kid() ? 'A new place to meet' : 'New'}</p>${factCard(it, { intro: true })}<button class="btn primary big" id="next">Got it</button>`);
+    $('#next').onclick = () => { round.i++; step(); };
+  }
+
+  function endRound() {
+    const r = round;
+    const stars = checkStars();
+    SRS.touch(player);
+    map.clearMarks(); map.setLabels(politicalLabels()); map.setCities(cityDots(40)); map.setLayerMode('political'); map.setFocus('');
+    map.fitAll(true);
+    const total = r.right + r.wrong;
+    const missed = [...new Set(r.misses)].map(id => ITEMS[id].name);
+    show(`
+      ${kid() ? mapotaurSays(closeLine(r)) : ''}
+      <h1 class="screen-title">${kid() ? 'Round done' : 'Done'}</h1>
+      <p class="score"><b>${r.right}</b> of ${total} right${r.newIds.length ? ` · ${r.newIds.length} new place${r.newIds.length > 1 ? 's' : ''}` : ''}</p>
+      ${stars.length ? `<p class="star-won">★ Gold star: ${stars.map(esc).join(', ')}</p>` : ''}
+      ${missed.length ? `<p class="fine">Coming back soon: ${missed.map(esc).join(', ')}</p>` : ''}
+      <button class="btn primary big" id="home">Home</button>`);
+    $('#home').onclick = renderHome;
+    round = null;
+  }
+
+  // ---------- fact card ----------
+  const TAG = { name: 'Name', native: 'In its own language', lang: 'Language', family: 'Language family', gov: 'Government',
+    trade: 'Trade', next: 'Neighbors', water: 'Rivers & borders', people: 'People', history: 'History', nature: 'Nature',
+    belongs: 'Belongs to', size: 'Size', fact: 'Did you know?', cap: 'Capital', geo: 'Geology' };
+  function factCard(it, opt = {}) {
+    let facts = (it.facts || []).slice();
+    // Countries show the core five first, then a rotating extra; others show all they have.
+    const limit = opt.brief ? 2 : age() < 8 ? 3 : 6;
+    if (facts.length > limit) {
+      const core = facts.slice(0, Math.min(5, limit));
+      const rest = facts.slice(core.length);
+      const turn = (player.seen['f:' + it.id] = ((player.seen['f:' + it.id] || 0) + 1));
+      if (rest.length && limit > core.length) core.push(rest[turn % rest.length]);
+      facts = core;
+    }
+    const sub = it.sub || '';
+    const animals = it.animals && kid() && !opt.brief ? `<details class="animals"><summary>Animals of ${esc(it.short || it.name)}</summary><ul>${it.animals.map(a => `<li>${esc(a)}</li>`).join('')}</ul></details>` : '';
+    return `<article class="card">
+      <h2 class="place">${esc(it.name)}</h2>
+      ${sub ? `<p class="sub">${esc(sub)}</p>` : ''}
+      ${it.cap && !opt.brief ? `<p class="capline"><span class="tag">Capital</span> ${esc(it.cap)}</p>` : ''}
+      <dl class="facts">${facts.map(([t, x]) => `<div><dt>${esc(TAG[t] || t)}</dt><dd>${esc(x)}</dd></div>`).join('')}</dl>
+      ${animals}
+    </article>`;
+  }
+
+  // ---------- topics ----------
+  function renderTopics(parentId) {
+    screen = 'topics';
+    const parent = parentId ? TOPIC[parentId] : null;
+    const list = parent ? parent.children : TOPICS;
+    const now = Date.now();
+    map.clearMarks(); map.setLabels(parent ? [] : politicalLabels()); map.setCities([]);
+    if (parent) {
+      const items = itemsUnder(parent);
+      const kinds = new Set(items.map(id => ITEMS[id].kind));
+      map.setLayerMode([...kinds].some(k => POLITICAL.has(k)) ? 'political' : 'physical');
+      map.setFocus(kinds.size === 1 ? [...kinds][0] : '');
+      items.forEach(id => map.mark(id, 'mark-dim'));
+      map.fit(padBox(unionBox(items.map(id => ITEMS[id].geo.b)), 0.08, 40), 20);
+    } else map.fitAll(true);
+    const row = t => {
+      const s = topicStatus(t, now);
+      const pct = s.total ? Math.round(100 * s.done / s.total) : 0;
+      return `<li><button class="topic" data-id="${t.id}">
+        <span class="tname">${esc(t.name)}</span>
+        <span class="tmeta">${s.star ? '<span class="star" title="Gold star">★</span>' : s.lapsed ? '<span class="star lapsed" title="Star lapsed: practise to renew">☆</span>' : ''}${s.speed ? '<span class="laurel" title="Speed run">⚡</span>' : ''}
+          <span class="bar"><span style="width:${pct}%"></span></span><span class="count">${s.done}/${s.total}</span></span>
+      </button></li>`;
+    };
+    show(`
+      <div class="crumbs"><button class="link" id="t-up">${parent ? '‹ ' + esc(parent.parent ? parent.parent.name : 'All topics') : '‹ Home'}</button></div>
+      <h1 class="screen-title">${parent ? esc(parent.name) : 'Topics'}</h1>
+      ${parent ? `<div class="row"><button class="btn primary" id="t-practice">Practise this</button>${leavesUnder(parent).length === 1 || itemsUnder(parent).length <= 60 ? `<button class="btn" id="t-speed">Speed run</button>` : ''}</div>` : '<p class="fine">A gold star means every place in it was answered right on 3 different days. Keep it up, or after 3 months it fades.</p>'}
+      ${parent && parent.items ? `<ul class="itemlist">${parent.items.map(id => `<li class="${itemMastered(id, now) ? 'm' : player.seen[id] ? 's' : ''}">${esc(ITEMS[id].name)}</li>`).join('')}</ul>` : `<ul class="topics">${list.map(row).join('')}</ul>`}`);
+    $('#t-up').onclick = () => parent ? renderTopics(parent.parent ? parent.parent.id : null) : renderHome();
+    panel.querySelectorAll('.topic').forEach(b => b.onclick = () => renderTopics(b.dataset.id));
+    if (parent) {
+      $('#t-practice').onclick = () => startRound(parent.id);
+      const sp = $('#t-speed'); if (sp) sp.onclick = () => startSpeed(parent.id);
+    }
+  }
+
+  // ---------- speed run: find every place in the topic before time runs out ----------
+  const SECS_PER_ITEM = 4;
+  function startSpeed(tid) {
+    const t = TOPIC[tid];
+    const ids = shuffle(itemsUnder(t));
+    const limit = ids.length * SECS_PER_ITEM;
+    screen = 'speed';
+    const kinds = new Set(ids.map(id => ITEMS[id].kind));
+    map.clearMarks(); map.setLabels([]);
+    map.setLayerMode([...kinds].some(k => POLITICAL.has(k)) ? 'political' : 'physical');
+    map.setFocus(kinds.size === 1 ? [...kinds][0] : '');
+    const cityIds = ids.filter(id => ITEMS[id].kind === 'city');
+    map.setCities(cityIds.map(id => ({ id, pt: ITEMS[id].geo.pt })));
+    map.fit(padBox(unionBox(ids.map(id => ITEMS[id].geo.b)), 0.06, 40), 20);
+    show(`<h1 class="screen-title">Speed run: ${esc(t.name)}</h1><p>Find all ${ids.length} places in ${limit} seconds. A wrong tap sends that place to the back of the line.</p>
+      <button class="btn primary big" id="sgo">Start</button> <button class="btn" id="sback">Back</button>`);
+    $('#sback').onclick = () => renderTopics(tid);
+    $('#sgo').onclick = () => {
+      speed = { tid, queue: ids.slice(), found: [], wrong: 0, t0: Date.now(), limit };
+      speedStep();
+      speed.timer = setInterval(() => {
+        const left = speed.limit - (Date.now() - speed.t0) / 1000;
+        const bar = $('#sbar'); if (bar) bar.style.width = Math.max(0, 100 * left / speed.limit) + '%';
+        const tl = $('#stime'); if (tl) tl.textContent = Math.max(0, Math.ceil(left));
+        if (left <= 0) speedEnd(false);
+      }, 200);
+    };
+  }
+  function speedStep() {
+    if (!speed.queue.length) return speedEnd(true);
+    const id = speed.queue[0], it = ITEMS[id];
+    show(`<div class="progress time"><div id="sbar" style="width:100%"></div></div>
+      <p class="prompt">Find <b>${esc(it.name)}</b></p><p class="hint"><span id="stime"></span>s · ${speed.found.length}/${speed.found.length + speed.queue.length}</p>`);
+    const ids = it.kind === 'city' ? speed.queue.concat(speed.found) : peers(it).map(o => o.id);
+    map.onTap = (mx, my) => {
+      const h = map.hit(mx, my, ids);
+      if (!h) return;
+      if (h === id) {
+        speed.found.push(speed.queue.shift());
+        map.mark(id, 'mark-ok');
+      } else {
+        speed.wrong++;
+        speed.queue.push(speed.queue.shift());
+        panel.classList.remove('shake'); void panel.offsetWidth; panel.classList.add('shake');
+      }
+      speedStep();
+    };
+  }
+  function speedEnd(won) {
+    clearInterval(speed.timer);
+    map.onTap = null;
+    const secs = Math.round((Date.now() - speed.t0) / 1000);
+    if (won) { player.speed[speed.tid] = { at: Date.now(), secs }; SRS.touch(player); }
+    const t = TOPIC[speed.tid];
+    show(`${kid() ? mapotaurSays(won ? 'Swift as the wind. The map holds no secrets from you here.' : 'Time ran out, but the map will wait for you.') : ''}
+      <h1 class="screen-title">${won ? 'Speed run complete' : 'Time’s up'}</h1>
+      <p class="score">${won ? `All ${speed.found.length} in ${secs} seconds${speed.wrong ? `, ${speed.wrong} wrong tap${speed.wrong > 1 ? 's' : ''}` : ''}.` : `${speed.found.length} of ${speed.found.length + speed.queue.length} found.`}</p>
+      ${won ? '<p class="star-won">⚡ Speed mastery for ' + esc(t.name) + '. Good for 3 months.</p>' : ''}
+      <div class="row"><button class="btn primary" id="again">Try again</button><button class="btn" id="back">Back</button></div>`);
+    const tid = speed.tid; speed = null;
+    $('#again').onclick = () => startSpeed(tid);
+    $('#back').onclick = () => renderTopics(tid);
+  }
+
+  // ---------- explore ----------
+  function politicalLabels() {
+    const L = [];
+    for (const it of Object.values(ITEMS)) {
+      const g = it.geo;
+      if (it.kind === 'country') L.push({ x: g.c[0], y: g.c[1], text: it.short || it.name, size: 14, cls: 'country', rank: -g.a, fitW: g.b[2] - g.b[0], always: g.a > 3000 });
+      else if (it.kind === 'state') L.push({ x: g.c[0], y: g.c[1], text: it.short || it.name, size: 12, cls: 'state', rank: 1e6 - g.a, fitW: g.b[2] - g.b[0], minZ: 1.6 });
+      else if (it.kind === 'sea' && g.a > 400) L.push({ x: g.c[0], y: g.c[1], text: it.name, size: 13, cls: 'water', rank: 2e6 - g.a, minZ: g.a > 5000 ? 0 : 1.5 });
+      else if (it.kind === 'city') L.push({ x: g.pt[0], y: g.pt[1], text: it.name, size: 11.5, cls: 'city', rank: 3e6 - (it.pop || 0) / 1000, minZ: it.pop > 5e6 ? 1.3 : it.pop > 1.5e6 ? 2.2 : 3.5, dot: true });
+    }
+    return L;
+  }
+  function physicalLabels() {
+    const L = [];
+    for (const it of Object.values(ITEMS)) {
+      const g = it.geo;
+      if (['range', 'desert', 'plain', 'peninsula', 'island'].includes(it.kind)) L.push({ x: g.c[0], y: g.c[1], text: it.name, size: 12.5, cls: 'phys ' + it.kind, rank: -g.a, minZ: g.a > 2000 ? 0 : g.a > 300 ? 1.6 : 2.8 });
+      else if (it.kind === 'sea' || it.kind === 'lake') L.push({ x: g.c[0], y: g.c[1], text: it.name, size: 13, cls: 'water', rank: -g.a, minZ: g.a > 3000 ? 0 : g.a > 200 ? 1.5 : 2.6 });
+      else if (it.kind === 'river') L.push({ x: g.c[0], y: g.c[1], text: it.name, size: 11.5, cls: 'water river', rank: 5000, minZ: 1.5 });
+      else if (it.kind === 'peak') L.push({ x: g.pt[0], y: g.pt[1], text: '▲ ' + it.name, size: 11, cls: 'peak', rank: 6000, minZ: 2.2 });
+    }
+    return L;
+  }
+  function cityDots(n) {
+    return Object.values(ITEMS).filter(o => o.kind === 'city').sort((a, b) => (b.pop || 0) - (a.pop || 0)).slice(0, n)
+      .map(c => ({ id: c.id, pt: c.geo.pt, cap: c.cap }));
+  }
+  function renderExplore() {
+    screen = 'explore';
+    map.clearMarks();
+    const physical = explore.layers === 'physical';
+    map.setLayerMode(explore.layers); map.setFocus('explore-' + explore.layers);
+    map.setCities(physical ? [] : cityDots(200));
+    map.setLabels(physical ? physicalLabels() : politicalLabels());
+    const sel = explore.sel && ITEMS[explore.sel];
+    if (sel) map.mark(sel.id, 'mark');
+    show(`
+      <div class="crumbs"><button class="link" id="x-home">‹ Home</button></div>
+      <div class="seg"><button class="${!physical ? 'on' : ''}" id="x-pol">Political</button><button class="${physical ? 'on' : ''}" id="x-phy">Physical</button></div>
+      ${sel ? factCard(sel) : `<p class="hint">Tap any ${physical ? 'mountain range, river, lake, sea or desert' : 'country, state, province or city'} to learn about it.</p>`}`);
+    $('#x-home').onclick = () => { explore.sel = null; renderHome(); };
+    $('#x-pol').onclick = () => { explore.layers = 'political'; explore.sel = null; renderExplore(); };
+    $('#x-phy').onclick = () => { explore.layers = 'physical'; explore.sel = null; renderExplore(); };
+    const kinds = physical ? ['peak', 'river', 'lake', 'sea', 'range', 'desert', 'plain', 'peninsula', 'island'] : ['city', 'state', 'country', 'sea'];
+    map.onTap = (mx, my) => {
+      for (const k of kinds) {
+        const ids = k === 'city' ? cityDots(200).map(c => c.id) : Object.values(ITEMS).filter(o => o.kind === k).map(o => o.id);
+        const h = map.hit(mx, my, ids);
+        if (h) { explore.sel = h; return renderExplore(); }
+      }
+    };
+  }
+
+  // ---------- start ----------
+  $('#who-chip').onclick = () => { if (screen === 'quiz' && round && !confirm('Leave this round?')) return; renderWho(); };
+  $('#brand').onclick = () => { if (!player) return; if (screen === 'quiz' && round && round.i > 0 && !confirm('Leave this round?')) return; if (speed) clearInterval(speed.timer); speed = null; renderHome(); };
+  const db = SRS.db();
+  const startPlayer = db.current && db.players.find(p => p.id === db.current && !p.removed);
+  if (startPlayer) { player = startPlayer; renderHome(); } else renderWho();
+  SRS.pullRemote().then(() => {
+    if (player) player = SRS.db().players.find(p => p.id === player.id) || player;
+    if (screen === 'home') renderHome();
+    if (screen === 'who') renderWho();
+  });
+  window.__places = { ITEMS, TOPIC, map, matchAnswer, get player() { return player; } };
+})();
