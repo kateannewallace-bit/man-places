@@ -1,8 +1,8 @@
 // Offline support. Bump VERSION (and ?v= in index.html) on every change so iPads pick it up.
-const VERSION = 'man-places-2';
-const FILES = ['./', 'index.html', 'styles.css?v=2', 'config.js?v=2', 'manifest.webmanifest',
-  'data/geo.js?v=2', 'data/places.js?v=2', 'data/places-states.js?v=2', 'data/places-physical.js?v=2',
-  'data/places-cities.js?v=2', 'data/topics.js?v=2', 'js/mapotaur.js?v=2', 'js/map.js?v=2', 'js/srs.js?v=2', 'js/app.js?v=2',
+const VERSION = 'man-places-3';
+const FILES = ['./', 'index.html', 'styles.css?v=3', 'config.js?v=3', 'manifest.webmanifest',
+  'data/geo.js?v=3', 'data/places.js?v=3', 'data/places-states.js?v=3', 'data/places-physical.js?v=3',
+  'data/places-cities.js?v=3', 'data/topics.js?v=3', 'js/mapotaur.js?v=3', 'js/map.js?v=3', 'js/srs.js?v=3', 'js/app.js?v=3',
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

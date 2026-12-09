@@ -94,7 +94,7 @@
       const step = now => {
         const t = Math.min(1, (now - t0) / ms), e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
         const kk = Math.exp(Math.log(k0) + (Math.log(k) - Math.log(k0)) * e);
-        // keep the path straight on screen: interpolate the map point at the view centre
+        // keep the path straight on screen: interpolate the map point at the view center
         const cxs = this.vw / 2, cys = this.vh / 2;
         const m0 = [(cxs - x0) / k0, (cys - y0) / k0], m1 = [(cxs - tx) / k, (cys - ty) / k];
         const mx = m0[0] + (m1[0] - m0[0]) * e, my = m0[1] + (m1[1] - m0[1]) * e;

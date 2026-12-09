@@ -244,7 +244,7 @@
     const fresh = nextNewItems(newSlots, focus);
     let picks = [...due, ...atRisk].map(([k]) => k);
     picks = [...new Set(picks)];
-    // Not enough due? Practise the weakest known cards (lowest recall) so a round is never tiny.
+    // Not enough due? Practice the weakest known cards (lowest recall) so a round is never tiny.
     if (picks.length + fresh.length * 2 < size) {
       const extra = cards.filter(([k]) => !picks.includes(k)).sort((a, b) => SRS.R(a[1], now) - SRS.R(b[1], now));
       picks = picks.concat(extra.slice(0, size - picks.length - fresh.length * 2).map(([k]) => k));
@@ -329,7 +329,7 @@
   // ---------- quiz ----------
   function startRound(focus) {
     round = buildRound(focus);
-    if (!round) { show(`<p>Nothing to practise here yet.</p><button class="btn" id="back">Back</button>`); $('#back').onclick = renderHome; return; }
+    if (!round) { show(`<p>Nothing to practice here yet.</p><button class="btn" id="back">Back</button>`); $('#back').onclick = renderHome; return; }
     screen = 'quiz';
     if (kid()) {
       map.clearMarks(); map.setLabels([]);
@@ -611,14 +611,14 @@
       const pct = s.total ? Math.round(100 * s.done / s.total) : 0;
       return `<li><button class="topic" data-id="${t.id}">
         <span class="tname">${esc(t.name)}</span>
-        <span class="tmeta">${s.star ? '<span class="star" title="Gold star">★</span>' : s.lapsed ? '<span class="star lapsed" title="Star lapsed: practise to renew">☆</span>' : ''}${s.speed ? '<span class="laurel" title="Speed run">⚡</span>' : ''}
+        <span class="tmeta">${s.star ? '<span class="star" title="Gold star">★</span>' : s.lapsed ? '<span class="star lapsed" title="Star lapsed: practice to renew">☆</span>' : ''}${s.speed ? '<span class="laurel" title="Speed run">⚡</span>' : ''}
           <span class="bar"><span style="width:${pct}%"></span></span><span class="count">${s.done}/${s.total}</span></span>
       </button></li>`;
     };
     show(`
       <div class="crumbs"><button class="link" id="t-up">${parent ? '‹ ' + esc(parent.parent ? parent.parent.name : 'All topics') : '‹ Home'}</button></div>
       <h1 class="screen-title">${parent ? esc(parent.name) : 'Topics'}</h1>
-      ${parent ? `<div class="row"><button class="btn primary" id="t-practice">Practise this</button>${leavesUnder(parent).length === 1 || itemsUnder(parent).length <= 60 ? `<button class="btn" id="t-speed">Speed run</button>` : ''}</div>` : '<p class="fine">A gold star means every place in it was answered right on 3 different days. Keep it up, or after 3 months it fades.</p>'}
+      ${parent ? `<div class="row"><button class="btn primary" id="t-practice">Practice this</button>${leavesUnder(parent).length === 1 || itemsUnder(parent).length <= 60 ? `<button class="btn" id="t-speed">Speed run</button>` : ''}</div>` : '<p class="fine">A gold star means every place in it was answered right on 3 different days. Keep it up, or after 3 months it fades.</p>'}
       ${parent && parent.items ? `<ul class="itemlist">${parent.items.map(id => `<li class="${itemMastered(id, now) ? 'm' : player.seen[id] ? 's' : ''}">${esc(ITEMS[id].name)}</li>`).join('')}</ul>` : `<ul class="topics">${list.map(row).join('')}</ul>`}`);
     $('#t-up').onclick = () => parent ? renderTopics(parent.parent ? parent.parent.id : null) : renderHome();
     panel.querySelectorAll('.topic').forEach(b => b.onclick = () => renderTopics(b.dataset.id));
