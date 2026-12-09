@@ -51,7 +51,7 @@ Each " / " starts a new speech bubble, shown one beat at a time.
 ## Guillaume (puppy, writes to Mapotaur)
 A letter shows up now and then at the end of a kid's round. Mapotaur's reply can go after " >> ".
 
-- Dear Mapotaur, I found Lake Superior. It is the biggest one. I looked at it for a long time. Is it bigger than you. From Guillaume
-- Dear Mapotaur, how do the fish know which country they are in. I asked my dad and he said they don't. I think somebody should tell them. From Guillaume
-- Dear Mapotaur, I tried to find Delaware and it was very small. I think it is still good. From Guillaume
-- Dear Mapotaur, the cat on the map says the map is a little bit wrong. Is that true. Which part. From Guillaume P.S. I drew you a horse
+- Dear Mapotaur, Hi! Oh, boy! I found Lake Superior! It is the biggest one, and I looked at it for like a long time. I hope that was okay. Is it bigger than you? (I don't want to be rude, but I really wanted to know.) I love you! From Guillaume
+- Dear Mapotaur, Hi! I have a question that is bothering me pretty bad, for some reason! How do the fish know which country they are in? I asked my dad and he said they don't. I think somebody should tell them. I would do it, but I would need a flashlight that works underwater. (This is not a mean idea, because the fish would just get to know where they live.) From Guillaume
+- Dear Mapotaur, Oh, boy! I tried to find Delaware and it was very small, like a "thumbnail" (?) on the map. I think it is still good! I hope nobody tells it otherwise. From Guillaume
+- Dear Mapotaur, Hi! The cat on the map says the map is a little bit wrong. Is that true? Which part? I hope it is not the part with my house, because I already got used to it! From Guillaume P.S. I drew you a horse! I hope it looks like a horse. It has four legs and a "mane" (?).
