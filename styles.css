@@ -296,3 +296,15 @@ body[data-look="kid"] .screen-title { color: #2b3a67; }
 .confetti i { position: absolute; top: -12px; width: 9px; height: 14px; border-radius: 2px; animation: fall 1.4s ease-in forwards; }
 @keyframes fall { to { top: 105%; opacity: .7; } }
 @media (prefers-reduced-motion: reduce) { .confetti { display: none; } }
+/* Collected cards flip over to show facts. */
+.zc.have { text-align: left; }
+.zc.have .back { display: none; background: #fff3c4; border: 3px solid var(--kid-sun, #ffd23f); border-radius: 14px; padding: 8px 10px; font-size: .82rem; line-height: 1.25; }
+.zc.have.flipped { grid-column: span 2; }
+.zc.have.flipped .face { display: none; }
+.zc.have.flipped .back { display: block; }
+.zc.have .flip { animation: turn .3s ease-out; }
+@keyframes turn { from { transform: perspective(600px) rotateY(90deg); } to { transform: none; } }
+.zc.have .back b { display: block; font-size: .95rem; margin-bottom: 4px; }
+.zc.have .back p { margin: 0 0 5px; }
+.zc.have .back .home-of { color: #a3741a; font-weight: 600; margin-top: 6px; }
+@media (prefers-reduced-motion: reduce) { .zc.have .flip { animation: none; } }

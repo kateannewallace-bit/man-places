@@ -738,22 +738,32 @@
   function renderZoo() {
     screen = 'zoo';
     map.clearMarks(); map.setLabels(politicalLabels()); map.setCities([]);
-    const places = Object.values(ITEMS).filter(it => it.animals && it.animals.some(photo));
     const have = zoo();
-    const tile = (n, it) => have[animalBase(n)] ? `<button class="zc have" data-n="${esc(n)}" data-p="${it.id}">${animalTile(n)}</button>`
-      : `<div class="zc"><div class="q">?</div><span>${esc(it.short || it.name)}</span></div>`;
+    // A collected card flips over to show its facts; flipping it also shows where it lives.
+    const tile = (n, it) => {
+      const b = animalBase(n), a = photo(n);
+      if (!have[b]) return `<div class="zc"><div class="q">?</div><span>${esc(it.short || it.name)}</span></div>`;
+      const facts = (window.ANIMAL_FACTS || {})[b] || [];
+      return `<button class="zc have" data-p="${it.id}" aria-label="${esc(b)}. Tap to flip."><div class="flip">
+        <div class="face">${animalTile(n)}</div>
+        <div class="back"><b>${esc(b)}</b>${facts.map(f => `<p>${esc(f)}</p>`).join('')}<p class="home-of">Lives in ${esc(it.short || it.name)}</p></div>
+      </div></button>`;
+    };
+    const places = Object.values(ITEMS).filter(it => it.animals && it.animals.some(photo));
     show(`
       <div class="crumbs"><button class="link" id="z-home">‹ Home</button></div>
       <h1 class="screen-title">Animal cards</h1>
-      <p class="fine">Get a place right to win one of its animals. ${Object.keys(have).length} of ${allAnimals().length} so far.</p>
-      ${places.map(it => `<h2 class="zh">${esc(it.name)}</h2><div class="zoo">${[...new Map(it.animals.filter(photo).map(a => [animalBase(a), a])).values()].map(a => tile(a, it)).join('')}</div>`).join('')}`);
+      <p class="fine">Get a place right to win one of its animals. Tap a card to flip it. ${Object.keys(have).length} of ${allAnimals().length} so far.</p>
+      ${places.map(it => `<h2 class="zh">${esc(it.name)}</h2><div class="zoo">${[...new Map(it.animals.filter(photo).map(a => [animalBase(a), a])).values()].map(a => tile(a, it)).join('')}</div>`).join('')}
+      ${credits(places.flatMap(it => it.animals.filter(a => have[animalBase(a)])))}`);
     $('#z-home').onclick = renderHome;
     panel.querySelectorAll('.zc.have').forEach(b => b.onclick = () => {
-      const it = ITEMS[b.dataset.p], n = b.dataset.n, a = photo(n);
-      map.clearMarks(); map.mark(it.id, 'mark'); map.fit(contextBox(it), 30);
-      show(`<div class="crumbs"><button class="link" id="z-back">‹ Animal cards</button></div>${animalTile(n, { big: true, full: true })}
-        <p class="fine">Lives in ${esc(it.name)}.</p><p class="fine">Photo: ${credit(a)} · <a href="${esc(a.src)}" target="_blank" rel="noopener">source</a></p>`);
-      $('#z-back').onclick = renderZoo;
+      const on = !b.classList.contains('flipped');
+      panel.querySelectorAll('.zc.flipped').forEach(x => x.classList.remove('flipped'));
+      b.classList.toggle('flipped', on);
+      const f = b.querySelector('.flip'); f.style.animation = 'none'; f.offsetWidth; f.style.animation = '';
+      map.clearMarks();
+      if (on) { const it = ITEMS[b.dataset.p]; map.mark(it.id, 'mark'); map.fit(contextBox(it), 30); }
     });
   }
 

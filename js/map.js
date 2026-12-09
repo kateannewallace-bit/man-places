@@ -88,7 +88,7 @@
     maxK() { return Math.min(this.vw / this.W, this.vh / this.H) * 60; }
     animateTo(k, tx, ty, ms) {
       cancelAnimationFrame(this._anim);
-      if (!ms) { this.k = k; this.tx = tx; this.ty = ty; return this.apply(); }
+      if (!ms || document.hidden) { this.k = k; this.tx = tx; this.ty = ty; return this.apply(); }
       const k0 = this.k, x0 = this.tx, y0 = this.ty, t0 = performance.now();
       // Zoom in log space so it feels even.
       const step = now => {
