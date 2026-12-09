@@ -606,9 +606,13 @@
   }
 
   // ---------- animals: photos, and the cards kids collect ----------
-  const SINGULAR = { 'Sea turtles': 'Sea turtle', 'Monarch butterflies': 'Monarch butterfly', 'Bull sharks': 'Bull shark',
-    'Flamingos': 'American flamingo', 'Humpback whales': 'Humpback whale', 'Iguanas': 'Iguana', 'Parrots': 'Parrot' };
-  const animalBase = n => { const b = n.split(/\s*[,(]|\s+in the |\s+on the |\s+around /)[0].trim().replace(/’/g, "'"); return SINGULAR[b] || b; };
+  const animalBase = n => {
+    const A = window.ANIMAL_ALIAS || {};
+    n = n.replace(/’/g, "'");
+    if (A[n]) return A[n];
+    const b = n.split(/\s*[,(]|\s+in the |\s+on the |\s+around |\s+at |\s+on (?=[A-Z])|\s+of (?=[A-Z])/)[0].trim();
+    return A[b] || b;
+  };
   const photo = n => (window.ANIMALS || {})[animalBase(n)];
   const zoo = () => (player.zoo = player.zoo || {});
   // A right answer about a place with animals earns one new animal card from it.

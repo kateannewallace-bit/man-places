@@ -60,6 +60,12 @@ window.ANIMALS = {
 "lic": "CC BY-SA 4.0",
 "src": "https://commons.wikimedia.org/wiki/File:Shoco_Aruba.jpeg"
 },
+"Aruban whiptail": {
+"by": "Bjørn Christian Tørrissen",
+"img": "img/animals/aruban-whiptail.jpg",
+"lic": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:Aruba-Cnemidophorus-arubensis.JPG"
+},
 "Atlantic puffins": {
 "by": "Charles J. Sharp",
 "img": "img/animals/atlantic-puffins.jpg",
@@ -77,6 +83,12 @@ window.ANIMALS = {
 "img": "img/animals/bahamian-hutia.jpg",
 "lic": "CC BY-SA 4.0",
 "src": "https://commons.wikimedia.org/wiki/File:Hutia_-_Geocapromys_ingrahami_-_NHMI.jpg"
+},
+"Bahamian rock iguana": {
+"by": "Jimmy Baikovicius",
+"img": "img/animals/bahamian-rock-iguana.jpg",
+"lic": "CC BY-SA 2.0",
+"src": "https://commons.wikimedia.org/wiki/File:Cyclura_cychlura_inornata_in_the_bahamas_2.jpg"
 },
 "Baird's tapir": {
 "by": "Rhododendrites",
@@ -168,6 +180,12 @@ window.ANIMALS = {
 "lic": "CC BY-SA 3.0",
 "src": "https://commons.wikimedia.org/wiki/File:Reinbukken_p%C3%A5_frisk_gr%C3%B8nt_beite._-_panoramio.jpg"
 },
+"Cayman parrot": {
+"by": "derivative work: Snowmanradio (talk) Amazona_leucocephala_-in_tree.jpg: dominic sherony",
+"img": "img/animals/cayman-parrot.jpg",
+"lic": "CC BY-SA 2.0",
+"src": "https://commons.wikimedia.org/wiki/File:Amazona_leucocephala_-in_tree-4cp.jpg"
+},
 "Cocrico": {
 "by": "Fernando Flores from Caracas, Venezuela",
 "img": "img/animals/cocrico.jpg",
@@ -209,6 +227,12 @@ window.ANIMALS = {
 "img": "img/animals/european-fallow-deer.jpg",
 "lic": "CC BY-SA 2.0",
 "src": "https://commons.wikimedia.org/wiki/File:Fallow_deer_in_field.jpg"
+},
+"Fer-de-lance": {
+"by": "RatioTile",
+"img": "img/animals/fer-de-lance.jpg",
+"lic": "CC BY-SA 4.0",
+"src": "https://commons.wikimedia.org/wiki/File:Martinique_lancehead.jpg"
 },
 "Florida manatee": {
 "by": "Galen Rathbun",
@@ -408,6 +432,12 @@ window.ANIMALS = {
 "lic": "CC BY-SA 4.0",
 "src": "https://commons.wikimedia.org/wiki/File:Mona_monkey_-_Grand_Etang_Lake_-_Grenada_-_2.jpg"
 },
+"Monarch butterfly": {
+"by": "Peter Broster",
+"img": "img/animals/monarch-butterfly.jpg",
+"lic": "CC BY 2.0",
+"src": "https://commons.wikimedia.org/wiki/File:Monarch_(Danaus_plexippus)_(6849736006).jpg"
+},
 "Mongoose": {
 "by": "edit: Alborzagros",
 "img": "img/animals/mongoose.jpg",
@@ -516,6 +546,12 @@ window.ANIMALS = {
 "lic": "CC BY-SA 3.0",
 "src": "https://commons.wikimedia.org/wiki/File:Crotalus_cerastes_mesquite_springs_CA-2.jpg"
 },
+"Red-eyed tree frog": {
+"by": "Red-eyed Tree Frog (Agalychnis callidryas) 3.jpg: Geoff Gallice from Gainesville, FL, USA derivative work: B kimmel",
+"img": "img/animals/red-eyed-tree-frog.jpg",
+"lic": "CC BY 2.0",
+"src": "https://commons.wikimedia.org/wiki/File:Red-eyed_Tree_Frog_(Agalychnis_callidryas)_1.png"
+},
 "Resplendent quetzal": {
 "by": "lwolfartist",
 "img": "img/animals/resplendent-quetzal.jpg",
@@ -539,6 +575,12 @@ window.ANIMALS = {
 "img": "img/animals/saint-lucia-parrot.jpg",
 "lic": "CC BY 2.0",
 "src": "https://commons.wikimedia.org/wiki/File:Amazona_versicolor_-St_Lucia-5a.jpg"
+},
+"Saint Lucia whiptail": {
+"by": "Simon J. Tonge",
+"img": "img/animals/saint-lucia-whiptail.jpg",
+"lic": "CC BY 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:Cnemidophorus_vanzoi.jpeg"
 },
 "Saint Vincent parrot": {
 "by": "Amazona_guildingii_-Botanical_Gardens_-Kingstown_-Saint_Vincent-8a.jpg: Chennette derivative work: Snowmanradio (talk)",
@@ -576,6 +618,12 @@ window.ANIMALS = {
 "lic": "CC BY-SA 4.0",
 "src": "https://commons.wikimedia.org/wiki/File:Bicho-pregui%C3%A7a_3.jpg"
 },
+"Southern stingray": {
+"by": "Jcparsaligan",
+"img": "img/animals/southern-stingray.jpg",
+"lic": "CC0",
+"src": "https://commons.wikimedia.org/wiki/File:Cayman_stingray_city_sandbar.jpg"
+},
 "Sperm whales": {
 "by": "Gabriel Barathieu",
 "img": "img/animals/sperm-whales.jpg",
@@ -587,6 +635,12 @@ window.ANIMALS = {
 "img": "img/animals/spider-monkey.jpg",
 "lic": "CC BY-SA 3.0",
 "src": "https://commons.wikimedia.org/wiki/File:Ateles_fusciceps_Colombia.JPG"
+},
+"Swimming pigs": {
+"by": "cdorobek",
+"img": "img/animals/swimming-pigs.jpg",
+"lic": "CC BY 2.0",
+"src": "https://commons.wikimedia.org/wiki/File:Vorobek_Bahamas_-_swimming_pigs.jpg"
 },
 "Three-toed sloth": {
 "by": "Stefan Laube (Tauchgurke)",
@@ -642,6 +696,12 @@ window.ANIMALS = {
 "lic": "CC BY-SA 4.0",
 "src": "https://commons.wikimedia.org/wiki/File:Whistling_Tree_Frog_4431_(cropped).jpg"
 },
+"White-faced capuchin": {
+"by": "Rhododendrites",
+"img": "img/animals/white-faced-capuchin.jpg",
+"lic": "CC BY-SA 4.0",
+"src": "https://commons.wikimedia.org/wiki/File:Panamanian_white-faced_capuchins_(81622)2.jpg"
+},
 "White-tailed deer": {
 "by": "USDA photo by Scott Bauer",
 "img": "img/animals/white-tailed-deer.jpg",
@@ -666,4 +726,26 @@ window.ANIMALS = {
 "lic": "CC BY-SA 3.0",
 "src": "https://commons.wikimedia.org/wiki/File:Zenaida_Dove,_St._Thomas.jpg"
 }
+};
+window.ANIMAL_ALIAS = {
+"Aruban whiptail lizard": "Aruban whiptail",
+"Bahamian rock iguanas": "Bahamian rock iguana",
+"Bull sharks": "Bull shark",
+"Caribbean flamingos": "American flamingo",
+"Curaçao white-tailed deer": "White-tailed deer",
+"Flamingos": "American flamingo",
+"Flamingos on Anegada": "American flamingo",
+"Galliwasp lizard": "Montserrat galliwasp",
+"Green vervet monkeys": "Green monkey",
+"Humpback whales": "Humpback whale",
+"Iguanas": "Iguana",
+"Leatherback sea turtles": "Leatherback sea turtle",
+"Monarch butterflies": "Monarch butterfly",
+"Mountain chicken frog": "Mountain chicken",
+"Parrots": "Parrot",
+"Saint Lucia whiptail lizard": "Saint Lucia whiptail",
+"Sea turtles": "Sea turtle",
+"Southern stingrays": "Southern stingray",
+"Swimming pigs of Big Major Cay": "Swimming pigs",
+"White-faced capuchin monkey": "White-faced capuchin"
 };

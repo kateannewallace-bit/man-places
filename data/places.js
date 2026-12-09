@@ -346,7 +346,7 @@ place('c-MSR', { name: 'Montserrat', kind: 'country', sub: 'British Overseas Ter
     ['history', 'The Soufrière Hills volcano erupted from 1995 and buried the capital, Plymouth. It is still the legal capital, but the government works from Brades.'],
     ['people', 'Called the Emerald Isle of the Caribbean for its Irish settlers; St. Patrick’s Day is a public holiday.'],
   ],
-  animals: ['Montserrat oriole (national bird)', 'Mountain chicken frog', 'Galliwasp lizard'] });
+  animals: ['Montserrat oriole (national bird)', 'Mountain chicken frog'] });
 
 place('c-CYM', { name: 'Cayman Islands', short: 'Cayman Is.', alt: ['Caymans', 'Cayman'], kind: 'country', sub: 'British Overseas Territory', cap: 'George Town',
   facts: [
