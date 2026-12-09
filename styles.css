@@ -316,3 +316,6 @@ g.fine > .mark, g.fine > .mark-ok, g.fine > .mark-wrong, g.fine > .mark-pick { v
 .hard { display: inline-block; vertical-align: middle; margin-left: 6px; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--accent); color: var(--accent); font-family: var(--sans, system-ui); font-size: .62rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
 fieldset.look label > .fine { display: block; margin: 2px 0 4px 1.7em; }
 fieldset.look + fieldset.look { margin-top: 12px; }
+.seg.sizes { display: flex; margin: 4px 0; }
+.seg.sizes button { flex: 1; padding-left: 4px; padding-right: 4px; }
+fieldset.look input[type=checkbox], fieldset.look input[type=radio] { width: auto; display: inline-block; margin: 0 6px 0 0; padding: 0; vertical-align: middle; }

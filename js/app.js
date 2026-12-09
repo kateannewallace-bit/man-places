@@ -126,8 +126,12 @@
     return known >= 2 || (card && card.n >= 2) ? 'type' : 'pick';
   }
   const BY_LEVEL = { easy: [5, 15], normal: [10, 30], hard: [15, 40] };
-  const newPerDay = () => BY_LEVEL[level()] ? BY_LEVEL[level()][0] : age() < 8 ? 5 : age() < 12 ? 8 : 10;
-  const roundSize = () => BY_LEVEL[level()] ? BY_LEVEL[level()][1] : age() < 8 ? 15 : age() < 10 ? 20 : 30;
+  const levelRound = () => BY_LEVEL[level()] ? BY_LEVEL[level()][1] : age() < 8 ? 15 : age() < 10 ? 20 : 30;
+  // Questions per round: the player's own choice in Settings, or what the difficulty gives.
+  const ROUND_SIZES = [10, 15, 20, 30, 40];
+  const roundSize = () => (player && player.roundSize) || levelRound();
+  // New places a day, never more than half a round, so short rounds still review what you know.
+  const newPerDay = () => Math.min(BY_LEVEL[level()] ? BY_LEVEL[level()][0] : age() < 8 ? 5 : age() < 12 ? 8 : 10, Math.ceil(roundSize() / 2));
   // What "By age" means for this player right now, in words.
   function autoNote() {
     const a = age();
@@ -199,6 +203,10 @@
         ${LEVELS.map(l => `<label><input type="radio" name="level" value="${l.id}" ${L === l.id ? 'checked' : ''}> ${l.name}
           <span class="fine">${l.id === 'auto' ? `For age ${age()}: ${autoNote()}` : l.note}</span></label>`).join('')}
       </fieldset>
+      <fieldset class="field look"><legend>Questions per round</legend>
+        <div class="seg sizes"><button class="${player.roundSize ? '' : 'on'}" data-n="">Auto (${levelRound()})</button>${ROUND_SIZES.map(n => `<button class="${player.roundSize === n ? 'on' : ''}" data-n="${n}">${n}</button>`).join('')}</div>
+        <p class="fine">Auto follows the difficulty.</p>
+      </fieldset>
       <fieldset class="field look"><legend>Hard topics</legend>
         <label><input type="checkbox" id="s-hard" ${hardIncluded() ? 'checked' : ''}> Include Hard topics in Today’s round
           <span class="fine">The states, provinces and departments of South America, Central America and Cuba. They come after everything else.</span></label>
@@ -212,6 +220,7 @@
       delete player.hardTopics; // the Hard topics switch follows the new level until it is changed by hand
       SRS.touch(player); renderSettings();
     });
+    panel.querySelectorAll('.sizes [data-n]').forEach(b => b.onclick = () => { player.roundSize = b.dataset.n ? +b.dataset.n : undefined; SRS.touch(player); renderSettings(); });
     $('#s-hard').onchange = e => { player.hardTopics = e.target.checked; SRS.touch(player); };
     panel.querySelectorAll('.regions [data-r]').forEach(b => b.onclick = () => { player.region = b.dataset.r; SRS.touch(player); useRegion(homeRegion()); renderSettings(); });
     $('#s-choose').onclick = renderChoose;

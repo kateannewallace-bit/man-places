@@ -80,5 +80,6 @@ The states, provinces and departments of South America, Central America and Cuba
 
 Home → Settings, per player (saved and synced with the player):
 - **Difficulty:** By age (the original age rules), Easy (always pick from four, 15 questions, 5 new a day), Normal (pick, then type names you know; 30 and 10), Hard (type every name; 40 and 15).
+- **Questions per round:** Auto (follows the difficulty) or 10, 15, 20, 30, 40. New places a day never exceed half a round.
 - **Hard topics** in Today's round, on or off.
 - **Map** region, **Choose what's in Today's round**, **Edit name, age and look**, **Family sync**.
