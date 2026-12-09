@@ -9,7 +9,7 @@
   const ITEMS = {};
   // Each continent has its own map, in its own projection. A place belongs to the map its shape is on.
   const GEOS = window.GEOS || { na: GEO };
-  const REGIONS = [{ id: 'na', name: 'North America' }, { id: 'sa', name: 'South America' }].filter(r => GEOS[r.id]);
+  const REGIONS = [{ id: 'na', name: 'North America' }, { id: 'sa', name: 'South America' }, { id: 'eu', name: 'Europe' }, { id: 'af', name: 'Africa' }, { id: 'as', name: 'Asia' }, { id: 'an', name: 'Antarctica' }].filter(r => GEOS[r.id]);
   const cityIndex = {};
   for (const r in GEOS) for (const c of GEOS[r].cities) {
     const k = c.n + '|' + c.a3;
@@ -560,7 +560,8 @@
   function contextBox(it) {
     // Show the place with enough around it to know where we are.
     const b = it.geo.b, w = b[2] - b[0], h = b[3] - b[1];
-    const m = Math.max(w, h) * 1.6 + 30;
+    // Big places (Antarctica, Russia) get less room around them, so the view stays inside the map.
+    const m = Math.min(Math.max(w, h) * 1.6, Math.max(map.W, map.H) * 0.35) + 30;
     const cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2;
     const s = Math.max(w, h) + m;
     return [cx - s / 2, cy - s / 2, cx + s / 2, cy + s / 2];
@@ -610,7 +611,9 @@
         const hitId = map.hit(mx, my, ids);
         if (!hitId) return; // tapped somewhere that isn't a candidate: ignore, no penalty
         map.onTap = null;
-        answer(it, skill, hitId === id, hitId);
+        // A smaller place can sit inside the one asked for (the Libyan Desert in the Sahara): a tap inside it still counts.
+        const inside = hitId !== id && it.kind !== 'city' && map.hit(mx, my, [id]) === id;
+        answer(it, skill, hitId === id || inside, inside ? id : hitId);
       };
       return;
     }

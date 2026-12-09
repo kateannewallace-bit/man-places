@@ -15,15 +15,19 @@ Pure Python on purpose: this Mac has no node, shapely or mapshaper.
 import json, math, os, sys
 
 SRC = sys.argv[1]
-REGION = sys.argv[2] if len(sys.argv) > 2 and sys.argv[2] in ('na', 'sa') else 'na'
+REGION = sys.argv[2] if len(sys.argv) > 2 and sys.argv[2] in ('na', 'sa', 'eu', 'af', 'as', 'an') else 'na'
+NEW = REGION in ('eu', 'af', 'as', 'an')   # the four built from the WORLD table below
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'geo.js' if REGION == 'na' else 'geo-%s.js' % REGION)
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from world_tables import WORLD  # seas, lakes, rivers, land regions, points and peaks for eu, af, as, an
 
 def load(name):
     with open(os.path.join(SRC, name + '.geojson'), encoding='utf-8') as f:
         return json.load(f)['features']
 
 # ---------- projection: Lambert azimuthal equal-area centred on the continent ----------
-LON0, LAT0 = {'na': (math.radians(-100), math.radians(46)), 'sa': (math.radians(-60), math.radians(-22))}[REGION]
+LON0, LAT0 = [math.radians(v) for v in {'na': (-100, 46), 'sa': (-60, -22), 'eu': (15, 53), 'af': (18, 1), 'as': (88, 27), 'an': (0, -90)}[REGION]]
 R = 1000 / 2.0  # scale chosen so the frame is about 1000 units wide
 
 def proj(lon, lat):
@@ -38,7 +42,15 @@ def proj(lon, lat):
 # Frame: Attu Island in the west, Greenland's east coast, Panama in the south, Ellesmere in the north.
 # South America: the Galápagos, the Caribbean coast, Brazil's eastern tip, Cape Horn, the Falklands.
 pts = [proj(*p) for p in ({'na': [(172.5, 52.5), (-160, 18.5), (-77, 6.5), (-11.5, 70), (-20, 83.6), (-70, 83.2), (-60, 9.5)],
-                          'sa': [(-92, -1.5), (-80, 12.8), (-60, 12.5), (-34.5, -7), (-67.5, -56), (-57, -52.5), (-80, -34), (-74, -55), (-64, -59.5)]}[REGION])]
+                          'sa': [(-92, -1.5), (-80, 12.8), (-60, 12.5), (-34.5, -7), (-67.5, -56), (-57, -52.5), (-80, -34), (-74, -55), (-64, -59.5)],
+                          # Europe: Iceland, Portugal, Crete and Malta, the Caspian, the Urals, North Cape.
+                          'eu': [(-24.5, 66), (-9.8, 37), (-9.5, 43), (14.5, 35.7), (25, 34.8), (34, 36), (50, 41), (60, 55), (60, 68), (28, 71.3), (15, 69.5)],
+                          # Africa: Cape Verde, the Strait of Gibraltar, Tunisia, Sinai, the Horn, Seychelles, Mauritius, the Cape.
+                          'af': [(-25.4, 17), (-17.5, 14.7), (-6, 36), (10, 37.4), (34.5, 31.5), (51.4, 11.9), (55.8, -4.6), (57.9, -20.3), (45, -25.6), (20, -34.9), (11.5, -17.5)],
+                          # Asia: Turkey, Yemen, the Maldives, Java, Timor, Papua, Japan, Kazakhstan, Mongolia.
+                          'as': [(26, 40.5), (26.5, 36), (43, 12.5), (54, 12.3), (73.2, -0.7), (105, -7), (127, -9.6), (141, -9.2), (146, 43.5), (145.5, 45.5), (69, 55.5), (100, 52.5), (130, 48)],
+                          # Antarctica: the whole continent with South Georgia and the tip of South America at the edge.
+                          'an': [(-36.5, -54), (-68, -55), (-90, -62), (180, -60), (90, -60), (0, -60), (135, -60), (-135, -62), (45, -60)]}[REGION])]
 PAD = 25
 X0 = min(p[0] for p in pts) - PAD; X1 = max(p[0] for p in pts) + PAD
 Y0 = min(p[1] for p in pts) - PAD; Y1 = max(p[1] for p in pts) + PAD
@@ -78,7 +90,7 @@ def clip_edge(pts, inside, inter):
         if ib: out.append(b)
     return out
 
-M = 60  # keep a margin beyond the frame so panning near the edge still shows land
+M = 60 if not NEW else round(0.6 * max(W, H))  # keep a margin beyond the frame so panning near the edge still shows land
 def clip_rect(pts):
     def ix(x0):
         return lambda a, b: (x0, a[1] + (x0 - a[0]) * (b[1] - a[1]) / (b[0] - a[0]))
@@ -133,7 +145,10 @@ def poly_rings(g, tol, min_area, dens=False):
     for poly in rings_of(g):
         rs = []
         for ri, r in enumerate(poly):
+            # Antarctica's outline runs down the 180° line to the pole and back: drop that seam.
+            if REGION == 'an': r = [q for q in r if q[1] > -89.9 and not (abs(abs(q[0]) - 180) < 1e-6 and q[1] < -60)]
             r = unwrap(r)
+            if len(r) < 3: continue
             if dens: r = densify(r)
             pr = clip_rect([P(x, y) for x, y in r])
             if len(pr) < 3: continue
@@ -200,18 +215,42 @@ def label_point(polys):
 F = {}  # id -> feature
 # Lon/lat box a river, region or peak must start in to belong to this continent.
 BOUNDS = {'na': lambda lon, lat: (-180 < lon < -50 or lon > 170) and 5 < lat < 84,
-          'sa': lambda lon, lat: -95 < lon < -28 and -60 < lat < 13.5}[REGION]
+          'sa': lambda lon, lat: -95 < lon < -28 and -60 < lat < 13.5,
+          'eu': lambda lon, lat: -32 < lon < 62 and 34.5 < lat < 82 and not (lon > 26 and lat < 41.5) and not (lon > 47 and lat < 45),
+          'af': lambda lon, lat: -26 < lon < 60 and -36 < lat < 37.6 and not (lon > 32.5 and lat > 29.5) and not (lon > 42.5 and lat > 12.2) and not (lon > 37 and lat > 16),
+          'as': lambda lon, lat: 26 < lon < 150 and -11 < lat < 56 and not (lon < 44 and lat < 29.5 and lon < 32.5) and not (lon < 42.5 and lat < 16) and not (lon < 41.5 and lat > 41.2) and not (lon < 50 and lat > 45),
+          'an': lambda lon, lat: lat < -53}[REGION]
 
 def add_poly(fid, kind, g, tol=0.18, min_area=0.02, dens=False, tiny=False):
     global keep_tiny
     keep_tiny = tiny
     polys = poly_rings(g, tol, min_area, dens)
+    if not polys and tiny and NEW:
+        # Too small to draw (Vatican City): a little diamond at its middle keeps it tappable.
+        pts = [P(x, y) for poly in rings_of(g) for x, y in poly[0]]
+        cx, cy = sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)
+        r = 0.35
+        polys = [[[(cx, cy - r), (cx + r, cy), (cx, cy + r), (cx - r, cy)]]]
     if not polys:
         print('  (empty)', fid); return
     allpts = [p for poly in polys for p in poly[0]]
     F[fid] = {'k': kind, 'd': path_poly(polys), 'c': label_point(polys), 'b': bbox(allpts),
               'a': round(sum(area(poly[0]) for poly in polys), 1)}
     return polys
+
+# New regions: pieces sharing a name (both Atlantics, the two Aral Seas) become one feature.
+# A table value is a nice name, or (nice name, id) when the id must differ from another continent's.
+GATHER = {}
+def gather(prefix, v, n, kind, g, **kw):
+    nice, fid = v if isinstance(v, tuple) else (v or n, None)
+    fid = fid or prefix + slug(nice)
+    GATHER.setdefault(fid, [kind, [], kw])[1].append(g)
+    SEEN_NAMES.add(n)
+SEEN_NAMES = set()
+def flush():
+    for fid, (kind, gs, kw) in GATHER.items():
+        add_poly(fid, kind, {'type': 'MultiPolygon', 'coordinates': [poly for g in gs for poly in rings_of(g)]}, **kw)
+    GATHER.clear()
 
 # ---------- countries and territories ----------
 countries = load('ne_10m_admin_0_countries')
@@ -220,22 +259,31 @@ for f in countries:
     p = f['properties']
     NA[p['ADM0_A3']] = f
 SKIP_AS_ITEM = {'USG', 'UMI', 'BJN', 'SER', 'BRI', 'SPI'}
-CONT = {'na': 'North America', 'sa': 'South America'}[REGION]
+CONT = {'na': 'North America', 'sa': 'South America', 'eu': 'Europe', 'af': 'Africa', 'as': 'Asia', 'an': 'Antarctica'}[REGION]
 na_codes = [p['properties']['ADM0_A3'] for p in countries if p['properties']['CONTINENT'] == CONT]
+# Island nations Natural Earth files under "Seven seas", and the bits it splits off that most maps (and the US) draw as one country.
+na_codes += {'af': ['SYC', 'MUS'], 'as': ['MDV'], 'an': ['SGS']}.get(REGION, [])
+SKIP_AS_ITEM |= {'ALD', 'GGY', 'JEY', 'IMN', 'BRT', 'SOL', 'CYN', 'CNM', 'ESB', 'WSB', 'KAB', 'KAS', 'SCR', 'PGA', 'IOA', 'HKG', 'MAC'}
+MERGE = {'SOM': ['SOL'], 'CYP': ['CYN', 'CNM', 'ESB', 'WSB'], 'KAZ': ['KAB'], 'FIN': ['ALD'], 'IND': ['KAS'], 'CHN': ['HKG', 'MAC']}
+def merged(a3):
+    g = NA[a3]['geometry']
+    parts = [g] + [NA[b]['geometry'] for b in MERGE.get(a3, []) if b in NA] if NEW else [g]
+    return {'type': 'MultiPolygon', 'coordinates': [poly for gg in parts for poly in rings_of(gg)]}
 
 # Context land: every other country that reaches into the frame, drawn grey and not tappable.
 ctx = []
 for f in countries:
     a3 = f['properties']['ADM0_A3']
     if a3 in na_codes and a3 not in SKIP_AS_ITEM: continue
-    if a3 in ('USA', 'CAN', 'MEX'): continue
-    polys = poly_rings(f['geometry'], 0.25, 0.05)
+    if a3 in ('USA', 'CAN', 'MEX') and REGION == 'na': continue
+    if NEW and any(a3 in MERGE.get(m, []) for m in na_codes): continue
+    polys = poly_rings(f['geometry'], 0.4 if NEW else 0.25, 0.15 if NEW else 0.05)
     if polys: ctx.extend(polys)
 context_d = path_poly(ctx)
 
 for a3 in na_codes:
     if a3 in SKIP_AS_ITEM: continue
-    add_poly('c-' + a3, 'country', NA[a3]['geometry'], tol=0.15, min_area=0.01, tiny=True)
+    add_poly('c-' + a3, 'country', merged(a3), tol=0.15 if REGION != 'eu' else 0.12, min_area=0.01, tiny=True)
 
 # French and Dutch Caribbean islands live inside France's and the Netherlands' shapes.
 def carve(a3, fid, box):
@@ -247,14 +295,14 @@ if REGION == 'na':
     carve('FRA', 'c-GLP', (-62, 15.8, -60.9, 16.6))
     carve('FRA', 'c-MTQ', (-61.3, 14.3, -60.7, 15.0))
     carve('NLD', 'c-BES', (-69, 11.9, -62.8, 17.8))
-else:
+elif REGION == 'sa':
     carve('FRA', 'c-GUF', (-55, 1.5, -51, 6.5))
 
 # ---------- states, provinces and territories ----------
 adm1 = load('ne_10m_admin_1_states_provinces')
 for f in adm1:
     p = f['properties']
-    if p['adm0_a3'] not in {'na': ('USA', 'CAN', 'MEX', 'CUB', 'GTM', 'BLZ', 'HND', 'SLV', 'NIC', 'CRI', 'PAN'), 'sa': ('BRA', 'ARG', 'CHL', 'COL', 'PER', 'VEN', 'BOL', 'ECU', 'URY', 'PRY', 'GUY', 'SUR')}[REGION]: continue
+    if p['adm0_a3'] not in {'na': ('USA', 'CAN', 'MEX', 'CUB', 'GTM', 'BLZ', 'HND', 'SLV', 'NIC', 'CRI', 'PAN'), 'sa': ('BRA', 'ARG', 'CHL', 'COL', 'PER', 'VEN', 'BOL', 'ECU', 'URY', 'PRY', 'GUY', 'SUR')}.get(REGION, ()): continue
     iso = p['iso_3166_2']
     if not p['name'] or iso.endswith('~'): continue
     # Bogotá and Lima city share codes with the regions around them; give them their own.
@@ -281,14 +329,18 @@ if REGION == 'sa':
               'Río de la Plata': None, 'Estrecho de Magellanes': 'Strait of Magellan', 'Golfo de Guayaquil': 'Gulf of Guayaquil',
               'Golfo San Jorge': 'Gulf of San Jorge', 'Golfo San Matías': 'Gulf of San Matías', 'Lago de Maracaibo': 'Lake Maracaibo',
               'Golfo de Penas': 'Gulf of Penas', 'Lagoa dos Patos': 'Lagoa dos Patos', }
+if NEW: MARINE = WORLD[REGION]['marine']
 for f in load('ne_10m_geography_marine_polys'):
     n = f['properties']['name']
+    if n in MARINE and f['geometry'] and NEW:
+        gather('w-', MARINE[n], n, 'sea', f['geometry'], tol=0.3, min_area=0.05, dens=True); continue
     if n in MARINE and f['geometry']:
         nice = MARINE[n] or n
         fid = 'w-' + slug(nice)
         if fid in F: continue
         add_poly(fid, 'sea', f['geometry'], tol=0.3, min_area=0.05, dens=True)
 
+flush()
 LAKES = ['Lake Superior', 'Lake Michigan', 'Lake Huron', 'Lake Erie', 'Lake Ontario', 'Great Bear Lake',
          'Great Slave Lake', 'Lake Winnipeg', 'Great Salt Lake', 'Lago de Nicaragua', 'Lake Okeechobee',
          'Lake Athabasca', 'Lake of the Woods', 'Lake Champlain', 'Lake Tahoe', 'Lake Manitoba', 'Reindeer Lake',
@@ -303,19 +355,23 @@ if REGION == 'sa':
                  'Lago Nahuel Huapí': 'Nahuel Huapi Lake', 'Lago Buenos Aires': 'General Carrera Lake', 'Lago Llanquihue': 'Lake Llanquihue',
                  'Lago Viedma': 'Lake Viedma', 'Represa Itaipu': 'Itaipu Reservoir', 'Embalse de Guri': 'Guri Reservoir',
                  'Lagoa Mirim': 'Mirim Lagoon', 'Mar Chiquita': 'Mar Chiquita'}
+if NEW: LAKE_NICE = WORLD[REGION]['lakes']; LAKES = list(LAKE_NICE)
 lakes_all = []
 for f in load('ne_10m_lakes'):
     p = f['properties']; n = p['name']
     polys = None
-    if n in LAKES:
+    if n in LAKES and NEW:
+        gather('l-', LAKE_NICE[n], n, 'lake', f['geometry'], tol=0.12, min_area=0.01, tiny=True)
+    elif n in LAKES:
         nice = LAKE_NICE.get(n, n)
         fid = 'l-' + slug(nice)
         if fid not in F:
             polys = add_poly(fid, 'lake', f['geometry'], tol=0.12, min_area=0.01, tiny=True)
-    if p['scalerank'] <= 5:
+    if p['scalerank'] <= (4 if NEW else 5):
         pr = poly_rings(f['geometry'], 0.15, 0.05)
         lakes_all.extend(pr)
 lakes_d = path_poly(lakes_all)
+flush()
 
 RIVERS = {'Mississippi': None, 'Missouri': None, 'Ohio': None, 'Rio Grande': None, 'Colorado': None,
           'Columbia': None, 'Yukon': None, 'Mackenzie': None, 'St. Lawrence': None, 'Arkansas': None,
@@ -338,10 +394,12 @@ if REGION == 'sa':
                   'Chubut': 'Chubut River', 'Maroni': 'Maroni River', 'Courantyne': 'Courantyne River',
                   'Caroní': 'Caroní River', 'Parnaíba': 'Parnaíba River'}
     RIVERS = {k: None for k in RIVER_NICE}
+if NEW: RIVER_NICE = WORLD[REGION]['rivers']; RIVERS = {k: None for k in RIVER_NICE}
 river_parts = {}
 for f in load('ne_10m_rivers_lake_centerlines'):
     p = f['properties']; n = p.get('name')
     if n not in RIVERS: continue
+    SEEN_NAMES.add(n)
     for l in lines_of(f['geometry']):
         if not l: continue
         if not BOUNDS(l[0][0], l[0][1]): continue
@@ -352,9 +410,9 @@ for f in load('ne_10m_rivers_lake_centerlines'):
             if lat <= -35:
                 river_parts.setdefault('Negro AR', []).append(dp([P(x, y) for x, y in l], 0.15)); continue
         pl = dp([P(x, y) for x, y in l], 0.15)
-        river_parts.setdefault(n, []).append(pl)
+        river_parts.setdefault(RIVER_NICE.get(n, n + ' River') if NEW else n, []).append(pl)
 for n, ls in river_parts.items():
-    nice = RIVER_NICE.get(n, n + ' River')
+    nice = n if NEW else RIVER_NICE.get(n, n + ' River')
     if REGION == 'na' and n == 'Red':
         # Natural Earth has the Red River of the South only in the south; drop the northern one.
         ls = [l for l in ls if l[0][1] > P(-97, 40)[1]]
@@ -399,13 +457,18 @@ if REGION == 'sa':
                'Pen. de la Guajira': 'Guajira Peninsula', 'Amazon Delta': None, 'CAATINGAS': 'Caatinga',
                'Serra do Mar': 'Serra do Mar', 'Islas Juan Fernandez': 'Juan Fernández Islands', 'Cord. de Mérida': 'Mérida Range'}
     KIND['Wetlands'] = 'plain'; KIND['Geoarea'] = 'plain'
+if NEW:
+    REGIONS = WORLD[REGION]['regions']; KIND['Wetlands'] = 'plain'; KIND['Geoarea'] = 'plain'; KIND['Lowland'] = 'plain'
+    KIND['Peninsula'] = 'peninsula'; KIND['Continent'] = 'plain'
 for f in load('ne_10m_geography_regions_polys'):
     p = f['properties']; n = p['NAME']
     if n not in REGIONS or REGIONS[n] is None: continue
     if not f['geometry']: continue
     fp = f['geometry']['coordinates']
     while isinstance(fp[0], list): fp = fp[0]
-    if not BOUNDS(fp[0], fp[1]): continue
+    if not NEW and not BOUNDS(fp[0], fp[1]): continue
+    if NEW:
+        gather('g-', REGIONS[n], n, KIND.get(p['FEATURECLA'], 'plain'), f['geometry'], tol=0.25, min_area=0.05); continue
     nice = REGIONS[n]
     fid = 'g-' + slug(nice)
     if fid in F:
@@ -435,6 +498,8 @@ if REGION == 'sa':
         'g-machu-picchu': ('plain', -72.545, -13.163, 2.5, 'Machu Picchu'),
         'w-drake-passage': ('sea', -65.5, -57.8, 9, 'Drake Passage'),
     }
+flush()
+if NEW: POINTS = WORLD[REGION]['points']
 for fid, (kind, lon, lat, rad, nm) in POINTS.items():
     x, y = P(lon, lat)
     F[fid] = {'k': kind, 'pt': [round(x, 1), round(y, 1)], 'r': rad, 'c': [round(x, 1), round(y, 1)],
@@ -452,6 +517,7 @@ if REGION == 'sa':
                  'Torres del Paine': 'Torres del Paine', 'Nevado Sajama': 'Sajama', 'Nevado Illimani': 'Illimani',
                  'Volcán Llullaillaco': 'Llullaillaco', 'Volcaán Villarrica': 'Villarrica Volcano', 'Nevado del Ruiz': 'Nevado del Ruiz'}
     PEAKS = list(PEAK_NICE)
+if NEW: PEAK_NICE = WORLD[REGION]['peaks']; PEAKS = list(PEAK_NICE)
 for f in load('ne_10m_geography_regions_elevation_points'):
     p = f['properties']; n = p.get('name')
     if n in PEAKS and f['geometry']:
@@ -459,9 +525,15 @@ for f in load('ne_10m_geography_regions_elevation_points'):
         if not BOUNDS(lon, lat): continue
         x, y = P(lon, lat)
         nice = PEAK_NICE.get(n, n)
+        if isinstance(nice, tuple): nice = nice[0]
+        SEEN_NAMES.add(n)
         fid = 'm-' + slug(nice)
         F[fid] = {'k': 'peak', 'pt': [round(x, 1), round(y, 1)], 'r': 2, 'c': [round(x, 1), round(y, 1)],
                   'b': [round(x - 2, 1), round(y - 2, 1), round(x + 2, 1), round(y + 2, 1)], 'a': 0, 'el': p.get('elevation')}
+
+# Where a label goes when a shape's own middle is off this map (Russia's is in Siberia).
+for fid, (lon, lat) in (WORLD[REGION].get('labels', {}) if NEW else {}).items():
+    x, y = P(lon, lat); F[fid]['c'] = [round(x, 1), round(y, 1)]
 
 # ---------- cities ----------
 cities = []
@@ -470,6 +542,7 @@ for f in load('ne_10m_populated_places_simple'):
     if p['adm0_a3'] not in na_codes and p['adm0_a3'] not in ('FRA', 'NLD'): continue
     lon, lat = p['longitude'], p['latitude']
     if not BOUNDS(lon, lat) or (REGION == 'na' and lon > 0): continue
+    if NEW and p['pop_max'] < 150000 and not p['adm0cap']: continue
     x, y = P(lon, lat)
     cities.append({'n': p['name'], 'a3': p['adm0_a3'], 'adm1': p['adm1name'], 'pop': p['pop_max'],
                    'cap': 2 if p['adm0cap'] else (1 if p['featurecla'] == 'Admin-1 capital' else 0),
@@ -479,6 +552,10 @@ js = ('// Generated by tools/build_geo.py from Natural Earth (public domain). Do
       '(window.GEOS = window.GEOS || {}).' + REGION + ' = ' + json.dumps({'w': round(W, 1), 'h': round(H, 1), 'context': context_d, 'lakes': lakes_d,
                                     'f': F, 'cities': cities}, ensure_ascii=False, separators=(',', ':')) + ';\n'
       'window.GEO = window.GEO || window.GEOS.' + REGION + ';\n')
+if NEW:
+    T = WORLD[REGION]
+    missing = [n for k in ('marine', 'lakes', 'rivers', 'regions', 'peaks') for n in T[k] if n not in SEEN_NAMES]
+    if missing: print('NOT FOUND in Natural Earth:', missing)
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 with open(OUT, 'w', encoding='utf-8') as f:
     f.write(js)

@@ -76,6 +76,16 @@ The home screen has a North America / South America switch; each player remember
 
 The states, provinces and departments of South America, Central America and Cuba are marked `hard: true` in the topic data and show a **Hard** tag. They are taught after everything else. Whether they're in Today's round is a switch in Settings (off by default on Easy, and for kids on By age).
 
+## Europe, Africa, Asia and Antarctica
+
+Started 2026-12-09, at country level (no states or provinces yet). Each continent's content is one file, `data/eu.js`, `data/af.js`, `data/as.js`, `data/an.js`: countries, seas, lakes, rivers, land, peaks, cities and topics, each place with a "where" hint first.
+- Russia is taught in Europe. Turkey (Türkiye), Cyprus, Georgia, Armenia and Azerbaijan are in Asia. Egypt, including Sinai, is in Africa.
+- Every continent has its own Atlantic, Indian or Pacific Ocean (ids like `w-atlantic-eu`), because each map draws its own piece.
+- Antarctica is a map centered on the South Pole: the continent, South Georgia, seas, ice shelves, mountains and research stations.
+- Maps: `python3 -I tools/build_geo.py <ne-dir> eu|af|as|an`. Which seas, lakes, rivers, ranges and peaks each continent teaches, and their names, are in `tools/world_tables.py`. Pieces with one name are merged (Rhein, Rhin and Rhine are one river). The build prints any name it can't find.
+- Natural Earth's split-off pieces are joined into the country most maps show (Somaliland into Somalia, Northern Cyprus into Cyprus, Hong Kong and Macau into China). Vatican City is too small to draw, so it is a tiny diamond.
+- A tap inside the place asked for counts, even where a smaller place sits on top of it (the Libyan Desert inside the Sahara).
+
 ## Settings (the grown-ups page)
 
 Home → Settings (called "For grown-ups" for kid players) opens a full-screen page, laid out like the grown-ups page in Tom's apps. Everything is per player, saved and synced with the player:

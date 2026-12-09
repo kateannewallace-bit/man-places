@@ -1,0 +1,190 @@
+"""Which Natural Earth features each new continent teaches, and the names they go by.
+
+Keys are Natural Earth's own names (spelling and all). A value is the name shown in the game,
+or (name, id) when the id must differ from a feature another continent already has
+(every continent has its own Atlantic). Several Natural Earth names may share one value:
+their pieces are drawn as one feature (Rhein, Rhin and Rhine are one river).
+Points are hand-placed features Natural Earth lacks: (kind, lon, lat, radius in map units, name).
+"""
+
+WORLD = {
+    'eu': {
+        'marine': {
+            'North Atlantic Ocean': ('Atlantic Ocean', 'w-atlantic-eu'), 'Mediterranean Sea': None, 'Black Sea': None,
+            'Baltic Sea': None, 'North Sea': None, 'Norwegian Sea': None, 'Barents Sea': None, 'White Sea': None,
+            'Bay of Biscay': None, 'English Channel': None, 'Irish Sea': None, 'Adriatic Sea': None, 'Aegean Sea': None,
+            'Ionian Sea': None, 'Tyrrhenian Sea': None, 'Ligurian Sea': None, 'Balearic Sea': None, 'Sea of Azov': None,
+            'Gulf of Finland': None, 'Gulf of Bothnia': None, 'Gulf of Riga': None, 'Strait of Gibraltar': None,
+            'Bosporus': None, 'Dardanelles': None, 'Sea of Marmara': None, 'Skagerrak': None, 'Kattegat': None,
+            'Golfe du Lion': 'Gulf of Lion',
+        },
+        'lakes': {
+            'Lake Ladoga': None, 'Lake Onega': None, 'Vänern': 'Lake Vänern', 'Lake Saimaa': None, 'Mälaren': 'Lake Mälaren',
+            'IJsselmeer': None, 'Lake Geneva': None, 'Bodensee': 'Lake Constance', 'Lake Balaton': None, 'Lago di Garda': 'Lake Garda',
+            'Lake Peipus': None, 'Päijänne': 'Lake Päijänne',
+        },
+        'rivers': {
+            'Volga': 'Volga River', 'Danube': 'Danube River', 'Donau': 'Danube River', 'Rhein': 'Rhine River', 'Rhin': 'Rhine River',
+            'Rhine': 'Rhine River', 'Dnipro': 'Dnieper River', 'Dnepre': 'Dnieper River', 'Don': 'Don River', 'Ural': 'Ural River',
+            'Elbe': 'Elbe River', 'Vistula': 'Vistula River', 'Oder': 'Oder River', 'Seine': 'Seine River', 'Loire': 'Loire River',
+            'Rhône': 'Rhône River', 'Rhne': 'Rhône River', 'Thames': 'River Thames', 'Po': 'Po River', 'Tajo': 'Tagus River',
+            'Tejo': 'Tagus River', 'Ebro': 'Ebro River', 'Duero': 'Douro River', 'Dniester': 'Dniester River',
+            'Daugava': 'Daugava River', 'Neva': 'Neva River', 'Garonne': 'Garonne River', 'Kama': 'Kama River',
+            'Severnaya Dvina': 'Northern Dvina River', 'Pechora': 'Pechora River',
+        },
+        'regions': {
+            'ALPS': 'Alps', 'PYRENEES': 'Pyrenees', 'CARPATHIAN MOUNTAINS': 'Carpathian Mountains', 'URAL MOUNTAINS': 'Ural Mountains',
+            'CAUCASUS MTS.': 'Caucasus Mountains', 'APPENNINI': 'Apennine Mountains', 'KJØLEN MOUNTAINS': 'Scandinavian Mountains',
+            'Balkan Mts.': 'Balkan Mountains', 'Dinaric Alps': 'Dinaric Alps', 'SCANDINAVIA': 'Scandinavian Peninsula',
+            'PENÍNSULA IBÉRICA': 'Iberian Peninsula', 'BALKAN PEN.': 'Balkan Peninsula', 'JUTLAND': 'Jutland', 'CRIMEA': 'Crimea',
+            'KOLA PENINSULA': 'Kola Peninsula', 'GREAT BRITAIN': 'Great Britain', 'Sicilia': 'Sicily', 'Sardegna': 'Sardinia',
+            'Corse': 'Corsica', 'Balearic Islands': 'Balearic Islands', 'SVALBARD': 'Svalbard', 'NOVAYA ZEMLYA': 'Novaya Zemlya',
+            'BRITISH ISLES': 'British Isles', 'LAPLAND': 'Lapland', 'Danube Delta': 'Danube Delta', 'Volga Delta': 'Volga Delta',
+            'PONTIC STEPPE': 'Pontic Steppe', 'Dalmatia': 'Dalmatia',
+        },
+        'points': {
+            'g-crete': ('island', 24.9, 35.25, 6, 'Crete'),
+            'g-white-cliffs-of-dover': ('plain', 1.36, 51.13, 2.5, 'White Cliffs of Dover'),
+            'g-north-cape': ('peninsula', 25.78, 71.17, 3, 'North Cape'),
+            'g-black-forest': ('plain', 8.2, 48.2, 5, 'Black Forest'),
+            'g-fjords': ('plain', 6.5, 61.2, 7, 'Norwegian fjords'),
+        },
+        # Where a label goes when the shape's own middle is off this map (Russia's is in Siberia).
+        'labels': {'c-RUS': (44, 58)},
+        'peaks': {
+            'Mont Blanc': 'Mont Blanc', 'Matterhorn': 'Matterhorn', 'Gora Elbrus': 'Mount Elbrus', 'Mount Olympus': 'Mount Olympus',
+            'Monte Etna': 'Mount Etna', 'Vesuvio': 'Mount Vesuvius', 'Ben Nevis': 'Ben Nevis', 'Zugspitze': 'Zugspitze',
+            'Mulhacén': 'Mulhacén', 'Galdhpiggen': 'Galdhøpiggen', 'Triglav': 'Triglav', 'Snowdon': 'Snowdon (Yr Wyddfa)',
+        },
+    },
+    'af': {
+        'marine': {
+            'North Atlantic Ocean': ('Atlantic Ocean', 'w-atlantic-af'), 'South Atlantic Ocean': ('Atlantic Ocean', 'w-atlantic-af'),
+            'INDIAN OCEAN': ('Indian Ocean', 'w-indian-af'), 'Red Sea': None, 'Gulf of Guinea': None, 'Mozambique Channel': None,
+            'Gulf of Aden': None, 'Gulf of Sidra': None, 'Bight of Benin': None, 'Bight of Biafra': None,
+            'Mediterranean Sea': ('Mediterranean Sea', 'w-mediterranean-af'),
+        },
+        'lakes': {
+            'Lake Victoria': None, 'Lake Tanganyika': None, 'Lake Malawi': None, 'Lake Chad': None, 'Lake Turkana': None,
+            'Lake Albert': None, 'Lake Tana': None, 'Lake Volta': None, 'Lake Kariba': None, 'Lake Nasser': None,
+            'Lac Moeru': 'Lake Mweru', 'Lake Kivu': None,
+        },
+        'rivers': {
+            'Nile': 'Nile River', 'El Bahr el Abyad': 'Nile River', 'Bahr el Jebel': 'Nile River', 'Albert Nile': 'Nile River',
+            'Victoria Nile': 'Nile River', 'Rosetta Branch': 'Nile River', 'Damietta Branch': 'Nile River',
+            'El Bahr el Azraq': 'Blue Nile', 'Abay': 'Blue Nile', 'Congo': 'Congo River', 'Lualaba': 'Congo River',
+            'Niger': 'Niger River', 'Zambezi': 'Zambezi River', 'Orange': 'Orange River', 'Limpopo': 'Limpopo River',
+            'Sénégal': 'Senegal River', 'Bafing': 'Senegal River', 'Volta': 'Volta River', 'Ubangi': 'Ubangi River',
+            'Kasai': 'Kasai River', 'Benue': 'Benue River', 'Bénoué': 'Benue River', 'Okavango': 'Okavango River',
+            'Cubango': 'Okavango River', 'Suez Canal': 'Suez Canal', 'Chari': 'Chari River', 'Jubba': 'Jubba River',
+            'Vaal': 'Vaal River', 'Atbara': 'Atbara River',
+        },
+        'regions': {
+            'SAHARA': 'Sahara', 'SAHEL': 'Sahel', 'KALAHARI DESERT': 'Kalahari Desert', 'NAMIB DESERT': 'Namib Desert',
+            'ATLAS MOUNTAINS': 'Atlas Mountains', 'ETHIOPIAN HIGHLANDS': 'Ethiopian Highlands', 'GREAT RIFT VALLEY': 'Great Rift Valley',
+            'CONGO BASIN': 'Congo Basin', 'DRAKENSBERG': 'Drakensberg', 'TIBESTI MTS.': 'Tibesti Mountains',
+            'AHAGGAR MTS.': 'Ahaggar Mountains', 'SOMALI PENINSULA': 'Horn of Africa', 'Nile Delta': 'Nile Delta',
+            'Niger Delta': 'Niger Delta', 'SUDD': 'Sudd', 'LIBYAN DESERT': 'Libyan Desert', 'NUBIAN DESERT': 'Nubian Desert',
+            'ISLAS CANARIAS': 'Canary Islands', 'Ténéré': 'Ténéré',
+        },
+        'points': {
+            'w-bab-el-mandeb': ('sea', 43.35, 12.6, 3, 'Bab-el-Mandeb'),
+            'g-victoria-falls': ('plain', 25.857, -17.925, 3, 'Victoria Falls'),
+            'g-zanzibar': ('island', 39.3, -6.1, 3, 'Zanzibar'),
+            'g-cape-of-good-hope': ('peninsula', 18.47, -34.36, 3, 'Cape of Good Hope'),
+            'g-okavango-delta': ('plain', 22.9, -19.3, 6, 'Okavango Delta'),
+            'g-serengeti': ('plain', 34.8, -2.3, 6, 'Serengeti'),
+            'g-pyramids-of-giza': ('plain', 31.13, 29.98, 2.5, 'Pyramids of Giza'),
+        },
+        'peaks': {
+            'Mount Kilimanjaro': 'Kilimanjaro', 'Mount Kenya': 'Mount Kenya', 'Mount Stanley': 'Mount Stanley', 'Ras Dejen': 'Ras Dashen',
+            'Jebel Toubkal': 'Toubkal', 'Mont Cameroun': 'Mount Cameroon', 'Emi Koussi': 'Emi Koussi',
+            'Thabana Ntlenyana': 'Thabana Ntlenyana', 'Pico del Teide': 'Mount Teide',
+        },
+    },
+    'as': {
+        'marine': {
+            'INDIAN OCEAN': ('Indian Ocean', 'w-indian-ocean'), 'North Pacific Ocean': ('Pacific Ocean', 'w-pacific-as'),
+            'Caspian Sea': None, 'Arabian Sea': None, 'Bay of Bengal': None, 'Persian Gulf': None, 'Gulf of Oman': None,
+            'South China Sea': None, 'East China Sea': None, 'Yellow Sea': None, 'Sea of Japan': None, 'Philippine Sea': None,
+            'Java Sea': None, 'Andaman Sea': None, 'Gulf of Thailand': None, 'Strait of Malacca': None, 'Celebes Sea': None,
+            'Sulu Sea': None, 'Banda Sea': None, 'Taiwan Strait': None, 'Korea Strait': None, 'Gulf of Tonkin': None,
+            'Laccadive Sea': None, 'Bo Hai': 'Bohai Sea',
+        },
+        'lakes': {
+            'Lake Baikal': None, 'Lake Balkhash': None, 'Issyk-Kul': 'Issyk-Kul', 'South Aral Sea': 'Aral Sea', 'North Aral Sea': 'Aral Sea',
+            'Dead Sea': None, 'Qinghai Hu': 'Qinghai Lake', 'Tonlé Sap': 'Tonlé Sap', 'Khövsgöl Nuur': 'Lake Khövsgöl',
+            'Sea of Galilee': None, 'Lake Van': None, 'Biwa Ko': 'Lake Biwa',
+        },
+        'rivers': {
+            'Yangtze': 'Yangtze River', 'Chang Jiang': 'Yangtze River', 'Jinsha': 'Yangtze River', 'Tongtian': 'Yangtze River',
+            'Tuotuo': 'Yangtze River', 'Huang': 'Yellow River', 'Mekong': 'Mekong River', 'Lancang': 'Mekong River',
+            'Ganges': 'Ganges River', 'Indus': 'Indus River', 'Shiquan': 'Indus River', 'Brahmaputra': 'Brahmaputra River',
+            'Yarlung': 'Brahmaputra River', 'Dihang': 'Brahmaputra River', 'Euphrates': 'Euphrates River', 'Firat': 'Euphrates River',
+            'Al Furat': 'Euphrates River', 'Tigris': 'Tigris River', 'Dicle': 'Tigris River', 'Shatt al Arab': 'Shatt al-Arab',
+            'Ayeyarwady': 'Irrawaddy River', 'Salween': 'Salween River', 'Nu': 'Salween River', 'Amu  Darya': 'Amu Darya',
+            'Panj': 'Amu Darya', 'Syr  Darya': 'Syr Darya', 'Naryn': 'Syr Darya', 'Amur': 'Amur River', 'Heilong Jiang': 'Amur River',
+            'Xi': 'Pearl River', 'Jordan': 'Jordan River', 'Hong': 'Red River (Vietnam)', 'Ertis': 'Irtysh River',
+            'Ertix': 'Irtysh River', 'Godävari': 'Godavari River', 'Krishna': 'Krishna River', 'Narmada': 'Narmada River',
+            'Yamuna': 'Yamuna River', 'Helmand': 'Helmand River', 'Tarim': 'Tarim River',
+        },
+        'regions': {
+            'HIMALAYAS': 'Himalayas', 'PLATEAU OF TIBET': 'Tibetan Plateau', 'GOBI DESERT': 'Gobi Desert',
+            'TAKLIMAKAN DESERT': 'Taklamakan Desert', 'KARAKORAM RA.': 'Karakoram', 'HINDU KUSH': 'Hindu Kush',
+            'PAMIRS': 'Pamir Mountains', 'TIAN SHAN': 'Tian Shan', 'ALTAY MOUNTAINS': 'Altai Mountains',
+            'KUNLUN MOUNTAINS': 'Kunlun Mountains', 'ZAGROS MOUNTAINS': 'Zagros Mountains', 'ELBURZ MTS.': 'Alborz Mountains',
+            'ARABIAN PENINSULA': 'Arabian Peninsula', 'RUB’ AL KHALI': 'Empty Quarter', 'SYRIAN DESERT': 'Syrian Desert',
+            'Mesopotamia': 'Mesopotamia', 'ANATOLIA': 'Anatolia', 'DECCAN PLATEAU': 'Deccan Plateau', 'WESTERN GHATS': 'Western Ghats',
+            'EASTERN GHATS': 'Eastern Ghats', 'THAR DESERT': 'Thar Desert', 'GANGES PLAIN': 'Ganges Plain', 'Ganges Delta': 'Ganges Delta',
+            'INDOCHINA PENINSULA': 'Indochina', 'MALAY PENINSULA': 'Malay Peninsula', 'KOREA': 'Korean Peninsula',
+            'BORNEO': 'Borneo', 'SUMATRA': 'Sumatra', 'JAVA': 'Java', 'SULAWESI': 'Sulawesi', 'NEW GUINEA': 'New Guinea',
+            'HONSHÜ': 'Honshu', 'HOKKAIDÖ': 'Hokkaido', 'KYÜSHÜ': 'Kyushu', 'SHIKOKU': 'Shikoku', 'LUZON': 'Luzon',
+            'MINDANAO': 'Mindanao', 'HAINAN': 'Hainan', 'KAZAKH STEPPE': 'Kazakh Steppe', 'GARAGUM DESERT': 'Karakum Desert',
+            'QIZILQUM DESERT': 'Kyzylkum Desert', 'TARIM BASIN': 'Tarim Basin', 'SICHUAN BASIN': 'Sichuan Basin',
+            'NORTH CHINA PLAIN': 'North China Plain', 'Mekong Delta': 'Mekong Delta', 'Fergana Valley': 'Fergana Valley',
+            'MOLUCCAS': 'Maluku Islands', 'Loess Plateau': 'Loess Plateau', 'LUT DESERT': 'Lut Desert',
+        },
+        'points': {
+            'w-strait-of-hormuz': ('sea', 56.4, 26.5, 4, 'Strait of Hormuz'),
+            'g-angkor-wat': ('plain', 103.87, 13.41, 2.5, 'Angkor Wat'),
+            'g-taj-mahal': ('plain', 78.04, 27.17, 2.5, 'Taj Mahal'),
+            'g-great-wall': ('plain', 116.57, 40.43, 3, 'Great Wall of China'),
+            'g-ha-long-bay': ('plain', 107.1, 20.9, 3, 'Ha Long Bay'),
+            'g-petra': ('plain', 35.44, 30.33, 2.5, 'Petra'),
+        },
+        'peaks': {
+            'Mount Everest': 'Mount Everest', 'K2': 'K2', 'Kanchenjunga': 'Kangchenjunga', 'Nanga Parbat': 'Nanga Parbat',
+            'Fuji': 'Mount Fuji', 'Mount Damavand': 'Mount Damavand', 'Mount Ararat': 'Mount Ararat',
+            'Pik Imeni Ismail Samani': 'Ismoil Somoni Peak', 'Gunung Kinabalu': 'Mount Kinabalu', 'Puncak Jaya': 'Puncak Jaya',
+            'Krakatau': 'Krakatoa', 'Mount Pinatubo': 'Mount Pinatubo', 'Halla-san': 'Hallasan', 'Paektu-san': 'Paektu Mountain',
+            'Kailash': 'Mount Kailash', 'Yu Shan': 'Yushan', 'Fan Si Pan': 'Fansipan', 'Gunung Tambora': 'Mount Tambora',
+        },
+    },
+    'an': {
+        'marine': {
+            'SOUTHERN OCEAN': 'Southern Ocean', 'Weddell Sea': None, 'Ross Sea': None, 'Amundsen Sea': None,
+            'Bellingshausen Sea': None, 'McMurdo Sound': None, 'Prydz Bay': None, 'Davis Sea': None, 'Bransfield Strait': None,
+        },
+        'lakes': {},
+        'rivers': {},
+        'regions': {
+            'Antarctic Peninsula': 'Antarctic Peninsula', 'Transantarctic Mountains': 'Transantarctic Mountains',
+            'East Antarctica': 'East Antarctica', 'West Antarctica': 'West Antarctica', 'Ellsworth Mountains': 'Ellsworth Mountains',
+            'Queen Maud Land': 'Queen Maud Land', 'Marie Byrd Land': 'Marie Byrd Land', 'Victoria Land': 'Victoria Land',
+            'Wilkes Land': 'Wilkes Land', 'Polar Plateau': 'Polar Plateau', 'Berkner Island': 'Berkner Island',
+            'Alexander Island': 'Alexander Island', 'South Shetland Islands': 'South Shetland Islands',
+        },
+        'points': {
+            'g-south-pole': ('plain', 0, -90, 4, 'South Pole'),
+            'g-mcmurdo-station': ('plain', 166.67, -77.85, 3, 'McMurdo Station'),
+            'g-vostok-station': ('plain', 106.8, -78.46, 3, 'Vostok Station'),
+            'g-ross-ice-shelf': ('plain', -175, -81.5, 22, 'Ross Ice Shelf'),
+            'g-ronne-ice-shelf': ('plain', -61, -78.5, 18, 'Ronne Ice Shelf'),
+            'g-lake-vostok': ('plain', 105, -77.3, 7, 'Lake Vostok'),
+        },
+        'peaks': {
+            'Vinson Massif': 'Vinson Massif', 'Mount Erebus': 'Mount Erebus', 'Mount Kirkpatrick': 'Mount Kirkpatrick',
+            'Mount Sidley': 'Mount Sidley',
+        },
+    },
+}
