@@ -1153,6 +1153,96 @@ window.HIST_QUIZ_REG = {
 "Great Zimbabwe"
 ],
 "kid": true
+},
+{
+"y": 1482,
+"when": "1482",
+"q": "Elmina Castle, built by the Portuguese in 1482, is on the coast of which of today’s countries?",
+"a": "Ghana",
+"wrong": [
+"Kenya",
+"Egypt",
+"Namibia"
+],
+"note": "The Portuguese called it St. George of the Mine.",
+"src": [
+"Elmina Castle"
+]
+},
+{
+"y": 1550,
+"when": "1500s",
+"q": "M’banza-Kongo was the royal capital of which kingdom?",
+"a": "Kongo",
+"wrong": [
+"Mali",
+"Aksum",
+"Zulu"
+],
+"note": "The kingdom lay in west-central Africa.",
+"src": [
+"Kingdom of Kongo"
+]
+},
+{
+"y": 1480,
+"when": "1400s",
+"q": "Sonni Ali made which city the capital of the Songhai Empire?",
+"a": "Gao",
+"wrong": [
+"Cairo",
+"Carthage",
+"Zanzibar"
+],
+"note": "Gao had grown into an important trading centre.",
+"src": [
+"Songhai Empire"
+]
+},
+{
+"y": 1652,
+"when": "1652",
+"q": "The Dutch settlement of 1652 at the Cape of Good Hope began as a supply stop for ships sailing to and from where?",
+"a": "Asia",
+"wrong": [
+"The Moon",
+"Antarctica",
+"Hawaii"
+],
+"note": "Jan van Riebeeck led the party for the Dutch East India Company.",
+"src": [
+"Dutch Cape Colony"
+]
+},
+{
+"y": 1700,
+"when": "About 1700",
+"q": "Kumasi was the capital of which West African empire?",
+"a": "The Asante",
+"wrong": [
+"The Roman",
+"The Ottoman",
+"The Songhai"
+],
+"note": "King Osei Tutu founded the kingdom in the late 1600s.",
+"src": [
+"Asante Empire"
+]
+},
+{
+"y": 1650,
+"when": "1600s",
+"q": "The royal palaces of Abomey were built by the kings of which kingdom?",
+"a": "Dahomey",
+"wrong": [
+"Kush",
+"Kongo",
+"Ethiopia"
+],
+"note": "Dahomey grew up among the Fon people, in today’s Benin.",
+"src": [
+"Kingdom of Dahomey"
+]
 }
 ],
 "as": [
@@ -4972,6 +5062,66 @@ window.HIST_QUIZ_REG = {
 "note": "Canada and the United States opened it with a short cruise.",
 "src": [
 "Saint Lawrence Seaway"
+]
+},
+{
+"y": 1961,
+"when": "1930–1961",
+"q": "Rafael Trujillo ruled which Caribbean country as a dictator until 1961?",
+"a": "The Dominican Republic",
+"wrong": [
+"Jamaica",
+"Barbados",
+"Belize"
+],
+"note": "His rule began in 1930.",
+"src": [
+"Dominican Republic"
+]
+},
+{
+"y": 1981,
+"when": "1981",
+"q": "Which Central American country became independent from the United Kingdom in 1981?",
+"a": "Belize",
+"wrong": [
+"Panama",
+"Honduras",
+"El Salvador"
+],
+"note": "Independence came on 21 September 1981.",
+"src": [
+"Belize"
+]
+},
+{
+"y": 1999,
+"when": "1999",
+"q": "The 1977 treaties set 1999 as the year the United States would hand which waterway to Panama?",
+"a": "The Panama Canal",
+"wrong": [
+"The Suez Canal",
+"The Erie Canal",
+"The Saint Lawrence Seaway"
+],
+"note": "The handover date was 31 December 1999.",
+"src": [
+"Panama"
+]
+},
+{
+"y": 2021,
+"when": "2021",
+"q": "In 2021, which Caribbean island country replaced the British monarch with its own president?",
+"a": "Barbados",
+"wrong": [
+"Jamaica",
+"The Bahamas",
+"Grenada"
+],
+"note": "It became a republic on 30 November 2021.",
+"src": [
+"Barbados"
 ]
 }
 ],
