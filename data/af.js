@@ -329,7 +329,7 @@
   p('r-atbara-river', 'Atbara River', 'River', [['where', 'From Ethiopia into the Nile in Sudan.'], ['fact', 'The last river to join the Nile before the sea.']], { alt: ['Atbara'] });
 
   // ---------- land ----------
-  p('g-sahara', 'Sahara', 'Desert', [['where', 'Almost the whole top third of Africa.'], ['size', 'The largest hot desert in the world, about as big as the United States.'], ['name', 'Arabic for “desert.”']], { alt: ['Sahara Desert'] });
+  p('g-sahara', 'Sahara', 'Desert', [['where', 'Almost the whole top third of Africa.'], ['size', 'The largest hot desert in the world, about 9.2 million km² (3.6 million square miles).'], ['name', 'Arabic for “desert.”']], { alt: ['Sahara Desert'] });
   p('g-sahel', 'Sahel', 'Region', [['where', 'The band of dry grassland along the southern edge of the Sahara.'], ['name', 'Arabic for “shore,” the shore of the desert.']]);
   p('g-kalahari-desert', 'Kalahari Desert', 'Desert', [['where', 'In the middle of southern Africa, mostly Botswana.'], ['nature', 'More a dry savanna than sand dunes; lions, meerkats and gemsbok live there.']], { alt: ['Kalahari'] });
   p('g-namib-desert', 'Namib Desert', 'Desert', [['where', 'Along the Atlantic coast of Namibia.'], ['nature', 'Its red dunes are some of the tallest in the world; fog from the sea gives beetles their water.']], { alt: ['Namib'] });

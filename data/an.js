@@ -31,7 +31,7 @@
   // ---------- land and ice ----------
   p('g-antarctic-peninsula', 'Antarctic Peninsula', 'Peninsula', [['where', 'The long arm reaching up toward South America.'], ['nature', 'The mildest part of Antarctica, where most penguins and tourists go.']]);
   p('g-transantarctic-mountains', 'Transantarctic Mountains', 'Mountain range', [['where', 'The long line of mountains across the continent, splitting East from West Antarctica.']]);
-  p('g-east-antarctica', 'East Antarctica', 'Region', [['where', 'The big round main part of the continent, on the Indian Ocean side.'], ['nature', 'Its ice is up to 4.8 km (3 miles) thick.']]);
+  p('g-east-antarctica', 'East Antarctica', 'Region', [['where', 'The big round main part of the continent, on the Indian Ocean side.'], ['nature', 'Its ice is nearly 5 km (3 miles) thick in places.']]);
   p('g-west-antarctica', 'West Antarctica', 'Region', [['where', 'The smaller part on the Pacific side, toward the peninsula.']]);
   p('g-ellsworth-mountains', 'Ellsworth Mountains', 'Mountain range', [['where', 'At the base of the Antarctic Peninsula, by the Ronne Ice Shelf.'], ['fact', 'Home of Vinson Massif, Antarctica’s highest mountain.']]);
   p('g-queen-maud-land', 'Queen Maud Land', 'Region', [['where', 'The coast facing Africa.'], ['belongs', 'Claimed by Norway. Under the Antarctic Treaty the claim is frozen, and most countries don’t recognize it.']]);
@@ -45,9 +45,9 @@
   p('g-ross-ice-shelf', 'Ross Ice Shelf', 'Ice shelf', [['where', 'The huge sheet of floating ice at the back of the Ross Sea.'], ['size', 'The largest ice shelf in the world, about the size of France. Its front is a cliff of ice up to 50 m (160 feet) high.']]);
   p('g-ronne-ice-shelf', 'Ronne Ice Shelf', 'Ice shelf', [['where', 'The floating ice at the back of the Weddell Sea.']], { alt: ['Filchner-Ronne Ice Shelf'] });
   p('g-south-pole', 'South Pole', 'Pole', [['where', 'The very middle of the map: the bottom of the Earth.'], ['history', 'Roald Amundsen reached it first, on December 14, 1911. Robert Falcon Scott arrived 34 days later.'], ['fact', 'There the sun rises once a year and sets once a year.']]);
-  p('g-mcmurdo-station', 'McMurdo Station', 'Research station', [['where', 'On Ross Island, at the edge of the Ross Ice Shelf.'], ['people', 'The biggest station in Antarctica, run by the United States, with over 1,000 people in summer.']]);
+  p('g-mcmurdo-station', 'McMurdo Station', 'Research station', [['where', 'On Ross Island, at the edge of the Ross Ice Shelf.'], ['people', 'The biggest station in Antarctica, run by the United States, with room for up to 1,200 people.']]);
   p('g-vostok-station', 'Vostok Station', 'Research station', [['where', 'Deep in East Antarctica, high on the ice.'], ['fact', 'The coldest temperature ever measured, −89.2 °C (−128.6 °F), was recorded here in 1983.']]);
-  p('g-lake-vostok', 'Lake Vostok', 'Hidden lake', [['where', 'Under the ice below Vostok Station.'], ['nature', 'A lake the size of Lake Ontario, buried under about 4 km (2.5 miles) of ice for millions of years.']]);
+  p('g-lake-vostok', 'Lake Vostok', 'Hidden lake', [['where', 'Under the ice below Vostok Station.'], ['nature', 'A huge lake, about 250 km (160 miles) long, buried under about 4 km (2.5 miles) of ice.']]);
   p('m-vinson-massif', 'Vinson Massif', 'Mountain', [['where', 'In the Ellsworth Mountains, at the base of the peninsula.'], ['size', 'The highest mountain in Antarctica, 4,892 m (16,050 feet).']], { alt: ['Mount Vinson'] });
   p('m-mount-erebus', 'Mount Erebus', 'Volcano', [['where', 'On Ross Island, near McMurdo Station.'], ['nature', 'The southernmost active volcano on Earth, with a lake of lava in its crater.']], { alt: ['Erebus'] });
   p('m-mount-kirkpatrick', 'Mount Kirkpatrick', 'Mountain', [['where', 'In the Transantarctic Mountains.'], ['history', 'Dinosaur fossils were found on it, from when Antarctica was warm.']]);

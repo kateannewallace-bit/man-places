@@ -144,7 +144,7 @@
     ['name', 'Greek for “many islands.”'],
     ['history', 'Polynesian navigators found and settled almost every island in it, sailing double-hulled canoes over open ocean, starting about 3,000 years ago and reaching New Zealand about 700 years ago.'],
     ['fact', 'They steered by stars, ocean swells, clouds and birds, with no instruments. In 1976 the canoe Hōkūleʻa sailed from Hawaii to Tahiti that way to prove it could be done.'],
-    ['size', 'The triangle covers about 26 million km² (10 million square miles), bigger than Russia, Canada and the United States together, nearly all of it water.'],
+    ['size', 'Its islands lie in a huge triangle with sides of about 6,400 km (4,000 miles), nearly all of it water.'],
   ], { alt: ['Polynesian Triangle'] });
   p('g-melanesia', 'Melanesia', 'Island region', [
     ['where', 'The islands northeast of Australia: New Guinea, the Solomons, Vanuatu, New Caledonia and Fiji.'],
@@ -175,9 +175,9 @@
 
   p('g-bora-bora', 'Bora Bora', 'Island', [['where', 'A small island just west of Tahiti.'], ['nature', 'An old volcano peak surrounded by a turquoise lagoon and a ring of reef.']]);
   p('g-marquesas-islands', 'Marquesas Islands', 'Islands', [['where', 'The northern islands of French Polynesia.'], ['history', 'One of the first places in eastern Polynesia people settled; voyagers from here may have found Hawaii and Easter Island.']], { alt: ['Marquesas'] });
-  p('g-rarotonga', 'Rarotonga', 'Island', [['where', 'The main island of the Cook Islands, in their south.'], ['people', 'Most Cook Islanders live here, around the capital, Avarua.'], ['history', 'Tradition says canoes left from here for New Zealand about 700 years ago.']], { mapLabel: true });
-  p('g-pitcairn-island', 'Pitcairn Island', 'Island', [['where', 'The only lived-on island of the Pitcairns, toward Easter Island.'], ['fact', 'There is no airport; a supply ship comes a few times a year.']]);
-  p('g-chatham-islands', 'Chatham Islands', 'Islands', [['where', 'Islands far east of New Zealand’s South Island.'], ['belongs', 'Part of New Zealand.'], ['fact', 'Among the first lived-on places to see each new day’s sunrise.']]);
+  p('g-rarotonga', 'Rarotonga', 'Island', [['where', 'The main island of the Cook Islands, in their south.'], ['people', 'Most Cook Islanders live here, around the capital, Avarua.'], ['history', 'Māori tradition says canoes passed through here on the way to New Zealand.']], { mapLabel: true });
+  p('g-pitcairn-island', 'Pitcairn Island', 'Island', [['where', 'The only lived-on island of the Pitcairns, toward Easter Island.'], ['fact', 'There is no airport; people and goods arrive by ship.']]);
+  p('g-chatham-islands', 'Chatham Islands', 'Islands', [['where', 'Islands far east of New Zealand’s South Island.'], ['belongs', 'Part of New Zealand.'], ['fact', 'They keep their own time, 45 minutes ahead of mainland New Zealand.']]);
   p('g-viti-levu', 'Viti Levu', 'Island', [['where', 'Fiji’s biggest island, on its west side.'], ['people', 'Most Fijians live on it, including in the capital, Suva.']]);
   p('g-guadalcanal', 'Guadalcanal', 'Island', [['where', 'A big island in the south of the Solomon Islands.'], ['history', 'Site of a long World War II battle, 1942–43.']]);
   p('g-bismarck-archipelago', 'Bismarck Archipelago', 'Islands', [['where', 'The curve of islands northeast of New Guinea, part of Papua New Guinea.']]);
@@ -216,11 +216,11 @@
   p('g-australian-alps', 'Australian Alps', 'Mountain range', [['where', 'The high southern end of the Great Dividing Range, in the southeast corner.'], ['nature', 'It snows here in winter.']]);
   p('g-blue-mountains', 'Blue Mountains', 'Mountain range', [['where', 'Just west of Sydney.'], ['name', 'Oil from eucalyptus trees hangs in the air and makes them look blue.']]);
   p('g-southern-alps', 'Southern Alps', 'Mountain range', [['where', 'Down the length of New Zealand’s South Island.']]);
-  p('g-new-guinea-highlands', 'New Guinea Highlands', 'Mountain range', [['where', 'The spine of mountains along the middle of New Guinea.'], ['history', 'Over a million people lived here unknown to the outside world until explorers flew over in the 1930s. They had farmed here for about 9,000 years.']]);
+  p('g-new-guinea-highlands', 'New Guinea Highlands', 'Mountain range', [['where', 'The spine of mountains along the middle of New Guinea.'], ['history', 'Over a million people lived here unknown to the outside world until explorers flew over in the 1930s. People began farming here around 10,000 years ago.']]);
   p('g-great-victoria-desert', 'Great Victoria Desert', 'Desert', [['where', 'Across the south-middle of Australia.'], ['size', 'Australia’s biggest desert.']]);
   p('g-great-sandy-desert', 'Great Sandy Desert', 'Desert', [['where', 'In the north of Western Australia.']]);
   p('g-gibson-desert', 'Gibson Desert', 'Desert', [['where', 'In the middle of Western Australia, between the Great Sandy and Great Victoria Deserts.']]);
-  p('g-simpson-desert', 'Simpson Desert', 'Desert', [['where', 'In the middle of Australia, by Lake Eyre.'], ['nature', 'Long parallel red sand dunes, some running 200 km (125 miles).']]);
+  p('g-simpson-desert', 'Simpson Desert', 'Desert', [['where', 'In the middle of Australia, by Lake Eyre.'], ['nature', 'Long parallel red sand dunes, the longest of their kind in the world.']]);
   p('g-nullarbor-plain', 'Nullarbor Plain', 'Plain', [['where', 'Along the Great Australian Bight.'], ['name', 'Latin for “no tree.”'], ['fact', 'The railway across it has the longest straight stretch in the world, 478 km (297 miles).']]);
   p('g-cape-york-peninsula', 'Cape York Peninsula', 'Peninsula', [['where', 'The point at the top right of Australia, aiming at New Guinea.']], { alt: ['Cape York'] });
   p('g-arnhem-land', 'Arnhem Land', 'Region', [['where', 'The top-right corner of the Northern Territory.'], ['people', 'Owned by its Aboriginal peoples, the Yolŋu and others.']]);

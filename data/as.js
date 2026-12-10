@@ -308,7 +308,7 @@
   // ---------- land ----------
   p('g-himalayas', 'Himalayas', 'Mountain range', [['where', 'The great curve of mountains between India and Tibet.'], ['size', 'The highest mountains on Earth, still rising as India pushes into Asia.'], ['name', 'Sanskrit for “home of snow.”']]);
   p('g-tibetan-plateau', 'Tibetan Plateau', 'Plateau', [['where', 'The huge high land north of the Himalayas, in western China.'], ['size', 'The highest and biggest plateau in the world, called the roof of the world.']], { alt: ['Plateau of Tibet', 'Tibet'] });
-  p('g-gobi-desert', 'Gobi Desert', 'Desert', [['where', 'Across southern Mongolia and northern China.'], ['history', 'The first dinosaur eggs known to science were found there in 1923.']], { alt: ['Gobi'] });
+  p('g-gobi-desert', 'Gobi Desert', 'Desert', [['where', 'Across southern Mongolia and northern China.'], ['history', 'Fossil dinosaur eggs, some of the first ever found, were dug up there in the 1920s.']], { alt: ['Gobi'] });
   p('g-taklamakan-desert', 'Taklamakan Desert', 'Desert', [['where', 'The oval desert in far western China, ringed by mountains.']], { alt: ['Taklamakan'] });
   p('g-karakoram', 'Karakoram', 'Mountain range', [['where', 'The mountains where Pakistan, India and China meet.'], ['fact', 'Home of K2 and some of the longest glaciers outside the poles.']]);
   p('g-hindu-kush', 'Hindu Kush', 'Mountain range', [['where', 'The range across Afghanistan into Pakistan.']]);
@@ -334,7 +334,7 @@
   p('g-korean-peninsula', 'Korean Peninsula', 'Peninsula', [['where', 'The peninsula between China and Japan: North and South Korea.']]);
   p('g-borneo', 'Borneo', 'Island', [['where', 'The big round island in the middle of Indonesia’s chain.'], ['size', 'The third-largest island in the world, shared by three countries.'], ['nature', 'Home of orangutans.']]);
   p('g-sumatra', 'Sumatra', 'Island', [['where', 'The long island at the western end of Indonesia.']]);
-  p('g-java', 'Java', 'Island', [['where', 'The long island below Borneo, with Jakarta at its western end.'], ['people', 'The most crowded big island in the world.']]);
+  p('g-java', 'Java', 'Island', [['where', 'The long island below Borneo, with Jakarta at its western end.'], ['people', 'The most populous island in the world.']]);
   p('g-sulawesi', 'Sulawesi', 'Island', [['where', 'The spidery island east of Borneo.']]);
   p('g-new-guinea', 'New Guinea', 'Island', [['where', 'The big island at the far eastern end of Indonesia, shared with Papua New Guinea.'], ['size', 'The second-largest island in the world.'], ['history', 'The western half, once called Irian Jaya, belongs to Indonesia. Since 2022 it has been split into six provinces, most with Papua in their names. Many of its people want independence.']]);
   p('g-maluku-islands', 'Maluku Islands', 'Islands', [['where', 'Islands between Sulawesi and New Guinea.'], ['history', 'The Spice Islands: the only place cloves and nutmeg grew, sought by Europe’s explorers.']], { alt: ['Moluccas', 'Spice Islands'] });

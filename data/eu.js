@@ -274,7 +274,7 @@
   // ---------- oceans, seas and straits ----------
   p('w-atlantic-eu', 'Atlantic Ocean', 'Ocean', [['where', 'All along Europe’s western edge.'], ['nature', 'The Gulf Stream carries warm water across it, which is why western Europe is milder than places as far north in Canada.']], { alt: ['Atlantic', 'North Atlantic'] });
   p('w-mediterranean-sea', 'Mediterranean Sea', 'Sea', [['where', 'The long sea between southern Europe and Africa.'], ['name', 'Latin for “the sea in the middle of the land.”'], ['fact', 'It connects to the Atlantic only through the narrow Strait of Gibraltar.']], { alt: ['Mediterranean'] });
-  p('w-black-sea', 'Black Sea', 'Sea', [['where', 'The big closed sea in the southeast, between Ukraine and Turkey.'], ['nature', 'Below about 150 m (500 feet) its water has almost no oxygen, so ancient shipwrecks lie there unrotted.']]);
+  p('w-black-sea', 'Black Sea', 'Sea', [['where', 'The big closed sea in the southeast, between Ukraine and Turkey.'], ['nature', 'Its deep water has almost no oxygen, so ancient shipwrecks have been preserved there.']]);
   p('w-baltic-sea', 'Baltic Sea', 'Sea', [['where', 'The sea between Sweden and the Baltic states, with two arms reaching north and east.'], ['nature', 'Its water is barely salty: rivers pour in more fresh water than it can lose.']]);
   p('w-north-sea', 'North Sea', 'Sea', [['where', 'Between Great Britain and Norway, Denmark and the Netherlands.'], ['fact', 'Oil and gas platforms and wind farms dot it.']]);
   p('w-norwegian-sea', 'Norwegian Sea', 'Sea', [['where', 'The open sea off Norway’s long coast, toward Iceland.']]);
@@ -372,11 +372,11 @@
   p('g-lapland', 'Lapland', 'Region', [['where', 'The far north of Norway, Sweden and Finland, above the Arctic Circle.'], ['people', 'Home of the Sámi, who have herded reindeer there for centuries.']]);
   p('g-danube-delta', 'Danube Delta', 'Delta', [['where', 'Where the Danube splits into channels and meets the Black Sea in Romania.'], ['nature', 'A huge wetland, full of pelicans.']]);
   p('g-volga-delta', 'Volga Delta', 'Delta', [['where', 'Where the Volga fans out into the Caspian Sea.']]);
-  p('g-pontic-steppe', 'Pontic Steppe', 'Region', [['where', 'The flat grasslands north of the Black Sea, across Ukraine and southern Russia.'], ['nature', 'Some of the richest black soil on Earth.']]);
+  p('g-pontic-steppe', 'Pontic Steppe', 'Region', [['where', 'The flat grasslands north of the Black Sea, across Ukraine and southern Russia.'], ['nature', 'Known for chernozem, a rich black soil that is very good for farming.']]);
   p('g-dalmatia', 'Dalmatia', 'Region', [['where', 'Croatia’s long Adriatic coast.'], ['fact', 'Dalmatian dogs are named after it.']]);
   p('g-white-cliffs-of-dover', 'White Cliffs of Dover', 'Cliffs', [['where', 'England’s coast at the narrowest point of the English Channel, facing France.'], ['nature', 'They are chalk, made of the shells of tiny sea creatures.']]);
   p('g-north-cape', 'North Cape', 'Cape', [['where', 'The top of Norway, near the northern tip of Europe.'], ['nature', 'In summer the sun doesn’t set there for about two months.']]);
-  p('g-black-forest', 'Black Forest', 'Forest', [['where', 'Mountains and dark forest in Germany’s southwest corner, by the Rhine.'], ['fact', 'Home of the cuckoo clock and the Brothers Grimm’s kind of fairy-tale woods.']]);
+  p('g-black-forest', 'Black Forest', 'Forest', [['where', 'Mountains and dark forest in Germany’s southwest corner, by the Rhine.'], ['fact', 'Home of the cuckoo clock.']]);
   p('g-fjords', 'Norwegian fjords', 'Region', [['where', 'Norway’s west coast, cut into long fingers of sea.'], ['nature', 'Sognefjord runs over 200 km (125 miles) inland.']], { alt: ['Fjords'] });
 
   // ---------- peaks ----------
