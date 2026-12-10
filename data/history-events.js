@@ -498,3 +498,15 @@ Object.assign(window.HIST_ITEMS, {
 window.HIST_PATH.splice(window.HIST_PATH.indexOf('h-independence'), 0, 'h-lexington');
 window.HIST_PATH.splice(window.HIST_PATH.indexOf('h-independence') + 1, 0, 'h-yorktown');
 window.HIST_PATH.splice(window.HIST_PATH.indexOf('h-emancipation') + 1, 0, 'h-gettysburg', 'h-golden-spike');
+Object.assign(window.HIST_ITEMS, {
+  'h-fort-sumter': { name: 'Fort Sumter', shape: 'nb:159', date: 18610412, year: 1861, sub: 'Charleston Harbor, South Carolina · April 12–13, 1861', skills: ['where'], pt: [637.3, 486.5],
+    whereQ: 'Find <b>Fort Sumter</b>, where the Civil War began',
+    facts: [['history', 'South Carolina troops fired on this U.S. Army fort in Charleston Harbor, and it surrendered. That began the Civil War.']],
+    src: ['Battle of Fort Sumter'] },
+  'h-appomattox': { name: 'Appomattox Court House', shape: 'nb:202', date: 18650409, year: 1865, sub: 'Virginia · April 9, 1865', skills: ['where'], pt: [635.8, 445.1],
+    whereQ: 'Find <b>Appomattox Court House</b>, where Lee surrendered to Grant',
+    facts: [['history', 'Robert E. Lee surrendered his army here to Ulysses S. Grant, near the end of the Civil War.']],
+    src: ['Battle of Appomattox Court House'] },
+});
+window.HIST_PATH.splice(window.HIST_PATH.indexOf('h-emancipation'), 0, 'h-fort-sumter');
+window.HIST_PATH.splice(window.HIST_PATH.indexOf('h-gettysburg') + 1, 0, 'h-appomattox');
