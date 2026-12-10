@@ -16,10 +16,15 @@ for s in SNAPS:
     f = f'data/hist/na-{s}.js'
     t, i, j, d = load(f)
     # 'Maiou' is the source's misspelling of Maidu; the carried Maidu groups (Mountain Maidu, Konkow, Nisenan) replace it
-    d = [x for x in d if not x.get('from1492') and x['n'] not in ('Maiou', 'Maidu')] + [dict(keep[n], from1492=1) for n in CARRY if n in keep and not any(x['n'] == n for x in d)]
+    # 'Maiou' is the source's misspelling of Maidu. Keep its outline, renamed, underneath the carried groups,
+    # so the edges where the two maps disagree are not left blank.
+    under = [dict(x, n='Maidu') for x in d if x['n'] in ('Maiou', 'Maidu')]
+    d = under + [x for x in d if not x.get('from1492') and x['n'] not in ('Maiou', 'Maidu')]
+    d += [dict(keep[n], from1492=1) for n in CARRY if n in keep and not any(x['n'] == n for x in d)]
     open(f, 'w').write(t[:i] + json.dumps(d, ensure_ascii=False, separators=(',', ':')) + t[j:])
 # the year ranges on the cards
 t = open('data/hist-index.js').read(); i = t.index('= ') + 2
 idx = json.loads(t[i:t.rindex(';')])
 for n in keep: idx[n] = [1492, 1800]
+idx['Maidu'] = [1530, 1800]
 open('data/hist-index.js', 'w').write(t[:i] + json.dumps(idx, ensure_ascii=False, separators=(',', ':')) + ';\n')
