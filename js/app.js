@@ -527,9 +527,11 @@
       $('#begin').onclick = step;
     } else step();
   }
+  // Every round shows a way out next to its progress bar; it does what tapping the title does.
+  const LEAVE = '<button class="leave" data-leave type="button" aria-label="Leave this round">✕ Leave</button>';
   function progressBar() {
     const total = round.steps.length, at = round.i;
-    return `<div class="progress"><div style="width:${(100 * at / total).toFixed(1)}%"></div></div>`;
+    return `<div class="qtop"><div class="progress"><div style="width:${(100 * at / total).toFixed(1)}%"></div></div>${LEAVE}</div>`;
   }
   function step() {
     if (round.i >= round.steps.length) return endRound();
@@ -976,7 +978,7 @@
   function speedStep() {
     if (!speed.queue.length) return speedEnd(true);
     const id = speed.queue[0], it = ITEMS[id];
-    show(`<div class="progress time"><div id="sbar" style="width:100%"></div></div>
+    show(`<div class="qtop"><div class="progress time"><div id="sbar" style="width:100%"></div></div>${LEAVE}</div>
       <p class="prompt">Find <b>${esc(it.name)}</b></p><p class="hint"><span id="stime"></span>s · ${speed.found.length}/${speed.found.length + speed.queue.length}</p>`);
     const ids = it.kind === 'city' ? speed.queue.concat(speed.found) : peers(it).map(o => o.id);
     map.onTap = (mx, my) => {
@@ -1092,6 +1094,7 @@
   });
 
   // ---------- start ----------
+  panel.addEventListener('click', e => { if (e.target.closest('[data-leave]')) $('#brand').onclick(); });
   $('#who-chip').onclick = () => { if (screen === 'quiz' && round && !confirm('Leave this round?')) return; renderWho(); };
   $('#brand').onclick = () => { if (!player) return; if (screen === 'quiz' && round && round.i > 0 && !confirm('Leave this round?')) return; if (speed) clearInterval(speed.timer); speed = null; renderHome(); };
   const db = SRS.db();

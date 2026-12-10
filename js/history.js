@@ -327,7 +327,7 @@
       } else step();
     });
   }
-  const bar = () => `<div class="progress"><div style="width:${(100 * round.i / round.steps.length).toFixed(1)}%"></div></div>`;
+  const bar = () => `<div class="qtop"><div class="progress"><div style="width:${(100 * round.i / round.steps.length).toFixed(1)}%"></div></div><button class="leave" data-leave type="button" aria-label="Leave this round">✕ Leave</button></div>`;
   function step() {
     if (round.i >= round.steps.length) return end();
     const s = round.steps[round.i];
