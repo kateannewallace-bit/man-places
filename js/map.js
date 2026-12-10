@@ -88,7 +88,11 @@
     // that only show once the piece would be at least FINE_PX across on screen.
     split(d, attrs, layer) {
       const big = [], parts = [], byZoom = {};
-      for (const p of pieces(d || '')) {
+      const all = pieces(d || '');
+      // A place made only of tiny islands (Tonga, Kiribati) still shows its biggest one at every zoom.
+      const keep = all.every(p => FINE_PX / Math.sqrt(Math.max(p.a, 1e-6)) > 0.25) ? all.reduce((m, p) => (!m || p.a > m.a ? p : m), null) : null;
+      for (const p of all) {
+        if (p === keep) { big.push(p.d); continue; }
         const minK = FINE_PX / Math.sqrt(Math.max(p.a, 1e-6));
         if (minK <= 0.25) { big.push(p.d); continue; }
         const e = Math.ceil(Math.log2(minK));

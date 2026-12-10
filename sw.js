@@ -1,8 +1,8 @@
 // Offline support. Bump VERSION (and ?v= in index.html) on every change so iPads pick it up.
-const VERSION = 'man-places-37';
-const FILES = ['./', 'index.html', 'styles.css?v=37', 'config.js?v=37', 'manifest.webmanifest',
-  'data/geo.js?v=37', 'data/places.js?v=37', 'data/places-states.js?v=37', 'data/places-physical.js?v=37',
-  'data/places-cities.js?v=37', 'data/topics.js?v=37', 'data/geo-sa.js?v=37', 'data/geo-eu.js?v=37', 'data/geo-af.js?v=37', 'data/geo-as.js?v=37', 'data/geo-an.js?v=37', 'data/geo-oc.js?v=37', 'data/sa-places.js?v=37', 'data/sa-states.js?v=37', 'data/sa-physical.js?v=37', 'data/sa-cities.js?v=37', 'data/sa-topics.js?v=37', 'data/eu.js?v=37', 'data/eu-states.js?v=37', 'data/af.js?v=37', 'data/as.js?v=37', 'data/an.js?v=37', 'data/oc.js?v=37', 'data/na-where.js?v=37', 'js/mapotaur.js?v=37', 'js/map.js?v=37', 'js/srs.js?v=37', 'js/app.js?v=37', 'js/history.js?v=37', 'js/characters.js?v=37', 'data/animals.js?v=37', 'data/animal-facts.js?v=37', 'js/cast.js?v=37', 'voices.md', 'data/history-events.js?v=37', 'data/history.js?v=37',
+const VERSION = 'man-places-40';
+const FILES = ['./', 'index.html', 'styles.css?v=40', 'config.js?v=40', 'manifest.webmanifest',
+  'data/geo.js?v=40', 'data/places.js?v=40', 'data/places-states.js?v=40', 'data/places-physical.js?v=40',
+  'data/places-cities.js?v=40', 'data/topics.js?v=40', 'data/geo-sa.js?v=40', 'data/geo-eu.js?v=40', 'data/geo-af.js?v=40', 'data/geo-as.js?v=40', 'data/geo-an.js?v=40', 'data/geo-oc.js?v=40', 'data/sa-places.js?v=40', 'data/sa-states.js?v=40', 'data/sa-physical.js?v=40', 'data/sa-cities.js?v=40', 'data/sa-topics.js?v=40', 'data/eu.js?v=40', 'data/eu-states.js?v=40', 'data/af.js?v=40', 'data/as.js?v=40', 'data/an.js?v=40', 'data/oc.js?v=40', 'data/na-where.js?v=40', 'js/mapotaur.js?v=40', 'js/map.js?v=40', 'js/srs.js?v=40', 'js/app.js?v=40', 'js/history.js?v=40', 'js/characters.js?v=40', 'data/animals.js?v=40', 'data/animal-facts.js?v=40', 'js/cast.js?v=40', 'voices.md', 'data/history-events.js?v=40', 'data/history.js?v=40',
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
