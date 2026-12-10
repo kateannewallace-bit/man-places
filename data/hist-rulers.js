@@ -4,19 +4,29 @@
   const R = window.HIST_RULERS = [];
   const add = (names, reigns) => R.push({ names, reigns });
 
+  // France in detail: since 1792 it has had five republics and two empires, numbered in order.
   add(['Franks', 'Frankish Kingdom', 'Neustria', 'West Francia', 'Kingdom of France', 'France'], [
-    [481, 751, 'the Merovingians', 'Clovis, the first of them, made the Franks Christian.'],
-    [751, 987, 'the Carolingians', 'Charlemagne’s family.'],
-    [987, 1328, 'the Capetians', 'Descended from Hugh Capet.'],
-    [1328, 1589, 'the House of Valois'],
-    [1589, 1792, 'the Bourbons', 'Louis XIV, the Sun King, built Versailles.'],
-    [1792, 1804, 'no king: the First Republic', 'The revolution ended the monarchy; Louis XVI was executed in 1793.'],
-    [1804, 1815, 'Napoleon Bonaparte, as emperor'],
-    [1815, 1830, 'the Bourbons again'],
-    [1830, 1848, 'the House of Orléans', 'King Louis-Philippe.'],
-    [1848, 1852, 'no king: the Second Republic'],
-    [1852, 1870, 'Napoleon III, as emperor', 'Napoleon’s nephew.'],
-    [1870, 2100, 'no king: a republic']]);
+    [481, 751, 'the Merovingians', 'Clovis, the first of them, made the Franks Christian. Later the real power passed to their chief ministers, the “mayors of the palace.”'],
+    [751, 987, 'the Carolingians', 'Pepin the Short, then his son Charlemagne.'],
+    [987, 1328, 'the Capetians', 'Hugh Capet’s family, father to son for over 300 years.'],
+    [1328, 1498, 'the House of Valois', 'Cousins of the Capetians. They fought England in the Hundred Years’ War (1337–1453), when Joan of Arc helped Charles VII.'],
+    [1498, 1515, 'the Valois-Orléans branch', 'King Louis XII.'],
+    [1515, 1589, 'the Valois-Angoulême branch', 'Francis I, who brought Leonardo da Vinci to France.'],
+    [1589, 1792, 'the Bourbons', 'Henry IV, then Louis XIII to Louis XVI. Louis XIV, the Sun King, built Versailles.'],
+    [1792, 1795, 'the First Republic: the National Convention', 'The revolution ended the monarchy. Louis XVI was executed in 1793, and the Reign of Terror followed.'],
+    [1795, 1799, 'the First Republic: the Directory', 'Five directors shared power.'],
+    [1799, 1804, 'the First Republic: the Consulate', 'Napoleon Bonaparte ruled as First Consul.'],
+    [1804, 1814, 'the First Empire', 'Napoleon I, emperor.'],
+    [1814, 1815, 'the Bourbon Restoration', 'Louis XVIII, Louis XVI’s brother. In 1815 Napoleon came back for the “Hundred Days,” until Waterloo.'],
+    [1815, 1830, 'the Bourbon Restoration', 'Louis XVIII, then his brother Charles X.'],
+    [1830, 1848, 'the July Monarchy', 'King Louis-Philippe, from the Orléans branch of the Bourbons, after the July Revolution of 1830.'],
+    [1848, 1852, 'the Second Republic', 'Its president, Louis-Napoléon Bonaparte, made himself emperor.'],
+    [1852, 1870, 'the Second Empire', 'Napoleon III, Napoleon’s nephew, until France lost its war with Prussia.'],
+    [1870, 1940, 'the Third Republic', 'The longest-lasting French government since the revolution.'],
+    [1940, 1944, 'the Vichy regime', 'In World War II Germany occupied France, and Marshal Pétain led a government that worked with the Nazis. De Gaulle led the Free French from London.'],
+    [1944, 1946, 'the Provisional Government', 'Led at first by Charles de Gaulle, after the liberation.'],
+    [1946, 1958, 'the Fourth Republic', 'Governments changed often; it fell during the war in Algeria.'],
+    [1958, 2100, 'the Fifth Republic', 'De Gaulle’s republic, with a strong president. It is France’s government today.']]);
   add(['Carolingian Empire'], [[800, 888, 'the Carolingians', 'Charlemagne was crowned emperor in Rome on Christmas Day, 800.'], [888, 987, 'the Carolingians, now split among rival kings']]);
   add(['East Francia'], [[843, 911, 'the Carolingians'], [911, 919, 'Conrad I'], [919, 1024, 'the Ottonians']]);
   add(['Holy Roman Empire'], [

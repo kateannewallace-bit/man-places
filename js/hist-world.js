@@ -173,7 +173,7 @@
     if (!hit) return '';
     const [a, b, who, note] = hit, e = C.esc;
     const span = b >= 2100 ? `since ${a}` : `${a}–${b}`;
-    return `<p class="capline"><span class="tag">Ruled by</span> ${e(who[0].toUpperCase() + who.slice(1))} (${span}).${note ? ' ' + e(note) : ''}</p>`;
+    return `<p class="capline"><span class="tag">Who ruled</span> ${e(who[0].toUpperCase() + who.slice(1))} (${span}).${note ? ' ' + e(note) : ''}</p>`;
   }
   function infoBox() {
     const snap = SN()[state.i], s = state.sel, e = C.esc;
@@ -185,8 +185,9 @@
     } else if (s) {
       const sp = (window.HIST_SPAN || {})[s.n];
       // From 1800 on, a name that is a country today gets today's card; before that, the history card if there is one.
-      const today = snap.y >= 1800 && C.countryNamed(s.n);
-      const hc = !today && (window.HIST_CARDS || {})[s.n];
+      const own = (window.HIST_CARDS || {})[s.n];
+      const today = snap.y >= 1800 && !(own && own.modern) && C.countryNamed(s.n); // a history card marked modern wins over today's card
+      const hc = !today && own;
       const facts = today ? today.facts.slice(0, 2) : hc ? hc.facts.slice() : [];
       if (s.s) facts.push(['belongs', `Part of, or ruled by: ${s.s}.`]);
       if (sp) facts.push(['history', sp[0] === sp[1] ? `On these maps only in ${fmtY(sp[0])}.` : `On these maps from ${fmtY(sp[0])} to ${fmtY(sp[1])}.`]);

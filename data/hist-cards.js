@@ -3,7 +3,7 @@
 // sub: what it was, with dates. facts: [tag, text], 'where' first. Written to be true at every date the name appears.
 (function () {
   const C = window.HIST_CARDS = {};
-  const card = (names, sub, facts) => { for (const n of [].concat(names)) C[n] = { sub, facts }; };
+  const card = (names, sub, facts, extra) => { for (const n of [].concat(names)) C[n] = Object.assign({ sub, facts }, extra || {}); };
 
   // ---------- the ancient world ----------
   card('Indus valley civilization', 'Cities of the Indus, about 2600–1900 BCE', [['where', 'Along the Indus River, in what is now Pakistan and northwest India.'], ['fact', 'Its cities, like Mohenjo-daro, had straight streets, brick houses and drains. Its writing has never been read.']]);
@@ -32,6 +32,10 @@
   card('Mongols', 'Mongol tribes after the empire', [['where', 'Mongolia.'], ['history', 'After the Yuan dynasty fell in 1368, the Mongols went back to the steppe, split into rival tribes.']]);
 
   // ---------- Europe ----------
+  card(['Kingdom of France', 'France', 'West Francia'], 'France', [
+    ['where', 'Western Europe, between the Atlantic, the Mediterranean, the Rhine and the Alps.'],
+    ['name', 'From the Franks, the Germanic people who took over Roman Gaul.'],
+    ['gov', 'A kingdom for about 1,300 years, until the revolution of 1792. Since then France has had five republics and two empires, numbered in order: each time a government fell or was rewritten, the next one took the next number. Today’s is the Fifth Republic, since 1958.']], { modern: true });
   card('Holy Roman Empire', 'Empire of central Europe, 800/962–1806', [['where', 'Mostly what is now Germany, Austria, Czechia and northern Italy.'], ['gov', 'Hundreds of small states under one elected emperor.'], ['fact', 'A French writer joked it was neither holy, nor Roman, nor an empire.']]);
   card(['Frankish Kingdom', 'Frankish Empire', 'Carolingian Empire', 'Franks'], 'Kingdom of the Franks, about 481–843', [['where', 'France, the Low Countries and western Germany.'], ['history', 'Charlemagne, its greatest king, was crowned emperor in 800. France is named after the Franks.']]);
   card(['Kievan Rus', 'Kyivan Rus'], 'State of the East Slavs, about 880–1240', [['where', 'From Kyiv north to Novgorod: parts of today’s Ukraine, Belarus and Russia.'], ['history', 'Founded by Vikings and Slavs. The Mongols destroyed it in 1240.']]);
