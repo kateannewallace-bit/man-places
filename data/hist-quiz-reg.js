@@ -3800,6 +3800,384 @@ window.HIST_QUIZ_REG = {
 "src": [
 "Lei Áurea"
 ]
+},
+{
+"y": -6000,
+"when": "About 6000 BCE",
+"q": "The oldest pottery found in the Western Hemisphere was dug up in which great river basin?",
+"a": "The Amazon",
+"wrong": [
+"The Nile",
+"The Mississippi",
+"The Danube"
+],
+"note": "It is over 8,000 years old.",
+"src": [
+"Brazil"
+]
+},
+{
+"y": 400,
+"when": "AD 400–1400",
+"q": "The Marajoara people lived on Marajó, a large island in the delta of which river?",
+"a": "The Amazon",
+"wrong": [
+"The Orinoco",
+"The Nile",
+"The Congo"
+],
+"note": "They made fine pottery and built mounds.",
+"src": [
+"Brazil"
+]
+},
+{
+"y": 1400,
+"when": "1140–1450",
+"q": "The Chimú built their great walled capital, Chan Chan, near the coast of which country?",
+"a": "Peru",
+"wrong": [
+"Argentina",
+"Venezuela",
+"Uruguay"
+],
+"note": "Chan Chan is outside today’s city of Trujillo.",
+"src": [
+"Peru"
+]
+},
+{
+"y": 1502,
+"when": "1502",
+"q": "Which Italian explorer’s voyage of 1502 first brought Europeans to what is now Argentina?",
+"a": "Amerigo Vespucci",
+"wrong": [
+"Marco Polo",
+"Christopher Columbus",
+"Galileo"
+],
+"note": "Vespucci’s voyage came about 14 years before the next Spanish visit, in 1516.",
+"src": [
+"Argentina"
+]
+},
+{
+"y": 1520,
+"when": "1520",
+"q": "Which sea passage at the tip of South America is named after the explorer who sailed through it in 1520?",
+"a": "The Strait of Magellan",
+"wrong": [
+"The Strait of Gibraltar",
+"The Bering Strait",
+"The Panama Canal"
+],
+"note": "Ferdinand Magellan was trying to sail around the world.",
+"src": [
+"Chile"
+]
+},
+{
+"y": 1533,
+"when": "1533",
+"q": "Which Colombian city on the Caribbean coast was founded in 1533?",
+"a": "Cartagena",
+"wrong": [
+"Cusco",
+"Santiago",
+"Montevideo"
+],
+"note": "Santa Marta, also on the coast, is a few years older.",
+"src": [
+"Colombia"
+]
+},
+{
+"y": 1537,
+"when": "1537",
+"q": "Which capital city did the Spanish found in 1537, in the middle of the continent?",
+"a": "Asunción",
+"wrong": [
+"Lima",
+"Brasília",
+"Caracas"
+],
+"note": "It is the capital of Paraguay.",
+"src": [
+"Paraguay"
+]
+},
+{
+"y": 1541,
+"when": "1541",
+"q": "Pedro de Valdivia founded which capital city in 1541?",
+"a": "Santiago",
+"wrong": [
+"Quito",
+"Bogotá",
+"La Paz"
+],
+"note": "Santiago is the capital of Chile.",
+"src": [
+"Chile"
+]
+},
+{
+"y": 1567,
+"when": "1567",
+"q": "Which capital city was founded in 1567 in a valley near the Caribbean coast?",
+"a": "Caracas",
+"wrong": [
+"Montevideo",
+"Asunción",
+"Sucre"
+],
+"note": "Mountains and the valley helped protect it from pirates.",
+"src": [
+"Venezuela"
+]
+},
+{
+"y": 1667,
+"when": "1667",
+"q": "In 1667 the Dutch kept Suriname, and the English kept which city?",
+"a": "New Amsterdam, now New York",
+"wrong": [
+"Cartagena",
+"Buenos Aires",
+"Havana"
+],
+"note": "The swap was agreed in the Treaty of Breda.",
+"src": [
+"Suriname"
+]
+},
+{
+"y": 1726,
+"when": "1726",
+"q": "Which capital city did the Spanish found in 1726 as a fortress by a natural harbour?",
+"a": "Montevideo",
+"wrong": [
+"Lima",
+"Quito",
+"Brasília"
+],
+"note": "It is the capital of Uruguay.",
+"src": [
+"Uruguay"
+]
+},
+{
+"y": 1809,
+"when": "1809",
+"q": "Which city, now Ecuador’s capital, called for independence from Spain in 1809?",
+"a": "Quito",
+"wrong": [
+"Bogotá",
+"Lima",
+"Caracas"
+],
+"note": "Ecuador’s Independence Day is 24 May, for 1822.",
+"src": [
+"Ecuador"
+]
+},
+{
+"y": 1822,
+"when": "1822",
+"q": "In 1822, Brazil declared independence from which country?",
+"a": "Portugal",
+"wrong": [
+"Spain",
+"France",
+"Britain"
+],
+"note": "Prince Pedro became the first Emperor of Brazil.",
+"src": [
+"Brazil"
+]
+},
+{
+"y": 1818,
+"when": "1818",
+"q": "In 1818, which long, thin country on the Pacific was proclaimed independent?",
+"a": "Chile",
+"wrong": [
+"Peru",
+"Uruguay",
+"Paraguay"
+],
+"note": "It had formed its own junta back in 1810.",
+"src": [
+"Chile"
+]
+},
+{
+"y": 1825,
+"when": "1825",
+"q": "Which landlocked country declared its independence on 6 August 1825?",
+"a": "Bolivia",
+"wrong": [
+"Brazil",
+"Chile",
+"Venezuela"
+],
+"note": "It was called Upper Peru before.",
+"src": [
+"Bolivia"
+]
+},
+{
+"y": 1884,
+"when": "1879–1884",
+"q": "In the War of the Pacific, Bolivia lost its coast to which neighbor?",
+"a": "Chile",
+"wrong": [
+"Argentina",
+"Brazil",
+"Paraguay"
+],
+"note": "Bolivia has had no sea coast since.",
+"src": [
+"Bolivia"
+]
+},
+{
+"y": 1841,
+"when": "1841",
+"q": "Which British explorer, in 1841, first sighted the Transantarctic Mountains and the great ice shelf named after him?",
+"a": "James Clark Ross",
+"wrong": [
+"James Cook",
+"Charles Darwin",
+"Francis Drake"
+],
+"note": "The Ross Ice Shelf is named after him, and Mount Erebus after one of his ships.",
+"src": [
+"Transantarctic Mountains",
+"Ross Ice Shelf",
+"Mount Erebus"
+]
+},
+{
+"y": 1911,
+"when": "1911",
+"q": "Which explorer led the first people to reach the South Pole, in December 1911?",
+"a": "Roald Amundsen",
+"wrong": [
+"Robert Falcon Scott",
+"Ernest Shackleton",
+"James Cook"
+],
+"note": "Amundsen was from Norway.",
+"src": [
+"South Pole"
+]
+},
+{
+"y": 1912,
+"when": "1912",
+"q": "Which British explorer reached the South Pole in January 1912, a month after Amundsen?",
+"a": "Robert Falcon Scott",
+"wrong": [
+"James Clark Ross",
+"Edmund Hillary",
+"Charles Darwin"
+],
+"note": "He and four others arrived on 17 January 1912.",
+"src": [
+"South Pole"
+]
+},
+{
+"y": 1915,
+"when": "1915",
+"q": "Shackleton’s ship Endurance was trapped and crushed by ice in which sea?",
+"a": "The Weddell Sea",
+"wrong": [
+"The Caribbean Sea",
+"The Red Sea",
+"The Black Sea"
+],
+"note": "All his men got home safely. The wreck was found in 2022.",
+"src": [
+"Weddell Sea"
+]
+},
+{
+"y": 1956,
+"when": "1956",
+"q": "The research station at the South Pole, opened in 1956, is named after which two explorers?",
+"a": "Amundsen and Scott",
+"wrong": [
+"Ross and Cook",
+"Shackleton and Hillary",
+"Magellan and Drake"
+],
+"note": "People have lived there all year round ever since.",
+"src": [
+"South Pole"
+]
+},
+{
+"y": 1958,
+"when": "1958",
+"q": "Which New Zealander reached the South Pole overland in 1958, after climbing Everest?",
+"a": "Edmund Hillary",
+"wrong": [
+"Abel Tasman",
+"William Bligh",
+"Robert Falcon Scott"
+],
+"note": "His was one of the first parties overland since Amundsen and Scott.",
+"src": [
+"South Pole",
+"New Zealand"
+]
+},
+{
+"y": 1966,
+"when": "1966",
+"q": "Which country on South America’s north coast became independent from Britain in 1966?",
+"a": "Guyana",
+"wrong": [
+"Suriname",
+"Peru",
+"Uruguay"
+],
+"note": "Venezuela claims land in the west of it.",
+"src": [
+"Guyana"
+]
+},
+{
+"y": 2015,
+"when": "2015",
+"q": "Large oil reserves were found in 2015 off the coast of which country?",
+"a": "Guyana",
+"wrong": [
+"Paraguay",
+"Bolivia",
+"Switzerland"
+],
+"note": "Guyana was once called British Guiana.",
+"src": [
+"Guyana"
+]
+},
+{
+"y": 1961,
+"when": "Antarctica",
+"q": "Which continent is protected by a treaty system that bans nuclear testing?",
+"a": "Antarctica",
+"wrong": [
+"Australia",
+"Africa",
+"Asia"
+],
+"note": "The Antarctic Treaty System also bans industrial development there.",
+"src": [
+"Antarctic Peninsula"
+]
 }
 ]
 };
