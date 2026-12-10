@@ -237,7 +237,8 @@
     hit(mx, my, ids) {
       const slop = 16 / this.k; // about a fingertip, in map units
       const pt = new DOMPoint(mx, my);
-      let best = null, bestD = Infinity;
+      let best = null, bestD = Infinity, tinyBest = null, tinyD = Infinity;
+      const tiny = 20 / this.k;
       for (const id of ids) {
         const f = GEO.f[id] || this.cityFeature(id);
         if (!f) continue;
@@ -258,13 +259,20 @@
             d = Math.hypot(mx - cx, my - cy) + 0.001;
           }
         }
+        // A place too small to aim at (Gibraltar, Monaco) owns a fingertip circle around it,
+        // even where that circle lies inside a bigger country.
+        const tw = (b[2] - b[0]) * this.k, th = (b[3] - b[1]) * this.k;
+        if (!f.pt && f.k !== 'river' && Math.max(tw, th) < 8) {
+          const dc = Math.hypot(mx - (b[0] + b[2]) / 2, my - (b[1] + b[3]) / 2);
+          if (dc <= tiny && dc < tinyD) { tinyD = dc; tinyBest = id; }
+        }
         if (d <= slop && d < bestD) { bestD = d; best = id; }
         else if (d === 0 && bestD === 0) {
           // Overlapping shapes (an island inside a group): the smaller one wins.
           if ((f.a || 0) < ((GEO.f[best] || {}).a || Infinity)) best = id;
         }
       }
-      return best;
+      return tinyBest || best;
     }
     _strokeDist(id, pt, slop) {
       const n = this.nodes[id];

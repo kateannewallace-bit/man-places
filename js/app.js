@@ -1102,5 +1102,16 @@
     if (screen === 'home') renderHome();
     if (screen === 'who') renderWho();
   });
+  // A look at the cast without earning it: ?preview=cast shows the Duke's party and one of Guillaume's letters.
+  // It changes nothing in any player's progress.
+  if (new URLSearchParams(location.search).get('preview') === 'cast') {
+    Cast.load().then(() => {
+      screen = 'preview';
+      show(`<p class="eyebrow">Preview: what grown-ups see for a gold star</p>${Cast.dukeHTML('★ Gold star: Western Europe')}
+        <p class="eyebrow" style="margin-top:18px">Preview: what kids sometimes find after a round</p>${Cast.letter()}
+        <button class="btn primary big" id="next">Done</button>`);
+      $('#next').onclick = () => { history.replaceState(null, '', location.pathname); player ? renderHome() : renderWho(); };
+    });
+  }
   window.__places = { ITEMS, TOPIC, map, matchAnswer, get player() { return player; } };
 })();
