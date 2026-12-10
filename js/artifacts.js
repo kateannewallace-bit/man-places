@@ -39,7 +39,7 @@
     return `<article class="card art-card">${figure(a, true)}
       <p class="sub">${C.esc(a.when)} · ${C.esc(a.where)}</p>
       <p>${C.esc(a.note)}</p>
-      <p class="art-museum">${C.esc(a.museum)}</p>
+      ${a.museum ? `<p class="art-museum">${C.esc(a.museum)}</p>` : ''}
       <p class="fine">For ${C.esc(placeEra(a))}</p>
       ${credit(a)}${sources(a)}</article>`;
   }

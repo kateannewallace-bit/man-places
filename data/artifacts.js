@@ -480,7 +480,7 @@ window.ARTIFACTS = [
 {
 "id": "eu-gb-3",
 "reg": "eu",
-"era": 3,
+"era": 2,
 "place": "Britain and Ireland",
 "name": "Wedgwood anti-slavery medallion",
 "when": "1787",
@@ -509,10 +509,12 @@ window.ARTIFACTS = [
 "name": "The Proclamation of the German Empire",
 "when": "18 January 1871",
 "where": "Hall of Mirrors, Versailles",
-"museum": "Hall of Mirrors, Versailles",
-"note": "The German Empire was proclaimed in the Hall of Mirrors at Versailles on 18 January 1871, at the end of the Franco-Prussian War. This painting shows the moment.",
+"museum": "Bismarck Museum, Friedrichsruh, Germany",
+"note": "The German Empire was proclaimed in the Hall of Mirrors at Versailles on 18 January 1871, at the end of the Franco-Prussian War. Anton von Werner painted this version for Bismarck’s 70th birthday in 1885.",
 "src": [
 "Proclamation of the German Empire",
+"Proclamation of the German Empire (paintings)",
+"Friedrichsruh",
 "Hall of Mirrors"
 ],
 "img": "img/artifacts/eu-de-3.jpg",
@@ -529,11 +531,11 @@ window.ARTIFACTS = [
 "reg": "eu",
 "era": 3,
 "place": "Austria-Hungary",
-"name": "Franz Ferdinand’s car",
+"name": "The car Franz Ferdinand rode in",
 "when": "Bought in 1910",
 "where": "Austria-Hungary",
 "museum": "Museum of Military History, Vienna",
-"note": "The Gräf & Stift car that carried Archduke Franz Ferdinand and his wife Sophie in Sarajevo in June 1914.",
+"note": "The Gräf & Stift car, owned by Count Franz von Harrach, that carried Archduke Franz Ferdinand and his wife Sophie in Sarajevo in June 1914.",
 "src": [
 "Gräf & Stift"
 ],
@@ -553,10 +555,10 @@ window.ARTIFACTS = [
 "era": 3,
 "place": "France in the First World War",
 "name": "The Hall of Mirrors, Versailles",
-"when": "Built under Louis XIV",
+"when": "Treaty of Versailles signed here, 28 June 1919",
 "where": "Versailles, France",
 "museum": "Palace of Versailles",
-"note": "The great mirrored gallery of the Palace of Versailles. The treaty that ended the First World War was signed here on 28 June 1919.",
+"note": "The great mirrored gallery of the Palace of Versailles, built under Louis XIV. The treaty that ended the First World War was signed here.",
 "src": [
 "Hall of Mirrors"
 ],
@@ -603,7 +605,7 @@ window.ARTIFACTS = [
 "when": "1942–1944",
 "where": "Amsterdam, Netherlands",
 "museum": "Anne Frank House, Amsterdam",
-"note": "Anne Frank kept her diary while hiding with her family in the Secret Annex, the back part of this building in Amsterdam. Her diary was published in 1947.",
+"note": "Anne Frank kept her diary while hiding with her family in the Secret Annex in Amsterdam. Her diary was published in 1947. The photo shows a copy of its pages on display in Berlin.",
 "src": [
 "Anne Frank House",
 "The Diary of a Young Girl"
@@ -1562,7 +1564,7 @@ window.ARTIFACTS = [
 "name": "Ethiopian painting of the Battle of Adwa",
 "when": "Battle of 1 March 1896",
 "where": "Adwa, Ethiopia",
-"museum": "Painting",
+"museum": "British Museum, London",
 "note": "An Ethiopian painting of the Battle of Adwa, where Emperor Menelik II’s army defeated Italy.",
 "src": [
 "Battle of Adwa"
@@ -1606,7 +1608,7 @@ window.ARTIFACTS = [
 "era": 4,
 "place": "Ghana",
 "name": "Black Star Gate, Accra",
-"when": "Independence, 1957",
+"when": "Built 1961, honoring independence in 1957",
 "where": "Accra, Ghana",
 "museum": "Black Star Square, Accra",
 "note": "The gate on Black Star Square in Accra, where Ghana holds its independence celebrations.",
@@ -1667,13 +1669,13 @@ window.ARTIFACTS = [
 {
 "id": "oc-rap-2",
 "reg": "oc",
-"era": 2,
+"era": 1,
 "place": "Easter Island",
 "name": "Hoa Hakananai’a",
-"when": "Taken in 1868",
+"when": "Carved about 1000–1200 CE",
 "where": "Orongo, Easter Island",
 "museum": "British Museum, London",
-"note": "A moai from Easter Island, taken by a British ship’s crew in 1868. It is among the finest Easter Island sculptures.",
+"note": "A moai from Easter Island. A British ship’s crew took it from Rapa Nui in 1868. It is among the finest Easter Island sculptures.",
 "src": [
 "Hoa Hakananai'a"
 ],
@@ -1835,7 +1837,7 @@ window.ARTIFACTS = [
 "reg": "sa",
 "era": 0,
 "place": "Ancient Peru",
-"name": "Lord of Sipán",
+"name": "Moche portrait vessel",
 "when": "About 100–800 AD",
 "where": "North coast of Peru",
 "museum": "Walters Art Museum, Baltimore (this one)",
@@ -1857,7 +1859,7 @@ window.ARTIFACTS = [
 {
 "id": "sa-am-0",
 "reg": "sa",
-"era": 0,
+"era": 1,
 "place": "The Amazon",
 "name": "Marajoara pottery",
 "when": "About 800–1400 AD",
@@ -1932,7 +1934,7 @@ window.ARTIFACTS = [
 "name": "A Potosí silver coin",
 "when": "1651",
 "where": "Potosí, now in Bolivia",
-"museum": "This one is in a coin collection",
+"museum": "Münzkabinett, Staatliche Museen zu Berlin",
 "note": "A silver “piece of eight” struck at Potosí, home of a vast silver mountain. These coins were used around the world.",
 "src": [
 "Spanish dollar"
@@ -1982,7 +1984,7 @@ window.ARTIFACTS = [
 "name": "Portrait of Simón Bolívar",
 "when": "1825",
 "where": "Lima, Peru",
-"museum": "Portrait from 1825",
+"museum": "",
 "note": "A portrait of Simón Bolívar, who led Bolivia, Colombia, Ecuador, Panama, Peru and Venezuela to independence.",
 "src": [
 "Simón Bolívar"
@@ -2031,7 +2033,7 @@ window.ARTIFACTS = [
 "name": "Frank Hurley’s photograph of the Endurance",
 "when": "1915",
 "where": "Weddell Sea, Antarctica",
-"museum": "Photograph by Frank Hurley",
+"museum": "National Library of Australia, Canberra (this print)",
 "note": "Shackleton’s ship Endurance, trapped in the ice, photographed by the expedition’s photographer Frank Hurley.",
 "src": [
 "Endurance (1912 ship)"
@@ -2122,7 +2124,7 @@ window.ARTIFACTS = [
 "when": "1632",
 "where": "New France",
 "museum": "New York Public Library (this copy)",
-"note": "A map of New France by Samuel de Champlain, the explorer who founded Quebec City.",
+"note": "A map of New France by Samuel de Champlain, the explorer who founded Quebec City. The photo shows a copy made in 1850.",
 "src": [
 "Samuel de Champlain"
 ],
@@ -2193,7 +2195,7 @@ window.ARTIFACTS = [
 "when": "The canal opened in 1914",
 "where": "Panama",
 "museum": "Library of Congress (the photo)",
-"note": "The Gatun Locks lift ships 27 m up to Gatun Lake, on the way across Panama.",
+"note": "The Gatun Locks lift ships 26 m (85 ft) up to Gatun Lake, on the way across Panama.",
 "src": [
 "Panama Canal"
 ],
@@ -2213,7 +2215,7 @@ window.ARTIFACTS = [
 "place": "The age of exploration",
 "name": "Waldseemüller map",
 "when": "April 1507",
-"where": "Germany",
+"where": "Saint-Dié, Lorraine (now France)",
 "museum": "Library of Congress, Washington",
 "note": "Martin Waldseemüller’s world map, the first to use the name “America”, written on South America. Only one copy survives.",
 "src": [
@@ -2278,7 +2280,7 @@ window.ARTIFACTS = [
 "name": "Sutter’s Mill",
 "when": "About 1850",
 "where": "Coloma, California",
-"museum": "Marshall Gold Discovery State Historic Park, Coloma",
+"museum": "Replica at Marshall Gold Discovery State Historic Park, Coloma",
 "note": "An early photograph of Sutter’s Mill, where James Marshall found gold in 1848 and set off the California gold rush.",
 "src": [
 "Sutter's Mill"
