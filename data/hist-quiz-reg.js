@@ -5706,6 +5706,156 @@ window.HIST_QUIZ_REG = {
 "Kingdom of Hawaii"
 ],
 "kid": true
+},
+{
+"y": -50000,
+"when": "At least 50,000 years ago",
+"q": "When sea levels were low, Australia was joined to which big island in one land mass called Sahul?",
+"a": "New Guinea",
+"wrong": [
+"New Zealand",
+"Madagascar",
+"Japan"
+],
+"note": "A wide land bridge ran between them.",
+"src": [
+"Prehistory of Australia"
+]
+},
+{
+"y": -40000,
+"when": "Deep time",
+"q": "Mungo Man’s remains were found at Lake Mungo, a dry lake in which Australian state?",
+"a": "New South Wales",
+"wrong": [
+"Tasmania",
+"Western Australia",
+"Queensland"
+],
+"note": "The lake is part of the Willandra Lakes World Heritage region.",
+"src": [
+"Mungo Man"
+]
+},
+{
+"y": -4600,
+"when": "About 6,600 years ago",
+"q": "At Budj Bim in Victoria, the Gunditjmara people built traps to catch what?",
+"a": "Eels",
+"wrong": [
+"Kangaroos",
+"Whales",
+"Crocodiles"
+],
+"note": "The channels and traps gave food all year round. Budj Bim is a World Heritage Site.",
+"src": [
+"Budj Bim heritage areas"
+]
+},
+{
+"y": -4500,
+"when": "About 6,000 years ago",
+"q": "At Kuk Swamp in New Guinea, which fruit were people growing more than 6,000 years ago?",
+"a": "Bananas",
+"wrong": [
+"Apples",
+"Grapes",
+"Oranges"
+],
+"note": "Kuk is one of the places where people invented farming for themselves.",
+"src": [
+"Kuk Swamp"
+]
+},
+{
+"y": -1000,
+"when": "Lapita",
+"q": "The Lapita culture is named after a place dug up in 1952 on which island group?",
+"a": "New Caledonia",
+"wrong": [
+"Iceland",
+"Hawaii",
+"the Galápagos"
+],
+"note": "Lapita pottery is stamped with patterns of little teeth marks.",
+"src": [
+"Lapita culture"
+]
+},
+{
+"y": 1000,
+"when": "Polynesia",
+"q": "Without compasses, how did Polynesian sailors find their way at night?",
+"a": "By the stars",
+"wrong": [
+"By radio",
+"By lighthouses",
+"By printed maps"
+],
+"note": "They also watched birds, waves and winds.",
+"src": [
+"Polynesian navigation"
+]
+},
+{
+"y": 1100,
+"when": "About 940–1200",
+"q": "The first people to settle Hawaii were from which group of islanders?",
+"a": "Polynesians",
+"wrong": [
+"Vikings",
+"Romans",
+"Inca"
+],
+"note": "Voyages between Hawaii and Tahiti went on until about 1300.",
+"src": [
+"Settlement of Hawaii"
+]
+},
+{
+"y": 1200,
+"when": "Nan Madol",
+"q": "The stone city of Nan Madol, built on little islands linked by canals, is beside which island in Micronesia?",
+"a": "Pohnpei",
+"wrong": [
+"Tasmania",
+"Tahiti",
+"Easter Island"
+],
+"note": "It was the capital of the Saudeleur rulers until about 1628.",
+"src": [
+"Nan Madol"
+]
+},
+{
+"y": 1300,
+"when": "Mariana Islands",
+"q": "The Chamorro people of the Mariana Islands set their buildings on top of what?",
+"a": "Stone pillars",
+"wrong": [
+"Rafts",
+"Tree stumps",
+"Blocks of ice"
+],
+"note": "The pillars, topped with a cup-shaped stone, are called latte stones.",
+"src": [
+"Latte stone"
+]
+},
+{
+"y": 1400,
+"when": "Easter Island",
+"q": "Most Easter Island statues were carved at one quarry. What kind of rock is it?",
+"a": "Volcanic tuff",
+"wrong": [
+"Marble",
+"Granite",
+"Chalk"
+],
+"note": "Tuff is hardened volcanic ash. Hundreds of statues are still at the quarry.",
+"src": [
+"Moai"
+]
 }
 ],
 "sa": [
@@ -6651,6 +6801,156 @@ window.HIST_QUIZ_REG = {
 "Charles Darwin"
 ],
 "kid": true
+},
+{
+"y": 100,
+"when": "500 BC–AD 500",
+"q": "The Nazca made giant drawings on a desert floor in which country?",
+"a": "Peru",
+"wrong": [
+"Egypt",
+"Mexico",
+"Australia"
+],
+"note": "There is a hummingbird 93 metres long, and a monkey too.",
+"src": [
+"Nazca lines"
+]
+},
+{
+"y": 300,
+"when": "Moche",
+"q": "The tomb of the Lord of Sipán, a Moche ruler’s mummy, was found in 1987 in which country?",
+"a": "Peru",
+"wrong": [
+"Chile",
+"Brazil",
+"Colombia"
+],
+"note": "The archaeologist Walter Alva found it in the Lambayeque Valley.",
+"src": [
+"Lord of Sipán"
+]
+},
+{
+"y": 1400,
+"when": "900–1470",
+"q": "Chan Chan, the Chimú capital, was taken over by which empire about 1470?",
+"a": "The Inca",
+"wrong": [
+"The Aztec",
+"The Roman",
+"The Maya"
+],
+"note": "The ruins are near the city of Trujillo.",
+"src": [
+"Chan Chan"
+]
+},
+{
+"y": 1532,
+"when": "1532",
+"q": "In which Andean city did Pizarro’s Spaniards ambush and capture the Inca ruler Atahualpa?",
+"a": "Cajamarca",
+"wrong": [
+"Santiago",
+"Buenos Aires",
+"Rio de Janeiro"
+],
+"note": "Atahualpa had an army of about 80,000; there were 168 Spaniards.",
+"src": [
+"Atahualpa"
+]
+},
+{
+"y": 1545,
+"when": "1545",
+"q": "The rich mountain above Potosí, in today’s Bolivia, was full of which metal?",
+"a": "Silver",
+"wrong": [
+"Tin foil",
+"Aluminium",
+"Platinum"
+],
+"note": "It was the Spanish Empire’s biggest supply of silver.",
+"src": [
+"Potosí"
+]
+},
+{
+"y": 1609,
+"when": "1609–1767",
+"q": "Jesuit priests ran mission towns among which people, starting in what is now Paraguay?",
+"a": "The Guaraní",
+"wrong": [
+"The Inuit",
+"The Māori",
+"The Zulu"
+],
+"note": "The king of Spain expelled the Jesuits in 1767.",
+"src": [
+"Jesuit missions among the Guaraní"
+]
+},
+{
+"y": 1700,
+"when": "Colonial times",
+"q": "The Mapuche, who stayed independent until the late 1800s, live mostly in which two countries?",
+"a": "Chile and Argentina",
+"wrong": [
+"Peru and Ecuador",
+"Brazil and Guyana",
+"Mexico and Cuba"
+],
+"note": "Their heartland is called Araucanía.",
+"src": [
+"Mapuche"
+]
+},
+{
+"y": 1817,
+"when": "1817",
+"q": "Bernardo O’Higgins led which country’s fight for independence from Spain?",
+"a": "Chile",
+"wrong": [
+"Brazil",
+"Mexico",
+"Venezuela"
+],
+"note": "He was its Supreme Director from 1817 to 1823.",
+"src": [
+"Bernardo O'Higgins"
+]
+},
+{
+"y": 1824,
+"when": "1824",
+"q": "The 1824 Battle of Ayacucho, a great victory for independence, was fought in which country?",
+"a": "Peru",
+"wrong": [
+"Argentina",
+"Brazil",
+"Uruguay"
+],
+"note": "It was fought near the town of Quinua.",
+"src": [
+"Battle of Ayacucho"
+]
+},
+{
+"y": 1960,
+"when": "1960",
+"q": "Which new city, laid out like an airplane, became Brazil’s capital in 1960?",
+"a": "Brasília",
+"wrong": [
+"Salvador",
+"São Paulo",
+"Rio de Janeiro"
+],
+"note": "It took over from Rio de Janeiro.",
+"src": [
+"Brasília"
+]
 }
 ]
 };
