@@ -15,7 +15,8 @@ print('found', sorted(keep))
 for s in SNAPS:
     f = f'data/hist/na-{s}.js'
     t, i, j, d = load(f)
-    d = [x for x in d if not x.get('from1492')] + [dict(keep[n], from1492=1) for n in CARRY if n in keep and not any(x['n'] == n for x in d)]
+    # 'Maiou' is the source's misspelling of Maidu; the carried Maidu groups (Mountain Maidu, Konkow, Nisenan) replace it
+    d = [x for x in d if not x.get('from1492') and x['n'] not in ('Maiou', 'Maidu')] + [dict(keep[n], from1492=1) for n in CARRY if n in keep and not any(x['n'] == n for x in d)]
     open(f, 'w').write(t[:i] + json.dumps(d, ensure_ascii=False, separators=(',', ':')) + t[j:])
 # the year ranges on the cards
 t = open('data/hist-index.js').read(); i = t.index('= ') + 2

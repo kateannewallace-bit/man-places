@@ -24,7 +24,8 @@ SNAPS = ['bc10000', 'bc8000', 'bc5000', 'bc4000', 'bc3000', 'bc2000', 'bc1500', 
 year = lambda s: -int(s[2:]) if s.startswith('bc') else int(s)
 
 # Names in the source that are wrong for the date: shown under a better name, or left out (None).
-FIX = {('bc1500', 'Kingdom of David and Solomon'): 'Canaanite city-states',  # David and Solomon lived about 1000 BCE
+FIX = {**{(y, 'Maiou'): 'Maidu' for y in ('1530', '1600', '1650', '1700', '1715', '1783', '1800')},  # the source misspells Maidu
+       ('bc1500', 'Kingdom of David and Solomon'): 'Canaanite city-states',  # David and Solomon lived about 1000 BCE
        ('bc1500', 'state societies and Aramaean kingdoms'): None,
        ('bc1500', 'Urartu'): None,      # founded about 860 BCE
        ('bc1500', 'Saba'): None,        # about 1000 BCE on
