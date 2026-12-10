@@ -384,3 +384,81 @@
   card(['Boethuk'], 'Beothuk people', [['where', 'Newfoundland.']]);
   card(['Copena', 'Porter', 'Miller'], 'Ancient culture of the American Southeast', [['where', 'The southeastern United States.'], ['fact', 'Mound builders.']]);
 })();
+
+// ---------- fourth pass: the rest ----------
+(function () {
+  const C = window.HIST_CARDS;
+  const card = (names, sub, facts) => { for (const n of [].concat(names)) if (!C[n]) C[n] = { sub, facts }; };
+  // Stone and Bronze Age cultures, named by archaeologists
+  card(['Sintashta', 'Kelteminar', 'Únětice', 'Dimini', 'Ubaid', 'Amuq D', 'Ghassul', 'Naquada I', 'Nemay', 'Wankarani', 'Hövsgöl Nuur', 'Lake Vygozero', 'Lake Segozerskoye', 'Cycladic'], 'Ancient culture', [['name', 'Named by archaeologists after a place where its remains were found.'], ['gov', 'No written records: we know these people from what they left in the ground.']]);
+  card(['Minoan'], 'Minoan Crete', [['where', 'Crete.'], ['fact', 'They built the palace of Knossos, home of the Minotaur legend.']]);
+  card(['Canaan'], 'Canaan', [['where', 'Israel, Palestine, Lebanon and western Syria.']]);
+  // Ancient Mediterranean and India
+  card(['Macedon and Hellenic League', 'Kingdom of Kassander', 'Kingdom of Lysimachus'], 'Kingdom after Alexander', [['where', 'Macedonia, Greece and Thrace.'], ['history', 'Alexander’s generals split his empire after he died in 323 BCE.']]);
+  card(['Pergamon', 'Bithynia'], 'Hellenistic kingdom', [['where', 'Western Türkiye.'], ['fact', 'Pergamon had a library second only to Alexandria’s; parchment is named after it.']]);
+  card(['Colchis'], 'Colchis', [['where', 'Western Georgia, on the Black Sea.'], ['fact', 'In Greek myth, Jason sailed here for the Golden Fleece.']]);
+  card(['Dardania', 'Kingdom of Gala', 'Damot'], 'Ancient kingdom', [['where', 'On the edges of the Mediterranean world.']]);
+  card(['Crete'], 'Crete', [['where', 'The island of Crete.']]);
+  card(['Kuru', 'Pancala', 'Kosala', 'Kasi', 'Avanti', 'Surasena', 'Malla', 'Vatsa', 'Gandhāra'], 'One of the great kingdoms of ancient India', [['where', 'Northern India and Pakistan.'], ['history', 'Sixteen great kingdoms, the Mahajanapadas, ruled northern India in the Buddha’s time.']]);
+  card(['Yue'], 'Kingdom of Yue', [['where', 'Southeast China.']]);
+  card(['Boihaenum'], 'Kingdom of the Marcomanni', [['where', 'Bohemia, in Czechia.'], ['name', 'Bohemia is named after the Boii, Celts who lived there first.']]);
+  card(['Heruli', 'Suebi', 'Geats', 'West Getaes', 'East Getaes', 'Sabirs', 'Chuds', 'Kurs', 'Ests', 'Mari', 'Polanes', 'Leks', 'Guta', 'Karakalpaks', 'Pechenegs', 'Oghuz', 'Durdzuks'], 'A people of Europe or the steppe', [['where', 'Europe and the steppes.'], ['gov', 'Tribes, each ruled by its own chiefs.']]);
+  // Europe, early Middle Ages
+  card(['Mercia', 'Northumbria', 'Essex', 'Kent', 'Cantia', 'Anglo-Saxons'], 'Anglo-Saxon kingdom', [['where', 'England.'], ['history', 'England had seven main kingdoms before Wessex united them in the 900s.']]);
+  card(['Welsh', 'Dumnonia'], 'Brittonic kingdom', [['where', 'Wales and Cornwall.']]);
+  card(['Irlanda'], 'Ireland', [['where', 'Ireland.'], ['gov', 'Many small kingdoms under a High King.']]);
+  card(['Broërec', 'Armorica'], 'Brittany', [['where', 'Northwest France.'], ['history', 'Britons from Cornwall and Wales settled here in the 400s–500s; Breton is still close to Cornish.']]);
+  card(['Asturias'], 'Kingdom of Asturias, 718–924', [['where', 'Northern Spain.'], ['history', 'The Christian kingdom that began the Reconquista.']]);
+  card(['Basques'], 'Basques', [['where', 'The western Pyrenees.'], ['lang', 'Basque is related to no other language on earth.']]);
+  card(['Granada'], 'Emirate of Granada, 1238–1492', [['where', 'Southern Spain.'], ['history', 'The last Muslim kingdom in Spain; it built the Alhambra.']]);
+  card(['Emirate of Sicily'], 'Emirate of Sicily, 831–1091', [['where', 'Sicily.']]);
+  card(['Duchy of Benevento', 'Lombard duchies'], 'Lombard duchy', [['where', 'Southern Italy.']]);
+  card(['Sardinia', 'Corsica'], 'Mediterranean island', [['where', 'Sardinia or Corsica.']]);
+  card(['Great Moravia'], 'Great Moravia, 833–about 907', [['where', 'Czechia, Slovakia and Hungary.'], ['history', 'Saints Cyril and Methodius came here and made the first Slavic alphabet.']]);
+  card(['Croatian kingdom'], 'Kingdom of Croatia', [['where', 'Croatia.'], ['history', 'Joined to Hungary in 1102.']]);
+  card(['Danube Bulgars'], 'First Bulgarian Empire', [['where', 'Bulgaria and nearby.']]);
+  card(['Raška'], 'Serbia', [['where', 'Serbia.']]);
+  card(['Principality of Wallachia'], 'Wallachia', [['where', 'Southern Romania.'], ['history', 'Vlad the Impaler, who inspired Dracula, ruled here.']]);
+  card(['Principality of Kyiv', 'Principality of Polotsk', 'Chelmia'], 'Rus principality', [['where', 'Ukraine and Belarus.']]);
+  card(['Trebizond'], 'Empire of Trebizond, 1204–1461', [['where', 'Türkiye’s Black Sea coast.'], ['history', 'A piece of Byzantium that outlasted Constantinople by eight years.']]);
+  card(['Beylik of Aydin'], 'Turkish beylik', [['where', 'Western Türkiye.']]);
+  card(['Republic of Kraków'], 'Free City of Kraków, 1815–1846', [['where', 'Kraków, Poland.']]);
+  card(['Danzig'], 'Free City of Danzig, 1920–1939', [['where', 'Gdańsk, Poland.'], ['history', 'Germany’s attack here began World War II in Europe.']]);
+  card(['East Prussia'], 'East Prussia', [['where', 'Cut off from the rest of Germany by Poland, 1920–1945.'], ['history', 'Split between Poland and the Soviet Union after 1945.']]);
+  card(['Macedonia'], 'North Macedonia', [['history', 'Renamed North Macedonia in 2019.']]);
+  // Caucasus
+  card(['Kingdom of Georgia', 'Georgian Kingdom', 'Kakheti-Hereti', 'Emirate of Tiflis', 'Tashir', 'Syunik', 'Artsakh', 'Goghtn', 'Arran', 'Shirvan', 'Derbent', 'Khundzi', 'Caucasian Albania'], 'Kingdom of the Caucasus', [['where', 'Georgia, Armenia, Azerbaijan or Dagestan.'], ['gov', 'The Caucasus had many small kingdoms, Christian and Muslim, between the empires.']]);
+  // Central and South Asia
+  card(['Kwarezm'], 'Khwarazm', [['where', 'The Amu Darya delta, in Uzbekistan.']]);
+  card(['Northern Liang'], 'Northern Liang, 397–439', [['where', 'Gansu, in northwest China.']]);
+  card(['Kingdom of Kapisa', 'Kingdom of Zunbil'], 'Kingdom of Afghanistan', [['where', 'Afghanistan.']]);
+  card(['Kingdom of Kashmir'], 'Kashmir', [['where', 'The Kashmir valley.']]);
+  card(['Mazun', 'Maskat'], 'Oman', [['where', 'Oman.']]);
+  card(['Chandellas'], 'Chandela dynasty', [['where', 'Central India.'], ['fact', 'They built the temples of Khajuraho.']]);
+  card(['Paramas', 'Klachuris', 'Somvamsis', 'Vishnu-Kundins', 'Kadambas', 'Western Gangas', 'Cheras', 'Pandyas', 'Pallava state', 'Pallava', 'Vengi', 'Kali', 'Ambur'], 'Indian dynasty', [['where', 'India.'], ['gov', 'One of many royal families that ruled parts of India.']]);
+  card(['Sinhalese kingdom', 'Lambakannas'], 'Sri Lankan kingdom', [['where', 'Sri Lanka.']]);
+  card(['Haripunjaya', 'Lavo', 'Lopburi Kingdom', 'Mon States'], 'Mon kingdom', [['where', 'Thailand and Myanmar.']]);
+  card(['Champa City States'], 'Champa', [['where', 'Central Vietnam.']]);
+  card(['Bega', 'Silia', 'Luva'], 'Small state', [['where', 'On the edge of the empires shown here.']]);
+  card(['Goryeo'], 'Goryeo, 918–1392', [['where', 'Korea.'], ['name', 'Korea is named after it.']]);
+  card(['Gaya'], 'Gaya confederacy', [['where', 'Southern Korea.']]);
+  card(['Hokuzan', 'Chūzan', 'Nanzan'], 'Kingdom of Okinawa', [['where', 'Okinawa.'], ['history', 'Three kingdoms, joined as the Ryukyu Kingdom in 1429.']]);
+  // Africa
+  card(['Dahomey'], 'Kingdom of Dahomey, about 1600–1894', [['where', 'Benin.'], ['fact', 'Famous for its army of women soldiers.']]);
+  card(['Tripolitania', 'Cyrenaica'], 'Ottoman Libya', [['where', 'Libya.']]);
+  card(['Africa'], 'Ottoman Tunisia', [['where', 'Tunisia.'], ['name', 'Rome’s province of Africa was here; the whole continent is named after it.']]);
+  card(['Merinides', 'Abdelouadides'], 'North African dynasty', [['where', 'Morocco and Algeria.']]);
+  card(['Ibadites'], 'Ibadi Muslims', [['where', 'The Algerian Sahara.']]);
+  card(['Takrur', 'Tekrur', 'Futa Toro', 'Futa Jalon'], 'Fula state', [['where', 'Senegal and Guinea.']]);
+  card(['Shoa'], 'Shewa', [['where', 'Central Ethiopia, around Addis Ababa.']]);
+  card(['Arma'], 'Arma of Timbuktu', [['where', 'Timbuktu, Mali.'], ['history', 'Descendants of the Moroccan soldiers who conquered Songhai in 1591.']]);
+  card(['First Samori Empire', 'Second Samori Empire', 'Wassoulou Empire'], 'Wassoulou Empire, 1878–1898', [['where', 'Guinea, Mali and Côte d’Ivoire.'], ['history', 'Samori Touré fought the French for years.']]);
+  card(['Ndongo'], 'Kingdom of Ndongo', [['where', 'Angola.'], ['history', 'Queen Nzinga fought the Portuguese here; Angola is named after its kings’ title, ngola.']]);
+  card(['Sotho', 'Teke', 'Yaka', 'Mbailundu', 'Kuba', 'Ovimbundu', 'Ibadan', 'Dendi Kingdom', 'Sultanate of Damagaram', 'Fante', 'Imbangala', 'Calabar', 'Opobo', 'Ato trading confederacy', 'Kong'], 'African kingdom', [['where', 'Africa, south of the Sahara.'], ['gov', 'One of many African kingdoms before Europeans took over in the 1880s.']]);
+  card(['Accra', 'Lagos', 'Cotonou'], 'Colonial port', [['where', 'The West African coast.']]);
+  card(['Portuguese Guinea'], 'Portuguese colony', [['where', 'Guinea-Bissau.']]);
+  // The Americas before 1492
+  card(['Chimú Empire'], 'Chimú Empire, about 900–1470', [['where', 'The north coast of Peru.'], ['fact', 'Its capital Chan Chan was the largest adobe city in the world. The Incas conquered it.']]);
+  card(['Mixtecs', 'Zapotec'], 'Mesoamerican people', [['where', 'Oaxaca, Mexico.']]);
+  card(['Arawaks', 'Guanahatabeyes', 'Kalinago'], 'Caribbean people', [['where', 'The Caribbean and northern South America.']]);
+})();
