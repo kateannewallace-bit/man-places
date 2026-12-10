@@ -303,10 +303,11 @@
     QS = {};
     for (const q of window.HIST_QUIZ || []) {
       const sn = SN().find(x => x.id === q.snap);
-      if (sn) QS[q.id] = { kind: 'story', id: q.id, y: sn.y, snap: q.snap, q: q.q, a: q.a, wrong: q.wrong, kidWrong: (window.HIST_QUIZ_KID_WRONG || {})[q.id] };
+      // It's a geography game: no answer is ever a year. Such questions keep their place in the files (ids are positions).
+      if (sn && !/^\d{3,4}( BCE| CE)?$/.test(q.a)) QS[q.id] = { kind: 'story', id: q.id, y: sn.y, snap: q.snap, q: q.q, a: q.a, wrong: q.wrong, kidWrong: (window.HIST_QUIZ_KID_WRONG || {})[q.id] };
     }
     for (const [reg, list] of Object.entries(window.HIST_QUIZ_REG || {}))
-      list.forEach((q, k) => { const id = `hc-${reg}-q${k}`; QS[id] = { kind: 'reg', reg, id, y: q.y, when: q.when, q: q.q, a: q.a, wrong: q.wrong, note: q.note, src: q.src, kid: !!q.kid, kidWrong: q.kidWrong, find: q.find, findQ: q.findQ }; });
+      list.forEach((q, k) => { if (q.skip) return; const id = `hc-${reg}-q${k}`; QS[id] = { kind: 'reg', reg, id, y: q.y, when: q.when, q: q.q, a: q.a, wrong: q.wrong, note: q.note, src: q.src, kid: !!q.kid, kidWrong: q.kidWrong, find: q.find, findQ: q.findQ }; });
     // Who ruled: only kingdoms with at least four ruling families, so the wrong answers are the same kingdom's
     // other families, none of which ruled it in the year asked.
     for (const r of window.HIST_RULERS || []) {

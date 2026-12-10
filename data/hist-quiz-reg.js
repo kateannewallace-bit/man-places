@@ -2665,6 +2665,38 @@ window.HIST_QUIZ_REG = {
 "src": [
 "Ottoman Empire"
 ]
+},
+{
+"y": 1947,
+"when": "1947",
+"q": "Which city carried on as India’s capital after independence from Britain in 1947?",
+"a": "New Delhi",
+"wrong": [
+"Mumbai",
+"Kolkata",
+"Chennai"
+],
+"note": "It had been the capital of British India since 1911.",
+"src": [
+"Delhi"
+],
+"find": "city-delhi",
+"findQ": "Find the city that stayed India’s capital after independence in 1947."
+},
+{
+"y": 25,
+"when": "25 CE",
+"q": "In 25 CE, the Han emperor Guangwu moved China’s capital from Chang’an to which city?",
+"a": "Luoyang",
+"wrong": [
+"Beijing",
+"Shanghai",
+"Nanjing"
+],
+"note": "Chang’an is the modern city of Xi’an.",
+"src": [
+"Han dynasty"
+]
 }
 ],
 "eu": [
@@ -3204,7 +3236,8 @@ window.HIST_QUIZ_REG = {
 "note": "The Nazis then crushed their opponents and made Germany a dictatorship.",
 "src": [
 "Nazi Germany"
-]
+],
+"skip": true
 },
 {
 "y": 1932,
@@ -3296,7 +3329,8 @@ window.HIST_QUIZ_REG = {
 "note": "Reunification was completed on 3 October 1990.",
 "src": [
 "German reunification"
-]
+],
+"skip": true
 },
 {
 "y": 1990,
@@ -3882,7 +3916,8 @@ window.HIST_QUIZ_REG = {
 "note": "The February Revolution came in the middle of the First World War.",
 "src": [
 "Russian Revolution"
-]
+],
+"skip": true
 },
 {
 "y": 1942,
@@ -4079,6 +4114,89 @@ window.HIST_QUIZ_REG = {
 "Norman Conquest"
 ],
 "kid": true
+},
+{
+"y": 1923,
+"when": "1923",
+"q": "In which German city did Hitler try to seize power in 1923, in a failed coup?",
+"a": "Munich",
+"wrong": [
+"Hamburg",
+"Cologne",
+"Dresden"
+],
+"note": "It is known as the Beer Hall Putsch.",
+"src": [
+"Adolf Hitler"
+],
+"find": "city-munich",
+"findQ": "Find the city where Hitler tried to seize power in a failed coup in 1923."
+},
+{
+"y": 1990,
+"when": "1990",
+"q": "Which city, once split in two, became the capital of reunified Germany?",
+"a": "Berlin",
+"wrong": [
+"Bonn",
+"Hamburg",
+"Frankfurt"
+],
+"note": "East and West Berlin were reunified along with the two Germanys. Bonn had been the capital of West Germany.",
+"src": [
+"German reunification"
+],
+"find": "city-berlin",
+"findQ": "Find the once-divided city that became the capital of reunified Germany."
+},
+{
+"y": 1917,
+"when": "1917",
+"q": "The Russian Revolution of 1917 centred on Petrograd. What is that city called today?",
+"a": "Saint Petersburg",
+"wrong": [
+"Moscow",
+"Kyiv",
+"Warsaw"
+],
+"note": "The Bolsheviks rose there in November and overthrew the Provisional Government.",
+"src": [
+"Russian Revolution"
+],
+"find": "city-st-petersburg",
+"findQ": "Find the city, then called Petrograd, where the Bolsheviks seized power in 1917."
+},
+{
+"y": 1922,
+"when": "Soviet times",
+"q": "Which city was the capital of the Soviet Union?",
+"a": "Moscow",
+"wrong": [
+"Kyiv",
+"Minsk",
+"Saint Petersburg"
+],
+"note": "It was also the Soviet Union’s largest city.",
+"src": [
+"Soviet Union"
+],
+"find": "city-moscow",
+"findQ": "Find the capital of the Soviet Union."
+},
+{
+"y": 476,
+"when": "401–476",
+"q": "To which Italian city, guarded by marshes, did the western Roman capital move in 401?",
+"a": "Ravenna",
+"wrong": [
+"Venice",
+"Naples",
+"Florence"
+],
+"note": "The western empire collapsed in 476.",
+"src": [
+"Western Roman Empire"
+]
 }
 ],
 "na": [
@@ -8256,7 +8374,7 @@ window.HIST_QUIZ_REG = {
 ]
 };
 // World questions (data/hist-quiz.js ids) that also belong to each continent's quiz.
-window.HIST_QUIZ_SHARED = {"af": ["hq103", "hq9", "hq12", "hq17", "hq28", "hq50", "hq54", "hq61", "hq69", "hq88", "hq96", "hq99", "hq102", "hq104", "hq105", "hq26", "hq68"], "as": ["hq2", "hq6", "hq7", "hq11", "hq14", "hq15", "hq18", "hq19", "hq21", "hq23", "hq29", "hq30", "hq31", "hq38", "hq41", "hq44", "hq45", "hq47", "hq49", "hq53", "hq56", "hq57", "hq59", "hq60", "hq62", "hq64", "hq71", "hq73", "hq74", "hq75", "hq78", "hq100", "hq4", "hq13", "hq24", "hq27", "hq33", "hq37", "hq55"], "eu": ["hq8", "hq10", "hq20", "hq22", "hq25", "hq34", "hq35", "hq39", "hq40", "hq42", "hq43", "hq46", "hq48", "hq51", "hq63", "hq65", "hq66", "hq70", "hq76", "hq77", "hq79", "hq80", "hq82", "hq83", "hq85", "hq86", "hq87", "hq90", "hq91", "hq92", "hq93", "hq94", "hq95", "hq97", "hq101", "hq107", "hq32"], "na": ["hq16", "hq36", "hq52", "hq58", "hq81", "hq84", "hq106"], "oc": [], "sa": ["hq67", "hq72", "hq108"]};
+window.HIST_QUIZ_SHARED = {"af": ["hq103", "hq9", "hq12", "hq17", "hq28", "hq50", "hq54", "hq61", "hq69", "hq88", "hq96", "hq99", "hq102", "hq104", "hq105", "hq26", "hq68"], "as": ["hq2", "hq6", "hq7", "hq11", "hq14", "hq15", "hq18", "hq19", "hq21", "hq23", "hq29", "hq30", "hq31", "hq38", "hq41", "hq44", "hq45", "hq47", "hq49", "hq53", "hq56", "hq57", "hq59", "hq60", "hq62", "hq64", "hq71", "hq73", "hq74", "hq75", "hq78", "hq4", "hq13", "hq24", "hq27", "hq33", "hq55"], "eu": ["hq8", "hq10", "hq20", "hq22", "hq25", "hq34", "hq35", "hq39", "hq40", "hq43", "hq46", "hq48", "hq51", "hq63", "hq65", "hq66", "hq70", "hq76", "hq77", "hq79", "hq80", "hq82", "hq83", "hq85", "hq86", "hq87", "hq90", "hq91", "hq92", "hq94", "hq95", "hq97", "hq101", "hq107", "hq32"], "na": ["hq16", "hq36", "hq52", "hq58", "hq81", "hq84", "hq106"], "oc": [], "sa": ["hq67", "hq72", "hq108"]};
 // The easy ones kids get (with the questions marked kid: true): famous things a six-year-old can picture.
 window.HIST_QUIZ_KID_SHARED = {"af": [], "as": ["hq30"], "eu": [], "na": [], "oc": [], "sa": []};
 // The one silly wrong answer kids see beside the right one, for those shared world questions.
