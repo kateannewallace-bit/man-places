@@ -41,6 +41,7 @@
     });
   }
   const isNative = (n, y) => ['na', 'sa', 'oc'].includes(map.region) && y >= 1492 && !/\((UK|GB|France|FR|Portugal|Spain|Italy|IT|Belgium|Netherlands|Dutch|Germany|USA)\)|Viceroyalty|Colon|New |British|French|Spanish|Portuguese|Dutch|Russian|Republic|Kingdom|Empire|Province|Territory|States|Luisiana|Louisiana|Florida|Quebec|Rupert|Canada|Mexico/.test(n);
+  const yr = y => y < 1000 ? fmtY(y) : String(y);
   const fmtY = y => y < 0 ? `${(-y).toLocaleString('en-US')} BCE` : `${y} CE`;
 
   function card(n, snap) {
@@ -272,6 +273,25 @@
     { id: 'hw-new', name: 'The modern world, 1500–2010', lo: 1500, hi: 1e9 },
   ];
   const ALL_ID = 'hw-all';
+  // Each continent's own history quiz (data/hist-quiz-reg.js): topic 'hc-<region>', and one per era, 'hc-<region>-<n>'.
+  // It holds that continent's own questions, the world questions about it (HIST_QUIZ_SHARED), and, for Europe, who ruled.
+  const REG_NAME = { eu: 'Europe', as: 'Asia', af: 'Africa', oc: 'Australia and Oceania', sa: 'South America', na: 'North America' };
+  const REG_ERAS = [
+    { n: 0, name: 'The ancient world, to 500 CE', lo: -1e9, hi: 499 },
+    { n: 1, name: 'The Middle Ages, 500–1449', lo: 500, hi: 1449 },
+    { n: 2, name: '1450–1799', lo: 1450, hi: 1799 },
+    { n: 3, name: '1800–1945', lo: 1800, hi: 1945 },
+    { n: 4, name: '1946 to today', lo: 1946, hi: 1e9 },
+  ];
+  const regTopic = tid => { const m = /^hc-([a-z]+)(?:-(\d))?$/.exec(tid || ''); return m && { reg: m[1], era: m[2] == null ? null : REG_ERAS[+m[2]] }; };
+  const regQs = reg => (window.HIST_QUIZ_REG || {})[reg] || [];
+  const hasReg = reg => regQs(reg).length > 0;
+  function topicsFor(tid) {
+    const t = regTopic(tid);
+    if (!t) return { all: { id: ALL_ID, name: 'World history' }, eras: ERAS };
+    const name = 'History of ' + REG_NAME[t.reg];
+    return { all: { id: 'hc-' + t.reg, name }, eras: REG_ERAS.map(e => ({ id: `hc-${t.reg}-${e.n}`, name: e.name, lo: e.lo, hi: e.hi })), reg: t.reg };
+  }
   const MASTER_DAYS = 3, KEEP = 90 * 864e5;
   const cap = t => t[0].toUpperCase() + t.slice(1);
   let QS = null, round = null;
@@ -283,6 +303,8 @@
       const sn = SN().find(x => x.id === q.snap);
       if (sn) QS[q.id] = { kind: 'story', id: q.id, y: sn.y, snap: q.snap, q: q.q, a: q.a, wrong: q.wrong };
     }
+    for (const [reg, list] of Object.entries(window.HIST_QUIZ_REG || {}))
+      list.forEach((q, k) => { const id = `hc-${reg}-q${k}`; QS[id] = { kind: 'reg', reg, id, y: q.y, when: q.when, q: q.q, a: q.a, wrong: q.wrong, note: q.note, src: q.src }; });
     // Who ruled: only kingdoms with at least four ruling families, so the wrong answers are the same kingdom's
     // other families, none of which ruled it in the year asked.
     for (const r of window.HIST_RULERS || []) {
@@ -309,7 +331,13 @@
   const stems = h => h.toLowerCase().replace(/[^a-zà-ž\s-]/g, ' ').split(/[\s-]+/).filter(w => w.length >= 4 && !STOP.has(w)).map(w => w.slice(0, 5));
   const theOf = n => /(Empire|Kingdom|Republic|Union|Commonwealth|States|Caliphate|Sultanate|Khanate|Confederation|Shogunate)$|^(Kingdom|Grand|Duchy|Principality|Republic|Holy|Empire)/i.test(n) ? 'the ' : '';
   const eraOf = y => ERAS.find(e => e.lo <= y && y <= e.hi);
-  const idsIn = tid => Object.values(questions()).filter(q => !tid || tid === ALL_ID || eraOf(q.y).id === tid).map(q => q.id);
+  function idsIn(tid) {
+    const t = regTopic(tid);
+    if (!t) return Object.values(questions()).filter(q => q.kind !== 'reg' && (!tid || tid === ALL_ID || eraOf(q.y).id === tid)).map(q => q.id);
+    const shared = new Set(((window.HIST_QUIZ_SHARED || {})[t.reg]) || []);
+    return Object.values(questions()).filter(q => (q.kind === 'reg' ? q.reg === t.reg : q.kind === 'ruler' ? t.reg === 'eu' : shared.has(q.id))
+      && (!t.era || (t.era.lo <= q.y && q.y <= t.era.hi))).map(q => q.id);
+  }
   const cardKey = id => id + '|q';
   function mastered(p, id, now = Date.now()) {
     const c = p.cards[cardKey(id)];
@@ -326,13 +354,14 @@
   }
   function checkStar(p) {
     const won = [];
-    for (const t of [{ id: ALL_ID, name: 'World history' }, ...ERAS]) {
+    const regs = Object.keys(window.HIST_QUIZ_REG || {}).map(r => topicsFor('hc-' + r));
+    for (const t of [{ id: ALL_ID, name: 'World history' }, ...ERAS, ...regs.flatMap(g => [g.all, ...g.eras])]) {
       if (status(p, t.id).star && !p.stars[t.id]) { p.stars[t.id] = { at: Date.now() }; won.push(t.name); }
     }
     return won;
   }
   // The data files the quiz needs, loaded once.
-  const ready = () => Promise.all([script('data/hist-index.js'), script('data/hist-quiz.js')]).then(() => { QS = null; questions(); });
+  const ready = () => Promise.all([script('data/hist-index.js'), script('data/hist-quiz.js'), script('data/hist-quiz-reg.js')]).then(() => { QS = null; questions(); });
   // Show a date's map with no names on it (they would give answers away).
   function stageSnap(i) {
     state.i = i; state.region = map.region; state.sel = null;
@@ -347,17 +376,18 @@
     map.clearMarks(); map.setCities([]); map.setFocus('');
     C.show(`<p class="hint">Loading…</p>`);
     ready().then(() => {
-      const era = ERAS.find(e => e.id === tid);
+      const T = topicsFor(tid);
+      const era = T.eras.find(e => e.id === tid);
       const row = e => { const st = status(p, e.id); const pct = Math.round(100 * st.done / Math.max(1, st.total));
         return `<li><button class="topic" data-id="${e.id}"><span class="tname">${C.esc(e.name)}</span><span class="tmeta">${st.star ? '<span class="star">★</span>' : ''}<span class="bar"><span style="width:${pct}%"></span></span><span class="count">${st.done}/${st.total}</span></span></button></li>`; };
       const s = status(p, tid);
       C.show(`
-        <div class="crumbs"><button class="link" id="w-up">‹ ${era ? 'World history' : 'Topics'}</button></div>
-        <h1 class="screen-title">${era ? C.esc(era.name) : 'World history'}</h1>
-        <p class="fine">Questions about what happened when, and who ruled where. Every answer shows the Wikipedia articles it was checked against.</p>
+        <div class="crumbs"><button class="link" id="w-up">‹ ${era ? C.esc(T.all.name) : 'Topics'}</button></div>
+        <h1 class="screen-title">${era ? C.esc(era.name) : C.esc(T.all.name)}</h1>
+        <p class="fine">Questions about what happened when${T.reg && T.reg !== 'eu' ? '' : ', and who ruled where'}. Every answer shows the Wikipedia articles it was checked against.</p>
         <div class="row"><button class="btn primary" id="w-practice">Practice this</button><button class="btn" id="w-slider">Time slider</button></div>
-        ${era ? `<p class="fine">${s.done} of ${s.total} mastered.</p>` : `<p class="fine">${s.done} of ${s.total} mastered.</p><ul class="topics">${ERAS.map(row).join('')}</ul>`}`);
-      document.getElementById('w-up').onclick = () => era ? topic() : C.topics();
+        ${era ? `<p class="fine">${s.done} of ${s.total} mastered.</p>` : `<p class="fine">${s.done} of ${s.total} mastered.</p><ul class="topics">${T.eras.filter(e => idsIn(e.id).length).map(row).join('')}</ul>`}`);
+      document.getElementById('w-up').onclick = () => era ? topic(T.all.id) : C.topics();
       document.getElementById('w-practice').onclick = () => start(tid);
       document.getElementById('w-slider').onclick = () => { if (era) { state.i = snapIndexFor(Math.max(era.lo, -10000)); state.region = map.region; } explore(); };
       C.panel().querySelectorAll('.topic[data-id]').forEach(b => b.onclick = () => topic(b.dataset.id));
@@ -376,7 +406,7 @@
       if (picks.length < size) picks = picks.concat(C.shuffle(ids.filter(id => !picks.includes(id))).slice(0, size - picks.length));
       const steps = C.shuffle(picks).map(id => ({ t: 'q', id }));
       // A few map taps, spread through the round.
-      const era = ERAS.find(e => e.id === tid);
+      const era = topicsFor(tid).eras.find(e => e.id === tid);
       const dates = SN().map((s, j) => j).filter(j => { const y = SN()[j].y; return y >= -1500 && (!era || (era.lo <= y && y <= era.hi)); });
       const nFind = C.age() < 8 ? 1 : 3;
       C.shuffle(dates).slice(0, nFind).forEach((j, k) => steps.splice(Math.min(steps.length, 2 + k * 3), 0, { t: 'find', snapI: j }));
@@ -401,11 +431,11 @@
     const q = questions()[s.id];
     s.t0 = Date.now();
     map.onTap = null;
-    const i = q.kind === 'story' ? SN().findIndex(x => x.id === q.snap) : snapIndexFor(q.y);
-    const the = theOf(q.name);
-    const text = q.kind === 'story' ? q.q : `In ${q.y < 0 ? (-q.y) + ' BCE' : q.y}, who ruled ${the}${q.name}?`;
+    const i = q.kind === 'story' ? SN().findIndex(x => x.id === q.snap) : snapIndexFor(Math.min(q.y, 2010));
+    const the = theOf(q.name || '');
+    const text = q.kind === 'story' || q.kind === 'reg' ? q.q : `In ${q.y < 0 ? (-q.y) + ' BCE' : q.y}, who ruled ${the}${q.name}?`;
     const opts = C.shuffle([q.a, ...C.shuffle(q.wrong).slice(0, 3)]);
-    C.show(`${bar()}<p class="eyebrow">${q.kind === 'story' ? C.esc(SN()[i].label) : 'Map of ' + C.esc(SN()[i].label)}</p><p class="prompt">${C.esc(text)}</p>
+    C.show(`${bar()}<p class="eyebrow">${q.kind === 'story' ? C.esc(SN()[i].label) : q.kind === 'reg' ? C.esc(q.when || yr(q.y)) : 'Map of ' + C.esc(SN()[i].label)}</p><p class="prompt">${C.esc(text)}</p>
       <div class="choices">${opts.map(o => `<button class="choice" data-v="${C.esc(o)}">${C.esc(cap(o))}</button>`).join('')}</div>`);
     stageSnap(i);
     C.panel().querySelectorAll('.choice').forEach(b => b.onclick = () => {
@@ -427,12 +457,14 @@
   }
   const verdict = (ok, note) => ok ? `<p class="verdict ok">${C.pickLine(C.kid() ? ['Yes!', 'That’s it!', 'Right!'] : ['Right.', 'Correct.', 'Yes.'])}</p>` : `<p class="verdict no">${note}</p>`;
   function answerChoice(s, q, i, ok) {
-    grade(s, cardKey(q.id), ok, q.kind === 'story' ? SN()[i].label : q.name);
+    grade(s, cardKey(q.id), ok, q.kind === 'story' ? SN()[i].label : q.kind === 'reg' ? q.q : q.name);
     map.setLabels(labels());
     let body;
     if (q.kind === 'story') {
       state.sel = null;
       body = '<div id="h-info"></div>';
+    } else if (q.kind === 'reg') {
+      body = `<article class="card"><p class="sub">${C.esc(q.when || yr(q.y))}</p><p>${C.esc(q.note)}</p>${sources(q.src || [])}</article>`;
     } else {
       const src = (window.HIST_RULERS.find(r => r.names === q.names) || {}).src || [];
       body = `<article class="card"><h2 class="place">${C.esc(q.name)}</h2><p class="sub">Map of ${C.esc(SN()[i].label)}</p>${ruler(q.names[0], q.y) || ruler(q.name, q.y)}${sources(src)}</article>`;
@@ -498,11 +530,11 @@
       <p class="score"><b>${r.right}</b> of ${total} right</p>
       ${won.length ? C.starHTML(won) : ''}
       ${r.misses.length ? `<p class="fine">Coming back soon: ${[...new Set(r.misses)].map(C.esc).join(', ')}</p>` : ''}
-      <div class="row"><button class="btn primary" id="w-again">Back to world history</button><button class="btn" id="w-home">Home</button></div>`);
+      <div class="row"><button class="btn primary" id="w-again">Back to ${C.esc(topicsFor(r.tid).all.name.replace(/^World/, 'world'))}</button><button class="btn" id="w-home">Home</button></div>`);
     document.getElementById('w-again').onclick = () => topic(r.tid);
     document.getElementById('w-home').onclick = C.home;
     round = null;
   }
 
-  window.HistWorld = { init: c => { C = c; map = c.map; }, has, explore, topic, status: p => status(p), ready, dueCount };
+  window.HistWorld = { init: c => { C = c; map = c.map; }, has, hasReg, explore, topic, status: (p, tid) => status(p, tid), ready, dueCount };
 })();
