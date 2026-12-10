@@ -1805,6 +1805,32 @@ window.ARTIFACTS = [
 ]
 },
 {
+"id": "oc-au-4",
+"reg": "oc",
+"era": 4,
+"place": "Australia",
+"name": "The Big Red Car",
+"when": "First seen 1995",
+"where": "Sydney, Australia",
+"museum": "Wiggles World at Dreamworld (this one)",
+"note": "The Wiggles, a children’s band, formed in Sydney in 1991. Their Big Red Car first showed up in their 1995 video Big Red Car, as a cardboard prop.",
+"src": [
+"The Wiggles",
+"Big Red Car"
+],
+"img": "img/artifacts/oc-au-4.jpg",
+"by": "Jiaren Lau from Toowoomba, Australia",
+"lic": "CC BY 2.0",
+"file": "https://commons.wikimedia.org/wiki/File:Big_Red_Car_at_Wiggles_World_at_Dreamworld.jpg",
+"qs": [
+"hc-oc-q43",
+"hc-oc-q81",
+"hc-oc-q82",
+"hc-oc-q83",
+"hc-oc-q85"
+]
+},
+{
 "id": "sa-pe-0",
 "reg": "sa",
 "era": 0,
