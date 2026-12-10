@@ -216,7 +216,7 @@ WORLD = {
         },
         # Labels for spread-out places go on their main islands, not in the empty ocean between them.
         'labels': {'g-hawaiian-islands-oc': (-157.3, 21.2), 'c-KIR': (173.0, 1.4), 'c-PYF': (-149.4, -17.6), 'c-FSM': (151.8, 7.4),
-                   'c-MHL': (171.2, 7.1), 'g-polynesia': (-160, -12)},
+                   'c-MHL': (171.2, 7.1), 'g-polynesia': (-160, -12), 'w-pacific-oc': (-128, 4)},
         'peaks': {'Mount Kosciuszko': 'Mount Kosciuszko', 'Aoraki (Mount Cook)': 'Aoraki', 'Mount Wilhelm': 'Mount Wilhelm',
                   'Uluru (Ayers Rock)': 'Uluru', 'Mount Ruapehu': 'Mount Ruapehu', 'Mount Taranaki': 'Mount Taranaki'},
     },

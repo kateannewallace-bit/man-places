@@ -1019,7 +1019,7 @@
       if (it.kind === 'country') L.push({ x: g.c[0], y: g.c[1], text: it.short || it.name, size: 14, cls: 'country', rank: -g.a, fitW: g.b[2] - g.b[0], fitH, small, always: g.a > 3000 });
       else if (it.kind === 'state') L.push({ x: g.c[0], y: g.c[1], text: it.short || it.name, size: 12, cls: 'state', rank: 1e6 - g.a, fitW: g.b[2] - g.b[0], fitH, small, minZ: 1.6 });
       else if (it.kind === 'sea' && g.a > 400) L.push({ x: g.c[0], y: g.c[1], text: it.name, size: 13, cls: 'water', rank: 2e6 - g.a, minZ: g.a > 5000 ? 0 : 1.5 });
-      else if (it.mapLabel) L.push({ x: (g.pt || g.c)[0], y: (g.pt || g.c)[1], text: it.short || it.name, size: 12, cls: 'phys island', rank: 5e5, fitW: g.b[2] - g.b[0], fitH: g.b[3] - g.b[1], small: true });
+      else if (it.mapLabel) L.push({ x: (g.pt || g.c)[0], y: (g.pt || g.c)[1], text: it.short || it.name, size: 12, cls: 'phys island', rank: 5e5, fitW: g.b[2] - g.b[0], fitH: g.b[3] - g.b[1], small: true, speck: true });
       else if (it.kind === 'city') L.push({ x: g.pt[0], y: g.pt[1], text: it.name, size: 11.5, cls: 'city', rank: it.home ? 0 : 3e6 - (it.pop || 0) / 1000, minZ: it.pop > 5e6 ? 1.3 : it.pop > 1.5e6 || it.home ? 2.2 : 3.5, dot: true });
     }
     return L;

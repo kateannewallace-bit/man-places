@@ -157,7 +157,10 @@ def poly_rings(g, tol, min_area, dens=False):
             r = unwrap(r)
             if len(r) < 3: continue
             # Land on the far side of the globe wraps around the map's edge in this projection: leave it out.
-            if any(math.sin(LAT0) * math.sin(math.radians(y)) + math.cos(LAT0) * math.cos(math.radians(y)) * math.cos(math.radians(x) - LON0) < -0.08 for x, y in r): continue
+            if REGION == 'oc':
+                # Flat map: only land that crosses the seam on the far side (2°E) would wrap; keep everything else whole.
+                if any(abs((x - math.degrees(LON0) + 180) % 360 - 180) > 170 for x, y in r): continue
+            elif any(math.sin(LAT0) * math.sin(math.radians(y)) + math.cos(LAT0) * math.cos(math.radians(y)) * math.cos(math.radians(x) - LON0) < -0.08 for x, y in r): continue
             if dens: r = densify(r)
             pr = clip_rect([P(x, y) for x, y in r])
             if len(pr) < 3: continue

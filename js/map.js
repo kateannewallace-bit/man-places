@@ -361,7 +361,7 @@
         let spots = L.dot ? [[0, -size * 0.6], [0, size * 0.75], [w / 2 + 5, 0], [-w / 2 - 5, 0]] : [[0, 0], [0, -h], [0, h]];
         if (L.fitW && L.fitW * this.k < w * 0.7 && !L.always) {
           // A small island or state gets its name just below it (or above, if below is taken), once the shape itself is visible.
-          if (!L.small || Math.max(L.fitW, L.fitH || 0) * this.k < 6) continue;
+          if (!L.small || (!L.speck && Math.max(L.fitW, L.fitH || 0) * this.k < 6)) continue; // a named speck (Easter Island) is labeled from the start
           const off = (L.fitH || 0) * this.k / 2 + size * 0.75;
           spots = [[0, off], [0, -off]];
         }
