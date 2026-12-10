@@ -2531,6 +2531,36 @@ window.HIST_QUIZ_REG = {
 "src": [
 "Kingdom of Hawaii"
 ]
+},
+{
+"y": 1722,
+"when": "Easter Island",
+"q": "Which South American country does Easter Island belong to today?",
+"a": "Chile",
+"wrong": [
+"Peru",
+"Brazil",
+"Argentina"
+],
+"note": "Chile annexed the island in 1888. Its Polynesian people are called the Rapa Nui.",
+"src": [
+"Easter Island"
+]
+},
+{
+"y": 1795,
+"when": "1795",
+"q": "In 1795, Kamehameha I united several islands to found which kingdom?",
+"a": "The Hawaiian Kingdom",
+"wrong": [
+"The Tongan Empire",
+"New Zealand",
+"The Kingdom of Fiji"
+],
+"note": "The islands of Kauaʻi and Niʻihau joined by choice in 1810.",
+"src": [
+"Kingdom of Hawaii"
+]
 }
 ],
 "sa": [
@@ -2727,6 +2757,111 @@ window.HIST_QUIZ_REG = {
 "note": "The court stayed in Brazil until 1821.",
 "src": [
 "Transfer of the Portuguese Court to Brazil"
+]
+},
+{
+"y": -900,
+"when": "About 900–250 BCE",
+"q": "The Chavín culture grew up in the highlands of which modern country?",
+"a": "Peru",
+"wrong": [
+"Chile",
+"Argentina",
+"Venezuela"
+],
+"note": "The Chavín spread their influence to other peoples along the coast of Peru.",
+"src": [
+"Chavín culture"
+]
+},
+{
+"y": 100,
+"when": "About 100–800",
+"q": "The Moche civilization flourished on the north coast of which modern country?",
+"a": "Peru",
+"wrong": [
+"Brazil",
+"Uruguay",
+"Paraguay"
+],
+"note": "One southern Moche capital was near today’s city of Trujillo.",
+"src": [
+"Moche culture"
+]
+},
+{
+"y": 1400,
+"when": "Inca Empire",
+"q": "Which animal did the Incas use to carry loads?",
+"a": "The llama",
+"wrong": [
+"The horse",
+"The camel",
+"The ox"
+],
+"note": "Llamas and alpacas were the only large tame animals in the Americas before Europeans came.",
+"src": [
+"Inca Empire"
+]
+},
+{
+"y": 1450,
+"when": "Inca Empire",
+"q": "Which city was the centre of the Inca Empire?",
+"a": "Cusco",
+"wrong": [
+"Lima",
+"Quito",
+"Santiago"
+],
+"note": "The Incas began as a people living around Cusco, and also stored freeze-dried potatoes called chuño.",
+"src": [
+"Inca Empire"
+]
+},
+{
+"y": 1817,
+"when": "1817",
+"q": "Which general led an army over the Andes mountains to help free Chile?",
+"a": "José de San Martín",
+"wrong": [
+"Hernán Cortés",
+"George Washington",
+"Pedro Álvares Cabral"
+],
+"note": "San Martín crossed with Bernardo O’Higgins, who later led Chile.",
+"src": [
+"Spanish American wars of independence"
+]
+},
+{
+"y": 1825,
+"when": "1825",
+"q": "Which South American country is named after Simón Bolívar?",
+"a": "Bolivia",
+"wrong": [
+"Peru",
+"Ecuador",
+"Uruguay"
+],
+"note": "Bolívar led several countries to independence from Spain. Venezuela’s official name honours him too.",
+"src": [
+"Simón Bolívar"
+]
+},
+{
+"y": 1888,
+"when": "1888",
+"q": "Who signed the law that ended slavery in Brazil?",
+"a": "Princess Isabel",
+"wrong": [
+"Queen Victoria",
+"Simón Bolívar",
+"Catherine the Great"
+],
+"note": "Isabel was ruling for her father, Emperor Pedro II, while he was in Europe.",
+"src": [
+"Lei Áurea"
 ]
 }
 ]
