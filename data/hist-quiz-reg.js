@@ -2362,6 +2362,126 @@ window.HIST_QUIZ_REG = {
 "Shang dynasty"
 ],
 "kid": true
+},
+{
+"y": 1511,
+"when": "1511",
+"q": "Which trading port on the Malay Peninsula did Portugal conquer in 1511?",
+"a": "Malacca",
+"wrong": [
+"Nagasaki",
+"Calcutta",
+"Baghdad"
+],
+"note": "The Dutch took it from Portugal in 1641.",
+"src": [
+"Malaysia"
+]
+},
+{
+"y": 1571,
+"when": "1571",
+"q": "Which city became the capital of the Spanish Philippines in 1571?",
+"a": "Manila",
+"wrong": [
+"Hanoi",
+"Jakarta",
+"Bangkok"
+],
+"note": "It was the centre of Spain’s lands in Asia and the Pacific.",
+"src": [
+"Philippines"
+]
+},
+{
+"y": 1582,
+"when": "1580s",
+"q": "Yermak’s Cossacks began Russia’s conquest of which huge land east of the Ural Mountains?",
+"a": "Siberia",
+"wrong": [
+"Arabia",
+"India",
+"Tibet"
+],
+"note": "The campaign started in the early 1580s.",
+"src": [
+"Russian conquest of Siberia"
+]
+},
+{
+"y": 1592,
+"when": "1592",
+"q": "To be safer from the Portuguese, a king of Sri Lanka moved his kingdom inland to which city?",
+"a": "Kandy",
+"wrong": [
+"Colombo",
+"Malacca",
+"Madras"
+],
+"note": "The king was Vimaladharmasuriya I.",
+"src": [
+"Sri Lanka"
+]
+},
+{
+"y": 1598,
+"when": "About 1600",
+"q": "The Safavid rulers of Iran moved their capital to which city, famous for its fruit and fine buildings?",
+"a": "Isfahan",
+"wrong": [
+"Delhi",
+"Damascus",
+"Samarkand"
+],
+"note": "Visitors wrote of feasts with more than fifty kinds of fruit.",
+"src": [
+"Safavid Iran"
+]
+},
+{
+"y": 1639,
+"when": "1639",
+"q": "The English East India Company set up a post at Madras in 1639. Madras was in which land?",
+"a": "India",
+"wrong": [
+"China",
+"Japan",
+"Persia"
+],
+"note": "The company also had a base at Surat.",
+"src": [
+"East India Company"
+]
+},
+{
+"y": 1403,
+"when": "1400s",
+"q": "The Yongle Emperor renamed his secondary capital. What did he call it?",
+"a": "Beijing",
+"wrong": [
+"Nanjing",
+"Shanghai",
+"Xi’an"
+],
+"note": "He built the Forbidden City there.",
+"src": [
+"Ming dynasty"
+]
+},
+{
+"y": 1326,
+"when": "1326",
+"q": "In 1326 the Ottomans captured a city in Anatolia and made it their capital. Which city?",
+"a": "Bursa",
+"wrong": [
+"Cairo",
+"Baghdad",
+"Athens"
+],
+"note": "Later their capital was Constantinople.",
+"src": [
+"Ottoman Empire"
+]
 }
 ],
 "eu": [
@@ -6537,4 +6657,4 @@ window.HIST_QUIZ_REG = {
 // World questions (data/hist-quiz.js ids) that also belong to each continent's quiz.
 window.HIST_QUIZ_SHARED = {"af": ["hq103", "hq9", "hq12", "hq17", "hq28", "hq50", "hq54", "hq61", "hq69", "hq88", "hq96", "hq99", "hq102", "hq104", "hq105", "hq26", "hq68"], "as": ["hq2", "hq6", "hq7", "hq11", "hq14", "hq15", "hq18", "hq19", "hq21", "hq23", "hq29", "hq30", "hq31", "hq38", "hq41", "hq44", "hq45", "hq47", "hq49", "hq53", "hq56", "hq57", "hq59", "hq60", "hq62", "hq64", "hq71", "hq73", "hq74", "hq75", "hq78", "hq100", "hq4", "hq13", "hq24", "hq27", "hq33", "hq37", "hq55"], "eu": ["hq8", "hq10", "hq20", "hq22", "hq25", "hq34", "hq35", "hq39", "hq40", "hq42", "hq43", "hq46", "hq48", "hq51", "hq63", "hq65", "hq66", "hq70", "hq76", "hq77", "hq79", "hq80", "hq82", "hq83", "hq85", "hq86", "hq87", "hq90", "hq91", "hq92", "hq93", "hq94", "hq95", "hq97", "hq101", "hq107", "hq32"], "na": ["hq16", "hq36", "hq52", "hq58", "hq81", "hq84", "hq106"], "oc": [], "sa": ["hq67", "hq72", "hq108"]};
 // The easy ones kids get (with the questions marked kid: true): famous things a six-year-old can picture.
-window.HIST_QUIZ_KID_SHARED = {"af": [], "as": ["hq30"], "eu": [], "na": [], "oc": [], "sa": []};
+window.HIST_QUIZ_KID_SHARED = {"af": [], "as": [], "eu": [], "na": [], "oc": [], "sa": []};
