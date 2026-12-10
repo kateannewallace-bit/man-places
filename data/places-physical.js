@@ -119,7 +119,7 @@
   p('r-connecticut-river', 'Connecticut River', 'River', [['water', 'New England’s longest river. It forms the border between Vermont and New Hampshire.']], { alt: ['Connecticut'] });
   p('r-susquehanna-river', 'Susquehanna River', 'River', [['fact', 'The longest river on the US East Coast. It flows through Pennsylvania into Chesapeake Bay.']], { alt: ['Susquehanna'] });
   p('r-usumacinta-river', 'Usumacinta River', 'River', [['water', 'Forms part of the border between Mexico and Guatemala.'], ['history', 'The Maya cities of Yaxchilán and Piedras Negras stood on its banks.']], { alt: ['Usumacinta'] });
-  p('r-san-juan-river', 'San Juan River', 'River', [['water', 'Carries Lake Nicaragua to the Caribbean, and forms much of the border between Nicaragua and Costa Rica.']], { alt: ['San Juan', 'Río San Juan'] });
+  p('r-san-juan-river', 'San Juan River (Nicaragua)', 'River · Nicaragua and Costa Rica', [['water', 'Carries Lake Nicaragua to the Caribbean, and forms much of the border between Nicaragua and Costa Rica.']], { alt: ['San Juan River', 'San Juan', 'Río San Juan'] });
   p('r-coco-river', 'Coco River', 'River', [['water', 'The longest river in Central America. It forms much of the border between Honduras and Nicaragua.']], { alt: ['Coco', 'Río Coco', 'Segovia River'] });
   p('r-lempa-river', 'Lempa River', 'River', [['fact', 'The longest river in El Salvador. Big dams on it make electricity.']], { alt: ['Lempa'] });
   p('r-pecos-river', 'Pecos River', 'River', [['fact', 'Flows from New Mexico through west Texas to the Rio Grande. “West of the Pecos” once meant the Wild West.']], { alt: ['Pecos'] });

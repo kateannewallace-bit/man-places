@@ -539,6 +539,10 @@ for f in load('ne_10m_rivers_lake_centerlines'):
             if -35 < lat < -10: continue
             if lat <= -35:
                 river_parts.setdefault('Negro AR', []).append(dp([P(x, y) for x, y in l], 0.15)); continue
+        # Same name, different rivers: keep only the one the game teaches.
+        if REGION == 'na' and n == 'San Juan' and (l[0][1] > 15 or l[0][0] < -85 or p.get('featurecla') == 'Lake Centerline'): continue  # Nicaragua's, lake to sea; not Utah's, Nuevo León's or the Tipitapa
+        if REGION == 'na' and n == 'Churchill' and l[0][0] > -80: continue     # Manitoba's, not Labrador's
+        if REGION == 'na' and n == 'Fraser' and l[0][0] > -100: continue       # British Columbia's, not Labrador's
         if REGION == 'na' and n == 'Columbia' and l[0][0] > -114 and l[0][1] < 44:
             # Natural Earth files the Snake's course (Wyoming to Pasco) under "Columbia"; only its reservoir bits say Snake.
             n = 'Snake'
