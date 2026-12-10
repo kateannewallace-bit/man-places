@@ -395,8 +395,27 @@ if REGION == 'oc':
     for iso, polys in aus.items():
         add_poly('s-' + iso, 'state', {'type': 'MultiPolygon', 'coordinates': polys}, tol=0.15, min_area=0.01, tiny=True)
 
+if REGION in ('as', 'af'):
+    # The big countries' states and provinces (Hard topics). China's mainland, plus Hong Kong and Macau;
+    # India's states and union territories; Japan's prefectures; Nigeria, South Africa and Egypt.
+    # Left out on purpose: Russia (taught with Europe), and countries whose Natural Earth units are out of date
+    # (Indonesia's Papua and Kalimantan splits, DR Congo's 26 provinces, Ethiopia's new regions, Algeria's 58, Kenya's counties).
+    BIG1 = {'as': ('CHN', 'HKG', 'MAC', 'IND', 'JPN'), 'af': ('NGA', 'ZAF', 'EGY')}[REGION]
+    big1 = {}
+    for f in adm1:
+        p = f['properties']
+        if p['adm0_a3'] not in BIG1 or not p['name'] or (p['iso_3166_2'].endswith('~') and p['adm0_a3'] != 'HKG'): continue
+        iso = {'HKG': 'CN-HK', 'MAC': 'CN-MO'}.get(p['adm0_a3'], p['iso_3166_2'])
+        big1.setdefault(iso, []).append(f['geometry'])
+    # Far-off islands would stretch a state's box across the ocean: Tokyo's Ogasawara Islands, Western Cape's Prince Edward Islands.
+    FAR = {'JP-13': lambda x, y: x < 140.5 and y > 33, 'ZA-WC': lambda x, y: y > -40}
+    for iso in [i for i in FAR if i in big1]:
+        big1[iso] = [{'type': 'MultiPolygon', 'coordinates': [poly for g in big1[iso] for poly in rings_of(g) if FAR[iso](*poly[0][0])]}]
+    for iso, gs in big1.items():   # Hong Kong comes as 18 districts: join them
+        add_poly('s-' + iso, 'state', gs[0] if len(gs) == 1 else dissolve(gs), tol=0.12, min_area=0.005, tiny=True)
+
 if REGION == 'eu':
-    GROUP = {'FRA': 'region_cod', 'ESP': 'region_cod', 'ITA': 'region_cod', 'GBR': 'geonunit'}
+    GROUP ={'FRA': 'region_cod', 'ESP': 'region_cod', 'ITA': 'region_cod', 'GBR': 'geonunit'}
     SKIP_REG = {'FR-GUF', 'FR-MTQ', 'FR-GLP', 'FR-GUA', 'FR-REU', 'FR-LRE', 'FR-MAY', 'FR-MYT', 'ES.CE', 'ES.ML'}
     GB = {'England': 'GB-ENG', 'Scotland': 'GB-SCT', 'Wales': 'GB-WLS', 'Northern Ireland': 'GB-NIR'}
     groups = {}
@@ -520,6 +539,9 @@ for f in load('ne_10m_rivers_lake_centerlines'):
             if -35 < lat < -10: continue
             if lat <= -35:
                 river_parts.setdefault('Negro AR', []).append(dp([P(x, y) for x, y in l], 0.15)); continue
+        if REGION == 'na' and n == 'Columbia' and l[0][0] > -114 and l[0][1] < 44:
+            # Natural Earth files the Snake's course (Wyoming to Pasco) under "Columbia"; only its reservoir bits say Snake.
+            n = 'Snake'
         pl = dp([P(x, y) for x, y in l], 0.15)
         river_parts.setdefault(RIVER_NICE.get(n, n + ' River') if NEW else n, []).append(pl)
 for n, ls in river_parts.items():
