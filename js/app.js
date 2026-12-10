@@ -1062,7 +1062,10 @@
     if ($('#x-his')) $('#x-his').onclick = () => { explore.sel = null; History.explore(); };
     const kinds = physical ? ['peak', 'river', 'lake', 'sea', 'range', 'desert', 'plain', 'peninsula', 'island'] : ['city', 'state', 'country', 'sea'];
     map.onTap = (mx, my) => {
+      // States and provinces can be tapped only once you've zoomed in far enough to see their names; before that a tap picks the country.
+      const z = map.k / Math.min(map.vw / map.W, map.vh / map.H);
       for (const k of kinds) {
+        if (k === 'state' && z < 1.6) continue;
         const ids = k === 'city' ? cityDots(200).map(c => c.id) : Object.values(ITEMS).filter(o => o.kind === k && here(o)).map(o => o.id);
         const h = map.hit(mx, my, ids);
         if (h) { explore.sel = h; return renderExplore(); }
