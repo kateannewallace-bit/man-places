@@ -204,17 +204,25 @@
     const span = b >= 2100 ? `since ${a}` : `${a}–${b}`;
     return `<p class="capline"><span class="tag">Who ruled</span> ${e(who[0].toUpperCase() + who.slice(1))} (${span}).${note ? ' ' + e(note) : ''}</p>`;
   }
+  // The articles a ruler line was checked against.
+  const rulerSrc = n => { for (const r of window.HIST_RULERS || []) if (r.names.includes(n)) return r.src || []; return []; };
+  // Every card says where its facts come from: English Wikipedia articles, checked by hand.
+  const wikiUrl = t => 'https://en.wikipedia.org/wiki/' + encodeURIComponent(t.replace(/ /g, '_')).replace(/%2F/g, '/');
+  const sources = list => {
+    const u = [...new Set(list.filter(Boolean))];
+    return u.length ? `<p class="fine src">Source${u.length > 1 ? 's' : ''}: ${u.map(t => `<a href="${wikiUrl(t)}" target="_blank" rel="noopener">Wikipedia, “${C.esc(t)}”</a>`).join(' · ')}</p>` : '';
+  };
   function infoBox() {
     const snap = SN()[state.i], s = state.sel, e = C.esc;
     const local = (window.HIST_LOCAL[map.region] || {})[snap.id];
     let body;
     if (s && s.info) {
       body = `<article class="card"><h2 class="place">${e(s.info.name)}</h2><p class="sub">${e(s.info.sub)} · ${e(snap.label)}</p>${ruler(s.n, snap.y)}
-        <dl class="facts">${s.info.facts.map(([t, x]) => `<div><dt>${e(C.tagName(t))}</dt><dd>${e(x)}</dd></div>`).join('')}</dl></article>`;
+        <dl class="facts">${s.info.facts.map(([t, x]) => `<div><dt>${e(C.tagName(t))}</dt><dd>${e(x)}</dd></div>`).join('')}</dl>${sources([...(s.info.src || []), ...(ruler(s.n, snap.y) ? rulerSrc(s.n) : [])])}</article>`;
     } else if (s && s.claim) {
       body = `<article class="card"><h2 class="place">${e(s.n)}</h2><p class="sub">Claimed by ${e(s.claim.who === 'spain' ? 'Spain' : s.claim.who === 'france' ? 'France' : s.claim.who)} · ${e(snap.label)}</p>
         <p>${e(s.claim.note)}</p><p>Native nations lived on this land; the map shows them on top. Tap one to see it.</p>
-        <p class="fine">Outline: Newberry Library, Atlas of Historical County Boundaries.</p></article>`;
+        <p class="fine">Outline: Newberry Library, Atlas of Historical County Boundaries.</p>${sources(['Louisiana (New Spain)'])}</article>`;
     } else if (s) {
       const sp = (window.HIST_SPAN || {})[s.n];
       // From 1800 on, a name that is a country today gets today's card; before that, the history card if there is one.
@@ -228,19 +236,19 @@
         const was = col && C.countryNamed(col[1]);
         const pre = C.countryNamed(s.n);
         if (col) hc = { sub: `Ruled by ${RULER[col[2]] || col[2]}`, facts: [...(was ? [['where', was.facts[0][1]]] : []), ['belongs', `In ${snap.label}, ${col[1]} was ruled by ${RULER[col[2]] || col[2]}${was ? `. Today it is the country of ${was.name}.` : '.'}`]] };
-        else if (pre) hc = { sub: 'An earlier kingdom or state', facts: [['where', pre.facts[0][1]], ['history', `A state called ${s.n} existed here in ${snap.label}; it grew into today’s ${pre.name}.`]] };
+        else if (pre) hc = { sub: 'An earlier kingdom or state', facts: [['where', pre.facts[0][1]], ['map', `The borders data shows a state called ${s.n} here in ${snap.label}. Today’s country of ${pre.name} has the same name.`]] };
         else if (['na', 'sa', 'oc'].includes(map.region) && snap.y >= 1492 && !/\((UK|GB|France|FR|Portugal|Spain|Italy|IT|Belgium|Netherlands|Dutch|Germany|USA)\)|Viceroyalty|Colon|New |British|French|Spanish|Portuguese|Dutch|Russian|Republic|Kingdom|Empire|Province|Territory|States/.test(s.n))
           hc = { sub: 'An Indigenous nation', facts: [['people', `One of the many nations living here in ${snap.label}, shown under its own name. The map shows its homeland; its edges are approximate.`]] };
       }
       const facts = today ? today.facts.slice(0, 2) : hc ? hc.facts.slice() : [];
       if (s.s) facts.push(['belongs', `Part of, or ruled by: ${s.s}.`]);
-      if (s.from1492) facts.push(['history', 'The borders source draws this nation only on its 1492 map; its later maps lump these foothills together. The nation still lived here, so its 1492 outline is shown until 1800.']);
-      if (s.inClaim) facts.push(['belongs', `Its land was inside ${s.inClaim}: claimed by a European crown, but the ${s.n} lived on it and ran it.`]);
+      if (s.from1492) facts.push(['map', 'The borders data draws this nation only on its 1492 map; its later maps lump these lands together. The nation still lived here, so its 1492 outline is shown until 1800.']);
+      if (s.inClaim) facts.push(['belongs', `Its land was inside ${s.inClaim}, claimed by a European crown, while the ${s.n} went on living on it.`]);
       if (sp) facts.push(['history', sp[0] === sp[1] ? `On these maps only in ${fmtY(sp[0])}.` : `On these maps from ${fmtY(sp[0])} to ${fmtY(sp[1])}.`]);
       const sub = today ? 'Country' : hc ? hc.sub : s.p ? 'A people' : s.s ? `Ruled by ${s.s}` : 'A kingdom or state';
       body = `<article class="card"><h2 class="place">${e(s.n)}</h2><p class="sub">${e(sub)} · ${e(snap.label)}</p>${ruler(s.n, snap.y)}
         ${s.p && !hc ? '<p>A people or culture of this time, with no fixed borders. Its edges on the map are rough guesses.</p>' : ''}
-        <dl class="facts">${facts.map(([t, x]) => `<div><dt>${e(C.tagName(t))}</dt><dd>${e(x)}</dd></div>`).join('')}</dl></article>`;
+        <dl class="facts">${facts.map(([t, x]) => `<div><dt>${e(C.tagName(t))}</dt><dd>${e(x)}</dd></div>`).join('')}</dl>${sources([...(hc && hc.src || []), ...(ruler(s.n, snap.y) ? rulerSrc(s.n) : [])])}</article>`;
     } else {
       body = `<h2 class="hist-title">${e((local || snap).title)}</h2><p>${e((local || snap).text)}</p>`;
     }

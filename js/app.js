@@ -819,7 +819,7 @@
   // ---------- fact card ----------
   const TAG = { where: 'Where it is', name: 'Name', native: 'In its own language', lang: 'Language', family: 'Language family', gov: 'Government',
     trade: 'Trade', next: 'Neighbors', water: 'Rivers & borders', people: 'People', history: 'History', nature: 'Nature',
-    belongs: 'Belongs to', size: 'Size', fact: 'Did you know?', cap: 'Capital', geo: 'Geology' };
+    belongs: 'Belongs to', size: 'Size', fact: 'Did you know?', cap: 'Capital', geo: 'Geology', map: 'On this map' };
   function factCard(it, opt = {}) {
     let facts = (it.facts || []).slice();
     // Countries show the core five first, then a rotating extra; others show all they have.
