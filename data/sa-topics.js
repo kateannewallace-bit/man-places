@@ -1,5 +1,6 @@
 // South America's topics, from big to small. Roots carry region: 'sa' (their children inherit it).
-// hard: true marks the fine-grained ones (states and provinces): taught last, and off for kids unless turned on.
+// hard: true marks the fine-grained ones (states and provinces): taught last, and only on Hard (or By age for grown-ups).
+// extra: true marks the small countries' departments: off at every level unless ticked in Settings → Today's round.
 window.TOPICS.push(
   { id: 'sa-countries', region: 'sa', name: 'Countries', children: [
     { id: 'sa-andean', name: 'The Andes countries', items: ['c-COL', 'c-VEN', 'c-ECU', 'c-PER', 'c-BOL'] },
@@ -39,18 +40,18 @@ window.TOPICS.push(
     { id: 've-east', name: 'The east & the Orinoco', items: ['s-VE-B', 's-VE-R', 's-VE-O', 's-VE-N', 's-VE-Y', 's-VE-F', 's-VE-Z'] },
     { id: 've-plains', name: 'The plains', items: ['s-VE-C', 's-VE-E', 's-VE-P'] },
   ] },
-  { id: 'ecuador', hard: true, region: 'sa', name: 'Ecuador', children: [
+  { id: 'ecuador', hard: true, extra: true, region: 'sa', name: 'Ecuador', children: [
     { id: 'ec-coast', name: 'The coast & Galápagos', items: ['s-EC-E', 's-EC-M', 's-EC-SE', 's-EC-G', 's-EC-R', 's-EC-O', 's-EC-SD', 's-EC-W'] },
     { id: 'ec-andes', name: 'The Andes', items: ['s-EC-C', 's-EC-I', 's-EC-P', 's-EC-X', 's-EC-T', 's-EC-H', 's-EC-B', 's-EC-F', 's-EC-A', 's-EC-L'] },
     { id: 'ec-amazon', name: 'The Amazon', items: ['s-EC-U', 's-EC-N', 's-EC-D', 's-EC-Y', 's-EC-S', 's-EC-Z'] },
   ] },
   { id: 'bolivia', hard: true, region: 'sa', name: 'Bolivia', items: ['s-BO-L', 's-BO-O', 's-BO-P', 's-BO-H', 's-BO-T', 's-BO-C', 's-BO-S', 's-BO-B', 's-BO-N'] },
-  { id: 'paraguay', hard: true, region: 'sa', name: 'Paraguay', children: [
+  { id: 'paraguay', hard: true, extra: true, region: 'sa', name: 'Paraguay', children: [
     { id: 'py-east', name: 'The east', items: ['s-PY-ASU', 's-PY-11', 's-PY-3', 's-PY-9', 's-PY-12', 's-PY-8', 's-PY-7', 's-PY-6', 's-PY-4', 's-PY-5', 's-PY-10', 's-PY-14', 's-PY-13', 's-PY-2', 's-PY-1'] },
     { id: 'py-chaco', name: 'The Chaco', items: ['s-PY-15', 's-PY-19', 's-PY-16'] },
   ] },
-  { id: 'uruguay', hard: true, region: 'sa', name: 'Uruguay', items: ['s-UY-MO', 's-UY-CA', 's-UY-SJ', 's-UY-CO', 's-UY-SO', 's-UY-RN', 's-UY-PA', 's-UY-SA', 's-UY-AR', 's-UY-RV', 's-UY-TA', 's-UY-CL', 's-UY-TT', 's-UY-RO', 's-UY-MA', 's-UY-LA', 's-UY-FD', 's-UY-FS', 's-UY-DU'] },
-  { id: 'guianas', hard: true, region: 'sa', name: 'Guyana & Suriname', children: [
+  { id: 'uruguay', hard: true, extra: true, region: 'sa', name: 'Uruguay', items: ['s-UY-MO', 's-UY-CA', 's-UY-SJ', 's-UY-CO', 's-UY-SO', 's-UY-RN', 's-UY-PA', 's-UY-SA', 's-UY-AR', 's-UY-RV', 's-UY-TA', 's-UY-CL', 's-UY-TT', 's-UY-RO', 's-UY-MA', 's-UY-LA', 's-UY-FD', 's-UY-FS', 's-UY-DU'] },
+  { id: 'guianas', hard: true, extra: true, region: 'sa', name: 'Guyana & Suriname', children: [
     { id: 'gy-regions', name: 'Guyana', items: ['s-GY-BA', 's-GY-PM', 's-GY-ES', 's-GY-DE', 's-GY-MA', 's-GY-EB', 's-GY-CU', 's-GY-PT', 's-GY-UT', 's-GY-UD'] },
     { id: 'sr-districts', name: 'Suriname', items: ['s-SR-PM', 's-SR-WA', 's-SR-CM', 's-SR-MA', 's-SR-PR', 's-SR-BR', 's-SR-SA', 's-SR-CR', 's-SR-NI', 's-SR-SI'] },
   ] },

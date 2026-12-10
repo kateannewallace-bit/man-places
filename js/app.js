@@ -42,6 +42,7 @@
       t.parent = parent; TOPIC[t.id] = t;
       t.region = parent ? parent.region : (t.region || 'na');
       t.hard = parent ? parent.hard : !!t.hard;
+      t.extra = parent ? parent.extra : !!t.extra;
       if (t.children) walk(t.children, t);
       else {
         t.items = t.items.filter(id => ITEMS[id] || console.warn('Topic', t.id, 'missing', id));
@@ -52,12 +53,14 @@
   })(TOPICS, null);
   const leavesUnder = t => t.children ? t.children.flatMap(leavesUnder) : [t];
   // Topics a player has switched off for the daily round (a topic is off if it or any parent is).
-  // Hard topics follow the Settings switch; switching one on here (off[id] === false) brings it in anyway.
+  // Hard topics (states and provinces) follow the difficulty; extra topics (the small countries' departments) are off
+  // at every level. Switching either on here (off[id] === false) brings it in anyway.
   const topicOff = t => {
     const off = (player && player.off) || {};
     let on = false;
     for (let x = t; x; x = x.parent) { if (off[x.id] === true) return true; if (off[x.id] === false) on = true; }
-    return !!(t.hard && !on && !hardIncluded());
+    if (on) return false;
+    return !!(t.extra || (t.hard && !hardIncluded()));
   };
   // Hard topics come last in the teaching order.
   PATH.sort((a, b) => ((TOPIC[a] && TOPIC[a].hard) ? 1 : 0) - ((TOPIC[b] && TOPIC[b].hard) ? 1 : 0));
@@ -102,16 +105,15 @@
   // Difficulty. 'auto' follows age (the original rules); easy, normal and hard override it.
   const LEVELS = [
     { id: 'auto', name: 'By age' },
-    { id: 'easy', name: 'Easy', note: 'Always pick from four choices. 15 questions a round, 5 new places a day. Hard topics off.' },
-    { id: 'normal', name: 'Normal', note: 'Pick from choices at first, then type names you know. 30 questions a round, 10 new places a day.' },
-    { id: 'hard', name: 'Hard', note: 'Type every name. 40 questions a round, 15 new places a day.' },
+    { id: 'easy', name: 'Easy', note: 'Always pick from four choices. 15 questions a round, 5 new places a day. Countries, cities and features; no states or provinces.' },
+    { id: 'normal', name: 'Normal', note: 'Pick from choices at first, then type names you know. 30 questions a round, 10 new places a day. Countries, cities and features; no states or provinces.' },
+    { id: 'hard', name: 'Hard', note: 'Type every name. 40 questions a round, 15 new places a day. States and provinces of the big countries too, after everything else.' },
   ];
   const level = () => (player && player.level) || 'auto';
-  // Hard topics (fine-grained states) are in Today's round unless switched off; by default off for Easy and for kids on By age.
+  // States and provinces come up on Hard, and on By age for grown-ups. Easy, Normal and kids keep to countries, cities and features.
   const hardIncluded = () => {
     if (!player) return true;
-    if (player.hardTopics != null) return player.hardTopics;
-    return level() === 'easy' ? false : level() === 'auto' ? player.look !== 'kid' : true;
+    return level() === 'hard' || (level() === 'auto' && player.look !== 'kid');
   };
 
   // How a question is asked depends on the level (or age) and on how well the card is known.
@@ -136,7 +138,7 @@
   function autoNote() {
     const a = age();
     const how = a < 9 ? 'Pick from four choices' : a < 12 ? 'Pick from choices until a place is well known, then type' : 'Pick at first, then type names you know';
-    return `${how}. ${a < 8 ? 15 : a < 10 ? 20 : 30} questions a round, ${a < 8 ? 5 : a < 12 ? 8 : 10} new places a day.`;
+    return `${how}. ${a < 8 ? 15 : a < 10 ? 20 : 30} questions a round, ${a < 8 ? 5 : a < 12 ? 8 : 10} new places a day.${player.look === 'kid' ? '' : ' States and provinces of the big countries too, after everything else.'}`;
   }
 
   // ---------- layout ----------
@@ -247,14 +249,12 @@
         <p class="note">${esc(levelNote)}</p>
         <div class="setrow"><span class="lab">Questions per round</span>${seg('size', [['', `Auto (${levelRound()})`], ...ROUND_SIZES.map(n => [n, n])], player.roundSize || '')}</div>
         <p class="note">Auto follows the difficulty. New places are never more than half a round, so short rounds still review what’s been learned.</p>
-        <div class="setrow"><span class="lab">Hard topics</span>${seg('hardt', [['1', 'On'], ['0', 'Off']], hardIncluded() ? '1' : '0')}</div>
-        <p class="note">Hard topics are the states, provinces and departments of South America, Central America and Cuba. When on, they come after everything else.</p>
       </section>
 
       <section>
         <h2>Today’s round</h2>
         ${REGIONS.length > 1 ? `<div class="setrow"><span class="lab">Map</span>${seg('region', REGIONS.map(r => [r.id, esc(r.name)]), homeRegion())}</div>` : ''}
-        <p class="note">Topics switched off stop coming up in Today’s round for ${esc(regionName(homeRegion()))}. They can still be practiced from Topics.</p>
+        <p class="note">Topics switched off stop coming up in Today’s round for ${esc(regionName(homeRegion()))}. They can still be practiced from Topics. The departments of the small countries (Central America, Cuba, Ecuador, Paraguay, Uruguay, Guyana and Suriname) start off at every difficulty; tick them here to add them.</p>
         ${chooseTree()}
         <div class="row"><button class="btn" id="g-allon">All on</button></div>
       </section>
@@ -295,11 +295,9 @@
     panel.querySelectorAll('[data-screen]').forEach(b => b.onclick = () => { Theme.set(b.dataset.screen); renderGrownups(); });
     panel.querySelectorAll('[data-level]').forEach(b => b.onclick = () => {
       player.level = b.dataset.level === 'auto' ? undefined : b.dataset.level;
-      delete player.hardTopics; // the Hard topics switch follows the new level until it is changed by hand
       redo();
     });
     panel.querySelectorAll('[data-size]').forEach(b => b.onclick = () => { player.roundSize = b.dataset.size ? +b.dataset.size : undefined; redo(); });
-    panel.querySelectorAll('[data-hardt]').forEach(b => b.onclick = () => { player.hardTopics = b.dataset.hardt === '1'; redo(); });
     panel.querySelectorAll('[data-region]').forEach(b => b.onclick = () => { player.region = b.dataset.region; useRegion(homeRegion()); redo(); });
     bindChooseTree();
     $('#g-allon').onclick = () => { player.off = {}; redo(); };
