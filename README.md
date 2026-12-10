@@ -93,6 +93,12 @@ Started 2026-12-09, at country level (no states or provinces yet). Each continen
 - Map labels never overlap: each name's real width is measured, city dots count as obstacles, and a city name drops below its dot when above is taken.
 - Grass Valley and Nevada City are added by hand in the build (`EXTRA_CITIES`); cities with `home: true` always get a dot.
 
+## US cities
+
+`data/us-cities.js`: every state capital (topic "State capitals," in four regions) and the big or well-known cities the first list missed ("More US cities"). Each `at` names the state, because many share names (Portland, Charleston, Columbia).
+- In Explore, the 40 biggest cities always have dots; the rest appear as you zoom in, with their names. Hidden dots can't be tapped.
+- A city name tries above its dot, then below, then right, then left.
+
 ## Oceania
 
 `data/oc.js` and `data/geo-oc.js` (`build_geo.py ... oc`): Australia (with its 8 states and territories), New Zealand, Papua New Guinea and the Pacific nations and territories, out to Hawaii and Easter Island.

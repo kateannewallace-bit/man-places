@@ -227,6 +227,7 @@
       for (const id of ids) {
         const f = GEO.f[id] || this.cityFeature(id);
         if (!f) continue;
+        if (this.cityNodes[id] && this.cityNodes[id].style.visibility === 'hidden') continue; // a town too small to show yet can't be tapped
         const b = f.b;
         if (mx < b[0] - slop || mx > b[2] + slop || my < b[1] - slop || my > b[3] + slop) continue;
         let d;
@@ -272,6 +273,8 @@
         this._cityF[c.id] = { k: 'city', pt: c.pt, r: 1.2, c: c.pt, b: [c.pt[0] - 1.2, c.pt[1] - 1.2, c.pt[0] + 1.2, c.pt[1] + 1.2], a: 0 };
         const g = el('g', { class: 'city' + (c.cap === 2 ? ' cap' : ''), 'data-id': c.id }, this.layers.point);
         el('circle', { cx: c.pt[0], cy: c.pt[1], r: 1, class: 'city-dot' }, g);
+        g._minZ = c.minZ || 0;
+        if (g._minZ) g.style.visibility = 'hidden';
         this.cityNodes[c.id] = g;
       }
       if (this.labels && this.labels.length) this.drawLabels();
@@ -324,14 +327,16 @@
     drawLabels() {
       const g = this.labelLayer;
       g.innerHTML = '';
-      if (!this.labels.length) return;
       const k0 = Math.min(this.vw / this.W, this.vh / this.H);
       const z = this.k / k0; // 1 = whole map on screen
+      for (const id in this.cityNodes) this.cityNodes[id].style.visibility = z >= this.cityNodes[id]._minZ ? '' : 'hidden';
+      if (!this.labels.length) return;
       const grow = Math.min(1.45, Math.pow(Math.max(z, 1), 0.18));
       // City dots are obstacles too, so names never sit on top of them.
       const placed = [], dots = [];
       for (const id in this.cityNodes) {
         const f = this._cityF[id]; if (!f) continue;
+        if (z < this.cityNodes[id]._minZ) continue;
         const [dx, dy] = this.toScreen(f.pt[0], f.pt[1]);
         dots.push([dx - 4, dy - 4, dx + 4, dy + 4, dx, dy]);
       }
@@ -343,23 +348,24 @@
         const size = (L.size || 14) * grow;
         // A label only shows if its shape is big enough on screen to hold it.
         const w = this.textWidth(L.text, L.cls, size) + 6, h = size * 1.4;
-        let spots = L.dot ? [-size * 0.6, size * 0.75] : [0, -h, h]; // a city name goes above its dot, or below; others shift a line if blocked
+        // Each spot is [dx, dy] from the anchor. A city name goes above its dot, then below, then right, then left.
+        let spots = L.dot ? [[0, -size * 0.6], [0, size * 0.75], [w / 2 + 5, 0], [-w / 2 - 5, 0]] : [[0, 0], [0, -h], [0, h]];
         if (L.fitW && L.fitW * this.k < w * 0.7 && !L.always) {
           // A small island or state gets its name just below it (or above, if below is taken), once the shape itself is visible.
           if (!L.small || Math.max(L.fitW, L.fitH || 0) * this.k < 6) continue;
           const off = (L.fitH || 0) * this.k / 2 + size * 0.75;
-          spots = [off, -off];
+          spots = [[0, off], [0, -off]];
         }
-        let box = null, dy = 0;
-        for (const d of spots) {
-          const bx = [sx - w / 2 - 3, sy + d - h / 2, sx + w / 2 + 3, sy + d + h / 2];
+        let box = null, dx = 0, dy = 0;
+        for (const [ex, ey] of spots) {
+          const bx = [sx + ex - w / 2 - 3, sy + ey - h / 2, sx + ex + w / 2 + 3, sy + ey + h / 2];
           const hits = p => bx[0] < p[2] && bx[2] > p[0] && bx[1] < p[3] && bx[3] > p[1];
           const ownDot = p => p.length > 4 && Math.abs(p[4] - sx) < 1 && Math.abs(p[5] - sy) < 1;
-          if (!placed.some(hits) && !dots.some(p => !ownDot(p) && hits(p))) { box = bx; dy = d; break; }
+          if (!placed.some(hits) && !dots.some(p => !ownDot(p) && hits(p))) { box = bx; dx = ex; dy = ey; break; }
         }
         if (!box) continue;
         placed.push(box);
-        const t = el('text', { x: sx, y: sy + dy, class: 'lbl ' + (L.cls || ''), 'font-size': size.toFixed(1) }, g);
+        const t = el('text', { x: sx + dx, y: sy + dy, class: 'lbl ' + (L.cls || ''), 'font-size': size.toFixed(1) }, g);
         t.textContent = L.text;
       }
     }

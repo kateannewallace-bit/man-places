@@ -1038,8 +1038,9 @@
   }
   function cityDots(n) {
     // The biggest n, plus the home towns, which always get a dot.
+    // The biggest n always have a dot; the rest (state capitals, smaller towns) appear as you zoom in, with their names.
     const all = Object.values(ITEMS).filter(o => o.kind === 'city' && here(o)).sort((a, b) => (b.pop || 0) - (a.pop || 0));
-    return [...new Set([...all.slice(0, n), ...all.filter(o => o.home)])].map(c => ({ id: c.id, pt: c.geo.pt, cap: c.cap }));
+    return all.map((c, i) => ({ id: c.id, pt: c.geo.pt, cap: c.cap, minZ: i < n || c.home ? 0 : c.pop > 1.5e6 ? 2.2 : 3.5 }));
   }
   function renderExplore() {
     screen = 'explore';
