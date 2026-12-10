@@ -510,3 +510,31 @@ Object.assign(window.HIST_ITEMS, {
 });
 window.HIST_PATH.splice(window.HIST_PATH.indexOf('h-emancipation'), 0, 'h-fort-sumter');
 window.HIST_PATH.splice(window.HIST_PATH.indexOf('h-gettysburg') + 1, 0, 'h-appomattox');
+Object.assign(window.HIST_ITEMS, {
+  'h-erie-canal': { name: 'The Erie Canal', shape: 'nb:143', date: 18251026, year: 1825, sub: 'New York · 1825', skills: ['where'], pt: [623.5, 398.4],
+    whereQ: 'Find <b>Buffalo</b>, where the Erie Canal met Lake Erie',
+    facts: [['history', 'Finished in 1825, the canal ran 363 miles (584 km) from Albany on the Hudson River to Buffalo on Lake Erie, joining the Atlantic to the Great Lakes.']],
+    src: ['Erie Canal'] },
+  'h-seneca-falls': { name: 'Seneca Falls', shape: 'nb:143', date: 18480719, year: 1848, sub: 'New York · July 19–20, 1848', skills: ['where'], pt: [636.2, 394.5],
+    whereQ: 'Find <b>Seneca Falls</b>, where the first women’s rights convention met',
+    facts: [['history', 'The first women’s rights convention met in this New York town in 1848. Elizabeth Cady Stanton, Lucretia Mott and local Quaker women organized it.']],
+    src: ['Seneca Falls Convention'] },
+  'h-little-bighorn': { name: 'Little Bighorn', shape: 'nb:113', date: 18760625, year: 1876, sub: 'Montana Territory · June 25–26, 1876', skills: ['where'], pt: [445.0, 390.5],
+    whereQ: 'Find the <b>Little Bighorn</b>, where the Lakota and Cheyenne defeated Custer',
+    facts: [['history', 'Lakota, Northern Cheyenne and Arapaho warriors defeated the U.S. Army’s 7th Cavalry, led by George Custer, along the Little Bighorn River. The Lakota call it the Battle of the Greasy Grass.']],
+    src: ['Battle of the Little Bighorn'] },
+  'h-ellis-island': { name: 'Ellis Island', shape: 'nb:144', date: 18920101, year: 1892, sub: 'New York Harbor · 1892–1954', skills: ['where'], pt: [658.7, 407.8],
+    whereQ: 'Find <b>Ellis Island</b>, where millions of immigrants arrived',
+    facts: [['history', 'From 1892 to 1954, about 12 million immigrants arriving at New York were checked in on this island in New York Harbor.']],
+    src: ['Ellis Island'] },
+  'h-kitty-hawk': { name: 'Kitty Hawk', shape: 'nb:117', date: 19031217, year: 1903, sub: 'North Carolina · December 17, 1903', skills: ['where'], pt: [659.7, 450.7],
+    whereQ: 'Find <b>Kitty Hawk</b>, where the Wright brothers first flew',
+    facts: [['history', 'The Wright brothers made the first controlled, powered airplane flight here on December 17, 1903, at what is now Kill Devil Hills, south of Kitty Hawk.']],
+    src: ['Wright brothers'] },
+});
+// Each goes into the path in date order.
+['h-erie-canal', 'h-seneca-falls', 'h-little-bighorn', 'h-ellis-island', 'h-kitty-hawk'].forEach(id => {
+  const d = window.HIST_ITEMS[id].date, P = window.HIST_PATH;
+  const at = P.findIndex(x => window.HIST_ITEMS[x] && window.HIST_ITEMS[x].date > d);
+  P.splice(at < 0 ? P.length : at, 0, id);
+});
