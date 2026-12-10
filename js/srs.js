@@ -148,5 +148,39 @@
   }
   function touchRoster() { db.updatedAt = Date.now(); saveLocal(); pushRemote(null); }
 
-  window.SRS = { review, R, dayKey, DAY, db: () => db, saveLocal, newPlayer, touch, touchRoster, sync, startSync, stopSync, pullRemote, makeCode };
+  // ---------- backup files ----------
+  // Every player's progress and settings, in the same shape as the saved data. The family sync code is left out.
+  const backup = () => ({ app: 'man-places', kind: 'backup', version: 1, savedAt: new Date().toISOString(), players: db.players, updatedAt: db.updatedAt });
+  // The players in a backup file, or null if the file isn't one.
+  function readBackup(text) {
+    let f; try { f = JSON.parse(text); } catch (e) { return null; }
+    if (!f || f.app !== 'man-places' || f.kind !== 'backup' || !Array.isArray(f.players)) return null;
+    const obj = x => !!x && typeof x === 'object' && !Array.isArray(x);
+    const players = f.players.filter(p => obj(p) && /^[\w-]+$/.test(p.id) && typeof p.name === 'string' && p.name);
+    for (const p of players) {
+      for (const k of ['cards', 'stars', 'speed', 'seen']) if (!obj(p[k])) p[k] = {};
+      if (!Array.isArray(p.history)) p.history = [];
+    }
+    return players.length ? players : null;
+  }
+  // Settings come from the file. Progress is merged the way sync merges it, so answers given since the backup stay.
+  async function restoreBackup(players) {
+    if (sync.code) await pullRemote();
+    const now = Date.now();
+    for (const saved of players) {
+      const i = db.players.findIndex(p => p.id === saved.id), here = db.players[i];
+      const out = Object.assign({}, mergePlayer(here, saved));
+      for (const k of ['name', 'age', 'look', 'level', 'roundSize', 'off', 'region']) out[k] = saved[k];
+      out.removed = here ? !!(here.removed && saved.removed) : !!saved.removed; // never hides someone who is here
+      if (here && (here.history || []).length > saved.history.length) out.history = here.history;
+      else out.history = saved.history;
+      out.updatedAt = now;
+      if (here) db.players[i] = out; else db.players.push(out);
+    }
+    db.updatedAt = now;
+    saveLocal();
+    for (const p of db.players) pushRemote(p);
+  }
+
+  window.SRS = { review, backup, readBackup, restoreBackup, R, dayKey, DAY, db: () => db, saveLocal, newPlayer, touch, touchRoster, sync, startSync, stopSync, pullRemote, makeCode };
 })();

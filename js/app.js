@@ -212,7 +212,27 @@
     panel.querySelectorAll('.choose input').forEach(x => x.onchange = () => { player.off[x.dataset.id] = !x.checked; SRS.touch(player); sync(); if (after) after(); });
     sync();
   }
-  function renderSettings() { renderGrownups(); }
+  const G_TABS = [['player', 'Player'], ['screen', 'Screen'], ['difficulty', 'Difficulty'], ['round', 'Today’s round'], ['progress', 'Progress'], ['sync', 'Sync and backup'], ['reset', 'Start over']];
+  let gTab = 'player';   // which Settings section is showing
+  let gRestore = null;   // players read from a backup file, waiting for a yes
+  let gMessage = '';     // what the last backup or restore did
+  function renderSettings() { gTab = 'player'; gConfirm = gRestore = null; gMessage = ''; renderGrownups(); }
+  function saveBackup() {
+    const name = `man-places-backup-${SRS.dayKey()}.json`;
+    const file = new File([JSON.stringify(SRS.backup(), null, 1)], name, { type: 'application/json' });
+    // From the home screen on an iPad, the share sheet (Save to Files) is safer than a download.
+    if (navigator.standalone && navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file] }).catch(() => {}); return; }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(file); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  }
+  function restoreList() {
+    const have = new Set(SRS.db().players.map(p => p.id));
+    return `<p><b>In this backup:</b></p><ul class="list">${gRestore.map(p => `<li><span>${esc(p.name)}${p.removed ? ' (removed)' : ''}</span><span>${Object.keys(p.seen).filter(id => ITEMS[id]).length} places met · ${have.has(p.id) ? 'on this iPad' : 'new here'}</span></li>`).join('')}</ul>
+      <p class="note">Restoring puts back these players’ saved settings and progress. Anything learned since the backup is kept, and players not in the file stay as they are.</p>
+      <div class="row"><button class="btn primary" id="g-restore-yes">Yes, restore</button><button class="btn" id="g-restore-no">Cancel</button></div>`;
+  }
   function renderGrownups() {
     screen = 'settings';
     const L = level(), now = Date.now();
@@ -228,22 +248,24 @@
     const s = SRS.sync;
     show(`<div class="gp">
       <header class="gp-top"><h1 class="screen-title">${grownTitle()}</h1><button class="btn" id="g-back">Back to ${esc(player.name)}</button></header>
+      <nav class="gp-tabs">${G_TABS.map(([id, t]) => `<button data-tab="${id}">${t}</button>`).join('')}</nav>
 
-      <section>
+      <section data-sec="player">
         <h2>Player</h2>
         <label class="field">Name<input id="g-name" value="${esc(player.name)}" autocomplete="off" autocapitalize="words"></label>
         <label class="field">Age<input id="g-age" type="number" inputmode="numeric" min="3" max="120" value="${player.age || ''}"></label>
         <div class="setrow"><span class="lab">Look</span>${seg('look', [['kid', 'Mapotaur (kids)'], ['adult', 'Man, <i>Places</i> (grown-ups)']], player.look)}</div>
         <div class="row"><button class="btn primary" id="g-save">Save name and age</button><span class="note" id="g-saved"></span></div>
+        <div class="row"><button class="btn" id="g-who">Switch player</button></div>
       </section>
 
-      <section>
+      <section data-sec="screen">
         <h2>Screen</h2>
         <div class="setrow"><span class="lab">Night mode</span>${seg('screen', [['auto', 'Auto'], ['day', 'Day'], ['night', 'Night']], Theme.get())}</div>
         <p class="note">Auto follows this iPad’s dark mode. Night mode is set for this iPad, for every player.</p>
       </section>
 
-      <section>
+      <section data-sec="difficulty">
         <h2>Difficulty</h2>
         <div class="setrow">${seg('level', LEVELS.map(l => [l.id, l.name]), L)}</div>
         <p class="note">${esc(levelNote)}</p>
@@ -251,7 +273,7 @@
         <p class="note">Auto follows the difficulty. New places are never more than half a round, so short rounds still review what’s been learned.</p>
       </section>
 
-      <section>
+      <section data-sec="round">
         <h2>Today’s round</h2>
         ${REGIONS.length > 1 ? `<div class="setrow"><span class="lab">Map</span>${seg('region', REGIONS.map(r => [r.id, esc(r.name)]), homeRegion())}</div>` : ''}
         <p class="note">Topics switched off stop coming up in Today’s round for ${esc(regionName(homeRegion()))}. They can still be practiced from Topics. The departments of the small countries (Central America, Cuba, Ecuador, Paraguay, Uruguay, Guyana and Suriname) start off at every difficulty; tick them here to add them.</p>
@@ -259,12 +281,12 @@
         <div class="row"><button class="btn" id="g-allon">All on</button></div>
       </section>
 
-      <section>
+      <section data-sec="progress">
         <h2>Progress</h2>
         ${progress}
       </section>
 
-      <section>
+      <section data-sec="sync">
         <h2>Sync between iPads</h2>
         <p class="note">Progress is saved on this iPad. Sync shares every player’s progress between your iPads through a private family code.</p>
         ${s.code ? `<div class="setrow"><span class="lab">This iPad’s code</span><b class="code">${esc(s.code)}</b></div><p class="note">Status: ${esc(s.status)}${s.error ? ' — ' + esc(s.error) : ''}</p>
@@ -272,18 +294,51 @@
           : `<div class="row"><button class="btn" id="g-snew">Make a family code</button></div>
              <label class="field">Or type the code from another iPad<input id="g-scode" autocomplete="off" autocapitalize="none" placeholder="abcd-efgh-jkmn"></label>
              <div class="row"><button class="btn" id="g-sjoin">Join</button></div>`}
+        <h2 class="gp-sub">Backup</h2>
+        <p class="note">Saves every player’s progress and settings in one file. Keep it somewhere safe, such as Files or email.</p>
+        <div class="row"><button class="btn" id="g-backup">Save a backup</button><button class="btn" id="g-restore">Restore from a backup</button></div>
+        <input type="file" id="g-file" accept=".json,application/json" hidden>
+        ${gMessage ? `<p class="note">${esc(gMessage)}</p>` : ''}
+        ${gRestore ? restoreList() : ''}
       </section>
 
-      <section>
+      <section data-sec="reset">
         <h2>Start over</h2>
         <p class="note">Clears ${esc(player.name)}’s places, stars, speed runs and history. Keeps the name and settings.${s.code ? ' Synced iPads will start over too.' : ''}</p>
         <div class="row">${gConfirm === 'wipe' ? `<button class="btn danger" id="g-wipe-yes">Yes, erase ${esc(player.name)}’s progress</button><button class="btn" id="g-cancel">Cancel</button>` : `<button class="btn danger" id="g-wipe">Reset all progress</button>`}</div>
         <p class="note">Removing a player hides them from Who’s playing. Their progress stays saved.</p>
-        <div class="row">${gConfirm === 'remove' ? `<button class="btn danger" id="g-rm-yes">Yes, remove ${esc(player.name)}</button><button class="btn" id="g-cancel">Cancel</button>` : `<button class="btn danger" id="g-rm">Remove this player</button>`}<button class="btn" id="g-who">Switch player</button></div>
+        <div class="row">${gConfirm === 'remove' ? `<button class="btn danger" id="g-rm-yes">Yes, remove ${esc(player.name)}</button><button class="btn" id="g-cancel">Cancel</button>` : `<button class="btn danger" id="g-rm">Remove this player</button>`}</div>
       </section>
     </div>`);
     panel.classList.add('full');
     const redo = () => { SRS.touch(player); renderGrownups(); };
+    // One section at a time. The others stay on the page, so a half-typed name isn't lost.
+    const showTab = () => {
+      panel.querySelectorAll('[data-sec]').forEach(x => x.hidden = x.dataset.sec !== gTab);
+      panel.querySelectorAll('[data-tab]').forEach(b => { b.classList.toggle('on', b.dataset.tab === gTab); b.setAttribute('aria-pressed', b.dataset.tab === gTab); });
+    };
+    panel.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { gTab = b.dataset.tab; showTab(); panel.scrollTop = 0; });
+    showTab();
+    $('#g-backup').onclick = saveBackup;
+    $('#g-restore').onclick = () => $('#g-file').click();
+    $('#g-file').onchange = async e => {
+      const f = e.target.files[0];
+      if (!f) return;
+      gRestore = SRS.readBackup(await f.text().catch(() => ''));
+      gMessage = gRestore ? '' : 'That file isn’t a Man, Places backup. Nothing was changed.';
+      renderGrownups();
+    };
+    if (gRestore) {
+      $('#g-restore-no').onclick = () => { gRestore = null; renderGrownups(); };
+      $('#g-restore-yes').onclick = async () => {
+        const players = gRestore, id = player.id;
+        gRestore = null; $('#g-restore-yes').disabled = true;
+        await SRS.restoreBackup(players);
+        player = SRS.db().players.find(p => p.id === id);
+        gMessage = `Restored ${players.map(p => p.name).join(', ')}.`;
+        brand(); useRegion(homeRegion()); renderGrownups();
+      };
+    }
     $('#g-back').onclick = () => { gConfirm = null; renderHome(); };
     $('#g-save').onclick = () => {
       const name = $('#g-name').value.trim(), a = parseInt($('#g-age').value, 10);

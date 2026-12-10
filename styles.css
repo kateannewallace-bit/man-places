@@ -363,6 +363,10 @@ fieldset.look input[type=checkbox], fieldset.look input[type=radio] { width: aut
   padding-top: calc(env(safe-area-inset-top) + 18px); }
 .gp { max-width: 720px; margin: 0 auto; }
 .gp-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.gp-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.gp-tabs button { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 8px 14px; min-height: 44px; font-weight: 600; cursor: pointer; }
+.gp-tabs button.on { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.gp h2.gp-sub { margin-top: 22px; border-top: 1px solid var(--line); padding-top: 14px; }
 .gp section { border-top: 1px solid var(--line); padding: 14px 0 6px; }
 .gp h2 { font-family: var(--serif); font-size: 1.25rem; font-weight: 600; margin: 0 0 8px; }
 .gp h3 { font-size: 1rem; margin: 12px 0 2px; }
@@ -467,6 +471,9 @@ path.claim { stroke: #5b4f3e; stroke-width: 2.2px; stroke-dasharray: 6 4; }
 /* Panels, buttons and cards. */
 [data-theme="night"] .bubble { border-color: #cfc6b4; }
 [data-theme="night"] .btn.danger { color: #ec8a74; }
+/* The big buttons in the grown-ups' look: a quiet slate blue, not a cream block. The kids' coral stays. */
+[data-theme="night"] body:not([data-look="kid"]) .btn.primary { background: #34516b; border-color: #4a6d8c; color: var(--ink); }
+[data-theme="night"] .gp-tabs button.on { background: #34516b; border-color: #4a6d8c; color: var(--ink); }
 [data-theme="night"] .choice.ok { background: #233a2a; }
 [data-theme="night"] .choice.no { background: #2d2942; }
 [data-theme="night"] .facts div { border-bottom-color: #34322d; }
