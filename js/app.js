@@ -1159,11 +1159,13 @@
     map.onTap = (mx, my) => {
       // States, provinces and cities can be tapped only once you've zoomed in far enough to see state names; before that a tap picks the country.
       const z = map.k / Math.min(map.vw / map.W, map.vh / map.H);
+      const inRange = physical && !!map.hit(mx, my, Object.values(ITEMS).filter(o => o.kind === 'range' && here(o)).map(o => o.id), 0);
       for (const k of kinds) {
         if ((k === 'state' || k === 'city') && z < 1.6) continue; // cities too: zoom in to pick one
         // Named islands (the Azores, Easter Island) can be tapped in Political view too: their names are on that map.
         const ids = k === 'city' ? cityDots(40).map(c => c.id) : k === 'named-island' ? Object.values(ITEMS).filter(o => o.mapLabel && here(o)).map(o => o.id) : Object.values(ITEMS).filter(o => o.kind === k && here(o)).map(o => o.id);
-        let h = map.hit(mx, my, ids);
+        // Inside a range's shape, the range wins unless the tap is right on something else (a river line, a peak, Lake Tahoe).
+        let h = map.hit(mx, my, ids, inRange && k !== 'range' ? 3 : 16);
         // A city wins only for a tap close to its dot (about 9 pixels); otherwise the country or state under the finger does.
         if (h && k === 'city') { const p = ITEMS[h].geo.pt; if (Math.hypot(mx - p[0], my - p[1]) * map.k > 9) h = null; }
         if (h) { explore.sel = h; return renderExplore(); }

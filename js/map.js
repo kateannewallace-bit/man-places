@@ -257,7 +257,10 @@
             const w = (b[2] - b[0]) * this.k, h = (b[3] - b[1]) * this.k;
             if (Math.max(w, h) > 60) {
               // Long, thin shapes (the Blue Ridge) still get a fingertip margin, measured from their edge.
-              if (Math.min(w, h) > 60) continue;
+              // Thin means narrow on screen: area over length, so a diagonal range (the Cascades) counts even though its box is big.
+              const len = Math.hypot(b[2] - b[0], b[3] - b[1]);
+              const wide = f.a ? (f.a / len) * this.k > 60 : Math.min(w, h) > 60;
+              if (wide) continue;
               d = this._strokeDist(id, pt, slop);
               if (d === Infinity) continue;
             } else {
@@ -270,7 +273,7 @@
         // even where that circle lies inside a bigger country.
         const tw = (b[2] - b[0]) * this.k, th = (b[3] - b[1]) * this.k;
         // It stays until the place itself is drawn big enough to aim at (30 px), so zooming in never makes it harder.
-        if (!f.pt && f.k !== 'river' && Math.max(tw, th) < 30) {
+        if (slopPx >= 8 && !f.pt && f.k !== 'river' && Math.max(tw, th) < 30) { // a near-exact check (slopPx under 8) skips it
           const dc = Math.hypot(mx - (b[0] + b[2]) / 2, my - (b[1] + b[3]) / 2);
           if (dc <= tiny && dc < tinyD) { tinyD = dc; tinyBest = id; }
         }
