@@ -1054,12 +1054,12 @@
     if (sel) map.mark(sel.id, 'mark');
     show(`
       <div class="crumbs"><button class="link" id="x-home">‹ Home</button></div>
-      <div class="seg"><button class="${!physical ? 'on' : ''}" id="x-pol">Political</button><button class="${physical ? 'on' : ''}" id="x-phy">Physical</button>${map.region === 'na' || Ancient.has(map.region) ? '<button id="x-his">History</button>' : ''}</div>
+      <div class="seg"><button class="${!physical ? 'on' : ''}" id="x-pol">Political</button><button class="${physical ? 'on' : ''}" id="x-phy">Physical</button>${map.region === 'na' || HistWorld.has(map.region) ? '<button id="x-his">History</button>' : ''}</div>
       ${sel ? factCard(sel) : `<p class="hint">Tap any ${physical ? 'mountain range, river, lake, sea or desert' : 'country, state, province or city'} to learn about it.</p>`}`);
     $('#x-home').onclick = () => { explore.sel = null; renderHome(); };
     $('#x-pol').onclick = () => { explore.layers = 'political'; explore.sel = null; renderExplore(); };
     $('#x-phy').onclick = () => { explore.layers = 'physical'; explore.sel = null; renderExplore(); };
-    if ($('#x-his')) $('#x-his').onclick = () => { explore.sel = null; map.region === 'na' ? History.explore() : Ancient.explore(); };
+    if ($('#x-his')) $('#x-his').onclick = () => { explore.sel = null; HistWorld.explore(); };
     const kinds = physical ? ['peak', 'river', 'lake', 'sea', 'range', 'desert', 'plain', 'peninsula', 'island'] : ['city', 'state', 'country', 'sea'];
     map.onTap = (mx, my) => {
       // States, provinces and cities can be tapped only once you've zoomed in far enough to see state names; before that a tap picks the country.
@@ -1080,11 +1080,13 @@
     player: () => player, kid, age, small: () => age() < 8, panel: () => panel,
     setScreen: s => { screen = s; }, home: renderHome, topics: () => renderTopics(null),
     exploreLayer: l => { explore.layers = l; explore.sel = null; renderExplore(); },
+    worldHistory: () => HistWorld.explore(),
     starHTML: names => celebrate(names),
   });
 
-  Ancient.init({
-    map, show, esc, home: renderHome, setScreen: s => { screen = s; }, tagName: t => TAG[t] || t,
+  HistWorld.init({
+    map, show, esc, home: renderHome, setScreen: s => { screen = s; }, tagName: t => TAG[t] || t, usHistory: () => History.explore(),
+    countryNamed: n => Object.values(ITEMS).find(it => it.kind === 'country' && (it.name === n || it.short === n || (it.alt || []).includes(n))) || null,
     exploreLayer: l => { explore.layers = l; explore.sel = null; renderExplore(); },
   });
 

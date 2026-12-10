@@ -1,0 +1,197 @@
+// World history: a time slider over about 50 dates, from 10,000 BCE to 2010, on every map but Antarctica (Explore → History).
+// Borders: data/hist/<region>-<date>.js, loaded a date at a time. Stories: data/hist-world.js. When each name appears: data/hist-index.js.
+// Hand-written cards (data/ancient.js) show on the four dates they were written for; any other area gets a card from the data.
+(function () {
+  const NS = 'http://www.w3.org/2000/svg';
+  let C = null, map = null, group = null, shapes = [], nodes = [];
+  const state = { i: null, sel: null };
+  const loading = {};
+  const CARD_DATES = { bc1500: 1, bc500: 1, bc323: 1, '100': 1 };
+  const START = { na: '1492', sa: '1492', eu: '100', af: '1500', as: '1279', oc: '1800' };
+
+  const has = r => ['na', 'sa', 'eu', 'af', 'as', 'oc'].includes(r);
+  const SN = () => window.HIST_SNAPS;
+  const version = () => (document.querySelector('script[src*="js/app.js"]').src.split('?')[1]) || '';
+  function script(src) {
+    if (loading[src]) return loading[src];
+    return (loading[src] = new Promise((ok, fail) => {
+      const s = document.createElement('script');
+      s.src = src + (version() ? '?' + version() : '');
+      s.onload = ok; s.onerror = () => { delete loading[src]; fail(); };
+      document.head.appendChild(s);
+    }));
+  }
+  const key = i => map.region + '|' + SN()[i].id;
+  function loadSnap(i) {
+    if (window.HISTW && window.HISTW[key(i)]) return Promise.resolve();
+    return script(`data/hist/${map.region}-${SN()[i].id}.js`);
+  }
+  const fmtY = y => y < 0 ? `${(-y).toLocaleString('en-US')} BCE` : `${y} CE`;
+
+  function card(n, snap) {
+    if (!CARD_DATES[snap]) return null;
+    const e = (window.ANCIENT_STATES || {})[n];
+    if (!e || !Array.isArray(e)) return e || null;
+    const o = id => Object.keys(CARD_DATES).indexOf(id);
+    return e.find(x => !x.from || (o(x.from) <= o(snap) && o(snap) <= o(x.to))) || null;
+  }
+
+  function ensureLayer() {
+    const id = 'histclip-' + map.region;
+    if (group && group.isConnected && group.getAttribute('clip-path') === `url(#${id})`) return;
+    const defs = map.svg.querySelector('defs');
+    if (!map.svg.querySelector('#' + id)) {
+      const clip = document.createElementNS(NS, 'clipPath'); clip.id = id;
+      const p = document.createElementNS(NS, 'path');
+      // Only this map's own continent is colored; the neighbors stay plain, as in the Political view.
+      p.setAttribute('d', Object.values(GEO.f).filter(f => f.k === 'country').map(f => f.d).join('') + (GEO.hist || ''));
+      clip.appendChild(p); defs.appendChild(clip);
+    }
+    if (group) group.remove();
+    if (GEO.hist && !map.svg.querySelector('#histland-' + map.region)) {
+      // Extra land colored here though it belongs to another map (Siberia on Asia's): kept for the on-continent test.
+      const q = document.createElementNS(NS, 'path'); q.id = 'histland-' + map.region; q.setAttribute('d', GEO.hist);
+      map.svg.querySelector('defs').appendChild(q);
+    }
+    group = document.createElementNS(NS, 'g');
+    group.setAttribute('class', 'layer-hist');
+    group.setAttribute('clip-path', `url(#${id})`);
+    map.layers.land.after(group);
+  }
+  function paint() {
+    ensureLayer();
+    map.setLayerMode('history');
+    const snap = SN()[state.i].id;
+    shapes = (window.HISTW[key(state.i)] || []).map(s => ({ ...s, o: s, info: card(s.n, snap) }));
+    group.innerHTML = '';
+    const sorted = [...shapes.filter(s => s.p && !s.info), ...shapes.filter(s => !s.p || s.info)];
+    nodes = sorted.map(s => {
+      const n = document.createElementNS(NS, 'path');
+      n.setAttribute('d', s.d);
+      n.setAttribute('class', 'hr ' + (s.p && !s.info ? 'anc-people' : 'anc-state hk' + (s.k || 0)));
+      if (s.info) n.style.fill = s.info.c;
+      n._s = s;
+      group.appendChild(n);
+      return n;
+    });
+  }
+  const nameOf = s => s.info ? (s.info.short || s.info.name) : s.n;
+  // Is a point on this map's own continent? (Names and taps count only there.)
+  function onLand(x, y) {
+    const pt = new DOMPoint(x, y);
+    const extra = map.svg.querySelector('#histland-' + map.region);
+    if (extra && extra.isPointInFill(pt)) return true;
+    return Object.keys(GEO.f).some(id => GEO.f[id].k === 'country' && map.nodes[id] && (map.nodes[id].isPointInFill(pt) || (map.parts[id] || []).some(q => q.isPointInFill(pt))));
+  }
+  function labels() {
+    const L = [];
+    const z0 = Math.max(map.W, map.H) / 1000; // a bigger frame is drawn smaller at full view, so it needs more zoom
+    for (const s of shapes) {
+      if (s.o.home === undefined) s.o.home = onLand(s.c[0], s.c[1]); // worked out once per date
+      if (!s.o.home) continue;
+      const w = s.b[2] - s.b[0], h = s.b[3] - s.b[1];
+      // Only the big names show zoomed out; smaller kingdoms, then peoples, appear as you zoom in.
+      if (!s.p || s.info) L.push({ x: s.c[0], y: s.c[1], text: nameOf(s), size: 13, cls: 'country hist', rank: -s.a, fitW: w * 1.5, fitH: h, small: true, always: s.a > 8000,
+        minZ: z0 * Math.sqrt(900 / s.a) });  // shows once the kingdom is about 30 x 30 screen units at full view scale
+      else L.push({ x: s.c[0], y: s.c[1], text: s.n, size: 11, cls: 'phys anc-people', rank: 1e6 - s.a, fitW: w, minZ: z0 * Math.sqrt(5000 / s.a) });
+    }
+    return L;
+  }
+  function hit(mx, my) {
+    if (!onLand(mx, my)) return null;
+    const pt = new DOMPoint(mx, my);
+    for (let i = nodes.length - 1; i >= 0; i--) if (nodes[i].isPointInFill(pt)) return nodes[i]._s;
+    return null;
+  }
+  function mark(s) {
+    map.layers.hl.innerHTML = '';
+    if (!s) return;
+    const p = document.createElementNS(NS, 'path');
+    p.setAttribute('d', s.d); p.setAttribute('class', 'h-sel');
+    map.layers.hl.appendChild(p);
+  }
+
+  function explore() {
+    C.setScreen('explore-history');
+    map.clearMarks(); map.setCities([]); map.setFocus('');
+    if (state.i == null || state.region !== map.region) { state.i = SN().findIndex(s => s.id === START[map.region]); state.region = map.region; }
+    state.sel = null;
+    C.show(`<div class="crumbs"><button class="link" id="x-home">‹ Home</button></div><p class="hint">Loading old borders…</p>`);
+    document.getElementById('x-home').onclick = C.home;
+    Promise.all([script('data/hist-index.js'), loadSnap(state.i)]).then(render).catch(() => {
+      C.show(`<p>Couldn’t load the history maps. Check the connection and try again.</p><button class="btn" id="x-home">Back</button>`);
+      document.getElementById('x-home').onclick = C.home;
+    });
+  }
+  function render() {
+    const n = SN().length - 1;
+    C.show(`
+      <div class="crumbs"><button class="link" id="x-home">‹ Home</button></div>
+      <div class="seg"><button id="x-pol">Political</button><button id="x-phy">Physical</button><button class="on">History</button></div>
+      ${map.region === 'na' ? '<p class="fine"><button class="link" id="x-us">How the U.S. grew, year by year ›</button></p>' : ''}
+      <div class="hist-ctl">
+        <button class="btn round" id="h-prev" aria-label="Earlier">‹</button>
+        <div class="hist-year" id="h-year"></div>
+        <button class="btn round" id="h-next" aria-label="Later">›</button>
+      </div>
+      <input type="range" id="h-slider" min="0" max="${n}" step="1" value="${state.i}" aria-label="Date">
+      <div class="hist-ends"><span>10,000 BCE</span><span>2010</span></div>
+      <div id="h-info"></div>`);
+    document.getElementById('x-home').onclick = C.home;
+    document.getElementById('x-pol').onclick = () => C.exploreLayer('political');
+    document.getElementById('x-phy').onclick = () => C.exploreLayer('physical');
+    if (document.getElementById('x-us')) document.getElementById('x-us').onclick = C.usHistory;
+    const slider = document.getElementById('h-slider');
+    slider.oninput = () => go(+slider.value);
+    document.getElementById('h-prev').onclick = () => go(state.i - 1);
+    document.getElementById('h-next').onclick = () => go(state.i + 1);
+    map.onTap = (mx, my) => { state.sel = hit(mx, my); mark(state.sel); infoBox(); };
+    draw();
+  }
+  let want = null;
+  function go(i) {
+    if (i < 0 || i >= SN().length) return;
+    state.i = i; state.sel = null; want = i;
+    document.getElementById('h-slider').value = i;
+    document.getElementById('h-year').textContent = SN()[i].label;
+    loadSnap(i).then(() => { if (want === i) draw(); }).catch(() => {});
+  }
+  function draw() {
+    if (!document.getElementById('h-year')) return;
+    document.getElementById('h-year').textContent = SN()[state.i].label;
+    paint();
+    map.setLabels(labels());
+    mark(null);
+    infoBox();
+    // Fetch the dates on either side, so the arrows feel instant.
+    for (const j of [state.i - 1, state.i + 1]) if (j >= 0 && j < SN().length) loadSnap(j).catch(() => {});
+  }
+  function infoBox() {
+    const snap = SN()[state.i], s = state.sel, e = C.esc;
+    const local = (window.HIST_LOCAL[map.region] || {})[snap.id];
+    let body;
+    if (s && s.info) {
+      body = `<article class="card"><h2 class="place">${e(s.info.name)}</h2><p class="sub">${e(s.info.sub)} · ${e(snap.label)}</p>
+        <dl class="facts">${s.info.facts.map(([t, x]) => `<div><dt>${e(C.tagName(t))}</dt><dd>${e(x)}</dd></div>`).join('')}</dl></article>`;
+    } else if (s) {
+      const sp = (window.HIST_SPAN || {})[s.n];
+      // From 1800 on, a name that is a country today gets today's card; before that, the history card if there is one.
+      const today = snap.y >= 1800 && C.countryNamed(s.n);
+      const hc = !today && (window.HIST_CARDS || {})[s.n];
+      const facts = today ? today.facts.slice(0, 2) : hc ? hc.facts.slice() : [];
+      if (s.s) facts.push(['belongs', `Part of, or ruled by: ${s.s}.`]);
+      if (sp) facts.push(['history', sp[0] === sp[1] ? `On these maps only in ${fmtY(sp[0])}.` : `On these maps from ${fmtY(sp[0])} to ${fmtY(sp[1])}.`]);
+      const sub = today ? 'Country' : hc ? hc.sub : s.p ? 'A people' : 'A kingdom or state';
+      body = `<article class="card"><h2 class="place">${e(s.n)}</h2><p class="sub">${e(sub)} · ${e(snap.label)}</p>
+        ${s.p && !hc ? '<p>A people or culture of this time, with no fixed borders. Its edges on the map are rough guesses.</p>' : ''}
+        <dl class="facts">${facts.map(([t, x]) => `<div><dt>${e(C.tagName(t))}</dt><dd>${e(x)}</dd></div>`).join('')}</dl></article>`;
+    } else {
+      body = `<h2 class="hist-title">${e((local || snap).title)}</h2><p>${e((local || snap).text)}</p>`;
+    }
+    document.getElementById('h-info').innerHTML = `${body}
+      ${!s ? '<p class="hint">Tap any area to see who lived there. Slide or use ‹ › to move through time.</p>' : ''}
+      <p class="fine">Borders are approximate, from historical-basemaps (André Ourednik).</p>`;
+  }
+
+  window.HistWorld = { init: c => { C = c; map = c.map; }, has, explore };
+})();

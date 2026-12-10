@@ -42,11 +42,15 @@ This app uses the Chalkboard's Supabase functions (`chalkboard_get` / `chalkboar
 ## Changing things
 After every change, run `tools/bump.sh`. It bumps the `?v=` numbers and the service worker version, so iPads load the new files.
 
-## History: the ancient world (Europe and Africa)
+## History: the whole world, 10,000 BCE to 2010
 
-- **Explore → History** on the Europe and Africa maps: four moments, 1500 BCE, 500 BCE, 323 BCE and 100 CE. Kingdoms and empires are colored and have cards (`data/ancient.js`); every other people of the time is pale, and tapping it says so.
-- Borders: `data/ancient-eu.js` and `data/ancient-af.js`, built by `tools/build_ancient.py` from historical-basemaps by André Ourednik (github.com/aourednik/historical-basemaps, GPL-3.0). They are approximate.
+- **Explore → History** on every map but Antarctica: a slider over 51 dates (10,000 BCE, 8000, 5000 … 1945, 1960, 1994, 2010). Each date has a short story (`data/hist-world.js`).
+- Kingdoms and empires are colored (each name keeps its color over time where it can; neighbors never share one). Peoples and cultures without a state are pale. Tapping anything shows a card: hand-written for the ancient empires on 1500 BCE, 500 BCE, 323 BCE and 100 CE (`data/ancient.js`), otherwise `data/hist-cards.js` (about 130 hand-written cards for the big empires and kingdoms, several names per card), from 1800 on today's country card when the name is a country today, and always what the data says (who ruled it, and from when to when it is on these maps, from `data/hist-index.js`).
+- Only the map's own continent is colored (plus Siberia on Asia's map, via `hist` in geo-as.js); names appear as you zoom, by size. Every map is locked: you can't drag the middle of the screen off its frame.
+- The source's 1492 names are kept as the nations' own names, except Quechua → Inca Empire and Mexihcah (Triple Alliance) → Aztec Empire; Great Khanate → Great Khanate (Yuan China).
+- Borders: `data/hist/<region>-<date>.js`, loaded one date at a time and kept offline once seen. Built by `tools/build_hist_world.py` from historical-basemaps by André Ourednik (github.com/aourednik/historical-basemaps, GPL-3.0). They are approximate.
 - The 1500 BCE source has peoples from later centuries (Urartu, Saba, Phrygians, Arameans, Cimmerians, Celtiberians, Illyrians, and "David and Solomon"): the build leaves them out or renames them (FIX in the tool).
+- On North America, a link switches to "How the U.S. grew" (below) and back.
 - No quiz yet.
 
 ## History: how the U.S. grew
@@ -73,7 +77,7 @@ Photos come from Wikimedia Commons under Creative Commons or public-domain licen
 
 ## South America
 
-The home screen has a North America / South America switch; each player remembers their choice, and Today's round, Topics, Explore and speed runs stay in that region. History: North America (how the U.S. grew), Europe and Africa (the ancient world).
+The home screen has a North America / South America switch; each player remembers their choice, and Today's round, Topics, Explore and speed runs stay in that region. History: every map but Antarctica (10,000 BCE to 2010), plus North America's year-by-year U.S. slider.
 
 - `data/geo-sa.js`: the South America map, built with `python3 -I tools/build_geo.py <naturalearth-dir> sa` (centered on 60°W, 22°S).
 - `data/sa-places.js` (countries), `sa-states.js` (the states, provinces, departments and regions of every South American country that has them), `sa-physical.js`, `sa-cities.js`, `sa-topics.js` (topics and teaching order).

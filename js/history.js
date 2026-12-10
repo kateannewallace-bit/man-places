@@ -170,6 +170,7 @@
     C.show(`
       <div class="crumbs"><button class="link" id="x-home">‹ Home</button></div>
       <div class="seg"><button id="x-pol">Political</button><button id="x-phy">Physical</button><button class="on">History</button></div>
+      <p class="fine"><button class="link" id="x-world">‹ All of history, 10,000 BCE to today</button></p>
       <div class="hist-ctl">
         <button class="btn round" id="h-prev" aria-label="Previous change">‹</button>
         <div class="hist-year" id="h-year">${y}</div>
@@ -182,6 +183,7 @@
     document.getElementById('x-home').onclick = C.home;
     document.getElementById('x-pol').onclick = () => C.exploreLayer('political');
     document.getElementById('x-phy').onclick = () => C.exploreLayer('physical');
+    document.getElementById('x-world').onclick = C.worldHistory;
     const slider = document.getElementById('h-slider');
     let pending = 0;
     slider.oninput = () => {

@@ -162,6 +162,11 @@
       this._anim = requestAnimationFrame(step);
     }
     apply() {
+      // Locked to the continent: the middle of the screen never leaves this map's frame, so you can't drag off into the stretched edges.
+      const cx = (this.vw / 2 - this.tx) / this.k, cy = (this.vh / 2 - this.ty) / this.k;
+      const qx = Math.max(0, Math.min(this.W, cx)), qy = Math.max(0, Math.min(this.H, cy));
+      if (qx !== cx) this.tx = this.vw / 2 - qx * this.k;
+      if (qy !== cy) this.ty = this.vh / 2 - qy * this.k;
       this.world.setAttribute('transform', `translate(${this.tx},${this.ty}) scale(${this.k})`);
       this.svg.style.setProperty('--k', this.k);
       for (const b of this.fine || []) b.g.style.visibility = this.k >= b.minK ? '' : 'hidden';

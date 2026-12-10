@@ -237,8 +237,19 @@ svg[data-layers="history"] .layer-phys, svg[data-layers="history"] .layer-river 
 .anc-people, .sw.anc-people { fill: #ece6da; background: #ece6da; }
 path.anc-people { stroke: #c9c0b0; stroke-width: .5px; }
 .lbl.anc-people { font-style: italic; fill: var(--ink-2); }
-.anc-snaps { margin-top: 8px; }
-.anc-snaps button { font-variant-numeric: lining-nums; }
+.hk0 { fill: #e6b9ae; }
+.hk1 { fill: #ecd08b; }
+.hk2 { fill: #b9b5e0; }
+.hk3 { fill: #a9c79b; }
+.hk4 { fill: #a9d3c6; }
+.hk5 { fill: #e9a982; }
+.hk6 { fill: #cdb2c9; }
+.hk7 { fill: #c9d98f; }
+.hk8 { fill: #9fc3dc; }
+.hk9 { fill: #e3c3a8; }
+.hk10 { fill: #d6a9b9; }
+.hk11 { fill: #bfcfa0; }
+.hist-ends { display: flex; justify-content: space-between; font-size: .8rem; color: var(--ink-2); margin: -6px 4px 6px; }
 .lbl.hist.country { font-variant: small-caps; letter-spacing: .06em; }
 .hist-ctl { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 4px 0 2px; }
 .hist-year { font-family: var(--serif); font-size: 2.6rem; font-weight: 600; font-variant-numeric: lining-nums tabular-nums; }

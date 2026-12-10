@@ -1,0 +1,155 @@
+// Cards for the empires and kingdoms on the history maps, keyed by the name in the map data.
+// One card can cover several names (the same empire under different names): list them in `as`.
+// sub: what it was, with dates. facts: [tag, text], 'where' first. Written to be true at every date the name appears.
+(function () {
+  const C = window.HIST_CARDS = {};
+  const card = (names, sub, facts) => { for (const n of [].concat(names)) C[n] = { sub, facts }; };
+
+  // ---------- the ancient world ----------
+  card('Indus valley civilization', 'Cities of the Indus, about 2600–1900 BCE', [['where', 'Along the Indus River, in what is now Pakistan and northwest India.'], ['fact', 'Its cities, like Mohenjo-daro, had straight streets, brick houses and drains. Its writing has never been read.']]);
+  card(['Egypt'], 'Kingdom on the Nile', [['where', 'Along the Nile, from the Mediterranean up to the first waterfalls.'], ['history', 'United about 3100 BCE, it lasted under pharaohs for about 3,000 years.']]);
+  card(['Achaemenid Empire', 'Persian Empire'], 'Persian empire, 550–330 BCE', [['where', 'From Egypt and Türkiye to India, with its heart in what is now Iran.'], ['history', 'Founded by Cyrus the Great; Alexander the Great conquered it.']]);
+  card('Empire of Alexander', 'Macedonian empire, 336–323 BCE', [['where', 'From Greece and Egypt to India.'], ['history', 'Alexander built it in about ten years and never lost a battle. His generals split it when he died.']]);
+  card(['Seleucid Kingdom', 'Seleucid Empire'], 'Greek kingdom, 312–63 BCE', [['where', 'From Syria to Iran at its biggest.'], ['history', 'Founded by Seleucus, one of Alexander’s generals. Rome took what was left.']]);
+  card(['Ptolemaic Kingdom', 'Ptolemaic Egypt'], 'Greek kingdom in Egypt, 305–30 BCE', [['where', 'Egypt, ruled from Alexandria.'], ['history', 'Founded by Ptolemy, one of Alexander’s generals. Cleopatra was its last queen.']]);
+  card(['Carthaginian Empire', 'Carthage'], 'Trading empire, about 650–146 BCE', [['where', 'Ruled from Carthage, near today’s Tunis, and across the western Mediterranean.'], ['history', 'Fought Rome in three wars. Rome destroyed the city in 146 BCE.']]);
+  card(['Roman Empire', 'Roman Republic', 'Rome'], 'Rome: a republic, then an empire', [['where', 'At its biggest, all around the Mediterranean, from Britain to Mesopotamia.'], ['history', 'Rome grew from one city in Italy. The western half fell in 476 CE.'], ['lang', 'Latin, which became Italian, French, Spanish, Portuguese and Romanian.']]);
+  card('Western Roman Empire', 'The western half of Rome, 395–476 CE', [['where', 'Italy, Gaul, Spain and North Africa.'], ['history', 'It ended in 476 when a Germanic general removed the last emperor.']]);
+  card(['Eastern Roman Empire', 'Byzantine Empire'], 'The eastern Roman Empire, 395–1453', [['where', 'Ruled from Constantinople, now Istanbul. At its biggest, from Italy to Egypt and Syria.'], ['lang', 'Greek. Its people called themselves Romans.'], ['history', 'It lasted 1,000 years after Rome fell, until the Ottomans took Constantinople in 1453.']]);
+  card(['Parthian Empire'], 'Empire in Iran, 247 BCE–224 CE', [['where', 'What is now Iran and Iraq.'], ['history', 'Rome’s great rival in the east, famous for horse archers.']]);
+  card(['Sasanian Empire', 'Sassanid Empire'], 'Persian empire, 224–651', [['where', 'From Iraq to Afghanistan.'], ['history', 'Rome’s and Byzantium’s rival for 400 years. The Arab conquests ended it.']]);
+  card(['Mauryan Empire', 'Maurya Empire'], 'Indian empire, about 322–185 BCE', [['where', 'Most of India, ruled from Pataliputra, now Patna.'], ['history', 'Its emperor Ashoka turned to Buddhism and carved messages of peace on stone pillars.']]);
+  card('Gupta Empire', 'Indian empire, about 320–550', [['where', 'Northern India.'], ['fact', 'A golden age: Indian mathematicians of this time used zero and the numbers we write today.']]);
+  card('Kushan Empire', 'Empire of Central Asia and India, about 30–375', [['where', 'From Afghanistan to northern India.'], ['trade', 'It sat in the middle of the Silk Road, between Rome, Persia and China.']]);
+  card(['Xiongnu', 'Southern Xiongnu'], 'Horse peoples’ empire, about 209 BCE–100 CE', [['where', 'The grasslands of Mongolia, north of China.'], ['history', 'China’s Great Wall was built and extended partly to keep them out.']]);
+  card(['Zhou states', 'Zhou'], 'Chinese kingdoms, about 1046–256 BCE', [['where', 'Along the Yellow and Yangtze rivers.'], ['history', 'The Zhou kings slowly lost power to rival states. Confucius lived in this time.']]);
+  card('Qin', 'Chinese kingdom, then empire, to 206 BCE', [['where', 'Western China at first, then all of it.'], ['history', 'In 221 BCE its king united China and called himself the First Emperor. China’s name may come from Qin.'], ['fact', 'The First Emperor was buried with an army of 8,000 clay soldiers.']]);
+  card(['Han', 'Han Empire'], 'Chinese empire, 202 BCE–220 CE', [['where', 'China, and west along the Silk Road.'], ['people', 'Most Chinese people still call themselves Han.'], ['fact', 'Paper was invented in this time.']]);
+  card(['Meroe', 'Kush'], 'Kingdom of Kush on the upper Nile', [['where', 'Up the Nile from Egypt, in what is now Sudan.'], ['history', 'Its kings ruled Egypt as pharaohs for about 80 years. Later its capital was Meroë.'], ['fact', 'Sudan has more pyramids than Egypt.']]);
+  card(['Axum', 'Aksum'], 'Kingdom in the Horn of Africa, about 100–940', [['where', 'What is now northern Ethiopia and Eritrea.'], ['history', 'A Red Sea trading power with its own coins. It became Christian in the 300s.']]);
+
+  card('Persia', 'Persia: the old name for Iran', [['where', 'What is now Iran.'], ['name', 'Europeans called it Persia; its own people called it Iran, which became its official name in 1935.']]);
+  card('Mongols', 'Mongol tribes after the empire', [['where', 'Mongolia.'], ['history', 'After the Yuan dynasty fell in 1368, the Mongols went back to the steppe, split into rival tribes.']]);
+
+  // ---------- Europe ----------
+  card('Holy Roman Empire', 'Empire of central Europe, 800/962–1806', [['where', 'Mostly what is now Germany, Austria, Czechia and northern Italy.'], ['gov', 'Hundreds of small states under one elected emperor.'], ['fact', 'A French writer joked it was neither holy, nor Roman, nor an empire.']]);
+  card(['Frankish Kingdom', 'Frankish Empire', 'Carolingian Empire', 'Franks'], 'Kingdom of the Franks, about 481–843', [['where', 'France, the Low Countries and western Germany.'], ['history', 'Charlemagne, its greatest king, was crowned emperor in 800. France is named after the Franks.']]);
+  card(['Kievan Rus', 'Kyivan Rus'], 'State of the East Slavs, about 880–1240', [['where', 'From Kyiv north to Novgorod: parts of today’s Ukraine, Belarus and Russia.'], ['history', 'Founded by Vikings and Slavs. The Mongols destroyed it in 1240.']]);
+  card('Novgorod', 'Merchant republic, 1136–1478', [['where', 'Northwest Russia, ruling the forests to the Arctic.'], ['gov', 'A republic whose citizens met in an assembly. Moscow took it over in 1478.']]);
+  card(['Grand Duchy of Moscow', 'Tsardom of Muscovy', 'Muscovy'], 'Russian state, 1283–1721', [['where', 'Around Moscow, growing in every direction.'], ['history', 'It threw off Mongol rule in 1480. Ivan the Terrible was its first tsar, in 1547, and it spread across Siberia.']]);
+  card('Russian Empire', 'Empire, 1721–1917', [['where', 'From Poland to the Pacific: the biggest country on Earth.'], ['history', 'Peter the Great named it an empire. The revolution of 1917 ended it.']]);
+  card(['USSR', 'Soviet Union'], 'The Soviet Union, 1922–1991', [['where', 'Russia and 14 other republics, from Estonia to Tajikistan.'], ['gov', 'A communist state ruled by one party.'], ['history', 'It broke up in 1991 into 15 countries.']]);
+  card('White Russia', 'Anti-communist Russian forces, 1918–1922', [['where', 'Siberia and other parts of Russia.'], ['history', 'The “Whites” fought the communist “Reds” in Russia’s civil war, and lost.']]);
+  card(['Kalmar Union'], 'Union of the Nordic kingdoms, 1397–1523', [['where', 'Denmark, Norway and Sweden, with Iceland, Greenland and Finland.'], ['history', 'One queen, Margaret I of Denmark, united them. Sweden left in 1523.']]);
+  card(['Denmark-Norway'], 'Joint kingdom, 1524–1814', [['where', 'Denmark and Norway, with Iceland and Greenland.']]);
+  card(['Poland-Lithuania', 'Polish–Lithuanian Commonwealth', 'Lithuanian Commonwealth'], 'Joint kingdom, 1569–1795', [['where', 'From the Baltic almost to the Black Sea: Poland, Lithuania, Belarus and much of Ukraine.'], ['gov', 'Its nobles elected the king.'], ['history', 'Russia, Prussia and Austria split it up by 1795.']]);
+  card('Austrian Empire', 'Empire, 1804–1867', [['where', 'Austria, Hungary, Czechia and more of central Europe.'], ['history', 'Ruled by the Habsburgs. In 1867 it became Austria-Hungary.']]);
+  card(['Austria-Hungary', 'Austro-Hungarian Empire'], 'Double monarchy, 1867–1918', [['where', 'Central Europe, from the Alps to the Carpathians.'], ['history', 'The killing of its heir in 1914 started World War I. It broke up when the war ended.']]);
+  card('Prussia', 'Kingdom, 1701–1918', [['where', 'Northern Germany and what is now northern Poland.'], ['history', 'It united Germany in 1871.']]);
+  card(['Golden Horde', 'Khanate of the Golden Horde'], 'Mongol khanate, about 1242–1502', [['where', 'The grasslands of Ukraine and southern Russia.'], ['history', 'For 200 years Russian princes paid it tribute.']]);
+  card(['Volga Bulgars', 'Bulgar Khanate'], 'Kingdom on the Volga, about 700–1236', [['where', 'The middle Volga, near today’s Kazan.']]);
+  card('Khazars', 'Khaganate of the steppe, about 650–969', [['where', 'Between the Black Sea and the Caspian Sea.'], ['fact', 'Its rulers became Jewish.']]);
+  card(['Cuman-Kipchak confederation', 'Cuman Khanates', 'Kimek-Kipchak khaganate'], 'Turkic horse peoples, about 900–1240', [['where', 'The grasslands from the Danube to Kazakhstan.'], ['history', 'The Mongols conquered them.']]);
+  card('Teutonic Knights', 'Crusader state, 1230–1525', [['where', 'The Baltic coast, in what is now Poland, Russia and the Baltic countries.']]);
+  card(['Venice'], 'Merchant republic, 697–1797', [['where', 'Venice, the Adriatic coast and Greek islands.'], ['trade', 'Its ships carried spices and silk from the east for 1,000 years.']]);
+  card('Papal States', 'Lands ruled by the Pope, 756–1870', [['where', 'Central Italy, around Rome.'], ['history', 'Italy took them in 1870. Today only Vatican City is left.']]);
+
+  // ---------- the Islamic world and the Middle East ----------
+  card(['Umayyad Caliphate', 'Caliphate of Cordoba', 'Umayyad Emirate'], 'Caliphate, 661–750 (and in Spain to 1031)', [['where', 'From Spain to Central Asia, ruled from Damascus.'], ['history', 'The first great Muslim dynasty. Its last prince fled to Spain and ruled from Córdoba.']]);
+  card('Abbasid Caliphate', 'Caliphate, 750–1258', [['where', 'From North Africa to Central Asia, ruled from Baghdad.'], ['fact', 'Baghdad’s House of Wisdom gathered books from Greece, Persia and India. The Mongols destroyed the city in 1258.']]);
+  card('Fatimid Caliphate', 'Caliphate, 909–1171', [['where', 'North Africa, Egypt and Syria.'], ['history', 'It founded Cairo in 969.']]);
+  card(['Mamluke Sultanate', 'Mamluk Sultanate'], 'Sultanate, 1250–1517', [['where', 'Egypt and Syria, ruled from Cairo.'], ['history', 'Mamluks were soldiers who had been enslaved as boys and then took power. They stopped the Mongols in 1260.']]);
+  card(['Seljuk Empire', 'Great Seljuk Empire', 'Seljuk Sultanate', 'Sultanate of Rum'], 'Turkish empire, 1037–1194', [['where', 'From Türkiye to Central Asia.'], ['history', 'Their wars with Byzantium led to the Crusades.']]);
+  card('Ottoman Empire', 'Empire, about 1299–1922', [['where', 'At its biggest, from Hungary to Iraq and around the Mediterranean to Algeria, ruled from Istanbul.'], ['history', 'It took Constantinople in 1453. It fell after World War I, and Türkiye took its place.']]);
+  card('Safavid Empire', 'Persian empire, 1501–1736', [['where', 'Iran and its neighbors.'], ['history', 'It made Shia Islam Iran’s religion. Its capital, Isfahan, was one of the world’s most beautiful cities.']]);
+  card(['Timurid Empire', 'Timurid Emirates'], 'Empire of Timur, 1370–1507', [['where', 'From Türkiye to India, ruled from Samarkand.'], ['history', 'Timur, also called Tamerlane, conquered it in a few brutal decades.']]);
+  card(['Ilkhanate'], 'Mongol khanate, 1256–1335', [['where', 'Iran and Iraq.'], ['history', 'Founded by Genghis Khan’s grandson Hulagu, who destroyed Baghdad in 1258.']]);
+  card(['Ghaznavid Emirate'], 'Turkish empire, 977–1186', [['where', 'Afghanistan, Iran and northern India.']]);
+  card(['Buwayhid Emirates'], 'Persian dynasty, 934–1062', [['where', 'Iran and Iraq. Its emirs ruled Baghdad in the caliph’s name.']]);
+  card(['Arabs', 'Arabia'], 'Arabian Peninsula', [['where', 'The Arabian Peninsula.'], ['history', 'Islam began here in the 600s.']]);
+  card('Hejaz', 'Kingdom, 1916–1925', [['where', 'The Red Sea coast of Arabia, with Mecca and Medina.'], ['history', 'Saudi Arabia took it over.']]);
+
+  // ---------- Asia ----------
+  card(['Mongol Empire'], 'Empire, 1206–about 1294', [['where', 'At its biggest, from Korea to Hungary’s border: the largest connected land empire ever.'], ['history', 'Founded by Genghis Khan. After about 1260 it split into four khanates.']]);
+  card(['Great Khanate', 'Great Khanate (Yuan China)', 'Yuan', 'Yuan Empire'], 'Mongol khanate and Chinese dynasty (Yuan), 1271–1368', [['where', 'China and Mongolia, ruled from Beijing.'], ['history', 'Kublai Khan, Genghis Khan’s grandson, founded it. Marco Polo visited.']]);
+  card(['Chagatai Khanate'], 'Mongol khanate, 1225–1680s', [['where', 'Central Asia, between Iran and China.']]);
+  card(['White Horde', 'Blue Horde'], 'Part of the Golden Horde', [['where', 'The steppes of Kazakhstan and southern Russia.']]);
+  card(['Quazaq Khanate', 'Kazakh Khanate'], 'Kazakh khanate, 1465–1847', [['where', 'What is now Kazakhstan.'], ['history', 'Russia took it over in the 1800s.']]);
+  card(['central Asian khanates', 'Khiva Khanate'], 'Khanates of Central Asia', [['where', 'What is now Uzbekistan and Turkmenistan: Khiva, Bukhara, Kokand.'], ['history', 'Russia conquered them in the 1860s–70s.']]);
+  card(['Göktürks', 'Turkic Khaganate'], 'Turkic empire, 552–744', [['where', 'From Mongolia to the Black Sea.'], ['fact', 'The first people to call themselves Türk.']]);
+  card(['Uyghurs', 'Uyghur Khaganate'], 'Turkic khaganate, 744–840', [['where', 'Mongolia, and later what is now Xinjiang in China.']]);
+  card(['Ruanruan', 'Rouran'], 'Khaganate of the steppe, about 330–555', [['where', 'Mongolia.']]);
+  card(['Kara Khitai Khaganate', 'Liao'], 'Khitan empire', [['where', 'Northern China and Mongolia; later Central Asia.'], ['name', 'The Khitans gave China one of its old names, Cathay.']]);
+  card(['Jin', 'Jin Empire'], 'Jurchen empire in north China, 1115–1234', [['where', 'Northern China and Manchuria.'], ['history', 'The Mongols conquered it.']]);
+  card(['Xixia', 'Western Xia'], 'Tangut kingdom, 1038–1227', [['where', 'Northwest China.'], ['history', 'Genghis Khan died during his war against it.']]);
+  card(['Tibetan Empire', 'Tufan Empire'], 'Tibetan empire, about 618–842', [['where', 'Tibet and the lands around it, from Nepal to China.']]);
+  card('Tibet', 'Tibet', [['where', 'The high plateau north of the Himalayas.'], ['history', 'Ruled by the Dalai Lamas from the 1600s. China has ruled it since 1950.']]);
+  card(['Sui Empire', 'Sui'], 'Chinese empire, 581–618', [['where', 'All of China.'], ['history', 'It united China again after 300 years, and built the Grand Canal.']]);
+  card(['Tang Empire', 'Tang'], 'Chinese empire, 618–907', [['where', 'China and west into Central Asia.'], ['fact', 'A golden age of poetry. Its capital, Chang’an, had about a million people.']]);
+  card(['Song Empire', 'Song'], 'Chinese empire, 960–1279', [['where', 'China; after 1127 only the south.'], ['fact', 'It had printed books, paper money, compasses and gunpowder. The Mongols conquered it.']]);
+  card(['Ming Empire', 'Ming Chinese Empire'], 'Chinese empire, 1368–1644', [['where', 'China, ruled from Beijing.'], ['history', 'It built most of the Great Wall you can see today, and the Forbidden City. Zheng He’s treasure ships sailed to Africa.']]);
+  card(['Manchu Empire', 'Qing Empire', 'Qing'], 'Chinese empire, 1644–1912', [['where', 'China, Mongolia, Tibet and Taiwan.'], ['history', 'The Manchus from the northeast ruled China. China’s last emperor, Puyi, gave up the throne at six.']]);
+  card(['Chinese Warlords', 'Chinese warlords', 'Post-Ming warlords'], 'China split among generals', [['where', 'China.'], ['history', 'Generals ruled parts of China when no government was strong enough to rule it all.']]);
+  card(['Manchuria'], 'Northeast China', [['where', 'Northeast China.'], ['history', 'Japan ruled it as “Manchukuo” from 1932 to 1945.']]);
+  card(['Empire of Japan'], 'Japan, 1868–1947', [['where', 'Japan, and at its biggest Korea, Taiwan and much of East Asia and the Pacific.'], ['history', 'It lost everything outside Japan in World War II.']]);
+  card(['Shogun Japan (Kamakura)', 'Kamakura Shogunate'], 'Japan under the shoguns, 1185–1333', [['where', 'Japan.'], ['gov', 'Military rulers called shoguns ruled while the emperor stayed in Kyoto. It drove off two Mongol invasions.']]);
+  card(['Tokugawa Shogunate', 'Tokugawa shogunate'], 'Japan under the Tokugawa shoguns, 1603–1868', [['where', 'Japan, ruled from Edo, now Tokyo.'], ['history', '250 years of peace, with Japan mostly closed to foreigners.']]);
+  card(['Sultanate of Delhi'], 'Sultanate, 1206–1526', [['where', 'Northern India, ruled from Delhi.'], ['history', 'It held off the Mongols. Babur defeated it and founded the Mughal Empire.']]);
+  card('Mughal Empire', 'Empire, 1526–1857', [['where', 'Most of India, Pakistan and Bangladesh.'], ['fact', 'The emperor Shah Jahan built the Taj Mahal for his wife.']]);
+  card('Maratha Confederacy', 'Indian empire, 1674–1818', [['where', 'Western and central India.'], ['history', 'It took over much of the Mughal Empire, then lost to the British.']]);
+  card(['British Raj'], 'British rule in India, 1858–1947', [['where', 'What is now India, Pakistan, Bangladesh and Myanmar.'], ['history', 'It ended with independence in 1947.']]);
+  card(['Rajput kingdoms'], 'Kingdoms of Rajasthan', [['where', 'Northwest India.'], ['fact', 'Famous for their desert forts.']]);
+  card(['Vijayanagara'], 'South Indian empire, 1336–1646', [['where', 'Southern India.'], ['fact', 'Its capital’s ruins, at Hampi, cover about 40 km² (15 square miles).']]);
+  card(['Chola Empire'], 'South Indian empire, about 848–1279', [['where', 'Southern India; its navy reached Sri Lanka and Southeast Asia.']]);
+  card(['Khmer Empire'], 'Empire, 802–1431', [['where', 'Cambodia and much of Southeast Asia.'], ['fact', 'It built Angkor Wat, the biggest religious building in the world.']]);
+  card(['Srivijaya Empire'], 'Sea empire, about 650–1275', [['where', 'Sumatra and the Malay Peninsula.'], ['trade', 'It controlled the sea route between India and China.']]);
+  card(['Majapahit', 'Majapahit Empire'], 'Sea empire, 1293–about 1527', [['where', 'Java and much of Indonesia.']]);
+  card(['Ayutthaya', 'Rattanakosin Kingdom'], 'Kingdom of Siam (Thailand)', [['where', 'What is now Thailand.'], ['history', 'Ayutthaya was the capital from 1351 to 1767; then Bangkok. Siam was never a European colony.']]);
+  card(['Đại Việt'], 'Vietnamese kingdom', [['where', 'Northern Vietnam.']]);
+  card(['Dutch East Indies', 'Netherlands Indies'], 'Dutch colony, 1800–1949', [['where', 'What is now Indonesia.'], ['history', 'It became independent Indonesia.']]);
+
+  // ---------- Africa ----------
+  card(['Empire of Ghana', 'Ghana'], 'West African empire, about 300–1200', [['where', 'What is now Mauritania and Mali, north of today’s Ghana, which is named after it.'], ['trade', 'Rich from gold traded across the Sahara.']]);
+  card('Mali', 'West African empire, about 1235–1600', [['where', 'Along the Niger River.'], ['history', 'Its king Mansa Musa, maybe the richest person ever, gave away so much gold on his trip to Mecca in 1324 that gold lost value in Egypt.']]);
+  card('Songhai', 'West African empire, about 1430–1591', [['where', 'Along the Niger River, ruled from Gao.'], ['history', 'Timbuktu, with its scholars and libraries, was one of its cities. Moroccan soldiers with guns defeated it.']]);
+  card(['Kanem-Bornu', 'Kanem'], 'Empire around Lake Chad, about 700–1893', [['where', 'Around Lake Chad.'], ['fact', 'One of the longest-lasting kingdoms in history.']]);
+  card(['Hausa States'], 'City-states', [['where', 'Northern Nigeria.'], ['trade', 'Known for weaving, leather and trade across the Sahara.']]);
+  card(['Benin'], 'Kingdom of Benin, about 1180–1897', [['where', 'Southern Nigeria (not today’s country of Benin).'], ['fact', 'Famous for its bronze sculptures. Britain looted them in 1897.']]);
+  card(['Oyo'], 'Yoruba empire, about 1400–1836', [['where', 'Southwest Nigeria.']]);
+  card(['Asante', 'Ashanti'], 'Kingdom, 1701–1901', [['where', 'What is now Ghana.'], ['fact', 'Its kings sat on the Golden Stool, said to hold the people’s soul.']]);
+  card('Great Zimbabwe', 'Kingdom, about 1220–1450', [['where', 'What is now Zimbabwe, named after it.'], ['fact', 'Its city had great stone walls built without mortar.']]);
+  card(['Makkura', 'Makuria', 'Alwa'], 'Christian kingdoms of Nubia, about 400–1500', [['where', 'Along the Nile in what is now Sudan.']]);
+  card(['Ethiopia', 'Abyssinia'], 'Ethiopia', [['where', 'The highlands of the Horn of Africa.'], ['history', 'One of the oldest countries in the world, and one of only two in Africa never colonized.']]);
+  card(['Almoravid dynasty', 'Almohad Caliphate', 'Hafsid Caliphate'], 'Berber dynasties of North Africa', [['where', 'Morocco, Algeria, Tunisia and, for a time, Spain.']]);
+  card(['Luba', 'Lunda'], 'Central African kingdom', [['where', 'What is now southern Congo.']]);
+  card(['Merina Kingdom'], 'Kingdom of Madagascar, about 1540–1897', [['where', 'Madagascar.'], ['history', 'France took it over in 1897.']]);
+  card(['French West Africa'], 'French colonies, 1895–1958', [['where', 'Eight colonies, from Senegal to Niger.'], ['history', 'They became eight independent countries.']]);
+  card(['French Equatorial Africa'], 'French colonies, 1910–1958', [['where', 'Today’s Gabon, Congo, Central African Republic and Chad.']]);
+  card(['Belgian Congo', 'Zaire (Belgium)'], 'Belgian colony, 1908–1960', [['where', 'What is now the Democratic Republic of the Congo.'], ['history', 'Before that it was the private property of Belgium’s king, Leopold II, whose rule killed millions.']]);
+  card(['Anglo-Egyptian Sudan'], 'British–Egyptian rule, 1899–1956', [['where', 'What is now Sudan and South Sudan.']]);
+  card(['Union of South Africa'], 'British dominion, 1910–1961', [['where', 'What is now South Africa.']]);
+
+  // ---------- the Americas ----------
+  card(['Inca Empire'], 'Empire of the Andes, about 1438–1533', [['where', 'Along the Andes, from Ecuador to Chile.'], ['name', 'In Quechua, Tawantinsuyu, “the four parts together.”'], ['fact', 'Its roads ran 40,000 km (25,000 miles) through the mountains. It had no writing, but kept records with knotted strings.']]);
+  card(['Aztec Empire'], 'Empire of central Mexico, 1428–1521', [['where', 'Central Mexico, ruled from Tenochtitlan, where Mexico City is now.'], ['gov', 'Three cities in an alliance; the Mexica of Tenochtitlan led it.'], ['history', 'Spain conquered it in 1521.']]);
+  card(['Toltec Empire'], 'Mexican state, about 900–1150', [['where', 'Central Mexico, ruled from Tula.']]);
+  card(['Maya city-states', 'Mayas', 'Maya'], 'Maya cities', [['where', 'Southern Mexico, Guatemala and Belize.'], ['fact', 'The Maya had the only full writing system of the ancient Americas, and a calendar more exact than Europe’s.']]);
+  card(['Teotihuacan'], 'City and state, about 100 BCE–550 CE', [['where', 'Near Mexico City.'], ['fact', 'One of the world’s biggest cities in its time, with the Pyramid of the Sun.']]);
+  card(['Tiahuanaco Empire', 'Tiwanaku'], 'Andean state, about 500–1000', [['where', 'Around Lake Titicaca, in Bolivia and Peru.']]);
+  card(['Huari Empire', 'Wari'], 'Andean empire, about 600–1000', [['where', 'The Andes of Peru.']]);
+  card(['Viceroyalty of New Spain'], 'Spanish colony, 1521–1821', [['where', 'Mexico, Central America, the Caribbean and much of the U.S. West, plus the Philippines.']]);
+  card(['Viceroyalty of Peru'], 'Spanish colony, 1542–1824', [['where', 'At first almost all of Spanish South America, ruled from Lima.']]);
+  card(['Viceroyalty of New Granada'], 'Spanish colony, 1717–1819', [['where', 'Colombia, Venezuela, Ecuador and Panama.']]);
+  card(['Viceroyalty of the Río de la Plata'], 'Spanish colony, 1776–1814', [['where', 'Argentina, Uruguay, Paraguay and Bolivia, ruled from Buenos Aires.']]);
+  card(['Viceroyalty of Brazil', 'Kingdom of Brazil'], 'Portuguese Brazil, 1500–1822', [['where', 'Brazil.'], ['history', 'Portugal’s king moved here in 1808 to escape Napoleon. Brazil became independent in 1822.']]);
+  card(["Rupert's Land"], 'Fur-trading lands, 1670–1870', [['where', 'Everything that drains into Hudson Bay: much of Canada.'], ['history', 'Owned by the Hudson’s Bay Company until Canada bought it in 1870.']]);
+  card(['Anasazi', 'Ancestral Puebloans'], 'Ancestral Puebloan peoples, about 100–1300', [['where', 'The Four Corners of the U.S. Southwest.'], ['fact', 'They built cliff houses like those at Mesa Verde.']]);
+  card(['Thule', 'Dorset'], 'Arctic peoples', [['where', 'Arctic Canada and Greenland.'], ['history', 'The Thule, ancestors of the Inuit, spread east from Alaska about 1000 CE; the older Dorset people disappeared.']]);
+  card(['Iroquois', 'Haudenosaunee'], 'Confederacy of nations', [['where', 'Upstate New York and around Lake Ontario.'], ['gov', 'Five, later six, nations joined in one league with a shared council.']]);
+  card(['Comanche'], 'Nation of the southern Plains', [['where', 'Texas, Oklahoma and nearby.'], ['fact', 'Among the greatest horse riders in history.']]);
+  card(['Očhéthi Šakówiŋ'], 'The Sioux nations', [['where', 'The northern Great Plains.'], ['name', 'Means “Seven Council Fires.”']]);
+  card(['Michif Piyii (Métis)'], 'Métis homeland', [['where', 'The Canadian prairies.'], ['people', 'A people of mixed First Nations and European ancestry, with their own language, Michif.']]);
+
+  // ---------- Oceania ----------
+  card(["Tuʻi Tonga Empire"], 'Tongan sea empire, about 950–1865', [['where', 'Tonga, and at times Samoa, Fiji and other islands.']]);
+})();
