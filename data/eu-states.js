@@ -27,7 +27,7 @@
   s('FR-IDF', 'Île-de-France', 'Paris', fr, [['where', 'The small one in the north-middle, around Paris.'], ['people', 'About 12 million people, nearly one in five French people.']], { alt: ['Ile-de-France', 'Paris region'] });
   s('FR-HDF', 'Hauts-de-France', 'Lille', fr, [['where', 'The top, along Belgium and the English Channel.'], ['fact', 'The Channel Tunnel to England starts at Calais here.']]);
   s('FR-NOR', 'Normandy', 'Rouen', fr, [['where', 'Along the English Channel, west of Hauts-de-France.'], ['history', 'The D-Day landings of 1944 were on its beaches. Mont-Saint-Michel sits off its coast.']], { alt: ['Normandie'] });
-  s('FR-BRE', 'Brittany', 'Rennes', fr, [['where', 'The peninsula poking west into the Atlantic.'], ['lang', 'Breton, a Celtic language close to Welsh, is still spoken.']], { alt: ['Bretagne'] });
+  s('FR-BRE', 'Brittany', 'Rennes', fr, [['where', 'The peninsula poking west into the Atlantic.'], ['lang', 'Breton, a Celtic language, is still spoken. Its closest relative is Cornish, from Cornwall across the Channel: Britons from there settled Brittany about 1,500 years ago and gave it its name.']], { alt: ['Bretagne'] });
   s('FR-PDL', 'Pays de la Loire', 'Nantes', fr, [['where', 'On the Atlantic, where the Loire River meets the sea, below Brittany.']]);
   s('FR-CVL', 'Centre-Val de Loire', 'Orléans', fr, [['where', 'The middle of France, along the Loire.'], ['history', 'Famous for its castles. Joan of Arc freed Orléans in 1429.']], { alt: ['Centre'], capAlt: ['Orleans'] });
   s('FR-GES', 'Grand Est', 'Strasbourg', fr, [['where', 'The northeast, along Belgium, Luxembourg, Germany and Switzerland.'], ['fact', 'Champagne comes from here, and the European Parliament meets in Strasbourg.']]);
