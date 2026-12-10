@@ -1958,7 +1958,341 @@ window.HIST_QUIZ_REG = {
 "Dissolution of the Soviet Union"
 ]
 }
+],
+"oc": [
+{
+"y": 1300,
+"when": "About 1320–1350",
+"q": "The ancestors of the Māori reached New Zealand by what means?",
+"a": "Canoe voyages",
+"wrong": [
+"Walking over a land bridge",
+"Steamships",
+"Rafts from Peru"
+],
+"note": "Māori descend from East Polynesians who came in several waves.",
+"src": [
+"Māori people"
+]
+},
+{
+"y": 1500,
+"when": "Rapa Nui",
+"q": "What are the giant stone statues of Easter Island called?",
+"a": "Moai",
+"wrong": [
+"Tikis",
+"Totems",
+"Menhirs"
+],
+"note": "The early Rapa Nui people made nearly 1,000 of them. A Dutch explorer named the island on Easter Sunday 1722.",
+"src": [
+"Easter Island"
+]
+},
+{
+"y": 1810,
+"when": "1810",
+"q": "Which king united the Hawaiian Islands?",
+"a": "Kamehameha I",
+"wrong": [
+"Kalākaua",
+"Tupaia",
+"Tāufaʻāhau"
+],
+"note": "In 1810 Kamehameha agreed a peaceful union with Kauaʻi’s ruler, Kaumualiʻi.",
+"src": [
+"Kamehameha I"
+]
+},
+{
+"y": 1840,
+"when": "1840",
+"q": "What agreement between Māori leaders and the British was signed in 1840?",
+"a": "The Treaty of Waitangi",
+"wrong": [
+"The Magna Carta",
+"The Mabo decision",
+"The Treaty of Paris"
+],
+"note": "Disputes over it go on, with claims and settlements still being worked out.",
+"src": [
+"Māori people"
+]
+},
+{
+"y": 1893,
+"when": "1893",
+"q": "Which Hawaiian queen was overthrown in 1893?",
+"a": "Liliʻuokalani",
+"wrong": [
+"Kapiolani",
+"Victoria",
+"Pōmare"
+],
+"note": "United States citizens and agents took part, and the U.S. Congress later apologized.",
+"src": [
+"Overthrow of the Hawaiian Kingdom"
+]
+},
+{
+"y": 1901,
+"when": "1 January 1901",
+"q": "What happened to Australia’s six colonies on 1 January 1901?",
+"a": "They joined into one country",
+"wrong": [
+"They were sold to France",
+"They split into twelve",
+"They gave up elections"
+],
+"note": "They became states of the Commonwealth of Australia. Edmund Barton was the caretaker prime minister.",
+"src": [
+"Federation of Australia"
+]
+},
+{
+"y": 1200,
+"when": "About 950–1500",
+"q": "From which island group did the Tuʻi Tonga kings build their sea empire?",
+"a": "Tonga",
+"wrong": [
+"Hawaii",
+"New Zealand",
+"Japan"
+],
+"note": "It began to spread about 950 and was at its height from 1200 to 1500.",
+"src": [
+"Tuʻi Tonga Empire"
+]
+},
+{
+"y": 1959,
+"when": "1959",
+"q": "Which Pacific islands became the 50th U.S. state in 1959?",
+"a": "Hawaii",
+"wrong": [
+"Guam",
+"Samoa",
+"Tahiti"
+],
+"note": "Fewer than 8,000 of about 140,000 voters said no. Statehood began on 21 August 1959.",
+"src": [
+"Hawaii Admission Act"
+]
+},
+{
+"y": 1887,
+"when": "1887",
+"q": "In 1887, armed settlers forced which Hawaiian king to accept a new constitution that cut royal power?",
+"a": "Kalākaua",
+"wrong": [
+"Kamehameha I",
+"Kaumualiʻi",
+"Liliʻuokalani"
+],
+"note": "Many of the men were American settlers. The queen who followed tried to undo it.",
+"src": [
+"Kingdom of Hawaii"
+]
+}
+],
+"sa": [
+{
+"y": -3000,
+"when": "From about 3500 BCE",
+"q": "Which Peruvian civilization is the oldest known in the Americas?",
+"a": "Caral–Supe",
+"wrong": [
+"Inca",
+"Aztec",
+"Maya"
+],
+"note": "Its first city dates to about 3500 BCE, around the time of the early Egyptian pyramids and long before the Mexican Olmecs.",
+"src": [
+"Caral–Supe civilization"
+]
+},
+{
+"y": 300,
+"when": "Moche Peru",
+"q": "The Moche of Peru’s dry coast watered their crops with what?",
+"a": "Irrigation canals",
+"wrong": [
+"Rain barrels",
+"Melted ice",
+"Sea water"
+],
+"note": "The Moche are also known for painted pottery, gold work and huge adobe platforms called huacas.",
+"src": [
+"Moche culture"
+]
+},
+{
+"y": 550,
+"when": "500–600 CE",
+"q": "The ancient city of Tiwanaku stood near which lake?",
+"a": "Lake Titicaca",
+"wrong": [
+"Lake Victoria",
+"Lake Maracaibo",
+"Lake Baikal"
+],
+"note": "Tiwanaku is in western Bolivia. Its people saw the lake as the spiritual birthplace of their beliefs.",
+"src": [
+"Tiwanaku"
+]
+},
+{
+"y": 1450,
+"when": "The 1400s",
+"q": "The Incas had no writing like ours. What did they use to keep records?",
+"a": "Knotted strings",
+"wrong": [
+"Clay tablets",
+"Palm-leaf books",
+"Carved bones"
+],
+"note": "The strings are called quipu. The Incas also built a huge road network, without wheels or iron.",
+"src": [
+"Inca Empire"
+]
+},
+{
+"y": 1532,
+"when": "1532",
+"q": "Which Spaniard captured the Inca ruler Atahualpa in 1532?",
+"a": "Francisco Pizarro",
+"wrong": [
+"Hernán Cortés",
+"Christopher Columbus",
+"Ferdinand Magellan"
+],
+"note": "Pizarro struck while the empire was split by a war between the princes Huáscar and Atahualpa.",
+"src": [
+"Spanish conquest of the Inca Empire"
+]
+},
+{
+"y": 1700,
+"when": "1540s–1860s",
+"q": "Of the Africans forced across the Atlantic, where were about 5.5 million taken?",
+"a": "Brazil",
+"wrong": [
+"Argentina",
+"Chile",
+"Peru"
+],
+"note": "That was close to half of the 12 million. People who escaped built settlements called quilombos.",
+"src": [
+"Slavery in Brazil"
+]
+},
+{
+"y": 1820,
+"when": "The early 1800s",
+"q": "Which Venezuelan leader, called “the Liberator”, helped free six countries from Spain?",
+"a": "Simón Bolívar",
+"wrong": [
+"Che Guevara",
+"José Martí",
+"Pizarro"
+],
+"note": "Bolívar led what are now Bolivia, Colombia, Ecuador, Panama, Peru and Venezuela to independence.",
+"src": [
+"Simón Bolívar"
+]
+},
+{
+"y": 1835,
+"when": "1831–1836",
+"q": "On which ship did Charles Darwin sail around South America?",
+"a": "HMS Beagle",
+"wrong": [
+"The Mayflower",
+"The Endurance",
+"The Santa Maria"
+],
+"note": "The five-year voyage shaped Darwin’s ideas, set out in On the Origin of Species in 1859.",
+"src": [
+"Charles Darwin"
+]
+},
+{
+"y": 700,
+"when": "The Wari",
+"q": "The Wari of Peru tied their cities together with what, long before the Incas?",
+"a": "A network of roads",
+"wrong": [
+"Canals for ships",
+"Telegraph lines",
+"A great wall"
+],
+"note": "The Wari arose about 600 CE in the Ayacucho region. Sharing beer at feasts helped them govern.",
+"src": [
+"Wari Empire"
+]
+},
+{
+"y": 1500,
+"when": "1500",
+"q": "Which Portuguese navigator landed in what is now Brazil in 1500?",
+"a": "Pedro Álvares Cabral",
+"wrong": [
+"Vasco da Gama",
+"Francisco Pizarro",
+"Ferdinand Magellan"
+],
+"note": "Portugal claimed the land. The Treaty of Tordesillas had already divided the New World between Spain and Portugal.",
+"src": [
+"Colonial Brazil"
+]
+},
+{
+"y": 1550,
+"when": "Colonial Brazil",
+"q": "What gave Brazil its name?",
+"a": "Brazilwood, a tree",
+"wrong": [
+"A Portuguese king",
+"A silver mine",
+"A river"
+],
+"note": "Later the colony’s wealth came from sugar, then gold and diamonds, with enslaved Africans doing the work.",
+"src": [
+"Colonial Brazil"
+]
+},
+{
+"y": 1600,
+"when": "The 1600s",
+"q": "The great silver mountain of Spain’s colony of Peru was at which town?",
+"a": "Potosí",
+"wrong": [
+"Cusco",
+"Quito",
+"Santiago"
+],
+"note": "Cerro Rico there became the world’s largest silver mine. The viceroy ruled from Lima.",
+"src": [
+"Viceroyalty of Peru"
+]
+},
+{
+"y": 1808,
+"when": "1808",
+"q": "In 1808, the Portuguese royal court fled across the ocean and made which city its capital?",
+"a": "Rio de Janeiro",
+"wrong": [
+"Lisbon",
+"Buenos Aires",
+"Lima"
+],
+"note": "The court stayed in Brazil until 1821.",
+"src": [
+"Transfer of the Portuguese Court to Brazil"
+]
+}
 ]
 };
 // World questions (data/hist-quiz.js ids) that also belong to each continent's quiz.
-window.HIST_QUIZ_SHARED = {"af": ["hq9", "hq12", "hq17", "hq28", "hq50", "hq54", "hq61", "hq69", "hq88", "hq96", "hq99", "hq102", "hq104", "hq105"], "as": ["hq2", "hq6", "hq7", "hq11", "hq14", "hq15", "hq18", "hq19", "hq21", "hq23", "hq29", "hq30", "hq31", "hq38", "hq41", "hq44", "hq45", "hq47", "hq49", "hq53", "hq56", "hq57", "hq59", "hq60", "hq62", "hq64", "hq71", "hq73", "hq74", "hq75", "hq78", "hq100"], "eu": ["hq8", "hq10", "hq20", "hq22", "hq25", "hq34", "hq35", "hq39", "hq40", "hq42", "hq43", "hq46", "hq48", "hq51", "hq63", "hq65", "hq66", "hq70", "hq76", "hq77", "hq79", "hq80", "hq82", "hq83", "hq85", "hq86", "hq87", "hq90", "hq91", "hq92", "hq93", "hq94", "hq95", "hq97", "hq101", "hq107"]};
+window.HIST_QUIZ_SHARED = {"af": ["hq9", "hq12", "hq17", "hq28", "hq50", "hq54", "hq61", "hq69", "hq88", "hq96", "hq99", "hq102", "hq104", "hq105"], "as": ["hq2", "hq6", "hq7", "hq11", "hq14", "hq15", "hq18", "hq19", "hq21", "hq23", "hq29", "hq30", "hq31", "hq38", "hq41", "hq44", "hq45", "hq47", "hq49", "hq53", "hq56", "hq57", "hq59", "hq60", "hq62", "hq64", "hq71", "hq73", "hq74", "hq75", "hq78", "hq100"], "eu": ["hq8", "hq10", "hq20", "hq22", "hq25", "hq34", "hq35", "hq39", "hq40", "hq42", "hq43", "hq46", "hq48", "hq51", "hq63", "hq65", "hq66", "hq70", "hq76", "hq77", "hq79", "hq80", "hq82", "hq83", "hq85", "hq86", "hq87", "hq90", "hq91", "hq92", "hq93", "hq94", "hq95", "hq97", "hq101", "hq107"], "oc": [], "sa": ["hq67", "hq72", "hq108"]};
