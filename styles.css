@@ -225,6 +225,10 @@ svg[data-layers="history"] .layer-phys, svg[data-layers="history"] .layer-river 
 .h-france, .sw.h-france { fill: #b9b5e0; background: #b9b5e0; }
 .h-mexico, .sw.h-mexico { fill: #e9a982; background: #e9a982; }
 .h-russia, .sw.h-russia { fill: #cdb2c9; background: #cdb2c9; }
+.h-england, .sw.h-england { fill: #dcb0bd; background: #dcb0bd; }
+.h-netherlands, .sw.h-netherlands { fill: #f0bf86; background: #f0bf86; }
+.h-sweden, .sw.h-sweden { fill: #a8c4e0; background: #a8c4e0; }
+.h-csa, .sw.h-csa { fill: #b8b0a2; background: #b8b0a2; }
 .h-indep, .sw.h-indep { fill: #a9d3c6; background: #a9d3c6; }
 .h-shared { fill: url(#pat-shared); }
 .sw.h-shared { background: repeating-linear-gradient(45deg, #a9c79b 0 4px, #e6b9ae 4px 8px); }

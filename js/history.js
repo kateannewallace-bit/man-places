@@ -5,7 +5,7 @@
   const NS = 'http://www.w3.org/2000/svg';
   const WHO = window.HIST_WHO, CLAIMS = window.HIST_CLAIMS, STOPS = window.HIST_STOPS, OTHER = window.HIST_OTHER;
   const ITEMS = window.HIST_ITEMS, PATH = window.HIST_PATH;
-  const FIRST = 1783, LAST = 1959;
+  const FIRST = 1607, LAST = 1959;
   const TOPIC_ID = 'hist-us';
   let C = null;          // the app's helpers, from init()
   let map = null, group = null, regions = [], nodes = [];
@@ -53,11 +53,14 @@
   function regionsAt(date) {
     const out = [];
     for (const c of CLAIMS) if (c.from <= date && date <= c.to)
-      out.push({ spec: c.shape, d: shapeD(c.shape), who: c.who, name: c.name, note: c.note, from: c.from, to: c.to, ...shapeInfo(c.shape) });
+      out.push({ spec: c.shape, d: shapeD(c.shape), who: c.who, name: c.name, note: c.note, from: c.from, to: c.to, colony: !!c.colony, ...shapeInfo(c.shape) });
     for (const id in HIST.recs) {
       const r = HIST.recs[id];
       if (r.s > date || date > r.e) continue;
       let who = 'us';
+      // Confederate states, from the day each seceded to the spring of 1865.
+      const csa = (window.HIST_CSA || {})[r.n];
+      if (r.t === 'state' && csa && csa <= date && date <= window.HIST_CSA_END) who = 'csa';
       if (r.t === 'other') {
         if (!(id in OTHER) || !OTHER[id]) continue;
         who = OTHER[id](date);
@@ -105,6 +108,8 @@
     ensureLayer();
     map.setLayerMode('history');
     regions = regionsAt(date);
+    // The world and U.S. history views each have a layer; only this one shows.
+    map.svg.querySelectorAll('g.layer-hist').forEach(g => { g.style.display = g === group ? '' : 'none'; });
     group.innerHTML = '';
     nodes = regions.map((r, i) => {
       const n = document.createElementNS(NS, 'path');
@@ -121,9 +126,9 @@
     const biggest = {};
     for (const r of regions) { const a = (r.b[2] - r.b[0]) * (r.b[3] - r.b[1]); if (!biggest[r.who] || biggest[r.who].a < a) biggest[r.who] = { r, a }; }
     for (const r of regions) {
-      if (r.who !== 'us' && ['britain', 'canada', 'spain', 'france', 'mexico', 'russia'].includes(r.who) && biggest[r.who].r !== r) continue;
+      if (!r.colony && r.who !== 'us' && r.who !== 'csa' && ['britain', 'canada', 'spain', 'france', 'mexico', 'russia', 'england', 'netherlands', 'sweden'].includes(r.who) && biggest[r.who].r !== r) continue;
       const w = r.b[2] - r.b[0], a = w * (r.b[3] - r.b[1]);
-      if (r.who === 'us') {
+      if (r.who === 'us' || r.who === 'csa' || r.colony) {
         if (opt.claimsOnly) continue;
         L.push({ x: r.c[0], y: r.c[1], text: r.name, size: 11.5, cls: 'state hist', rank: 1e6 - a, fitW: w, minZ: a > 3000 ? 0 : 1.4 });
       } else L.push({ x: r.c[0], y: r.c[1], text: WHO[r.who] && r.who !== 'contested' && r.who !== 'disputed' && r.who !== 'shared' && r.who !== 'indep' ? WHO[r.who] : r.name, size: 13, cls: 'country hist', rank: -a, fitW: w * 1.6, always: a > 2500 });
@@ -225,9 +230,10 @@
     if (r) {
       body = `<article class="card">
         <h2 class="place">${C.esc(r.name)}</h2>
-        <p class="sub">${r.who === 'us' ? C.esc(TYPE[r.type] || 'United States') + ' · ' : C.esc(WHO[r.who]) + ' · '}${span(r)}</p>
+        <p class="sub">${r.colony ? (r.who === 'us' ? 'State · ' : 'Colony of ' + C.esc(WHO[r.who]) + ' · ') : r.who === 'us' ? C.esc(TYPE[r.type] || 'United States') + ' · ' : r.who === 'csa' ? 'Confederate state · ' : C.esc(WHO[r.who]) + ' · '}${r.who === 'csa' ? '1861–1865' : span(r)}</p>
         ${r.note ? `<p>${C.esc(r.note)}</p>` : ''}
-        ${r.who === 'us' ? `<p class="fine">This shape from ${fmtDate(r.from)} to ${fmtDate(r.to)}. Source: Newberry Library.</p>` : ''}
+        ${r.colony ? '<p class="fine">Drawn with the state’s later border (Newberry Library). The colony’s real border moved over time, and most of it was Native land.</p>'
+          : r.who === 'us' || r.who === 'csa' ? `<p class="fine">This shape from ${fmtDate(r.from)} to ${fmtDate(r.to)}. Source: Newberry Library.</p>` : ''}
         ${r.note ? C.sources(((CLAIMS.find(c => c.name === r.name && c.note === r.note) || {}).src) || []) : ''}
       </article>`;
     } else if (s) {
@@ -247,9 +253,10 @@
   }
   // Sub-topics, broad to narrow: the whole story, then three eras.
   const ERAS = [
-    { id: 'hist-us-early', name: 'A new country, 1783–1819', test: it => it.year < 1820 },
+    { id: 'hist-us-colonies', name: 'Colonies and revolution, 1607–1782', test: it => it.year < 1783 },
+    { id: 'hist-us-early', name: 'A new country, 1783–1819', test: it => it.year >= 1783 && it.year < 1820 },
     { id: 'hist-us-west', name: 'Westward, 1820–1853', test: it => it.year >= 1820 && it.year <= 1853 },
-    { id: 'hist-us-last', name: 'The last pieces, 1854–1959', test: it => it.year > 1853 },
+    { id: 'hist-us-last', name: 'Civil War to fifty states, 1854–1959', test: it => it.year > 1853 },
   ];
   const itemsIn = tid => {
     const era = ERAS.find(e => e.id === tid);
@@ -262,7 +269,7 @@
   }
   function checkStar(p) {
     const won = [];
-    for (const t of [{ id: TOPIC_ID, name: 'How the U.S. grew' }, ...ERAS]) {
+    for (const t of [{ id: TOPIC_ID, name: 'U.S. history' }, ...ERAS]) {
       const s = status(p, t.id);
       if (s.star && !p.stars[t.id]) { p.stars[t.id] = { at: Date.now() }; won.push(t.name); }
     }
@@ -275,7 +282,7 @@
     C.setScreen('topics');
     map.clearMarks(); map.setCities([]);
     load().then(() => {
-      paint(tid === 'hist-us-last' ? 18981210 : tid === 'hist-us-early' ? 18031220 : 18531230);
+      paint(tid === 'hist-us-last' ? 18981210 : tid === 'hist-us-early' ? 18031220 : tid === 'hist-us-colonies' ? 17400701 : 18531230);
       map.setLabels(labels({ claimsOnly: true }));
       map.onTap = null;
       map.fit(tid === 'hist-us-last' ? [0, 0, GEO.w, GEO.h] : mainBox(), 10);
@@ -285,14 +292,14 @@
     const row = e => { const st = status(p, e.id); const pct = Math.round(100 * st.done / Math.max(1, st.total));
       return `<li><button class="topic" data-id="${e.id}"><span class="tname">${C.esc(e.name)}</span><span class="tmeta">${st.star ? '<span class="star">★</span>' : ''}<span class="bar"><span style="width:${pct}%"></span></span><span class="count">${st.done}/${st.total}</span></span></button></li>`; };
     C.show(`
-      <div class="crumbs"><button class="link" id="t-up">‹ ${era ? 'How the U.S. grew' : 'History'}</button></div>
-      <h1 class="screen-title">${era ? C.esc(era.name) : 'How the U.S. grew'}</h1>
+      <div class="crumbs"><button class="link" id="t-up">‹ ${era ? 'U.S. history' : 'History'}</button></div>
+      <h1 class="screen-title">${era ? C.esc(era.name) : 'U.S. history'}</h1>
       <div class="row"><button class="btn primary" id="t-practice">Practice this</button><button class="btn" id="t-slider">Time slider</button></div>
       ${era ? `<ul class="itemlist">${itemsIn(tid).map(id => `<li class="${itemMastered(p, id) ? 'm' : p.seen[id] ? 's' : ''}">${C.esc(ITEMS[id].name)}</li>`).join('')}</ul>`
         : `<p class="fine">${s.done} of ${s.total} mastered.</p><ul class="topics">${ERAS.map(row).join('')}</ul>`}`);
     document.getElementById('t-up').onclick = () => era ? topic(TOPIC_ID) : C.topics('history');
     document.getElementById('t-practice').onclick = () => start(tid);
-    document.getElementById('t-slider').onclick = () => { state.year = era ? yearOf((ERAS.indexOf(era) === 0 ? 18031220 : ERAS.indexOf(era) === 1 ? 18480704 : 18670701)) : 1803; explore(); };
+    document.getElementById('t-slider').onclick = () => { state.year = era ? yearOf(({ 'hist-us-colonies': 16070514, 'hist-us-early': 18031220, 'hist-us-west': 18480704, 'hist-us-last': 18610302 })[era.id]) : 1607; explore(); };
     C.panel().querySelectorAll('.topic').forEach(b => b.onclick = () => topic(b.dataset.id));
   }
 
@@ -352,7 +359,8 @@
     C.show(`${bar()}<p class="eyebrow">${C.kid() ? 'A piece of history' : 'New'}</p>${card(it, { intro: true })}<button class="btn primary big" id="next">Got it</button>`);
     document.getElementById('next').onclick = () => { round.i++; step(); };
   }
-  const CLAIMANTS = ['us', 'britain', 'spain', 'france', 'mexico', 'russia'];
+  // Wrong answers come from the claimants of that time.
+  const claimantsAt = d => d < 17830903 ? ['england', 'britain', 'france', 'spain', 'netherlands'] : d >= 18601220 && d <= 18650509 ? ['us', 'csa', 'mexico', 'britain'] : ['us', 'britain', 'spain', 'france', 'mexico', 'russia'];
   function ask(id, sk, s) {
     const it = ITEMS[id];
     s.t0 = Date.now();
@@ -390,7 +398,7 @@
     } else { // who
       right = WHO[it.who];
       q = `In <b>${yearOf(it.date)}</b>, who claimed the land outlined in black?`;
-      opts = [right, ...C.shuffle(CLAIMANTS.filter(w => w !== it.who)).slice(0, 3).map(w => WHO[w])];
+      opts = [right, ...C.shuffle(claimantsAt(it.date).filter(w => w !== it.who && !(it.date < 17070501 && w === 'britain') && !(it.date >= 17070501 && w === 'england'))).slice(0, 3).map(w => WHO[w])];
     }
     if (sk !== 'year') opts = C.shuffle(opts);
     C.show(`${bar()}<p class="prompt">${q}</p><div class="choices">${opts.map(o => `<button class="choice" data-v="${C.esc(o)}">${C.esc(o)}</button>`).join('')}</div>`);
@@ -399,7 +407,7 @@
       const ok = b.dataset.v === right;
       b.classList.add(ok ? 'ok' : 'no');
       if (!ok) C.panel().querySelector(`.choice[data-v="${CSS.escape(right)}"]`).classList.add('ok');
-      setTimeout(() => answer(it, sk, ok, ok ? '' : `It was ${C.esc(right)}.`), ok ? 350 : 900);
+      setTimeout(() => answer(it, sk, ok, ok ? '' : `It was ${/^(Dutch|Confederate|United)/.test(right) ? 'the ' : ''}${C.esc(right)}.`), ok ? 350 : 900);
     });
   }
   function answer(it, sk, ok, note) {

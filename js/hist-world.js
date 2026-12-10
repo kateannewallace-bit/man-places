@@ -76,6 +76,8 @@
   function paint() {
     ensureLayer();
     map.setLayerMode('history');
+    // The world and U.S. history views each have a layer; only this one shows.
+    map.svg.querySelectorAll('g.layer-hist').forEach(g => { g.style.display = g === group ? '' : 'none'; });
     const snap = SN()[state.i].id;
     const sn = SN()[state.i];
     const claims = claimsAt(sn);
@@ -157,7 +159,7 @@
     C.show(`
       <div class="crumbs"><button class="link" id="x-home">‹ Home</button></div>
       <div class="seg"><button id="x-pol">Political</button><button id="x-phy">Physical</button><button class="on">History</button></div>
-      ${map.region === 'na' ? '<p class="fine"><button class="link" id="x-us">How the U.S. grew, year by year ›</button></p>' : ''}
+      ${map.region === 'na' ? '<p class="fine"><button class="link" id="x-us">U.S. history, 1607 to 1959 ›</button></p>' : ''}
       <p class="fine"><button class="link" id="x-quiz">Quiz me on world history ›</button></p>
       <div class="hist-ctl">
         <button class="btn round" id="h-prev" aria-label="Earlier">‹</button>

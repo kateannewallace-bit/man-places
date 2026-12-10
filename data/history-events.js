@@ -116,7 +116,7 @@ window.HIST_STOPS = [
     text: 'The U.S. buys a strip of desert from Mexico for $10 million, for a railroad route to California. The border with Mexico is now the one we know.' },
   { date: 18610302, title: 'Territories fill the West',
     src: ['Confederate States of America', 'Dakota Territory', 'Nevada Territory', 'Colorado Territory', 'Thirteenth Amendment to the United States Constitution', 'Slavery in the United States'],
-    text: 'Seven slave states have left the Union and formed the Confederacy to protect slavery; four more will follow, and the Civil War begins in April. Congress creates the Dakota, Nevada and Colorado territories. The war ends slavery: the 13th Amendment abolished it in 1865, freeing about 4 million people. (This map shows states and territories, not the Confederacy.)' },
+    text: 'Seven slave states have left the Union and formed the Confederacy to protect slavery; four more will follow, and the Civil War begins in April. Congress creates the Dakota, Nevada and Colorado territories.' },
   { date: 18670701, title: 'Alaska, and Canada',
     src: ['Alaska Purchase', 'Canadian Confederation', 'Alaska Natives'],
     text: 'The U.S. buys Alaska from Russia for $7.2 million, about 2 cents an acre. Three months later, Canada becomes a country.',
@@ -241,3 +241,203 @@ window.HIST_ITEMS = {
 window.HIST_PATH = ['h-who-louisiana-1790', 'h-northwest-territory', 'h-who-ohio-1790', 'h-louisiana', 'h-who-louisiana-1802',
   'h-who-florida-1810', 'h-florida', 'h-who-california-1800', 'h-who-texas-1830', 'h-indian-territory', 'h-texas', 'h-oregon-country',
   'h-who-california-1840', 'h-oregon', 'h-mexican-cession', 'h-gadsden', 'h-who-alaska-1850', 'h-who-canada-1850', 'h-alaska', 'h-hawaii'];
+
+// ---------- Before 1783: the colonies, and the Civil War ----------
+// No state-level outlines exist before 1783, so each colony is drawn with its state's later border (Newberry), from
+// the year it was founded. At first only the coast was settled; the rest was Native land the colony claimed.
+window.HIST_WHO.england = 'England';
+window.HIST_WHO.netherlands = 'Dutch Republic';
+window.HIST_WHO.sweden = 'Sweden';
+window.HIST_WHO.csa = 'Confederate States';
+(function () {
+  const UNION = 17070501, INDEP = 17760704, END = 17830902;
+  // [shapes, [[from, who, name], …], note, sources]. Each period runs to the next one; the last to 1783.
+  const COLONIES = [
+    [['nb:202', 'nb:218'], [[16070514, 'england', 'Virginia']],
+      'Jamestown, founded in 1607, was the first permanent English settlement in the Americas. In 1619 Virginia’s House of Burgesses met, the first elected assembly in the Americas, and the first recorded Africans in English America arrived, about 20 people taken from a slave ship.',
+      ['Jamestown, Virginia', 'Colony of Virginia', 'Slavery in the colonial history of the United States']],
+    [['nb:80'], [[16201101, 'england', 'Massachusetts']],
+      'Pilgrims from the Mayflower founded Plymouth Colony in 1620, helped by the Wampanoag leader Massasoit and by Squanto. Puritans founded the Massachusetts Bay Colony nearby in 1628; the two were joined in 1691.',
+      ['Plymouth Colony', 'Massachusetts Bay Colony', 'Province of Massachusetts Bay']],
+    [['nb:128'], [[16230101, 'england', 'New Hampshire']],
+      'Settlers lived on the New Hampshire coast from 1623. It was named in 1629, after Hampshire in England, and became its own royal colony in 1679.',
+      ['Province of New Hampshire']],
+    [['nb:144'], [[16240501, 'netherlands', 'New Netherland'], [16640908, 'england', 'New York']],
+      'The Dutch made New Netherland a province in 1624, with New Amsterdam on Manhattan. England took it in 1664 and renamed it New York, after the Duke of York.',
+      ['New Netherland', 'New Amsterdam', 'Province of New York']],
+    [['nb:129'], [[16240501, 'netherlands', 'New Netherland'], [16640908, 'england', 'New Jersey']],
+      'Part of Dutch New Netherland until England took it in 1664; the Duke of York gave it to his supporters as New Jersey.',
+      ['New Netherland', 'Province of New Jersey']],
+    [['nb:82'], [[16340325, 'england', 'Maryland']],
+      'Lord Baltimore’s first settlers landed on March 25, 1634.',
+      ['Province of Maryland']],
+    [['nb:25'], [[16360303, 'england', 'Connecticut']],
+      'Founded in 1636 by Puritans from Massachusetts, led by Thomas Hooker.',
+      ['Connecticut Colony']],
+    [['nb:158'], [[16360601, 'england', 'Rhode Island']],
+      'Founded in 1636 by Roger Williams on Narragansett land, as a haven for people with different religious beliefs.',
+      ['Colony of Rhode Island and Providence Plantations']],
+    [['nb:28'], [[16380329, 'sweden', 'New Sweden'], [16550901, 'netherlands', 'New Netherland'], [16640908, 'england', 'Delaware']],
+      'Sweden’s only American colony, New Sweden (1638–1655), was on the Delaware River. The Dutch took it in 1655 and the English in 1664. From 1682 it was governed with Pennsylvania.',
+      ['New Sweden', 'Delaware Colony']],
+    [['nb:156'], [[16810304, 'england', 'Pennsylvania']],
+      'King Charles II granted it to William Penn, a Quaker, in 1681.',
+      ['Province of Pennsylvania']],
+    [['nb:117', 'nb:159'], [[16630324, 'england', 'Carolina']],
+      'Charles II granted Carolina to eight English noblemen in 1663. It was split into North and South Carolina in 1712.',
+      ['Province of Carolina']],
+    [['nb:44'], [[17320421, 'england', 'Georgia']],
+      'James Oglethorpe received its charter in 1732 and founded Savannah in 1733. It completed the Thirteen Colonies.',
+      ['Province of Georgia', 'Thirteen Colonies']],
+  ];
+  const out = [];
+  for (const [shape, periods, note, src] of COLONIES) {
+    const ps = [];
+    periods.forEach(([from, who, name], i) => {
+      const to = i + 1 < periods.length ? periods[i + 1][0] - 1 : END;
+      // English colonies became British with the union of England and Scotland, then states in 1776.
+      if (who === 'england' && to > UNION) {
+        if (from < UNION) ps.push([from, UNION - 1, 'england', name]);
+        ps.push([Math.max(from, UNION), INDEP - 1, 'britain', name]);
+        ps.push([INDEP, END, 'us', name]);
+      } else ps.push([from, to, who, name]);
+    });
+    for (const [from, to, who, name] of ps) {
+      if (name === 'Carolina' && from >= 17120101) continue;
+      out.push({ shape, who, from, to, name, note, src, colony: true });
+    }
+    if (periods[0][2] === 'Carolina') {
+      // After the split, two colonies with their own names.
+      for (const [s, n] of [['nb:117', 'North Carolina'], ['nb:159', 'South Carolina']]) {
+        out.push({ shape: s, who: 'britain', from: 17120101, to: INDEP - 1, name: n, note, src, colony: true });
+        out.push({ shape: s, who: 'us', from: INDEP, to: END, name: n, note, src, colony: true });
+      }
+      const i = out.findIndex(c => c.name === 'Carolina' && c.who === 'britain');
+      if (i >= 0) out[i].to = 17111231;
+    }
+  }
+  const C = window.HIST_CLAIMS;
+  // Older claims around the colonies, drawn first.
+  C.unshift(
+    { shape: 'geo:c-CAN', who: 'france', from: 16080703, to: 17630209, name: 'New France',
+      note: 'Samuel de Champlain founded Quebec in 1608. By 1754 only about 69,000 French settlers lived in all of New France; this map colors all of today’s Canada one way.',
+      src: ['Quebec City', 'New France'] },
+    { shape: 'nb:73', who: 'france', from: 16820409, to: 17621102, name: 'French Louisiana',
+      note: 'La Salle canoed down the Mississippi to the Gulf in 1682 and claimed its whole basin for France, naming it Louisiana. France gave the land west of the river to Spain in 1762.',
+      src: ['René-Robert Cavelier, Sieur de La Salle', 'Louisiana (New France)'] },
+    { shape: 'nb:41', who: 'spain', from: 16070101, to: 17630209, name: 'Spanish Florida',
+      note: 'Spain founded St. Augustine in 1565, the oldest town founded by Europeans in what is now the lower 48 states.',
+      src: ['St. Augustine, Florida', 'Spanish Florida'] },
+    { shape: 'nb:41', who: 'britain', from: 17630210, to: 17830902, name: 'British Florida',
+      note: 'Spain gave Florida to Britain in the Treaty of Paris of 1763, and got it back in 1783.',
+      src: ['Treaty of Paris (1763)', 'Spanish Florida'] },
+  );
+  C.push(...out);
+  // Spain's and Britain's lands reach back before 1783.
+  const back = (name, who, from) => C.filter(c => c.name === name && c.who === who && c.from === 17830101).forEach(c => { c.from = from; });
+  back('New Spain', 'spain', 16070101);
+  back('Captaincy General of Guatemala', 'spain', 16070101);
+  back('New Spain: California and New Mexico', 'spain', 16070101);
+  back('Spanish Texas', 'spain', 16900326);
+  back('Spanish Louisiana', 'spain', 17621103);
+  back('British North America', 'britain', 17630210);
+  back('Spanish Cuba', 'spain', 16070101);
+  back('Spanish Puerto Rico', 'spain', 16070101);
+  C.filter(c => c.shape === 'nb:45' && c.who === 'spain').forEach(c => { c.from = 16070101; });
+})();
+
+// The Confederacy: states from the day they seceded until spring 1865. Dates from the Confederacy's own list.
+window.HIST_CSA = {
+  'South Carolina': 18601220, Mississippi: 18610109, Florida: 18610110, Alabama: 18610111, Georgia: 18610119,
+  Louisiana: 18610126, Texas: 18610201, Virginia: 18610417, Arkansas: 18610506, Tennessee: 18610507, 'North Carolina': 18610520,
+};
+window.HIST_CSA_END = 18650509;
+
+window.HIST_STOPS.push(
+  { date: 16070514, title: 'Jamestown',
+    text: 'English colonists found Jamestown in Virginia, the first permanent English settlement in the Americas. Spain has held St. Augustine in Florida since 1565.',
+    people: 'Jamestown was built in the land of the Powhatan. Relations soon broke down into war.',
+    src: ['Jamestown, Virginia', 'St. Augustine, Florida'] },
+  { date: 16080703, title: 'Quebec',
+    text: 'Samuel de Champlain founds Quebec, the start of New France.', src: ['Quebec City', 'New France'] },
+  { date: 16190830, title: '1619',
+    text: 'The first recorded Africans in English America, about 20 people taken from a slave ship, arrive in Virginia. The same summer, Virginia’s House of Burgesses meets: the first elected assembly in the Americas.',
+    src: ['Slavery in the colonial history of the United States', 'Colony of Virginia'] },
+  { date: 16201221, title: 'The Mayflower',
+    text: 'Pilgrims from the Mayflower found Plymouth Colony in Massachusetts.',
+    people: 'They settled on Wampanoag land. A treaty with the Wampanoag leader Massasoit, and help from Squanto, kept the colony alive.',
+    src: ['Plymouth Colony', 'Mayflower'] },
+  { date: 16240501, title: 'New Netherland',
+    text: 'The Dutch make New Netherland a province, with New Amsterdam on Manhattan as its town.', src: ['New Netherland', 'New Amsterdam'] },
+  { date: 16640908, title: 'New Amsterdam becomes New York',
+    text: 'England takes New Netherland from the Dutch and renames it New York, after the Duke of York.',
+    src: ['Province of New York', 'New Netherland'] },
+  { date: 16820409, title: 'Louisiana',
+    text: 'La Salle canoes down the Mississippi to the Gulf of Mexico and claims its whole basin for France, naming it Louisiana. A year earlier, William Penn received Pennsylvania.',
+    src: ['René-Robert Cavelier, Sieur de La Salle', 'Province of Pennsylvania'] },
+  { date: 17330212, title: 'Thirteen colonies',
+    text: 'Georgia, chartered in 1732, completes the Thirteen Colonies. In 1707 England and Scotland joined, so the colonies are now British.',
+    src: ['Province of Georgia', 'Thirteen Colonies', 'Acts of Union 1707'] },
+  { date: 17630210, title: 'France loses North America',
+    text: 'After the French and Indian War (1754–1763), France gives Canada and the land east of the Mississippi to Britain, and Spain gives Florida to Britain. France had already given western Louisiana to Spain. A royal proclamation bars colonists from settling west of the Appalachians.',
+    people: 'The land beyond the Appalachians was Native land, and the proclamation set it aside as an Indian Reserve. Settlers soon pushed past the line anyway.',
+    src: ['French and Indian War', 'Treaty of Paris (1763)', 'Louisiana (New France)', 'Royal Proclamation of 1763'] },
+  { date: 17731216, title: 'The Boston Tea Party',
+    text: 'Protesting a tax law they had no say in, the Sons of Liberty dump about 340 chests of tea into Boston Harbor. “No taxation without representation.”',
+    src: ['Boston Tea Party'] },
+  { date: 17750419, title: 'The Revolution begins',
+    text: 'British soldiers and colonial militias fight at Lexington and Concord in Massachusetts: the first battles of the American Revolutionary War.',
+    src: ['Battles of Lexington and Concord', 'American Revolutionary War'] },
+  { date: 17760704, title: 'Independence',
+    text: 'Congress adopts the Declaration of Independence, written mostly by Thomas Jefferson. The thirteen colonies call themselves states.',
+    src: ['United States Declaration of Independence'] },
+  { date: 17811019, title: 'Yorktown',
+    text: 'George Washington’s army, with French soldiers and a French fleet, forces the British army at Yorktown to surrender. It is the last big battle of the war.',
+    src: ['Siege of Yorktown'] },
+  { date: 18490701, title: 'The gold rush',
+    text: 'Gold was found at Sutter’s Mill in January 1848. About 300,000 people rush to California; 1849 is the peak year, so they are called forty-niners. Nevada City is settled in 1849, and gold is found at Grass Valley in 1850; its Empire Mine became one of California’s richest.',
+    people: 'For Native Californians the gold rush was a disaster: whole tribes were driven off their land, and many people died from disease, hunger and attacks.',
+    src: ['California gold rush', 'Sutter\'s Mill', 'Nevada City, California', 'Grass Valley, California', 'Empire Mine State Historic Park'] },
+  { date: 18500909, title: 'California, a free state',
+    text: 'California becomes the 31st state, as a free state, in the Compromise of 1850. The same deal forces people in free states to help return those who escaped slavery.',
+    src: ['California gold rush', 'Compromise of 1850', 'Fugitive Slave Act of 1850'] },
+  { date: 18601220, title: 'Lincoln, and secession',
+    text: 'Abraham Lincoln, whose party opposes the spread of slavery, is elected president in November. In December South Carolina declares that it is leaving the Union.',
+    src: ['1860 United States presidential election', 'Ordinances of Secession'] },
+  { date: 18630704, title: '1863',
+    text: 'On January 1, Lincoln’s Emancipation Proclamation declares more than 3.5 million enslaved people in the Confederate states free. In July the Union wins at Gettysburg, the war’s bloodiest battle. West Virginia splits from Virginia and joins the Union.',
+    src: ['Emancipation Proclamation', 'Battle of Gettysburg', 'West Virginia'] },
+  { date: 18650619, title: 'The war ends',
+    text: 'Lee surrenders at Appomattox on April 9. Five days later Lincoln is shot. On June 19, the order freeing enslaved people is enforced in Texas: Juneteenth. In December the 13th Amendment ends slavery everywhere in the country; about 4 million people had been enslaved. About 700,000 soldiers died in the war.',
+    src: ['Battle of Appomattox Court House', 'Assassination of Abraham Lincoln', 'Juneteenth', 'Thirteenth Amendment to the United States Constitution', 'Slavery in the United States', 'American Civil War'] },
+);
+window.HIST_STOPS.sort((a, b) => a.date - b.date);
+
+// Quiz cards for the new years. 'year' items mark a place; 'who' items ask who claimed an area.
+Object.assign(window.HIST_ITEMS, {
+  'h-jamestown': { name: 'Jamestown', shape: 'nb:202', date: 16070514, year: 1607, sub: 'Virginia · 1607', skills: ['year'],
+    facts: [['history', 'The first permanent English settlement in the Americas, founded in Virginia in 1607.'], ['people', 'It was built in the land of the Powhatan.']],
+    src: ['Jamestown, Virginia'] },
+  'h-1619': { name: 'The first Africans in Virginia', shape: 'nb:202', date: 16190830, year: 1619, sub: 'Virginia · 1619', skills: ['year'],
+    facts: [['history', 'About 20 Africans, taken from a slave ship, arrived at Point Comfort in Virginia in August 1619: the first recorded Africans in English America.']],
+    src: ['Slavery in the colonial history of the United States'] },
+  'h-plymouth': { name: 'Plymouth Colony', shape: 'nb:80', date: 16201221, year: 1620, sub: 'Massachusetts · 1620', skills: ['year'],
+    facts: [['history', 'Founded by Pilgrims from the Mayflower in 1620, on Wampanoag land.']], src: ['Plymouth Colony'] },
+  'h-who-newyork-1650': { name: 'New York, 1650', shape: 'nb:144', date: 16500701, year: 1650, who: 'netherlands', skills: ['who'] },
+  'h-who-canada-1700': { name: 'Canada, 1700', shape: 'geo:c-CAN', date: 17000701, year: 1700, who: 'france', skills: ['who'] },
+  'h-who-florida-1770': { name: 'Florida, 1770', shape: 'nb:41', date: 17700701, year: 1770, who: 'britain', skills: ['who'] },
+  'h-independence': { name: 'The Declaration of Independence', shape: 'nb:156', date: 17760704, year: 1776, sub: 'Philadelphia · July 4, 1776', skills: ['year'],
+    facts: [['history', 'Adopted by the Second Continental Congress in Philadelphia, mostly written by Thomas Jefferson.']],
+    src: ['United States Declaration of Independence'] },
+  'h-gold-rush': { name: 'The California gold rush', shape: 'nb:114', date: 18490701, year: 1849, sub: 'California · 1848–1855', skills: ['year'],
+    facts: [['history', 'Gold was found at Sutter’s Mill in January 1848. About 300,000 people came; 1849 was the peak year, hence forty-niners.'],
+      ['fact', 'Nevada City was settled in 1849, and gold was found at Grass Valley in 1850.'],
+      ['people', 'Whole Native tribes were driven off their land.']],
+    src: ['California gold rush', 'Nevada City, California', 'Grass Valley, California'] },
+  'h-who-georgia-1862': { name: 'Georgia, 1862', shape: 'nb:44', date: 18620701, year: 1862, who: 'csa', skills: ['who'] },
+  'h-emancipation': { name: 'The Emancipation Proclamation', shape: 'nb:44', date: 18630704, year: 1863, sub: 'January 1, 1863', skills: ['year'],
+    facts: [['history', 'Lincoln declared more than 3.5 million enslaved people in the Confederate states free.'], ['now', 'Slavery ended everywhere with the 13th Amendment in December 1865.']],
+    src: ['Emancipation Proclamation', 'Thirteenth Amendment to the United States Constitution'] },
+});
+window.HIST_PATH.unshift('h-jamestown', 'h-1619', 'h-plymouth', 'h-who-newyork-1650', 'h-who-canada-1700', 'h-who-florida-1770', 'h-independence');
+window.HIST_PATH.push('h-gold-rush', 'h-who-georgia-1862', 'h-emancipation');

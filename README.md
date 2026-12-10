@@ -51,15 +51,16 @@ After every change, run `tools/bump.sh`. It bumps the `?v=` numbers and the serv
 - The source's 1492 names are kept as the nations' own names, except Quechua → Inca Empire and Mexihcah (Triple Alliance) → Aztec Empire; Great Khanate → Great Khanate (Yuan China).
 - Borders: `data/hist/<region>-<date>.js`, loaded one date at a time and kept offline once seen. Built by `tools/build_hist_world.py` from historical-basemaps by André Ourednik (github.com/aourednik/historical-basemaps, GPL-3.0). They are approximate.
 - The 1500 BCE source has peoples from later centuries (Urartu, Saba, Phrygians, Arameans, Cimmerians, Celtiberians, Illyrians, and "David and Solomon"): the build leaves them out or renames them (FIX in the tool).
-- On North America, a link switches to "How the U.S. grew" (below) and back.
+- On North America, a link switches to "U.S. history" (below) and back.
 - **Quiz:** "Quiz me on world history" (Explore → History, or the History row in Topics) asks questions from `data/hist-quiz.js` (written from the stories), "who ruled X in year Y" from the ruler lines, and 1–3 "find this kingdom on the map" taps per round. Three eras plus "all", each with a gold star. New questions go at the end of `hist-quiz.js`: the ids are positions, and saved progress uses them.
 - **Leaving a round:** every quiz screen has a ✕ Leave button at the top right.
 
-## History: how the U.S. grew
-- **Explore → History:** a year slider from 1783 to 1959. The ‹ › buttons jump between the 20 big changes. Tap any area to see who held it.
-- **Topics → History:** quiz on 20 items in three eras. Question types: find it on the old map, who the U.S. got it from, which year, and who claimed an area in a given year.
+## History: the United States, 1607–1959
+- **Explore → History:** a year slider from 1607 (Jamestown) to 1959, through the colonies, the Revolution, the gold rush and the Civil War. The ‹ › buttons jump between the 39 stops. Tap any area to see who held it.
+- **Topics → History:** quiz on 30 items in four eras. Question types: find it on the old map, who the U.S. got it from, which year, and who claimed an area in a given year.
 - **Maps:** U.S. state and territory borders for every date come from the Newberry Library's [Atlas of Historical County Boundaries](https://digital.newberry.org/ahcb/), which is free for any lawful use. `tools/build_history.py` turns them into `data/history.js` (about 750 KB, loaded only when history opens). Land held by other countries (Spain, France, Britain, Mexico, Russia) is listed in `data/history-events.js`. It's drawn underneath the U.S. using those same outlines, or the modern country shapes.
-- **Simplifications:** Canada is shown all one color before and after 1867. Central America and most of the Caribbean are left uncolored after Spain leaves. The Confederacy isn't shown.
+- **1607–1783:** no state-level outlines exist before 1783, so each colony is drawn with its state's later Newberry border from the year it was founded (Dutch, Swedish, English, then British after 1707, then states in 1776); see `COLONIES` at the end of `data/history-events.js`. The Confederacy (`HIST_CSA`) is colored from each state's secession date to May 1865.
+- **Simplifications:** Canada is shown all one color before and after 1867, and New France as all of today's Canada. Central America and most of the Caribbean are left uncolored after Spain leaves. The Confederacy isn't shown.
 
 ## Sources
 - Every fact in the game was checked against English Wikipedia and every card shows its articles ("Sources: Wikipedia, …"). History cards, rulers and stories carry their own `src` lists. Place and animal cards look theirs up in `data/place-sources.js`; the U.S. timeline's notes, stops and quiz cards carry `src`.

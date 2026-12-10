@@ -891,7 +891,7 @@
     const worldRow = () => { const s = HistWorld.status(player); const pct = Math.round(100 * s.done / Math.max(1, s.total));
       return `<li><button class="topic" data-world><span class="tname">History: the world through time</span><span class="tmeta">${s.star ? '<span class="star">★</span>' : ''}<span class="bar"><span style="width:${pct}%"></span></span><span class="count">${s.total ? s.done + '/' + s.total : ''}</span></span></button></li>`; };
     const histRow = () => { const s = History.status(player); const pct = Math.round(100 * s.done / Math.max(1, s.total));
-      return `<li><button class="topic" data-hist><span class="tname">History: how the U.S. grew</span><span class="tmeta">${s.star ? '<span class="star">★</span>' : ''}<span class="bar"><span style="width:${pct}%"></span></span><span class="count">${s.done}/${s.total}</span></span></button></li>`; };
+      return `<li><button class="topic" data-hist><span class="tname">History: the United States, 1607–1959</span><span class="tmeta">${s.star ? '<span class="star">★</span>' : ''}<span class="bar"><span style="width:${pct}%"></span></span><span class="count">${s.done}/${s.total}</span></span></button></li>`; };
     show(`
       <div class="crumbs"><button class="link" id="t-up">${parent ? '‹ ' + esc(parent.parent ? parent.parent.name : 'All topics') : '‹ Home'}</button></div>
       <h1 class="screen-title">${parent ? esc(parent.name) : 'Topics' + (REGIONS.length > 1 ? ': ' + esc(regionName(homeRegion())) : '')}</h1>
