@@ -480,7 +480,7 @@
       <div class="grid2">
         <button class="btn tile" id="go-topics"><b>Topics</b><span>${stars.length ? `${stars.length} ★` : 'Pick a region'}</span></button>
         <button class="btn tile" id="go-explore"><b>Explore</b><span>Tap any place</span></button>
-        ${kid() ? `<button class="btn tile wide" id="go-zoo"><b>Animal cards</b><span>${Object.keys(zoo()).length} of ${allAnimals().length} collected</span></button>` : ''}
+        ${kid() ? `<button class="btn tile wide" id="go-zoo"><b>Animal cards</b><span>${allAnimals().filter(k => zoo()[k]).length} of ${allAnimals().length} collected</span></button>` : ''}
       </div>
       <p class="stat">${known} places met · ${Object.values(ITEMS).filter(it => it.region === homeRegion() && itemMastered(it.id, now)).length} mastered</p>
       <p class="fine"><button class="link" id="go-settings">${grownTitle()}</button> · <button class="link" id="go-who">Switch player</button></p>`);
@@ -796,13 +796,20 @@
     return A[b] || b;
   };
   const photo = n => (window.ANIMALS || {})[animalBase(n)];
-  const zoo = () => (player.zoo = player.zoo || {});
+  // Cards are kept per place and animal ("c-MEX|Jaguar"), so a jaguar won in Mexico doesn't fill Belize's jaguar too.
+  // Older saves kept one card per animal name; those move to the place they were won from.
+  const zooKey = (pid, n) => pid + '|' + animalBase(n);
+  const zoo = () => {
+    const z = (player.zoo = player.zoo || {});
+    for (const k of Object.keys(z)) if (!k.includes('|')) { if (z[k].from) z[z[k].from + '|' + k] = z[k]; delete z[k]; }
+    return z;
+  };
   // A right answer about a place with animals earns one new animal card from it.
   function earnAnimal(it) {
     if (!kid() || !it.animals) return null;
-    const n = it.animals.find(a => photo(a) && !zoo()[animalBase(a)]);
+    const n = it.animals.find(a => photo(a) && !zoo()[zooKey(it.id, a)]);
     if (!n) return null;
-    zoo()[animalBase(n)] = { day: SRS.dayKey(), from: it.id };
+    zoo()[zooKey(it.id, n)] = { day: SRS.dayKey(), from: it.id };
     SRS.touch(player);
     return n;
   }
@@ -930,8 +937,9 @@
     $('#c-done').onclick = renderHome;
   }
 
+  // Every card there is to win: each place's own animals with photos.
   function allAnimals() {
-    return [...new Set(Object.values(ITEMS).flatMap(it => (it.animals || []).filter(photo).map(animalBase)))];
+    return [...new Set(Object.values(ITEMS).flatMap(it => (it.animals || []).filter(photo).map(a => zooKey(it.id, a))))];
   }
   // The card book: every place with animals, collected cards shown, the rest waiting as question marks.
   function renderZoo() {
@@ -941,7 +949,7 @@
     // A collected card flips over to show its facts; flipping it also shows where it lives.
     const tile = (n, it) => {
       const b = animalBase(n), a = photo(n);
-      if (!have[b]) return `<div class="zc"><div class="q">?</div><span>${esc(it.short || it.name)}</span></div>`;
+      if (!have[zooKey(it.id, n)]) return `<div class="zc"><div class="q">?</div><span>${esc(it.short || it.name)}</span></div>`;
       const facts = (window.ANIMAL_FACTS || {})[b] || [];
       return `<button class="zc have" data-p="${it.id}" aria-label="${esc(b)}. Tap to flip."><div class="flip">
         <div class="face">${animalTile(n)}</div>
@@ -952,10 +960,10 @@
     show(`
       <div class="crumbs"><button class="link" id="z-home">‹ Home</button></div>
       <h1 class="screen-title">Animal cards</h1>
-      <p class="fine">Get a place right to win one of its animals. Tap a card to flip it. ${Object.keys(have).length} of ${allAnimals().length} so far.</p>
+      <p class="fine">Get a place right to win one of its animals. Tap a card to flip it. ${allAnimals().filter(k => have[k]).length} of ${allAnimals().length} so far.</p>
       ${places.map(it => `<h2 class="zh">${esc(it.name)}</h2><div class="zoo">${[...new Map(it.animals.filter(photo).map(a => [animalBase(a), a])).values()].map(a => tile(a, it)).join('')}</div>`).join('')}
-      ${credits(places.flatMap(it => it.animals.filter(a => have[animalBase(a)])))}
-      ${(() => { const got = [...new Set(places.flatMap(it => it.animals.map(animalBase)).filter(b => have[b] && placeSrc('animal:' + b).length))];
+      ${credits(places.flatMap(it => it.animals.filter(a => have[zooKey(it.id, a)])))}
+      ${(() => { const got = [...new Set(places.flatMap(it => it.animals.filter(a => have[zooKey(it.id, a)]).map(animalBase)).filter(b => placeSrc('animal:' + b).length))];
         return got.length ? `<details class="credits"><summary>Fact sources</summary><ul>${got.map(b => `<li>${esc(b)}: ${sourcesHTML(placeSrc('animal:' + b)).replace(/^<p class="fine src">Sources?: /, '').replace(/<\/p>$/, '')}</li>`).join('')}</ul></details>` : ''; })()}`);
     $('#z-home').onclick = renderHome;
     panel.querySelectorAll('.zc.have').forEach(b => b.onclick = () => {

@@ -88,6 +88,7 @@
       out[key] = Object.assign({}, a[key]);
       for (const k in b[key] || {}) if (!out[key][k] || (b[key][k].at || 0) > (out[key][k].at || 0)) out[key][k] = b[key][k];
     }
+    out.zoo = Object.assign({}, b.zoo, a.zoo); // animal cards won on either device
     out.updatedAt = Math.max(a.updatedAt || 0, b.updatedAt || 0);
     return out;
   }
