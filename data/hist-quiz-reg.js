@@ -2394,6 +2394,369 @@ window.HIST_QUIZ_REG = {
 "src": [
 "United Nations"
 ]
+},
+{
+"y": -44,
+"when": "44 BC",
+"q": "Which Roman general made himself dictator of Rome, shortly before it became an empire?",
+"a": "Julius Caesar",
+"wrong": [
+"Hannibal",
+"Constantine",
+"Attila"
+],
+"note": "He was dictator until 44 BC. His rule helped bring about the end of the Republic and the start of the Empire.",
+"src": [
+"Julius Caesar"
+]
+},
+{
+"y": 122,
+"when": "AD 122",
+"q": "Which wall did the Romans begin building across northern Britain in AD 122?",
+"a": "Hadrian’s Wall",
+"wrong": [
+"The Berlin Wall",
+"The Great Wall of China",
+"The Western Wall"
+],
+"note": "It had a chain of forts and small gate towers called milecastles.",
+"src": [
+"Hadrian's Wall"
+]
+},
+{
+"y": 537,
+"when": "537",
+"q": "Which huge domed church did the emperor Justinian build in Constantinople?",
+"a": "Hagia Sophia",
+"wrong": [
+"Notre-Dame",
+"Saint Peter’s Basilica",
+"Westminster Abbey"
+],
+"note": "Finished in 537, it had the largest indoor space in the world.",
+"src": [
+"Hagia Sophia"
+]
+},
+{
+"y": 1086,
+"when": "1086",
+"q": "What was the Domesday Book?",
+"a": "A great survey of England made for William the Conqueror",
+"wrong": [
+"A book of Viking poems",
+"The first printed Bible",
+"A list of Roman emperors"
+],
+"note": "It was completed in 1086, twenty years after the Norman Conquest.",
+"src": [
+"Domesday Book",
+"Norman Conquest"
+]
+},
+{
+"y": 1215,
+"when": "1215",
+"q": "In 1215, King John of England put his seal to which charter of rights?",
+"a": "Magna Carta",
+"wrong": [
+"The Domesday Book",
+"The Treaty of Rome",
+"The Napoleonic Code"
+],
+"note": "It was sealed at Runnymede, near Windsor.",
+"src": [
+"Magna Carta"
+]
+},
+{
+"y": 1450,
+"when": "About 1450",
+"q": "What did Johannes Gutenberg invent in Germany?",
+"a": "The movable-type printing press",
+"wrong": [
+"The steam engine",
+"The telescope",
+"The compass"
+],
+"note": "Books could now be made much faster, and reading spread across Europe.",
+"src": [
+"Johannes Gutenberg"
+]
+},
+{
+"y": 1503,
+"when": "Renaissance",
+"q": "Who painted the Mona Lisa?",
+"a": "Leonardo da Vinci",
+"wrong": [
+"Michelangelo",
+"Galileo Galilei",
+"Isaac Newton"
+],
+"note": "It is often called the most famous painting in the world.",
+"src": [
+"Leonardo da Vinci"
+]
+},
+{
+"y": 1508,
+"when": "1508–1512",
+"q": "Who painted the ceiling of the Sistine Chapel in Rome?",
+"a": "Michelangelo",
+"wrong": [
+"Leonardo da Vinci",
+"Johannes Gutenberg",
+"Martin Luther"
+],
+"note": "It took him about four years.",
+"src": [
+"Michelangelo"
+]
+},
+{
+"y": 1517,
+"when": "1517",
+"q": "Whose Ninety-five Theses of 1517 began the Protestant Reformation?",
+"a": "Martin Luther",
+"wrong": [
+"Henry VIII",
+"Johannes Gutenberg",
+"Oliver Cromwell"
+],
+"note": "The story says he nailed them to a church door in Wittenberg.",
+"src": [
+"Martin Luther"
+]
+},
+{
+"y": 1533,
+"when": "1530s",
+"q": "Which English king broke with the Pope and set up the Church of England?",
+"a": "Henry VIII",
+"wrong": [
+"King John",
+"Charles I",
+"William the Conqueror"
+],
+"note": "He is also known for marrying six times.",
+"src": [
+"Henry VIII"
+]
+},
+{
+"y": 1588,
+"when": "1588",
+"q": "In 1588, England defeated a great invasion fleet, the Armada, from which country?",
+"a": "Spain",
+"wrong": [
+"France",
+"Sweden",
+"Russia"
+],
+"note": "Elizabeth I was queen. Her time was also the age of Shakespeare’s plays.",
+"src": [
+"Elizabeth I"
+]
+},
+{
+"y": 1649,
+"when": "1649",
+"q": "Which English king lost a civil war against Parliament in the 1640s?",
+"a": "Charles I",
+"wrong": [
+"Henry VIII",
+"King John",
+"William the Conqueror"
+],
+"note": "He was beheaded in 1649, and England became a Commonwealth without a king.",
+"src": [
+"English Civil War"
+]
+},
+{
+"y": 1610,
+"when": "About 1610",
+"q": "Galileo used which instrument to see moons going round Jupiter?",
+"a": "A telescope",
+"wrong": [
+"A microscope",
+"A compass",
+"A sundial"
+],
+"note": "He also saw craters on our Moon and spots on the Sun.",
+"src": [
+"Galileo Galilei"
+]
+},
+{
+"y": 1687,
+"when": "1600s",
+"q": "Which English scientist described the laws of motion and gravity?",
+"a": "Isaac Newton",
+"wrong": [
+"Charles Darwin",
+"Galileo Galilei",
+"James Watt"
+],
+"note": "His great book is called the Principia.",
+"src": [
+"Isaac Newton"
+]
+},
+{
+"y": 1845,
+"when": "1840s",
+"q": "The Great Famine in Ireland began when disease struck which crop?",
+"a": "Potatoes",
+"wrong": [
+"Rice",
+"Maize",
+"Grapes"
+],
+"note": "A blight rotted the potatoes that many families lived on.",
+"src": [
+"Great Famine (Ireland)"
+]
+},
+{
+"y": 1906,
+"when": "1906",
+"q": "Which was the first place in Europe where women could vote in national elections?",
+"a": "Finland",
+"wrong": [
+"France",
+"Switzerland",
+"Italy"
+],
+"note": "New Zealand had led the world in 1893.",
+"src": [
+"Women's suffrage"
+]
+},
+{
+"y": 1917,
+"when": "1917",
+"q": "In which year did revolution end the rule of the tsars in Russia?",
+"a": "1917",
+"wrong": [
+"1789",
+"1848",
+"1991"
+],
+"note": "The February Revolution came in the middle of the First World War.",
+"src": [
+"Russian Revolution"
+]
+},
+{
+"y": 1942,
+"when": "1942–1944",
+"q": "Anne Frank wrote her famous diary while hiding in which city?",
+"a": "Amsterdam",
+"wrong": [
+"Paris",
+"Warsaw",
+"Vienna"
+],
+"note": "Her family hid because they were Jews. Her father Otto published the diary in 1947.",
+"src": [
+"Anne Frank"
+]
+},
+{
+"y": 1944,
+"when": "6 June 1944",
+"q": "On D-Day, Allied armies landed in which part of France?",
+"a": "Normandy",
+"wrong": [
+"Provence",
+"Alsace",
+"Corsica"
+],
+"note": "The landings began the freeing of western Europe from Nazi rule.",
+"src": [
+"Normandy landings"
+]
+},
+{
+"y": 1957,
+"when": "1957",
+"q": "Six countries signed which treaty in 1957 to join their economies together?",
+"a": "The Treaty of Rome",
+"wrong": [
+"The Treaty of Versailles",
+"The Peace of Westphalia",
+"The Warsaw Pact"
+],
+"note": "Belgium, France, Italy, Luxembourg, the Netherlands and West Germany signed. It led to today’s European Union.",
+"src": [
+"Treaty of Rome"
+]
+},
+{
+"y": 1986,
+"when": "1986",
+"q": "In 1986, a nuclear reactor exploded at which power station in Ukraine?",
+"a": "Chernobyl",
+"wrong": [
+"Fukushima",
+"Three Mile Island",
+"Sellafield"
+],
+"note": "Ukraine was then part of the Soviet Union.",
+"src": [
+"Chernobyl disaster"
+]
+},
+{
+"y": 2002,
+"when": "2002",
+"q": "What new money did many European countries start using as coins and notes in 2002?",
+"a": "The euro",
+"wrong": [
+"The ducat",
+"The franc",
+"The ruble"
+],
+"note": "The 1992 Maastricht Treaty had planned a single currency.",
+"src": [
+"Euro",
+"Maastricht Treaty"
+]
+},
+{
+"y": 1991,
+"when": "1990s",
+"q": "Which country broke apart in a series of wars from 1991?",
+"a": "Yugoslavia",
+"wrong": [
+"Switzerland",
+"Belgium",
+"Portugal"
+],
+"note": "The wars lasted until 2001, and several new countries came out of it.",
+"src": [
+"Yugoslav Wars"
+]
+},
+{
+"y": 2014,
+"when": "2014",
+"q": "In 2014, Russia seized and annexed Crimea. Which country does the United Nations say Crimea belongs to?",
+"a": "Ukraine",
+"wrong": [
+"Russia",
+"Turkey",
+"Romania"
+],
+"note": "The UN General Assembly backed Ukraine’s territory in Resolution 68/262.",
+"src": [
+"United Nations General Assembly Resolution 68/262",
+"Annexation of Crimea by the Russian Federation"
+]
 }
 ],
 "oc": [
