@@ -477,6 +477,7 @@
       <h1 class="screen-title">${C.kid() ? 'Round done' : 'Done'}</h1>
       <p class="score"><b>${r.right}</b> of ${total} right</p>
       ${won.length ? C.starHTML(won) : ''}
+      ${window.Artifacts ? Artifacts.wonHTML(Artifacts.check(p)) : ''}
       ${r.misses.length ? `<p class="fine">Coming back soon: ${[...new Set(r.misses)].map(C.esc).join(', ')}</p>` : ''}
       <div class="row"><button class="btn primary" id="again">Back to history</button><button class="btn" id="home">Home</button></div>`);
     document.getElementById('again').onclick = () => topic(r.tid);

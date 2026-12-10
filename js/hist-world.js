@@ -541,6 +541,7 @@
       <h1 class="screen-title">${C.kid() ? 'Round done' : 'Done'}</h1>
       <p class="score"><b>${r.right}</b> of ${total} right</p>
       ${won.length ? C.starHTML(won) : ''}
+      ${window.Artifacts ? Artifacts.wonHTML(Artifacts.check(p)) : ''}
       ${r.misses.length ? `<p class="fine">Coming back soon: ${[...new Set(r.misses)].map(C.esc).join(', ')}</p>` : ''}
       <div class="row"><button class="btn primary" id="w-again">Back to ${C.esc(topicsFor(r.tid).all.name.replace(/^World/, 'world'))}</button><button class="btn" id="w-home">Home</button></div>`);
     document.getElementById('w-again').onclick = () => topic(r.tid);
@@ -548,5 +549,5 @@
     round = null;
   }
 
-  window.HistWorld = { init: c => { C = c; map = c.map; }, has, hasReg, explore, topic, status: (p, tid) => status(p, tid), ready, dueCount };
+  window.HistWorld = { init: c => { C = c; map = c.map; }, has, mastered: (p, id) => mastered(p, id), hasReg, explore, topic, status: (p, tid) => status(p, tid), ready, dueCount };
 })();

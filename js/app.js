@@ -307,7 +307,7 @@
     if ($('#g-wipe')) $('#g-wipe').onclick = () => { gConfirm = 'wipe'; renderGrownups(); };
     if ($('#g-rm')) $('#g-rm').onclick = () => { gConfirm = 'remove'; renderGrownups(); };
     if ($('#g-wipe-yes')) $('#g-wipe-yes').onclick = () => {
-      Object.assign(player, { cards: {}, stars: {}, speed: {}, seen: {}, daily: null, history: [] });
+      Object.assign(player, { cards: {}, stars: {}, speed: {}, seen: {}, arts: {}, daily: null, history: [] });
       gConfirm = null; redo();
     };
     if ($('#g-rm-yes')) $('#g-rm-yes').onclick = () => { player.removed = true; SRS.touchRoster(); gConfirm = null; player = null; renderWho(); };
@@ -480,6 +480,7 @@
       <div class="grid2">
         <button class="btn tile" id="go-topics"><b>Topics</b><span>${stars.length ? `${stars.length} ★` : 'Pick a region'}</span></button>
         <button class="btn tile" id="go-explore"><b>Explore</b><span>Tap any place</span></button>
+        ${!kid() && window.Artifacts && Artifacts.total() ? `<button class="btn tile wide" id="go-arts"><b>Artifacts</b><span>${Artifacts.count(player)} of ${Artifacts.total()} collected</span></button>` : ''}
         ${kid() ? `<button class="btn tile wide" id="go-zoo"><b>Animal cards</b><span>${allAnimals().filter(k => zoo()[k]).length} of ${allAnimals().length} collected</span></button>` : ''}
       </div>
       <p class="stat">${known} places met · ${Object.values(ITEMS).filter(it => it.region === homeRegion() && itemMastered(it.id, now)).length} mastered</p>
@@ -490,6 +491,7 @@
     $('#go-topics').onclick = () => renderTopics(null);
     $('#go-explore').onclick = renderExplore;
     if ($('#go-zoo')) $('#go-zoo').onclick = renderZoo;
+    if ($('#go-arts')) $('#go-arts').onclick = Artifacts.render;
     $('#go-settings').onclick = renderSettings;
     $('#go-who').onclick = renderWho;
   }
@@ -1126,6 +1128,8 @@
 
   // ---------- start ----------
   panel.addEventListener('click', e => { if (e.target.closest('[data-leave]')) $('#brand').onclick(); });
+  panel.addEventListener('click', e => { if (e.target.closest('[data-artifacts]')) Artifacts.render(); });
+  if (window.Artifacts) Artifacts.init({ map, show, esc, kid, panel: () => panel, player: () => player, home: renderHome, setScreen: s => { screen = s; } });
   $('#who-chip').onclick = () => { if (screen === 'quiz' && round && !confirm('Leave this round?')) return; renderWho(); };
   $('#brand').onclick = () => { if (!player) return; if (screen === 'quiz' && round && round.i > 0 && !confirm('Leave this round?')) return; if (speed) clearInterval(speed.timer); speed = null; renderHome(); };
   const db = SRS.db();

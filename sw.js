@@ -1,8 +1,8 @@
 // Offline support. Bump VERSION (and ?v= in index.html) on every change so iPads pick it up.
-const VERSION = 'man-places-114';
-const FILES = ['./', 'index.html', 'styles.css?v=114', 'config.js?v=114', 'manifest.webmanifest',
-  'data/geo.js?v=114', 'data/places.js?v=114', 'data/places-states.js?v=114', 'data/places-physical.js?v=114',
-  'data/places-cities.js?v=114', 'data/topics.js?v=114', 'data/us-cities.js?v=114', 'data/geo-sa.js?v=114', 'data/geo-eu.js?v=114', 'data/geo-af.js?v=114', 'data/geo-as.js?v=114', 'data/geo-an.js?v=114', 'data/geo-oc.js?v=114', 'data/sa-places.js?v=114', 'data/sa-states.js?v=114', 'data/sa-physical.js?v=114', 'data/sa-cities.js?v=114', 'data/sa-topics.js?v=114', 'data/eu.js?v=114', 'data/eu-states.js?v=114', 'data/eu-cities.js?v=114', 'data/af.js?v=114', 'data/as.js?v=114', 'data/an.js?v=114', 'data/oc.js?v=114', 'data/na-where.js?v=114', 'js/mapotaur.js?v=114', 'js/map.js?v=114', 'js/srs.js?v=114', 'js/app.js?v=114', 'js/history.js?v=114', 'data/ancient.js?v=114', 'data/hist-world.js?v=114', 'data/hist-cards.js?v=114', 'data/hist-rulers.js?v=114', 'data/place-sources.js?v=114', 'js/hist-world.js?v=114', 'data/hist-index.js?v=114', 'data/hist-quiz.js?v=114', 'data/hist-quiz-reg.js?v=114', 'js/characters.js?v=114', 'data/animals.js?v=114', 'data/animal-facts.js?v=114', 'js/cast.js?v=114', 'voices.md', 'data/history-events.js?v=114', 'data/history.js?v=114',
+const VERSION = 'man-places-115';
+const FILES = ['./', 'index.html', 'styles.css?v=115', 'config.js?v=115', 'manifest.webmanifest',
+  'data/geo.js?v=115', 'data/places.js?v=115', 'data/places-states.js?v=115', 'data/places-physical.js?v=115',
+  'data/places-cities.js?v=115', 'data/topics.js?v=115', 'data/us-cities.js?v=115', 'data/geo-sa.js?v=115', 'data/geo-eu.js?v=115', 'data/geo-af.js?v=115', 'data/geo-as.js?v=115', 'data/geo-an.js?v=115', 'data/geo-oc.js?v=115', 'data/sa-places.js?v=115', 'data/sa-states.js?v=115', 'data/sa-physical.js?v=115', 'data/sa-cities.js?v=115', 'data/sa-topics.js?v=115', 'data/eu.js?v=115', 'data/eu-states.js?v=115', 'data/eu-cities.js?v=115', 'data/af.js?v=115', 'data/as.js?v=115', 'data/an.js?v=115', 'data/oc.js?v=115', 'data/na-where.js?v=115', 'js/mapotaur.js?v=115', 'js/map.js?v=115', 'js/srs.js?v=115', 'js/app.js?v=115', 'js/history.js?v=115', 'data/ancient.js?v=115', 'data/hist-world.js?v=115', 'data/hist-cards.js?v=115', 'data/hist-rulers.js?v=115', 'data/place-sources.js?v=115', 'js/hist-world.js?v=115', 'data/hist-index.js?v=115', 'data/hist-quiz.js?v=115', 'data/hist-quiz-reg.js?v=115', 'js/characters.js?v=115', 'data/animals.js?v=115', 'data/animal-facts.js?v=115', 'js/cast.js?v=115', 'data/artifacts.js?v=115', 'js/artifacts.js?v=115', 'voices.md', 'data/history-events.js?v=115', 'data/history.js?v=115',
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
@@ -20,7 +20,7 @@ self.addEventListener('fetch', e => {
   }
   // Animal photos and history dates are kept once seen, so they work offline.
   e.respondWith(caches.match(e.request).then(hit => hit || fetch(e.request).then(r => {
-    if (r.ok && (url.pathname.includes('/img/animals/') || url.pathname.includes('/data/hist/'))) { const copy = r.clone(); caches.open(VERSION).then(c => c.put(e.request, copy)); }
+    if (r.ok && (url.pathname.includes('/img/animals/') || url.pathname.includes('/img/artifacts/') || url.pathname.includes('/data/hist/'))) { const copy = r.clone(); caches.open(VERSION).then(c => c.put(e.request, copy)); }
     return r;
   })));
 });
