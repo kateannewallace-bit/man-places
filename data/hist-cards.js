@@ -157,3 +157,109 @@
   // ---------- Oceania ----------
   card(["Tuʻi Tonga Empire"], 'Tongan sea empire, about 950–1865', [['where', 'Tonga, and at times Samoa, Fiji and other islands.']]);
 })();
+
+// ---------- second pass: the next most-seen names ----------
+(function () {
+  const C = window.HIST_CARDS;
+  const card = (names, sub, facts) => { for (const n of [].concat(names)) if (!C[n]) C[n] = { sub, facts }; };
+  // The Americas, the Arctic and Siberia
+  card(['Athabaskan', 'Athabascan', "T'atsaot'ine", 'Dënéndeh', 'Denendeh (Dënësųłinë́ Nëné)', 'Sahtu'], 'Dene (Athabaskan) nations', [['where', 'The forests of northwest Canada and Alaska.'], ['lang', 'Athabaskan languages; the Navajo and Apache, far to the south, speak related ones.']]);
+  card(['Inupiaq', "Yup'ik & Cup'ik", 'Eyaq'], 'Peoples of Alaska', [['where', 'The coasts of Alaska.'], ['people', 'Hunters of seals, walrus and whales, related to the Inuit.']]);
+  card(['Cree'], 'Cree nation', [['where', 'From Quebec to Alberta, across Canada’s forests and plains.'], ['people', 'One of the largest First Nations in Canada.']]);
+  card(['Innu', 'Naskapi Innu', 'Montagnais Innu', 'Nitassinan (Innu)'], 'Innu nation', [['where', 'Labrador and eastern Quebec.']]);
+  card(['Beothuk'], 'Beothuk people', [['where', 'Newfoundland.'], ['history', 'The last known Beothuk, Shanawdithit, died in 1829.']]);
+  card(["Mi'kma'ki"], 'Mi’kmaq homeland', [['where', 'Nova Scotia, New Brunswick and nearby.']]);
+  card(['Shoshoni', 'Ute', 'Northern Paiute'], 'Great Basin nations', [['where', 'The deserts and mountains between the Rockies and the Sierra Nevada.']]);
+  card(['Arapaho', 'Cheyenne', 'Crow', 'Kiowa', 'Assiniboin', 'Teton', 'Osage', 'Wichita', 'Caddo', 'Illinois', 'Apache'], 'Nation of the Plains and prairies', [['where', 'The Great Plains and the prairies around them.'], ['history', 'Horses, brought by the Spanish, changed Plains life after the 1600s.']]);
+  card(['Anasazi', 'Mogollon'], 'Ancient peoples of the Southwest', [['where', 'Arizona, New Mexico and nearby.'], ['fact', 'They farmed corn in the desert and built towns of stone and adobe.']]);
+  card(['Point Peninsula'], 'Ancient culture of the Great Lakes', [['where', 'Around Lake Ontario and the St. Lawrence.']]);
+  card(['Taino'], 'Taíno people', [['where', 'The Caribbean islands: Cuba, Hispaniola, Puerto Rico, Jamaica.'], ['history', 'The first people Columbus met, in 1492. Words like hammock, canoe and hurricane come from their language.']]);
+  card(['Tupis'], 'Tupi peoples', [['where', 'The Atlantic coast of Brazil.']]);
+  card(['Chorrera'], 'Ancient culture of Ecuador', [['where', 'The coast of Ecuador.']]);
+  card(['Norte Chico'], 'The oldest civilization of the Americas', [['where', 'The coast of Peru, north of Lima.'], ['fact', 'Its city Caral had pyramids about 4,500 years ago, as old as Egypt’s.']]);
+  card(['Aymara kingdoms'], 'Aymara kingdoms', [['where', 'Around Lake Titicaca, in Bolivia and Peru.'], ['history', 'The Incas conquered them in the 1400s.']]);
+  card(['Quebec'], 'Province of Quebec, 1763–1791', [['where', 'The St. Lawrence valley and, for a time, the Great Lakes.'], ['history', 'France’s colony until Britain took it in 1763.']]);
+  card(['Dominion of Newfoundland'], 'British dominion, 1907–1949', [['where', 'Newfoundland and Labrador.'], ['history', 'It joined Canada in 1949.']]);
+  card(['Portuguese Brazil'], 'Portuguese colony', [['where', 'Brazil.']]);
+  card(['United Provinces of the Río de la Plata'], 'Early Argentina, 1810–1831', [['where', 'What became Argentina.'], ['history', 'It declared independence from Spain in 1816.']]);
+  card(['Florida (Spain)'], 'Spanish Florida', [['where', 'Florida and the Gulf coast.'], ['history', 'Spain sold it to the United States in 1819. St. Augustine, founded 1565, is the oldest European town in the U.S.']]);
+  card(['Chukchi', 'Koryaks', 'Nganasan', 'Samoyèdes'], 'Peoples of Arctic Siberia', [['where', 'The far north and northeast of Siberia.'], ['people', 'Reindeer herders and sea hunters.']]);
+  card(['Tungus'], 'Tungusic peoples', [['where', 'The forests of eastern Siberia and Manchuria.'], ['people', 'Ancestors of the Evenks and the Manchus.']]);
+  card(['Far Eastern SSR', 'Far Eastern Republic'], 'Far Eastern Republic, 1920–1922', [['where', 'Russia’s Pacific coast and the land around Lake Baikal.'], ['history', 'A short-lived buffer state, then joined to Soviet Russia.']]);
+  card(['Khanate of Sibir'], 'Tatar khanate, about 1490–1598', [['where', 'Western Siberia.'], ['name', 'Siberia is named after it.'], ['history', 'Cossacks led by Yermak conquered it for Russia.']]);
+  card(['Ryazan'], 'Russian principality, 1129–1521', [['where', 'Southeast of Moscow.']]);
+  card(['Nogai Horde'], 'Nomad horde, about 1440–1634', [['where', 'The steppes north of the Caspian Sea.']]);
+  card(['Crimean Khanate'], 'Tatar khanate, 1441–1783', [['where', 'Crimea and the steppes north of the Black Sea.'], ['history', 'Under the Ottomans from 1475. Russia took it over in 1783.']]);
+  card(['Oirat Confederation'], 'Western Mongols', [['where', 'Western Mongolia and nearby.']]);
+  card(['Sámi', 'Samis'], 'Sámi people', [['where', 'The far north of Norway, Sweden, Finland and Russia.'], ['people', 'Reindeer herders and the only Indigenous people of the EU.']]);
+  // Europe and the steppe
+  card(['Hunnic Empire'], 'Empire of the Huns, about 370–469', [['where', 'From the steppes to the middle of Europe, ruled from what is now Hungary.'], ['history', 'Attila the Hun led it at its height, 434–453.']]);
+  card(['Avars'], 'Avar khaganate, 567–about 822', [['where', 'The plains of Hungary.'], ['history', 'Charlemagne destroyed it in the 790s.']]);
+  card(['Sarmates', 'Sarmatians'], 'Sarmatian peoples', [['where', 'The steppes north of the Black Sea.']]);
+  card(['Rome (Diocletianus)', 'Rome (Maximian)'], 'The Roman Empire, split among emperors', [['where', 'Around the Mediterranean.'], ['gov', 'Emperor Diocletian split the work of ruling: he took the east, Maximian the west.']]);
+  card(['Andronovo', 'Afanasevo'], 'Bronze Age cultures of the steppe', [['where', 'The steppes of Central Asia and southern Siberia.'], ['fact', 'Among the first people to use chariots.']]);
+  card(['Oghuz Turks', 'Karluks', 'Western Gokturk Khaganate', 'Karkhanids'], 'Turkic peoples of Central Asia', [['where', 'The grasslands of Central Asia.'], ['history', 'Turkic peoples spread west from here; the Oghuz are ancestors of the Turks of Türkiye.']]);
+  card(['Saka Kingdom', 'Yuezhi'], 'Horse peoples of Central Asia', [['where', 'Central Asia and northwest India.']]);
+  card(['Bactria'], 'Greek kingdom, about 256–120 BCE', [['where', 'Northern Afghanistan.'], ['history', 'Founded by Greeks who came with Alexander.']]);
+  card(['Samanid Empire'], 'Persian empire, 819–999', [['where', 'Central Asia and eastern Iran, ruled from Bukhara.']]);
+  card(['Saffarids'], 'Persian dynasty, 861–1003', [['where', 'Eastern Iran and Afghanistan.']]);
+  card(['Turan'], 'Turan', [['where', 'Central Asia, north of Iran.'], ['name', 'An old Persian name for the lands of the Turkic peoples.']]);
+  card(['Emirate of the White Sheep Turks'], 'Aq Qoyunlu, 1378–1501', [['where', 'Eastern Türkiye, Iraq and western Iran.']]);
+  card(['Seljuk Caliphate'], 'Seljuk Sultanate of Rum', [['where', 'Central Türkiye.']]);
+  // the Middle East and Africa
+  card(['Semites'], 'Semitic-speaking peoples', [['where', 'The Middle East and Arabia.'], ['lang', 'Their languages became Arabic, Hebrew, Aramaic and Akkadian.']]);
+  card(['Ur'], 'Sumerian city-state', [['where', 'Southern Iraq, near the Euphrates.'], ['fact', 'One of the world’s first cities. Its great stepped temple, the ziggurat, still stands.']]);
+  card(['Hittites'], 'Hittite kingdom, about 1650–1180 BCE', [['where', 'The middle of what is now Türkiye.'], ['fact', 'Among the first to make iron.']]);
+  card(['Elam'], 'Kingdom in southwest Iran, about 3200–539 BCE', [['where', 'Southwest Iran.']]);
+  card(['Parthia'], 'Parthian Empire, 247 BCE–224 CE', [['where', 'Iran and Iraq.']]);
+  card(['Suren Kingdom'], 'Indo-Parthian kingdom', [['where', 'Eastern Iran, Afghanistan and Pakistan.']]);
+  card(['Hadramaut'], 'Kingdom in southern Arabia', [['where', 'Southern Yemen.'], ['trade', 'Rich from frankincense.']]);
+  card(['Himyarite Kingdom'], 'Kingdom, 110 BCE–525 CE', [['where', 'Yemen.']]);
+  card(['Bedouins'], 'Bedouin peoples', [['where', 'The deserts of Arabia, Syria and North Africa.'], ['people', 'Desert herders of camels, sheep and goats.']]);
+  card(['Nejd', 'Arabia (Nejd)', 'Emirate of Bin Shal’an', "Emirate of Bin Shal'an"], 'Central Arabia', [['where', 'The middle of the Arabian Peninsula.'], ['history', 'The Saud family came from here and founded Saudi Arabia in 1932.']]);
+  card(['Mesopotamia (GB)'], 'British Mandate, 1920–1932', [['where', 'What is now Iraq.']]);
+  card(['Touareg', 'Tuaregs'], 'Tuareg people', [['where', 'The middle of the Sahara.'], ['people', 'Desert traders and camel herders. Tuareg men wear an indigo veil.']]);
+  card(['Mandes'], 'Mande peoples', [['where', 'West Africa, around the upper Niger.'], ['history', 'They founded the empires of Ghana and Mali.']]);
+  card(['Oromo'], 'Oromo people', [['where', 'Southern and central Ethiopia.'], ['people', 'Ethiopia’s largest people today.']]);
+  card(['Darfur'], 'Sultanate of Darfur, about 1603–1916', [['where', 'Western Sudan.']]);
+  card(['Mossi States'], 'Mossi kingdoms, about 1500–1896', [['where', 'What is now Burkina Faso.']]);
+  card(['Sokoto Caliphate'], 'Caliphate, 1804–1903', [['where', 'Northern Nigeria and nearby.'], ['history', 'Founded by the scholar Usman dan Fodio. Britain conquered it.']]);
+  card(['Kaarta'], 'Bambara kingdom, about 1650–1854', [['where', 'Western Mali.']]);
+  card(['Algiers'], 'Regency of Algiers, 1516–1830', [['where', 'The coast of Algeria.'], ['history', 'Under the Ottomans; its ships raided the Mediterranean. France conquered it in 1830.']]);
+  card(['Aghlabid Emirate'], 'Emirate, 800–909', [['where', 'Tunisia and eastern Algeria; it conquered Sicily.']]);
+  card(['Idrisid Caliphate'], 'Idrisid dynasty, 788–974', [['where', 'Morocco.'], ['history', 'It founded the city of Fez.']]);
+  card(['Mwenemutapa'], 'Mutapa Empire, about 1430–1760', [['where', 'Zimbabwe and Mozambique.'], ['trade', 'Rich from gold traded with Swahili and Portuguese merchants.']]);
+  card(['Islamic city-states'], 'Swahili city-states', [['where', 'The East African coast: Mombasa, Zanzibar, Kilwa.'], ['trade', 'Ports that traded across the Indian Ocean.']]);
+  card(['Cape Colony'], 'Cape Colony, 1652–1910', [['where', 'The southern tip of Africa.'], ['history', 'Dutch, then British from 1806.']]);
+  card(['Rhodesia', 'Northern Rhodesia'], 'British colonies', [['where', 'What are now Zimbabwe (Southern Rhodesia) and Zambia (Northern Rhodesia).'], ['name', 'Named after Cecil Rhodes.']]);
+  card(['Vazimba', 'Malagasy'], 'Early peoples of Madagascar', [['where', 'Madagascar.'], ['people', 'Its first settlers sailed from Borneo, more than 6,000 km (3,700 miles) away.']]);
+  card(['Azandes'], 'Zande people', [['where', 'Where South Sudan, Congo and the Central African Republic meet.']]);
+  // South and Southeast Asia
+  card(['Hindu kingdoms', 'Hindu kingdoms and republics', 'minor Hindu kingdoms', 'Hindu states', 'minor Hindu and Buddhist states', 'Islamic and Hindu states'], 'Kingdoms of India', [['where', 'India.'], ['gov', 'Many small kingdoms at once, too many to name on this map.']]);
+  card(['Magadha'], 'Indian kingdom, about 600–320 BCE', [['where', 'Northeast India, along the Ganges.'], ['history', 'The Buddha taught here. It grew into the Maurya Empire.']]);
+  card(['Satavahanihara'], 'Satavahana dynasty, about 100 BCE–220 CE', [['where', 'The Deccan, in central India.']]);
+  card(['Kalinga'], 'Kalinga', [['where', 'Odisha, on India’s east coast.'], ['history', 'Ashoka’s bloody war here made him turn to Buddhism.']]);
+  card(['Palas'], 'Pala Empire, about 750–1160', [['where', 'Bengal and Bihar.'], ['fact', 'Buddhist kings who supported the great university at Nalanda.']]);
+  card(['Gurjara Pratihara'], 'Pratihara Empire, about 730–1036', [['where', 'Northern India.']]);
+  card(['Chalukyas'], 'Chalukya dynasty', [['where', 'The Deccan, in central and southern India.']]);
+  card(['Bengal'], 'Bengal', [['where', 'Where the Ganges meets the sea: Bangladesh and eastern India.']]);
+  card(['Ahmadnagar'], 'Sultanate, 1490–1636', [['where', 'Western India.']]);
+  card(['Zhangzhung Kingdom'], 'Zhangzhung, about 500 BCE–625 CE', [['where', 'Western Tibet.']]);
+  card(['Thai', 'Mon-Khmer', 'Tibeto-Burmanese'], 'Peoples of Southeast Asia', [['where', 'Southeast Asia and southern China.']]);
+  card(['Malays', 'Malay', 'Malaysian Islamic states'], 'Malay peoples and states', [['where', 'The Malay Peninsula, Sumatra and Borneo.']]);
+  card(['Malaya'], 'British Malaya', [['where', 'The Malay Peninsula.'], ['history', 'It became Malaysia.']]);
+  card(['Pagan', 'Burmese kingdoms', 'Ava', 'Shan states'], 'Kingdoms of Burma', [['where', 'Myanmar.'], ['fact', 'Pagan’s kings built over 10,000 Buddhist temples; about 2,000 still stand.']]);
+  card(['Sukhothai'], 'Thai kingdom, 1238–1438', [['where', 'Central Thailand.'], ['history', 'The first Thai kingdom; it gave Thai its alphabet.']]);
+  card(['Champa'], 'Cham kingdoms, 192–1832', [['where', 'Central and southern Vietnam.']]);
+  card(['Annam', 'French Indochina', 'French Indo-China'], 'Vietnam under China, then France', [['where', 'Vietnam, and in French Indochina also Laos and Cambodia.'], ['history', 'France ruled Indochina from 1887 to 1954.']]);
+  card(['Nan Chao', 'Nanzhao'], 'Kingdom, 738–902', [['where', 'Yunnan, in southwest China.']]);
+  // East Asia
+  card(['Jōmon'], 'Jōmon culture, about 14,000–300 BCE', [['where', 'Japan.'], ['fact', 'They made some of the oldest pottery in the world.']]);
+  card(['Koguryo'], 'Goguryeo, 37 BCE–668 CE', [['where', 'Northern Korea and Manchuria.'], ['name', 'Korea is named after a later kingdom, Goryeo, which took its name from Goguryeo.']]);
+  card(['Toba Wei', 'Sixteen Kingdoms'], 'Northern China, split', [['where', 'Northern China.'], ['history', 'After the Han fell, many short-lived kingdoms ruled the north.']]);
+  card(['Post-Ming Warlords'], 'After the Ming fell', [['where', 'Southern China.'], ['history', 'Ming loyalists held out against the Qing for years.']]);
+  card(['Xinjiang'], 'Xinjiang', [['where', 'Far western China.'], ['people', 'Home of the Uyghurs.']]);
+  // Oceania
+  card(['Māori'], 'Māori', [['where', 'New Zealand.'], ['history', 'Polynesian voyagers who settled New Zealand about 1300.']]);
+  card(['Western Australia (UK)', 'Queensland (UK)', 'Northern Territory (UK)', 'South Australia (UK)', 'New South Wales', 'New South Wales (UK)'], 'British colony in Australia', [['where', 'Australia.'], ['history', 'Six British colonies joined as Australia in 1901.']]);
+})();

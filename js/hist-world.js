@@ -187,11 +187,22 @@
       // From 1800 on, a name that is a country today gets today's card; before that, the history card if there is one.
       const own = (window.HIST_CARDS || {})[s.n];
       const today = snap.y >= 1800 && !(own && own.modern) && C.countryNamed(s.n); // a history card marked modern wins over today's card
-      const hc = !today && own;
+      let hc = !today && own;
+      // No card of its own: work one out from the name.
+      if (!today && !hc) {
+        const col = s.n.match(/^(.+?) \((UK|GB|France|FR|Portugal|Spain|Italy|IT|Belgium|Netherlands|Dutch|Germany|Egypt|USA|USSR|Soviet)\)$/);
+        const RULER = { UK: 'Britain', GB: 'Britain', FR: 'France', IT: 'Italy', Dutch: 'the Netherlands', USA: 'the United States', USSR: 'the Soviet Union', Soviet: 'the Soviet Union', Netherlands: 'the Netherlands' };
+        const was = col && C.countryNamed(col[1]);
+        const pre = C.countryNamed(s.n);
+        if (col) hc = { sub: `Ruled by ${RULER[col[2]] || col[2]}`, facts: [...(was ? [['where', was.facts[0][1]]] : []), ['belongs', `In ${snap.label}, ${col[1]} was ruled by ${RULER[col[2]] || col[2]}${was ? `. Today it is the country of ${was.name}.` : '.'}`]] };
+        else if (pre) hc = { sub: 'An earlier kingdom or state', facts: [['where', pre.facts[0][1]], ['history', `A state called ${s.n} existed here in ${snap.label}; it grew into today’s ${pre.name}.`]] };
+        else if (['na', 'sa', 'oc'].includes(map.region) && snap.y >= 1492 && !/[()]|Viceroyalty|Colon|New |British|French|Spanish|Portuguese|Dutch|Russian|Republic|Kingdom|Empire|Province|Territory|States/.test(s.n))
+          hc = { sub: 'An Indigenous nation', facts: [['people', `One of the many nations living here ${snap.y < 1800 ? 'when Europeans arrived' : 'in this time'}, shown under its own name. The map shows its homeland; its edges are rough guesses.`]] };
+      }
       const facts = today ? today.facts.slice(0, 2) : hc ? hc.facts.slice() : [];
       if (s.s) facts.push(['belongs', `Part of, or ruled by: ${s.s}.`]);
       if (sp) facts.push(['history', sp[0] === sp[1] ? `On these maps only in ${fmtY(sp[0])}.` : `On these maps from ${fmtY(sp[0])} to ${fmtY(sp[1])}.`]);
-      const sub = today ? 'Country' : hc ? hc.sub : s.p ? 'A people' : 'A kingdom or state';
+      const sub = today ? 'Country' : hc ? hc.sub : s.p ? 'A people' : s.s ? `Ruled by ${s.s}` : 'A kingdom or state';
       body = `<article class="card"><h2 class="place">${e(s.n)}</h2><p class="sub">${e(sub)} · ${e(snap.label)}</p>${ruler(s.n, snap.y)}
         ${s.p && !hc ? '<p>A people or culture of this time, with no fixed borders. Its edges on the map are rough guesses.</p>' : ''}
         <dl class="facts">${facts.map(([t, x]) => `<div><dt>${e(C.tagName(t))}</dt><dd>${e(x)}</dd></div>`).join('')}</dl></article>`;
