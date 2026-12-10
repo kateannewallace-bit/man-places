@@ -23,9 +23,24 @@
   }
   const key = i => map.region + '|' + SN()[i].id;
   function loadSnap(i) {
-    if (window.HISTW && window.HISTW[key(i)]) return Promise.resolve();
-    return script(`data/hist/${map.region}-${SN()[i].id}.js`);
+    const need = [];
+    if (!(window.HISTW && window.HISTW[key(i)])) need.push(script(`data/hist/${map.region}-${SN()[i].id}.js`));
+    if (map.region === 'na' && !window.HIST) need.push(script('data/history.js')); // the U.S. map's Newberry outlines
+    return Promise.all(need);
   }
+  // Colonial claims the world maps leave out, borrowed from the U.S. history map (Newberry Library outlines,
+  // dates and notes in data/history-events.js). Today only Louisiana: west of the Mississippi, which the
+  // world maps cover entirely with Native nations. Both are true: Spain or France claimed it, the nations lived on it.
+  const CLAIM_SHAPES = ['nb:73'];
+  function claimsAt(snap) {
+    if (map.region !== 'na' || !window.HIST || !window.HIST_CLAIMS) return [];
+    const date = snap.y * 10000 + 101;
+    return window.HIST_CLAIMS.filter(c => CLAIM_SHAPES.includes(c.shape) && c.from <= date && date <= c.to).map(c => {
+      const r = window.HIST.recs[c.shape.split(':')[1]];
+      return { n: c.name, d: r.d, b: r.b, c: r.c, a: (r.b[2] - r.b[0]) * (r.b[3] - r.b[1]) * 0.6, k: 3, claim: c };
+    });
+  }
+  const isNative = (n, y) => ['na', 'sa', 'oc'].includes(map.region) && y >= 1492 && !/\((UK|GB|France|FR|Portugal|Spain|Italy|IT|Belgium|Netherlands|Dutch|Germany|USA)\)|Viceroyalty|Colon|New |British|French|Spanish|Portuguese|Dutch|Russian|Republic|Kingdom|Empire|Province|Territory|States|Luisiana|Louisiana|Florida|Quebec|Rupert|Canada|Mexico/.test(n);
   const fmtY = y => y < 0 ? `${(-y).toLocaleString('en-US')} BCE` : `${y} CE`;
 
   function card(n, snap) {
@@ -62,13 +77,27 @@
     ensureLayer();
     map.setLayerMode('history');
     const snap = SN()[state.i].id;
-    shapes = (window.HISTW[key(state.i)] || []).map(s => ({ ...s, o: s, info: card(s.n, snap) }));
+    const sn = SN()[state.i];
+    const claims = claimsAt(sn);
+    shapes = (window.HISTW[key(state.i)] || []).filter(s => !(claims.length && /^(Luisiana|Louisiana)$/.test(s.n))).map(s => ({ ...s, o: s, info: card(s.n, snap) }));
     group.innerHTML = '';
-    const sorted = [...shapes.filter(s => s.p && !s.info), ...shapes.filter(s => !s.p || s.info)];
+    let over = [];
+    if (claims.length) {
+      // Nations inside the claim are drawn see-through on top of it, so both show.
+      const probe = document.createElementNS(NS, 'path'); group.appendChild(probe);
+      for (const c of claims) {
+        probe.setAttribute('d', c.d);
+        for (const s of shapes) if (isNative(s.n, sn.y) && probe.isPointInFill(new DOMPoint(s.c[0], s.c[1]))) { s.over = true; s.inClaim = c.n; }
+      }
+      group.innerHTML = '';
+      over = shapes.filter(s => s.over);
+      shapes = [...claims.map(c => ({ ...c, o: c, info: null })), ...shapes];
+    }
+    const sorted = [...shapes.filter(s => s.p && !s.info && !s.over), ...shapes.filter(s => (!s.p || s.info) && !s.over), ...over];
     nodes = sorted.map(s => {
       const n = document.createElementNS(NS, 'path');
       n.setAttribute('d', s.d);
-      n.setAttribute('class', 'hr ' + (s.p && !s.info ? 'anc-people' : 'anc-state hk' + (s.k || 0)));
+      n.setAttribute('class', 'hr ' + (s.over ? 'anc-people over' : s.claim ? 'anc-state hk' + s.k + ' claim' : s.p && !s.info ? 'anc-people' : 'anc-state hk' + (s.k || 0)));
       if (s.info) n.style.fill = s.info.c;
       n._s = s;
       group.appendChild(n);
@@ -182,6 +211,10 @@
     if (s && s.info) {
       body = `<article class="card"><h2 class="place">${e(s.info.name)}</h2><p class="sub">${e(s.info.sub)} · ${e(snap.label)}</p>${ruler(s.n, snap.y)}
         <dl class="facts">${s.info.facts.map(([t, x]) => `<div><dt>${e(C.tagName(t))}</dt><dd>${e(x)}</dd></div>`).join('')}</dl></article>`;
+    } else if (s && s.claim) {
+      body = `<article class="card"><h2 class="place">${e(s.n)}</h2><p class="sub">Claimed by ${e(s.claim.who === 'spain' ? 'Spain' : s.claim.who === 'france' ? 'France' : s.claim.who)} · ${e(snap.label)}</p>
+        <p>${e(s.claim.note)}</p><p>Native nations lived on this land; the map shows them on top. Tap one to see it.</p>
+        <p class="fine">Outline: Newberry Library, Atlas of Historical County Boundaries.</p></article>`;
     } else if (s) {
       const sp = (window.HIST_SPAN || {})[s.n];
       // From 1800 on, a name that is a country today gets today's card; before that, the history card if there is one.
@@ -196,11 +229,13 @@
         const pre = C.countryNamed(s.n);
         if (col) hc = { sub: `Ruled by ${RULER[col[2]] || col[2]}`, facts: [...(was ? [['where', was.facts[0][1]]] : []), ['belongs', `In ${snap.label}, ${col[1]} was ruled by ${RULER[col[2]] || col[2]}${was ? `. Today it is the country of ${was.name}.` : '.'}`]] };
         else if (pre) hc = { sub: 'An earlier kingdom or state', facts: [['where', pre.facts[0][1]], ['history', `A state called ${s.n} existed here in ${snap.label}; it grew into today’s ${pre.name}.`]] };
-        else if (['na', 'sa', 'oc'].includes(map.region) && snap.y >= 1492 && !/[()]|Viceroyalty|Colon|New |British|French|Spanish|Portuguese|Dutch|Russian|Republic|Kingdom|Empire|Province|Territory|States/.test(s.n))
-          hc = { sub: 'An Indigenous nation', facts: [['people', `One of the many nations living here ${snap.y < 1800 ? 'when Europeans arrived' : 'in this time'}, shown under its own name. The map shows its homeland; its edges are rough guesses.`]] };
+        else if (['na', 'sa', 'oc'].includes(map.region) && snap.y >= 1492 && !/\((UK|GB|France|FR|Portugal|Spain|Italy|IT|Belgium|Netherlands|Dutch|Germany|USA)\)|Viceroyalty|Colon|New |British|French|Spanish|Portuguese|Dutch|Russian|Republic|Kingdom|Empire|Province|Territory|States/.test(s.n))
+          hc = { sub: 'An Indigenous nation', facts: [['people', `One of the many nations living here in ${snap.label}, shown under its own name. The map shows its homeland; its edges are approximate.`]] };
       }
       const facts = today ? today.facts.slice(0, 2) : hc ? hc.facts.slice() : [];
       if (s.s) facts.push(['belongs', `Part of, or ruled by: ${s.s}.`]);
+      if (s.from1492) facts.push(['history', 'The borders source draws this nation only on its 1492 map; its later maps lump these foothills together. The nation still lived here, so its 1492 outline is shown until 1800.']);
+      if (s.inClaim) facts.push(['belongs', `Its land was inside ${s.inClaim}: claimed by a European crown, but the ${s.n} lived on it and ran it.`]);
       if (sp) facts.push(['history', sp[0] === sp[1] ? `On these maps only in ${fmtY(sp[0])}.` : `On these maps from ${fmtY(sp[0])} to ${fmtY(sp[1])}.`]);
       const sub = today ? 'Country' : hc ? hc.sub : s.p ? 'A people' : s.s ? `Ruled by ${s.s}` : 'A kingdom or state';
       body = `<article class="card"><h2 class="place">${e(s.n)}</h2><p class="sub">${e(sub)} · ${e(snap.label)}</p>${ruler(s.n, snap.y)}

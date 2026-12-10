@@ -85,6 +85,7 @@ for snap in SNAPS:
         x = {'n': n, 'd': path_poly(polys), 'b': [round(v, 1) for v in bbox(pts)], 'c': [round(lp[0], 1), round(lp[1], 1)], 'a': round(a, 1)}
         if is_people(n): x['p'] = 1
         if n in subj: x['s'] = subj[n]
+        if n == 'Quebec' and year(snap) >= 1763: x['s'] = 'UK'  # the source says France; Britain held Quebec from the 1763 Treaty of Paris
         shapes.append(x)
     shapes.sort(key=lambda s: -s['a'])
     # Colors: each name keeps its own color over time where it can; neighbors (touching boxes) never share one.

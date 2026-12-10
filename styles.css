@@ -360,3 +360,6 @@ fieldset.look input[type=checkbox], fieldset.look input[type=radio] { width: aut
 .setrow .seg { margin: 0; flex-wrap: wrap; }
 .gp .list { list-style: none; padding: 0; margin: 4px 0 8px; }
 .gp .list li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+/* Native nations drawn over a colonial claim (Louisiana): see-through, so the claim shows too */
+path.anc-people.over { fill: #ece6da; fill-opacity: .3; stroke: #8f8472; stroke-width: .6px; }
+path.claim { stroke: #5b4f3e; stroke-width: 2.2px; stroke-dasharray: 6 4; }
