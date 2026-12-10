@@ -246,7 +246,8 @@
         const b = f.b;
         if (mx < b[0] - slop || mx > b[2] + slop || my < b[1] - slop || my > b[3] + slop) continue;
         let d;
-        if (f.pt) d = Math.max(0, Math.hypot(mx - f.pt[0], my - f.pt[1]) - f.r);
+        // Dots: the nearest one wins, so two close towns (Grass Valley, Nevada City) never tie.
+        if (f.pt) d = Math.hypot(mx - f.pt[0], my - f.pt[1]) - f.r;
         else if (f.k === 'river') { d = this._strokeDist(id, pt, slop); }
         else {
           const n = this.nodes[id];
@@ -254,9 +255,15 @@
           else {
             // Only small shapes get the margin, so a near-miss on Texas is still a miss.
             const w = (b[2] - b[0]) * this.k, h = (b[3] - b[1]) * this.k;
-            if (Math.max(w, h) > 60) continue;
+            if (Math.max(w, h) > 60) {
+              // Long, thin shapes (the Blue Ridge) still get a fingertip margin, measured from their edge.
+              if (Math.min(w, h) > 60) continue;
+              d = this._strokeDist(id, pt, slop);
+              if (d === Infinity) continue;
+            } else {
             const cx = Math.max(b[0], Math.min(b[2], mx)), cy = Math.max(b[1], Math.min(b[3], my));
             d = Math.hypot(mx - cx, my - cy) + 0.001;
+            }
           }
         }
         // A place too small to aim at (Gibraltar, Monaco) owns a fingertip circle around it,
@@ -280,8 +287,10 @@
       n.style.strokeWidth = (slop * 2) + 'px';
       n.style.vectorEffect = 'none';
       const inside = n.isPointInStroke(pt);
+      n.style.strokeWidth = (slop) + 'px';
+      const close = inside && n.isPointInStroke(pt);
       n.style.strokeWidth = w; n.style.vectorEffect = '';
-      return inside ? slop * 0.5 : Infinity;
+      return close ? slop * 0.25 : inside ? slop * 0.75 : Infinity;
     }
 
     // ---------- cities ----------

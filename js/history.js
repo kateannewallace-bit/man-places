@@ -147,6 +147,13 @@
     p.setAttribute('class', cls);
     map.layers.hl.appendChild(p);
   }
+  // A dot for a spot (Jamestown), the same size on screen at any zoom.
+  function markPt(pt, cls, keep) {
+    const c = document.createElementNS(NS, 'circle');
+    c.setAttribute('cx', pt[0]); c.setAttribute('cy', pt[1]); c.setAttribute('r', 6 / map.k);
+    c.setAttribute('class', cls);
+    map.layers.hl.appendChild(c);
+  }
   // The lower 48 with a little room: where most history happens.
   function mainBox() {
     const bs = Object.values(HIST.recs).filter(r => r.b[0] > 300).map(r => r.b);
@@ -364,6 +371,23 @@
   function ask(id, sk, s) {
     const it = ITEMS[id];
     s.t0 = Date.now();
+    if (sk === 'where' && it.pt) {
+      // A spot, not a whole state: tap near the place itself (Jamestown, not Virginia).
+      // The view shows the region around it (a few states wide), so there's something to find.
+      paint(it.date);
+      // Off-center a little, so the middle of the screen isn't the answer.
+      const ox = (it.pt[0] * 7) % 80 - 40, oy = (it.pt[1] * 5) % 50 - 25;
+      map.fit([it.pt[0] + ox - 110, it.pt[1] + oy - 75, it.pt[0] + ox + 110, it.pt[1] + oy + 75], 20);
+      map.setLabels([{ x: 0, y: 0, text: '', size: 1 }]);
+      C.show(`${bar()}<p class="prompt">${it.whereQ || `Find <b>${C.esc(it.name)}</b>`}</p><p class="hint">The map shows ${yearOf(it.date)}. Tap the spot. Pinch to zoom.</p>`);
+      map.onTap = (mx, my) => {
+        map.onTap = null;
+        const d = Math.hypot(mx - it.pt[0], my - it.pt[1]);
+        const ok = d * map.k <= 28 || d <= 3;
+        answer(it, sk, ok, ok ? '' : 'Not quite. The dot shows where it is.');
+      };
+      return;
+    }
     if (sk === 'where') {
       stageItem(it, 'wide');
       map.setLabels([{ x: 0, y: 0, text: '', size: 1 }]);
@@ -421,6 +445,7 @@
     SRS.touch(p);
     if (sk === 'where') { stageItem(it, 'near'); }
     markSpec(specOf(it), ok ? 'h-ok' : 'h-mark');
+    if (it.pt && sk === 'where') markPt(it.pt, 'h-pt', true);
     map.setLabels(labels());
     const head = ok ? `<p class="verdict ok">${C.pickLine(C.kid() ? ['Yes!', 'That’s it!', 'Right!'] : ['Right.', 'Correct.', 'Yes.'])}</p>` : `<p class="verdict no">${note}</p>`;
     C.show(`${bar()}${head}${card(it, { brief: !ok })}<button class="btn primary big" id="next">Next</button>`);

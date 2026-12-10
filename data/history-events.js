@@ -431,21 +431,21 @@ window.HIST_STOPS.sort((a, b) => a.date - b.date);
 
 // Quiz cards for the new years. 'year' items mark a place; 'who' items ask who claimed an area.
 Object.assign(window.HIST_ITEMS, {
-  'h-jamestown': { name: 'Jamestown', shape: 'nb:202', date: 16070514, year: 1607, sub: 'Virginia · 1607', skills: ['year'],
+  'h-jamestown': { name: 'Jamestown', shape: 'nb:202', date: 16070514, year: 1607, sub: 'Virginia · 1607', skills: ['year', 'where'], pt: [649.6, 442.8],
     facts: [['history', 'The first permanent English settlement in the Americas, founded in Virginia in 1607.'], ['people', 'It was built in the land of the Powhatan.']],
     src: ['Jamestown, Virginia'] },
-  'h-1619': { name: 'The first Africans in Virginia', shape: 'nb:202', date: 16190830, year: 1619, sub: 'Virginia · 1619', skills: ['year'],
+  'h-1619': { name: 'The first Africans in Virginia', shape: 'nb:202', date: 16190830, year: 1619, sub: 'Virginia · 1619', skills: ['year', 'where'], pt: [653.2, 443.6], whereQ: 'Find <b>Point Comfort</b>, where the first Africans in Virginia landed',
     facts: [['history', 'About 20 Africans, taken from a slave ship, arrived at Point Comfort in Virginia in August 1619: the first recorded Africans in English America.']],
     src: ['Slavery in the colonial history of the United States'] },
-  'h-plymouth': { name: 'Plymouth Colony', shape: 'nb:80', date: 16201221, year: 1620, sub: 'Massachusetts · 1620', skills: ['year'],
+  'h-plymouth': { name: 'Plymouth Colony', shape: 'nb:80', date: 16201221, year: 1620, sub: 'Massachusetts · 1620', skills: ['year', 'where'], pt: [675.7, 389.8], whereQ: 'Find <b>Plymouth</b>, where the Pilgrims landed',
     facts: [['history', 'Founded by Pilgrims from the Mayflower in 1620, on Wampanoag land.']], src: ['Plymouth Colony'] },
   'h-who-newyork-1650': { name: 'New York, 1650', shape: 'nb:144', date: 16500701, year: 1650, who: 'netherlands', skills: ['who'] },
   'h-who-canada-1700': { name: 'Canada, 1700', shape: 'geo:c-CAN', date: 17000701, year: 1700, who: 'france', skills: ['who'] },
   'h-who-florida-1770': { name: 'Florida, 1770', shape: 'nb:41', date: 17700701, year: 1770, who: 'britain', skills: ['who'] },
-  'h-independence': { name: 'The Declaration of Independence', shape: 'nb:156', date: 17760704, year: 1776, sub: 'Philadelphia · July 4, 1776', skills: ['year'],
+  'h-independence': { name: 'The Declaration of Independence', shape: 'nb:156', date: 17760704, year: 1776, sub: 'Philadelphia · July 4, 1776', skills: ['year', 'where'], pt: [653.6, 416.4], whereQ: 'Find <b>Philadelphia</b>, where the Declaration of Independence was adopted',
     facts: [['history', 'Adopted by the Second Continental Congress in Philadelphia, mostly written by Thomas Jefferson.']],
     src: ['United States Declaration of Independence'] },
-  'h-gold-rush': { name: 'The California gold rush', shape: 'nb:114', date: 18490701, year: 1849, sub: 'California · 1848–1855', skills: ['year'],
+  'h-gold-rush': { name: 'The California gold rush', shape: 'nb:114', date: 18490701, year: 1849, sub: 'California · 1848–1855', skills: ['year', 'where'], pt: [349.8, 433.5], whereQ: 'Find <b>Sutter’s Mill</b>, where gold was found in 1848',
     facts: [['history', 'Gold was found at Sutter’s Mill in January 1848. About 300,000 people came; 1849 was the peak year, hence forty-niners.'],
       ['fact', 'Nevada City was settled in 1849, and gold was found at Grass Valley in 1850.'],
       ['people', 'Whole Native tribes were driven off their land.']],
@@ -459,7 +459,7 @@ window.HIST_PATH.unshift('h-jamestown', 'h-1619', 'h-plymouth', 'h-who-newyork-1
 window.HIST_PATH.push('h-gold-rush', 'h-who-georgia-1862', 'h-emancipation');
 // Added Dec 2026 with the stops from the California standards. Ids are keys, so order here doesn't affect saved progress.
 Object.assign(window.HIST_ITEMS, {
-  'h-rhode-island': { name: 'Rhode Island, a haven for religious freedom', shape: 'nb:158', date: 16360601, year: 1636, sub: 'Founded by Roger Williams', skills: ['year'],
+  'h-rhode-island': { name: 'Rhode Island, a haven for religious freedom', shape: 'nb:158', date: 16360601, year: 1636, sub: 'Founded by Roger Williams', skills: ['year', 'where'], pt: [671.6, 392.6], whereQ: 'Find <b>Providence</b>, the town Roger Williams founded',
     facts: [['history', 'Roger Williams, exiled from the Massachusetts Bay Colony, founded Providence on former Narragansett land in 1636.']],
     src: ['Colony of Rhode Island and Providence Plantations'] },
   'h-stamp-act': { name: 'The Stamp Act', shape: 'nb:144', date: 17650322, year: 1765, sub: 'Passed by Parliament · March 22, 1765', skills: ['year'],
@@ -468,7 +468,7 @@ Object.assign(window.HIST_ITEMS, {
   'h-constitution': { name: 'The Constitution', shape: 'nb:156', date: 17870917, year: 1787, sub: 'Philadelphia · September 17, 1787', skills: ['year'],
     facts: [['history', 'Written at the Constitutional Convention in Philadelphia, May 25 to September 17, 1787. It replaced the Articles of Confederation on March 4, 1789.']],
     src: ['Constitution of the United States'] },
-  'h-kansas-nebraska': { name: 'The Kansas–Nebraska Act', rec: 69, date: 18540530, year: 1854, sub: 'Signed May 30, 1854', skills: ['year'],
+  'h-kansas-nebraska': { name: 'The Kansas–Nebraska Act', rec: 69, date: 18540530, year: 1854, sub: 'Signed May 30, 1854', skills: ['year', 'where'], whereQ: 'Find the new <b>Kansas Territory</b>',
     facts: [['history', 'It let each territory’s settlers decide on slavery, undoing the Missouri Compromise. Fighting followed: “Bleeding Kansas.”']],
     src: ['Kansas–Nebraska Act'] },
 });
