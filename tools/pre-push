@@ -1,0 +1,12 @@
+#!/bin/sh
+# Git pre-push hook: refuses a push to main that would break the app (see tools/check_publish.py).
+# Installed by tools/install_hooks.sh. Every session pushing from this repo (and its worktrees) runs it.
+top=$(git rev-parse --show-toplevel)
+status=0
+while read -r local_ref local_sha remote_ref remote_sha; do
+  case "$remote_ref" in refs/heads/main) ;; *) continue ;; esac
+  [ "$local_sha" = "0000000000000000000000000000000000000000" ] && continue
+  python3 -I "$top/tools/check_publish.py" "$local_sha" || status=1
+done
+[ $status -ne 0 ] && echo "Push stopped. Fix the problems above, then push again."
+exit $status
