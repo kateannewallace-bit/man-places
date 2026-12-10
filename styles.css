@@ -81,7 +81,8 @@ svg[data-focus="peak"] .k-peak, svg[data-focus="explore-physical"] .k-peak { fil
 .hl-copy.k-sea, .hl-copy.k-lake, .hl-copy.k-range, .hl-copy.k-desert, .hl-copy.k-plain, .hl-copy.k-peninsula, .hl-copy.k-island { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2px; }
 .hl-copy.mark-ok { fill: var(--ok-soft) !important; stroke: var(--ok) !important; }
 .hl-copy.mark-wrong { fill: rgba(107, 90, 168, .2) !important; stroke: var(--wrong) !important; }
-.hl-copy.k-river { stroke: var(--accent); stroke-width: 4px; stroke-opacity: 1; }
+/* The river being asked about: bright green with a white glow, so it stands out from the blue rivers around it. */
+.hl-copy.k-river { stroke: #1fd65a; stroke-width: 5px !important; stroke-opacity: 1 !important; filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff); }
 .hl-copy.k-river.mark-ok { stroke: var(--ok) !important; fill: none !important; }
 .hl-copy.k-river.mark-wrong { stroke: var(--wrong) !important; fill: none !important; }
 .hl-copy.pt { fill: var(--accent); }
