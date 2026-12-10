@@ -903,6 +903,126 @@ window.HIST_QUIZ_REG = {
 "src": [
 "Botswana"
 ]
+},
+{
+"y": 1971,
+"when": "1971",
+"q": "In 1971, which country was renamed Zaire, after an old name for its great river?",
+"a": "Democratic Republic of the Congo",
+"wrong": [
+"Nigeria",
+"Angola",
+"Zambia"
+],
+"note": "It later went back to the name Democratic Republic of the Congo.",
+"src": [
+"Democratic Republic of the Congo"
+]
+},
+{
+"y": 1975,
+"when": "1975",
+"q": "The country once called Dahomey took which name in 1975?",
+"a": "Benin",
+"wrong": [
+"Togo",
+"Mali",
+"Chad"
+],
+"note": "It is named after the Bight of Benin, a bay on its coast.",
+"src": [
+"Benin"
+]
+},
+{
+"y": 1984,
+"when": "1984",
+"q": "Upper Volta changed its name in 1984. What is it called now?",
+"a": "Burkina Faso",
+"wrong": [
+"Niger",
+"Guinea",
+"Mauritania"
+],
+"note": "The new name means something like “land of the upright people”.",
+"src": [
+"Burkina Faso"
+]
+},
+{
+"y": 1977,
+"when": "1977",
+"q": "French Somaliland, later renamed, became which independent country in 1977?",
+"a": "Djibouti",
+"wrong": [
+"Eritrea",
+"Somalia",
+"Comoros"
+],
+"note": "It sits in the Horn of Africa, and had been French for over a century.",
+"src": [
+"Djibouti"
+]
+},
+{
+"y": 2018,
+"when": "2018",
+"q": "The Kingdom of Swaziland changed its name in 2018 to what?",
+"a": "Eswatini",
+"wrong": [
+"Lesotho",
+"Botswana",
+"Malawi"
+],
+"note": "It is the name used in the Swazi language.",
+"src": [
+"Eswatini"
+]
+},
+{
+"y": 1983,
+"when": "1983",
+"q": "Which city became Ivory Coast’s capital in 1983, though Abidjan is the biggest city?",
+"a": "Yamoussoukro",
+"wrong": [
+"Accra",
+"Dakar",
+"Lagos"
+],
+"note": "It is near the centre of the country.",
+"src": [
+"Ivory Coast"
+]
+},
+{
+"y": 1964,
+"when": "1964",
+"q": "Which two lands joined in 1964, giving Tanzania its name?",
+"a": "Tanganyika and Zanzibar",
+"wrong": [
+"Kenya and Uganda",
+"Ghana and Togo",
+"Egypt and Sudan"
+],
+"note": "The name Tanzania is made from bits of both.",
+"src": [
+"Tanzania"
+]
+},
+{
+"y": 1868,
+"when": "1868",
+"q": "Basutoland, which Britain made a protectorate in 1868, is today which mountain kingdom?",
+"a": "Lesotho",
+"wrong": [
+"Eswatini",
+"Rwanda",
+"Morocco"
+],
+"note": "King Moshoeshoe I had united its people.",
+"src": [
+"Lesotho"
+]
 }
 ],
 "as": [
