@@ -1,17 +1,7 @@
-// The ancient world on the Europe and Africa maps: four moments, and a card for each empire or kingdom.
+// The ancient world on the Europe and Africa maps: a card for each empire or kingdom.
 // Borders come from historical-basemaps (André Ourednik, GPL-3.0); they are approximate.
 // STATES is keyed by the name in that data. A name not listed here is drawn as one of the "peoples" of the time.
 (function () {
-  window.ANCIENT_SNAPS = [
-    { id: 'bc1500', label: '1500 BCE', title: 'Egypt and the Bronze Age',
-      text: 'Egypt is at its strongest, ruled by pharaohs like Hatshepsut. The Hittites rule what is now Turkey, Babylon rules the land between the rivers, and Greeks build palaces at Mycenae. People make tools and weapons of bronze. Most of Europe and Africa has no kingdoms yet: farmers, herders and hunters live in their own lands.' },
-    { id: 'bc500', label: '500 BCE', title: 'Greeks and Persians',
-      text: 'Persia rules the biggest empire the world has yet seen, from Egypt to India. Across the sea, Athens has just started its democracy. Carthage controls the western Mediterranean, and Rome is a small new republic in Italy. Soon Persia will invade Greece and lose.' },
-    { id: 'bc323', label: '323 BCE', title: 'Alexander the Great',
-      text: 'Alexander, a king from Macedon in northern Greece, has conquered all of Persia and marched as far as India in about ten years. He dies in Babylon this year, at 32, and his generals split his empire. Greek language and ideas spread across all of it.' },
-    { id: '100', label: '100 CE', title: 'Rome near its biggest',
-      text: 'The Roman Empire wraps all the way around the Mediterranean, which Romans call “our sea.” It is near its largest ever: in 117 CE it will reach from Britain to Mesopotamia. Roman roads, laws and Latin spread everywhere it rules. To the east is Parthia, Rome’s great rival; to the south, Meroë and Aksum.' },
-  ];
 
   // c: color (pale enough for labels to read on it)
   window.ANCIENT_STATES = {

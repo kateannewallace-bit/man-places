@@ -250,7 +250,7 @@
         ${s.p && !hc ? '<p>A people or culture of this time, with no fixed borders. Its edges on the map are rough guesses.</p>' : ''}
         <dl class="facts">${facts.map(([t, x]) => `<div><dt>${e(C.tagName(t))}</dt><dd>${e(x)}</dd></div>`).join('')}</dl>${sources([...(hc && hc.src || []), ...(ruler(s.n, snap.y) ? rulerSrc(s.n) : [])])}</article>`;
     } else {
-      body = `<h2 class="hist-title">${e((local || snap).title)}</h2><p>${e((local || snap).text)}</p>`;
+      body = `<h2 class="hist-title">${e((local || snap).title)}</h2><p>${e((local || snap).text)}</p>${sources((local || snap).src || [])}`;
     }
     document.getElementById('h-info').innerHTML = `${body}
       ${!s ? '<p class="hint">Tap any area to see who lived there. Slide or use ‹ › to move through time.</p>' : ''}
