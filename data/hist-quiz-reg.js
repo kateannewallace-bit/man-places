@@ -4792,6 +4792,187 @@ window.HIST_QUIZ_REG = {
 "src": [
 "Greenland"
 ]
+},
+{
+"y": -3500,
+"when": "About 3500 BCE",
+"q": "Watson Brake, the oldest dated group of mounds in North America, is in which of today’s states?",
+"a": "Louisiana",
+"wrong": [
+"Alaska",
+"Maine",
+"Utah"
+],
+"note": "Hunter-gatherers built it, long before farming took hold there.",
+"src": [
+"Mound Builders"
+]
+},
+{
+"y": -700,
+"when": "About 700 BCE on",
+"q": "The Zapotecs built the city of Monte Albán in which part of today’s Mexico?",
+"a": "Oaxaca",
+"wrong": [
+"Yucatán",
+"Baja California",
+"Chihuahua"
+],
+"note": "It was one of the first big cities in that part of the Americas.",
+"src": [
+"Zapotec civilization"
+]
+},
+{
+"y": -100,
+"when": "500 BCE – about 1000",
+"q": "The Dorset people lived in which cold region before the Thule arrived?",
+"a": "The North American Arctic",
+"wrong": [
+"The Florida swamps",
+"The Mexican desert",
+"The Caribbean islands"
+],
+"note": "The Thule, who came from Alaska, spread through their lands.",
+"src": [
+"Dorset culture"
+]
+},
+{
+"y": 400,
+"when": "Maya",
+"q": "The ancient Maya city of Copán is in the west of which country?",
+"a": "Honduras",
+"wrong": [
+"Panama",
+"Costa Rica",
+"Cuba"
+],
+"note": "It sits in a mountain valley near Guatemala.",
+"src": [
+"Copán"
+]
+},
+{
+"y": 650,
+"when": "Maya",
+"q": "The great ruler Pakal’s tomb was found at which Maya city, in today’s Chiapas?",
+"a": "Palenque",
+"wrong": [
+"Tikal",
+"Copán",
+"Teotihuacan"
+],
+"note": "The tomb is in the Temple of the Inscriptions.",
+"src": [
+"Palenque"
+]
+},
+{
+"y": 900,
+"when": "Maya",
+"q": "Chichen Itza, a great Maya city, is on which Mexican peninsula?",
+"a": "Yucatán",
+"wrong": [
+"Florida",
+"Baja California",
+"Alaska"
+],
+"note": "It was built near natural wells called cenotes.",
+"src": [
+"Chichen Itza",
+"Cenote"
+]
+},
+{
+"y": 1000,
+"when": "About 1000",
+"q": "The Norse camp found at L’Anse aux Meadows is on which Canadian island?",
+"a": "Newfoundland",
+"wrong": [
+"Vancouver Island",
+"Baffin Island",
+"Prince Edward Island"
+],
+"note": "It was dug up in the 1960s.",
+"src": [
+"L'Anse aux Meadows"
+]
+},
+{
+"y": 1400,
+"when": "Longhouse people",
+"q": "The Haudenosaunee, whose name means people who build the longhouse, joined together how many nations at first?",
+"a": "Five",
+"wrong": [
+"Two",
+"Fifty",
+"One hundred"
+],
+"note": "The Europeans often called them the Iroquois.",
+"src": [
+"Haudenosaunee"
+]
+},
+{
+"y": 1450,
+"when": "Before 1492",
+"q": "The Taíno lived on Cuba, Hispaniola and Puerto Rico, in which sea region?",
+"a": "The Caribbean",
+"wrong": [
+"The Mediterranean",
+"The Baltic",
+"The Arctic"
+],
+"note": "Their lands also included Jamaica.",
+"src": [
+"Taíno"
+]
+},
+{
+"y": 1914,
+"when": "1914",
+"q": "The Panama Canal was first begun by which country, before the United States took over?",
+"a": "France",
+"wrong": [
+"Spain",
+"Britain",
+"Germany"
+],
+"note": "The French stopped in 1889. The canal opened in 1914.",
+"src": [
+"Panama Canal"
+]
+},
+{
+"y": 1936,
+"when": "1936",
+"q": "Hoover Dam was built across which river?",
+"a": "The Colorado",
+"wrong": [
+"The Mississippi",
+"The Hudson",
+"The Rio Grande"
+],
+"note": "It stands between Nevada and Arizona.",
+"src": [
+"Hoover Dam"
+]
+},
+{
+"y": 1959,
+"when": "1959",
+"q": "The Saint Lawrence Seaway, opened in 1959, lets big ocean ships travel to where?",
+"a": "The middle of North America",
+"wrong": [
+"The Pacific Ocean",
+"The North Pole",
+"The Amazon"
+],
+"note": "Canada and the United States opened it with a short cruise.",
+"src": [
+"Saint Lawrence Seaway"
+]
 }
 ],
 "oc": [
@@ -6095,6 +6276,96 @@ window.HIST_QUIZ_REG = {
 "note": "She had also lit the Olympic flame there.",
 "src": [
 "Cathy Freeman"
+]
+},
+{
+"y": -3000,
+"when": "From about 3000 BCE",
+"q": "The Austronesian seafarers, ancestors of many Pacific peoples, set out from which island?",
+"a": "Taiwan",
+"wrong": [
+"Iceland",
+"Cuba",
+"Sri Lanka"
+],
+"note": "With outrigger boats they reached as far as Madagascar and Easter Island.",
+"src": [
+"Austronesian peoples"
+]
+},
+{
+"y": -1500,
+"when": "About 3,500 years ago",
+"q": "The Lapita people were the first to settle which islands, now home to the matai chiefs?",
+"a": "Samoa",
+"wrong": [
+"The Azores",
+"Japan",
+"The Falklands"
+],
+"note": "A Lapita site was found at Mulifanua.",
+"src": [
+"Samoa"
+]
+},
+{
+"y": -1000,
+"when": "About 3,000 years ago",
+"q": "The first settlers of Vanuatu almost certainly belonged to which culture?",
+"a": "Lapita",
+"wrong": [
+"Maya",
+"Viking",
+"Inca"
+],
+"note": "The Lapita sites there are a World Heritage Site.",
+"src": [
+"Vanuatu"
+]
+},
+{
+"y": -1000,
+"when": "About 1000 BCE",
+"q": "Which tiny phosphate-rock island was first settled by Micronesians about 3,000 years ago?",
+"a": "Nauru",
+"wrong": [
+"Tasmania",
+"New Zealand",
+"Easter Island"
+],
+"note": "Much later, its phosphate was mined for about a century.",
+"src": [
+"Nauru"
+]
+},
+{
+"y": 1000,
+"when": "Marshall Islands",
+"q": "Sailors of the Marshall Islands made charts of what, using sticks?",
+"a": "Ocean swells",
+"wrong": [
+"Mountain peaks",
+"City streets",
+"Rivers"
+],
+"note": "The stick charts were used to teach students.",
+"src": [
+"Marshall Islands"
+]
+},
+{
+"y": 1250,
+"when": "1200s",
+"q": "The Haʻamonga ʻa Maui, a giant stone gateway built in the 1200s, stands in which country?",
+"a": "Tonga",
+"wrong": [
+"Fiji",
+"Samoa",
+"Vanuatu"
+],
+"note": "It is on the island of Tongatapu.",
+"src": [
+"Haʻamonga ʻa Maui"
 ]
 }
 ],
@@ -7475,6 +7746,66 @@ window.HIST_QUIZ_REG = {
 "note": "He won more than half the vote in 2005.",
 "src": [
 "Evo Morales"
+]
+},
+{
+"y": -3500,
+"when": "3500–1500 BCE",
+"q": "The Valdivia culture lived on the coast of which of today’s countries?",
+"a": "Ecuador",
+"wrong": [
+"Argentina",
+"Uruguay",
+"Guyana"
+],
+"note": "Its remains were found on the Santa Elena peninsula in 1956.",
+"src": [
+"Valdivia culture"
+]
+},
+{
+"y": 200,
+"when": "About AD 5–400",
+"q": "The old carved stone statues of San Agustín are in which country?",
+"a": "Colombia",
+"wrong": [
+"Paraguay",
+"Chile",
+"Uruguay"
+],
+"note": "They stand near the upper Magdalena River.",
+"src": [
+"San Agustín Archaeological Park"
+]
+},
+{
+"y": 550,
+"when": "500s",
+"q": "Kuélap, a walled site on a mountain ridge in Peru, was built by which people?",
+"a": "The Chachapoyas",
+"wrong": [
+"The Aztecs",
+"The Romans",
+"The Maya"
+],
+"note": "It was built in the 500s and rediscovered in 1843.",
+"src": [
+"Kuelap"
+]
+},
+{
+"y": 1000,
+"when": "About 1,000 years ago",
+"q": "The Tupi people gradually came to live along much of the coast of which country?",
+"a": "Brazil",
+"wrong": [
+"Chile",
+"Peru",
+"Venezuela"
+],
+"note": "They farmed cassava, maize and sweet potatoes.",
+"src": [
+"Tupi people"
 ]
 }
 ]
