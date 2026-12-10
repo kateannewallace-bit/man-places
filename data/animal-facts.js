@@ -102,7 +102,7 @@ window.ANIMAL_FACTS = {
   'Toucans': ['Their beaks are big but very light.', 'They toss fruit in the air and catch it.'],
   'Turks and Caicos rock iguana': ['It lives only on the Turks and Caicos Islands.', 'It digs burrows to sleep in.'],
   'Turquoise-browed motmot': ['It swings its tail back and forth like a clock.', 'It is the national bird of Nicaragua.'],
-  'Vaquita': ['It is the rarest sea mammal in the world. Only about ten are left.', 'It has dark rings around its eyes, like it is wearing makeup.'],
+  'Vaquita': ['It is the most endangered sea mammal in the world. Only about ten are left.', 'It has dark rings around its eyes, like it is wearing makeup.'],
   'Aruban whiptail': ['It lives only on Aruba and two tiny islands nearby.', 'On Aruba, the grown-up boys are nicknamed “blue-blue.”'],
   'Bahamian rock iguana': ['It lives on small islands in the Bahamas.', 'It is very rare, so some of its islands are protected.'],
   'Cayman parrot': ['It is green with a white forehead and pink cheeks.'],

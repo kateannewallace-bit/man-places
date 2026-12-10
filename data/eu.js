@@ -384,7 +384,7 @@
   p('m-mont-blanc', 'Mont Blanc', 'Mountain', [['where', 'On the border of France and Italy, in the western Alps.'], ['size', 'The highest mountain in the Alps, about 4,806 m (15,770 feet).'], ['name', '“White mountain.”']]);
   p('m-matterhorn', 'Matterhorn', 'Mountain', [['where', 'On the border of Switzerland and Italy.'], ['fact', 'Its sharp pyramid shape is one of the most famous in the world.']]);
   p('m-mount-olympus', 'Mount Olympus', 'Mountain', [['where', 'In northern Greece, near the Aegean coast.'], ['fact', 'Home of the gods in Greek myth. The highest mountain in Greece.']], { alt: ['Olympus'] });
-  p('m-mount-etna', 'Mount Etna', 'Volcano', [['where', 'On the east side of Sicily.'], ['nature', 'One of the most active volcanoes in the world, and the tallest in Europe outside the Caucasus.']], { alt: ['Etna'] });
+  p('m-mount-etna', 'Mount Etna', 'Volcano', [['where', 'On the east side of Sicily.'], ['nature', 'One of the most active volcanoes in the world, and the tallest peak in Italy south of the Alps.']], { alt: ['Etna'] });
   p('m-mount-vesuvius', 'Mount Vesuvius', 'Volcano', [['where', 'Above the Bay of Naples, in southern Italy.'], ['history', 'In the year 79 it buried the Roman towns of Pompeii and Herculaneum.']], { alt: ['Vesuvius'] });
   p('m-ben-nevis', 'Ben Nevis', 'Mountain', [['where', 'In the Scottish Highlands.'], ['size', 'The highest mountain in the British Isles, 1,345 m (4,413 feet).']]);
   p('m-zugspitze', 'Zugspitze', 'Mountain', [['where', 'On Germany’s border with Austria.'], ['size', 'Germany’s highest mountain.']]);
