@@ -31,8 +31,609 @@ window.HIST_QUIZ_REG = {
 "src": [
 "Augustus"
 ]
+},
+{
+"y": -15000,
+"when": "About 17,000 years ago",
+"q": "What covers the walls and ceilings of the Lascaux cave in France?",
+"a": "Paintings of animals",
+"wrong": [
+"Rows of written words",
+"Maps of the sea",
+"Portraits of kings"
+],
+"note": "Lascaux has over 600 wall paintings, mostly large animals. Teenagers found the cave in September 1940.",
+"src": [
+"Lascaux"
+]
+},
+{
+"y": -30000,
+"when": "About 30,000 years ago",
+"q": "The Chauvet cave in France is famous for its old art. Which animals appear there that are rare in other cave paintings?",
+"a": "Lions and other hunters",
+"wrong": [
+"Camels and llamas",
+"Dogs and cats",
+"Chickens and ducks"
+],
+"note": "Most Ice Age cave art shows animals like horses and mammoths, but Chauvet also has many predators, such as cave lions, leopards, bears and cave hyenas.",
+"src": [
+"Chauvet Cave"
+]
+},
+{
+"y": -1400,
+"when": "About 1400 BCE",
+"q": "The Mycenaeans of Bronze Age Greece wrote in a script called Linear B. Which language did it record?",
+"a": "Greek",
+"wrong": [
+"Latin",
+"Egyptian",
+"Phoenician"
+],
+"note": "Linear B holds the first written records of the Greek language. It was deciphered in 1952.",
+"src": [
+"Mycenaean Greece"
+]
+},
+{
+"y": -1200,
+"when": "About 1200 BCE",
+"q": "Around 1200 BCE, many Bronze Age kingdoms of the eastern Mediterranean fell apart. What is this called?",
+"a": "The Late Bronze Age collapse",
+"wrong": [
+"The Fall of Rome",
+"The Great Schism",
+"The Dark Death"
+],
+"note": "Palaces broke apart into small villages. Historians still debate the causes, which may include drought, earthquakes and raiders called the Sea Peoples.",
+"src": [
+"Late Bronze Age collapse"
+]
+},
+{
+"y": -1200,
+"when": "In Greek legend",
+"q": "In Greek stories, which city did the Greeks besiege after Paris took Helen from Sparta?",
+"a": "Troy",
+"wrong": [
+"Athens",
+"Carthage",
+"Thebes"
+],
+"note": "Most scholars now accept that Troy stood at Hisarlık, in today’s Turkey, where Heinrich Schliemann dug.",
+"src": [
+"Trojan War"
+]
+},
+{
+"y": -700,
+"when": "Iron Age",
+"q": "The Austrian village of Hallstatt gave its name to an early European culture. What made it rich?",
+"a": "Salt mines",
+"wrong": [
+"Silk weaving",
+"Pearl diving",
+"Olive groves"
+],
+"note": "The salt in the mines preserved cloth, leather, shoes and even miners’ backpacks.",
+"src": [
+"Hallstatt culture"
+]
+},
+{
+"y": -400,
+"when": "Iron Age",
+"q": "Peoples of Iron Age Europe who spoke related languages, from Ireland to central Europe, are called what?",
+"a": "Celts",
+"wrong": [
+"Vikings",
+"Huns",
+"Etruscans"
+],
+"note": "Greek and Roman writers used the name for peoples such as the Gauls. Their priests were called druids.",
+"src": [
+"Celts"
+]
+},
+{
+"y": -387,
+"when": "About 387 BCE",
+"q": "About 387 BCE, which people defeated the Romans and sacked the city of Rome?",
+"a": "The Gauls",
+"wrong": [
+"The Vikings",
+"The Huns",
+"The Persians"
+],
+"note": "The Romans met the Gauls at the Battle of the Allia River, and the Gauls went on to sack Rome.",
+"src": [
+"Roman Republic"
+]
+},
+{
+"y": -400,
+"when": "The Roman Republic",
+"q": "The Roman Republic was led each year by two elected officials with equal power. What were they called?",
+"a": "Consuls",
+"wrong": [
+"Pharaohs",
+"Emperors",
+"Tsars"
+],
+"note": "Each consul served for one year and could block the other with a veto.",
+"src": [
+"Roman Republic"
+]
+},
+{
+"y": -31,
+"when": "31 BCE",
+"q": "At the Battle of Actium, Octavian’s fleet defeated Mark Antony. Which queen was Antony’s ally and wife?",
+"a": "Cleopatra",
+"wrong": [
+"Boudica",
+"Nefertiti",
+"Theodora"
+],
+"note": "Antony and Cleopatra died during Octavian’s invasion of Egypt, which then became Octavian’s own property.",
+"src": [
+"Augustus"
+]
+},
+{
+"y": 79,
+"when": "79 CE",
+"q": "Which volcano buried the Roman town of Pompeii in 79 CE?",
+"a": "Vesuvius",
+"wrong": [
+"Etna",
+"Stromboli",
+"Santorini"
+],
+"note": "Pompeii was buried under 4 to 6 metres of ash and pumice. Diggers later poured plaster into hollows in the ash to show the shapes of people who died there.",
+"src": [
+"Pompeii"
+]
+},
+{
+"y": 450,
+"when": "The 400s",
+"q": "Which king led the Huns when they raided the Roman Empire in the 400s?",
+"a": "Attila",
+"wrong": [
+"Alaric",
+"Genghis Khan",
+"Hannibal"
+],
+"note": "Attila invaded Gaul in 451 and Italy in 452. After Attila died in 453, the Huns lost much of their empire.",
+"src": [
+"Huns"
+]
+},
+{
+"y": 534,
+"when": "The 530s",
+"q": "Which emperor had Roman law gathered into one great code, the Corpus Juris Civilis?",
+"a": "Justinian",
+"wrong": [
+"Nero",
+"Charlemagne",
+"Augustus"
+],
+"note": "Justinian came to power in 527 in Constantinople, and also rebuilt much of the city after the Nika revolt of 532.",
+"src": [
+"Byzantine Empire"
+]
+},
+{
+"y": 678,
+"when": "The 670s",
+"q": "What secret weapon, a fire shot from ships, helped the Byzantines defend Constantinople?",
+"a": "Greek fire",
+"wrong": [
+"Gunpowder rockets",
+"Burning arrows of silk",
+"Dragon oil"
+],
+"note": "Byzantine warships called dromons carried Greek fire, which proved crucial in several fights, including against the Arab sieges of the 670s.",
+"src": [
+"Byzantine Empire"
+]
+},
+{
+"y": 793,
+"when": "793",
+"q": "In 793, Viking raiders wrecked the abbey on which English island? It is often taken as the start of the Viking Age.",
+"a": "Lindisfarne",
+"wrong": [
+"Isle of Wight",
+"Isle of Man",
+"Anglesey"
+],
+"note": "Lindisfarne was a center of learning off the coast of Northumberland. Vikings came from Denmark, Norway and Sweden.",
+"src": [
+"Viking Age"
+]
+},
+{
+"y": 800,
+"when": "About 800",
+"q": "Which city, now in Germany, was Charlemagne’s capital and burial place?",
+"a": "Aachen",
+"wrong": [
+"Berlin",
+"Vienna",
+"Prague"
+],
+"note": "Charlemagne died in 814 and was buried in the chapel at Aachen. Charlemagne also fought long wars against the Saxons, and had 4,500 of their prisoners beheaded at Verden.",
+"src": [
+"Charlemagne"
+]
+},
+{
+"y": 988,
+"when": "About 988",
+"q": "Which ruler of Kyiv was baptized and made his people Christian?",
+"a": "Vladimir the Great",
+"wrong": [
+"Ivan the Terrible",
+"Peter the Great",
+"Rurik"
+],
+"note": "Vladimir ruled Kievan Rus’, the first East Slavic state, from 980 to 1015.",
+"src": [
+"Kievan Rus'"
+]
+},
+{
+"y": 1096,
+"when": "1096",
+"q": "In 1096, crowds setting out on the First Crusade attacked communities of which people in the Rhineland?",
+"a": "Jews",
+"wrong": [
+"Vikings",
+"Mongols",
+"Romans"
+],
+"note": "These attacks are called the Rhineland massacres. In 1099 the crusaders took Jerusalem and massacred many of the people living there.",
+"src": [
+"First Crusade"
+]
+},
+{
+"y": 1240,
+"when": "By 1240",
+"q": "Which invaders had overrun almost all of Kievan Rus’ by 1240?",
+"a": "The Mongols",
+"wrong": [
+"The Vikings",
+"The Franks",
+"The Arabs"
+],
+"note": "Only a few northern cities escaped. By tradition, Mongol rule over Russia did not end until 1480.",
+"src": [
+"Mongol Empire",
+"Golden Horde"
+]
+},
+{
+"y": 1347,
+"when": "1347",
+"q": "The Black Death was caused by a germ. How did it mostly spread?",
+"a": "By flea bites",
+"wrong": [
+"By drinking sea water",
+"By eating bread",
+"By touching coins"
+],
+"note": "The germ is a bacterium called Yersinia pestis. It reached Europe in 1347.",
+"src": [
+"Black Death"
+]
+},
+{
+"y": 1453,
+"when": "1453",
+"q": "In 1453, which Ottoman sultan used great cannons to take Constantinople?",
+"a": "Mehmed II",
+"wrong": [
+"Suleiman",
+"Saladin",
+"Osman I"
+],
+"note": "The siege lasted 53 days. The city fell on 29 May 1453, and Mehmed made it the new Ottoman capital.",
+"src": [
+"Fall of Constantinople"
+]
+},
+{
+"y": 1618,
+"when": "1618–1648",
+"q": "Which treaty settlement of 1648 ended the Thirty Years’ War?",
+"a": "The Peace of Westphalia",
+"wrong": [
+"The Treaty of Versailles",
+"The Treaty of Rome",
+"The Peace of Paris"
+],
+"note": "The war was one of the most destructive in European history. The settlement also had Spain accept Dutch independence.",
+"src": [
+"Thirty Years' War"
+]
+},
+{
+"y": 1782,
+"when": "The 1700s",
+"q": "Which Scottish inventor greatly improved the steam engine?",
+"a": "James Watt",
+"wrong": [
+"Isaac Newton",
+"Alexander Graham Bell",
+"Charles Darwin"
+],
+"note": "Watt’s engines used far less coal than older ones, and in 1782 Watt developed one that could turn wheels.",
+"src": [
+"Industrial Revolution"
+]
+},
+{
+"y": 1760,
+"when": "From about 1760",
+"q": "In which country did the Industrial Revolution begin, around 1760?",
+"a": "Great Britain",
+"wrong": [
+"Spain",
+"Russia",
+"Greece"
+],
+"note": "Machines took over jobs like spinning thread. By about 1840 the changes had spread to mainland Europe and the United States.",
+"src": [
+"Industrial Revolution"
+]
+},
+{
+"y": 1789,
+"when": "14 July 1789",
+"q": "Which Paris fortress did crowds storm on 14 July 1789?",
+"a": "The Bastille",
+"wrong": [
+"The Louvre",
+"Versailles",
+"The Kremlin"
+],
+"note": "The French Revolution soon ended feudalism and issued the Declaration of the Rights of Man and of the Citizen.",
+"src": [
+"French Revolution"
+]
+},
+{
+"y": 1804,
+"when": "1804",
+"q": "What is the name of the set of laws Napoleon put in place in 1804, which spread across much of Europe?",
+"a": "The Napoleonic Code",
+"wrong": [
+"Magna Carta",
+"The Domesday Book",
+"The Bill of Rights"
+],
+"note": "The code still influences law in many countries. Napoleon also brought back slavery in France’s colonies.",
+"src": [
+"Napoleon"
+]
+},
+{
+"y": 1812,
+"when": "1812",
+"q": "Which country did Napoleon invade in 1812, ending in a disastrous winter retreat?",
+"a": "Russia",
+"wrong": [
+"England",
+"Egypt",
+"Sweden"
+],
+"note": "Napoleon briefly held Moscow, then lost much of the army on the way back.",
+"src": [
+"Napoleon"
+]
+},
+{
+"y": 1833,
+"when": "1833",
+"q": "In 1833 Britain passed a law ending slavery in most of its empire. Who was paid compensation?",
+"a": "The slave owners",
+"wrong": [
+"The freed people",
+"The ship crews",
+"The African kingdoms"
+],
+"note": "Britain paid £20 million to the owners. Freed people over six were renamed “apprentices” and had to do up to 45 hours of unpaid work a week for their masters for years.",
+"src": [
+"Slavery Abolition Act 1833"
+]
+},
+{
+"y": 1860,
+"when": "1860",
+"q": "Who led about a thousand volunteers to Sicily in 1860, helping to unite Italy?",
+"a": "Giuseppe Garibaldi",
+"wrong": [
+"Julius Caesar",
+"Benito Mussolini",
+"Marco Polo"
+],
+"note": "After taking Sicily and Naples, Garibaldi hailed Victor Emmanuel as king. The Kingdom of Italy was proclaimed in 1861.",
+"src": [
+"Italian unification"
+]
+},
+{
+"y": 1871,
+"when": "1871",
+"q": "Which Prussian leader gave the “Blood and Iron” speech and steered Germany to unite in 1871?",
+"a": "Otto von Bismarck",
+"wrong": [
+"Frederick the Great",
+"Karl Marx",
+"Adolf Hitler"
+],
+"note": "The German Empire was proclaimed on 18 January 1871, led by the Kingdom of Prussia.",
+"src": [
+"Unification of Germany"
+]
+},
+{
+"y": 1914,
+"when": "28 June 1914",
+"q": "Whose assassination in Sarajevo in June 1914 set off the First World War?",
+"a": "Archduke Franz Ferdinand",
+"wrong": [
+"Tsar Nicholas II",
+"Kaiser Wilhelm II",
+"Winston Churchill"
+],
+"note": "Franz Ferdinand was heir to the throne of Austria-Hungary. The shooter was Gavrilo Princip, a Bosnian Serb.",
+"src": [
+"World War I"
+]
+},
+{
+"y": 1916,
+"when": "The Western Front",
+"q": "On the Western Front of the First World War, soldiers mostly fought from what?",
+"a": "Trenches",
+"wrong": [
+"Castles",
+"Submarines",
+"Chariots"
+],
+"note": "Huge battles such as Verdun, the Somme and Passchendaele failed to break the deadlock.",
+"src": [
+"World War I"
+]
+},
+{
+"y": 1933,
+"when": "1933",
+"q": "In which year did Hitler become Chancellor of Germany?",
+"a": "1933",
+"wrong": [
+"1918",
+"1939",
+"1945"
+],
+"note": "The Nazis then crushed their opponents and made Germany a dictatorship.",
+"src": [
+"Nazi Germany"
+]
+},
+{
+"y": 1932,
+"when": "1930–1933",
+"q": "Under Stalin, a great famine in 1930–1933 hit Kazakhstan and which other land hardest?",
+"a": "Ukraine",
+"wrong": [
+"Finland",
+"Poland",
+"Georgia"
+],
+"note": "Stalin forced farmers onto shared state farms, and state policy helped cause the famine. Ukrainians call it the Holodomor.",
+"src": [
+"Joseph Stalin"
+]
+},
+{
+"y": 1946,
+"when": "1946",
+"q": "Which British leader warned in 1946 that an “iron curtain” was dividing Europe?",
+"a": "Winston Churchill",
+"wrong": [
+"Margaret Thatcher",
+"Clement Attlee",
+"Neville Chamberlain"
+],
+"note": "The phrase stuck for the line between the Soviet-run East and the West.",
+"src": [
+"Cold War"
+]
+},
+{
+"y": 1949,
+"when": "1949",
+"q": "Which alliance did the United States, Britain, France and others found in 1949?",
+"a": "NATO",
+"wrong": [
+"The Warsaw Pact",
+"The European Union",
+"The Commonwealth"
+],
+"note": "The Soviet Union answered with its own alliance, the Warsaw Pact, in 1955.",
+"src": [
+"Cold War"
+]
+},
+{
+"y": 1968,
+"when": "1968",
+"q": "In 1968, Warsaw Pact armies invaded which country to stop its reforms?",
+"a": "Czechoslovakia",
+"wrong": [
+"Austria",
+"France",
+"Sweden"
+],
+"note": "Soviet-led force had already crushed the Hungarian Revolution in 1956.",
+"src": [
+"Cold War"
+]
+},
+{
+"y": 1989,
+"when": "9 November 1989",
+"q": "What fell in Germany on the night of 9 November 1989?",
+"a": "The Berlin Wall",
+"wrong": [
+"The Reichstag",
+"The Brandenburg Gate",
+"The Bastille"
+],
+"note": "Peaceful protests in East Germany led to it. The wall had stood since 1961.",
+"src": [
+"German reunification"
+]
+},
+{
+"y": 1990,
+"when": "3 October 1990",
+"q": "East and West Germany became one country again in which year?",
+"a": "1990",
+"wrong": [
+"1961",
+"1975",
+"2002"
+],
+"note": "Reunification was completed on 3 October 1990.",
+"src": [
+"German reunification"
+]
+},
+{
+"y": 1990,
+"when": "March 1990",
+"q": "Which was the first Soviet republic to declare independence, in March 1990?",
+"a": "Lithuania",
+"wrong": [
+"Russia",
+"Ukraine",
+"Belarus"
+],
+"note": "By the end of 1991 the Soviet Union had broken apart, and Gorbachev had resigned.",
+"src": [
+"Dissolution of the Soviet Union"
+]
 }
 ]
 };
 // World questions (data/hist-quiz.js ids) that also belong to each continent's quiz.
-window.HIST_QUIZ_SHARED = {"eu": ["hq8", "hq10", "hq20", "hq22", "hq25", "hq28", "hq32", "hq34", "hq35", "hq39", "hq40", "hq42", "hq43", "hq46", "hq48", "hq51", "hq63", "hq65", "hq66", "hq70", "hq76", "hq77", "hq79", "hq80", "hq82", "hq83", "hq85", "hq86", "hq87", "hq90", "hq91", "hq92", "hq93", "hq94", "hq95", "hq97", "hq101", "hq107"]};
+window.HIST_QUIZ_SHARED = {"eu": ["hq8", "hq10", "hq20", "hq22", "hq25", "hq34", "hq35", "hq39", "hq40", "hq42", "hq43", "hq46", "hq48", "hq51", "hq63", "hq65", "hq66", "hq70", "hq76", "hq77", "hq79", "hq80", "hq82", "hq83", "hq85", "hq86", "hq87", "hq90", "hq91", "hq92", "hq93", "hq94", "hq95", "hq97", "hq101", "hq107"]};
