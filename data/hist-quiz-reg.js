@@ -4371,6 +4371,307 @@ window.HIST_QUIZ_REG = {
 "Greenland"
 ],
 "kid": true
+},
+{
+"y": -900,
+"when": "About 900 BC",
+"q": "As the first great Olmec centre, San Lorenzo, faded, which city rose to take its place?",
+"a": "La Venta",
+"wrong": [
+"Tikal",
+"Cahokia",
+"Cusco"
+],
+"note": "The Olmecs of Mexico are famous for carving colossal stone heads.",
+"src": [
+"Olmec"
+]
+},
+{
+"y": 100,
+"when": "About AD 100",
+"q": "The Pyramid of the Sun stands at Teotihuacan, northeast of which modern city?",
+"a": "Mexico City",
+"wrong": [
+"Havana",
+"Los Angeles",
+"Guatemala City"
+],
+"note": "It was the city’s largest pyramid, finished by about AD 100.",
+"src": [
+"Teotihuacan"
+]
+},
+{
+"y": 400,
+"when": "Maya",
+"q": "The great Maya city of Tikal had which big rival city?",
+"a": "Calakmul",
+"wrong": [
+"Cahokia",
+"Teotihuacan",
+"Quebec"
+],
+"note": "Both were powerful cities in the Maya lowlands.",
+"src": [
+"Maya civilization"
+]
+},
+{
+"y": 1000,
+"when": "About 900–1350",
+"q": "The Ancestral Puebloans built homes along cliffs in which part of today’s United States?",
+"a": "The Four Corners region",
+"wrong": [
+"Florida",
+"Alaska",
+"New England"
+],
+"note": "Four Corners is where Utah, Colorado, Arizona and New Mexico meet. Mesa Verde is there.",
+"src": [
+"Ancestral Puebloans"
+]
+},
+{
+"y": 1100,
+"when": "About 1050–1350",
+"q": "The Native American city of Cahokia stood across which river from today’s St. Louis?",
+"a": "The Mississippi",
+"wrong": [
+"The Colorado",
+"The Hudson",
+"The Rio Grande"
+],
+"note": "Its biggest earth mound, Monks Mound, is about 100 feet high.",
+"src": [
+"Cahokia"
+]
+},
+{
+"y": 1100,
+"when": "About 1000",
+"q": "The Thule, ancestors of today’s Inuit, spread east across the Arctic from the coast of which land?",
+"a": "Alaska",
+"wrong": [
+"Greenland",
+"Florida",
+"Mexico"
+],
+"note": "They reached Greenland by the 1200s.",
+"src": [
+"Thule people"
+]
+},
+{
+"y": 1000,
+"when": "Norse Greenland",
+"q": "Norse Greenland had two main areas where people lived: the Eastern and the what?",
+"a": "Western Settlement",
+"wrong": [
+"Northern Kingdom",
+"Southern Colony",
+"Island Republic"
+],
+"note": "The Western Settlement, near today’s Nuuk, was left empty around 1350.",
+"src": [
+"Norse colonization of North America"
+]
+},
+{
+"y": 1428,
+"when": "1428",
+"q": "The Aztec capital, Tenochtitlan, was built on an island in which lake?",
+"a": "Lake Texcoco",
+"wrong": [
+"Lake Michigan",
+"Lake Titicaca",
+"Lake Nicaragua"
+],
+"note": "The story says the Mexica saw an eagle on a cactus there.",
+"src": [
+"Aztec Empire"
+]
+},
+{
+"y": 1804,
+"when": "1804",
+"q": "Which Caribbean country declared its independence from France on 1 January 1804?",
+"a": "Haiti",
+"wrong": [
+"Cuba",
+"Jamaica",
+"Barbados"
+],
+"note": "Its revolution ended slavery there.",
+"src": [
+"Haiti"
+]
+},
+{
+"y": 1810,
+"when": "1810",
+"q": "Mexico’s fight for independence began with a priest’s call in which town?",
+"a": "Dolores",
+"wrong": [
+"Veracruz",
+"Acapulco",
+"Havana"
+],
+"note": "Miguel Hidalgo gave the “Cry of Dolores” on 16 September 1810.",
+"src": [
+"Mexican War of Independence"
+]
+},
+{
+"y": 1836,
+"when": "1836",
+"q": "After breaking from Mexico in 1836, Texas became what for a while?",
+"a": "Its own republic",
+"wrong": [
+"A part of Canada",
+"A Spanish colony",
+"A French island"
+],
+"note": "The Republic of Texas joined the United States in 1845.",
+"src": [
+"Texas Revolution",
+"United States"
+]
+},
+{
+"y": 1838,
+"when": "1830s",
+"q": "The Cherokee and other nations were forced west of the Mississippi to Indian Territory. Which state is that today?",
+"a": "Oklahoma",
+"wrong": [
+"Maine",
+"Oregon",
+"Florida"
+],
+"note": "The forced journey is called the Trail of Tears.",
+"src": [
+"Trail of Tears"
+]
+},
+{
+"y": 1843,
+"when": "1840s",
+"q": "The Oregon Trail led wagons from which river toward valleys in Oregon?",
+"a": "The Missouri",
+"wrong": [
+"The Hudson",
+"The Amazon",
+"The Saint Lawrence"
+],
+"note": "The wagon route was about 2,170 miles long.",
+"src": [
+"Oregon Trail"
+]
+},
+{
+"y": 1848,
+"when": "1848",
+"q": "The California gold rush began after gold was found at whose mill?",
+"a": "Sutter’s",
+"wrong": [
+"Washington’s",
+"Boone’s",
+"Champlain’s"
+],
+"note": "San Francisco grew from about 200 people to a boomtown.",
+"src": [
+"California gold rush"
+]
+},
+{
+"y": 1867,
+"when": "1867",
+"q": "From which country did the United States buy Alaska?",
+"a": "Russia",
+"wrong": [
+"Canada",
+"Britain",
+"Denmark"
+],
+"note": "It cost 7.22 million dollars.",
+"src": [
+"Alaska Purchase"
+]
+},
+{
+"y": 1896,
+"when": "1896",
+"q": "The Klondike gold rush drew prospectors to which part of Canada?",
+"a": "Yukon",
+"wrong": [
+"Quebec",
+"Nova Scotia",
+"Ontario"
+],
+"note": "Dawson City grew up where the Klondike and Yukon rivers meet.",
+"src": [
+"Klondike Gold Rush"
+]
+},
+{
+"y": 1949,
+"when": "1949",
+"q": "Which island joined Canada as a province in 1949?",
+"a": "Newfoundland",
+"wrong": [
+"Greenland",
+"Jamaica",
+"Cuba"
+],
+"note": "Its people voted to join after two referendums.",
+"src": [
+"Canada"
+]
+},
+{
+"y": 1959,
+"when": "1959",
+"q": "Which huge northern land became the 49th U.S. state in 1959?",
+"a": "Alaska",
+"wrong": [
+"Yukon",
+"Greenland",
+"Puerto Rico"
+],
+"note": "It had been a territory since 1912.",
+"src": [
+"Alaska Statehood Act"
+]
+},
+{
+"y": 1959,
+"when": "1959",
+"q": "Fidel Castro’s revolution took power in 1959 on which island?",
+"a": "Cuba",
+"wrong": [
+"Jamaica",
+"Haiti",
+"Trinidad"
+],
+"note": "Batista fled the country on 1 January 1959.",
+"src": [
+"Cuba"
+]
+},
+{
+"y": 1979,
+"when": "1979",
+"q": "Greenland got home rule in 1979 from which country?",
+"a": "Denmark",
+"wrong": [
+"Norway",
+"Iceland",
+"Canada"
+],
+"note": "Most people who live in Greenland are Inuit.",
+"src": [
+"Greenland"
+]
 }
 ],
 "oc": [
