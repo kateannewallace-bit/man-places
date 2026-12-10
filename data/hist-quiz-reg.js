@@ -1084,6 +1084,246 @@ window.HIST_QUIZ_REG = {
 "src": [
 "French Indochina"
 ]
+},
+{
+"y": 1842,
+"when": "1842",
+"q": "The Treaty of Nanjing made China give which island to Britain?",
+"a": "Hong Kong Island",
+"wrong": [
+"Taiwan",
+"Hainan",
+"Okinawa"
+],
+"note": "It was the first of the “unequal treaties”, forced on China after it lost the Opium War. China also had to open ports to Western traders.",
+"src": [
+"Qing dynasty"
+]
+},
+{
+"y": 1857,
+"when": "1857",
+"q": "In 1857 soldiers and others in India rose against whose rule?",
+"a": "The British East India Company",
+"wrong": [
+"The Ottoman Empire",
+"The French",
+"The Dutch East India Company"
+],
+"note": "After the rebellion, the British government took over from the Company in 1858 and ran India directly.",
+"src": [
+"Company rule in India"
+]
+},
+{
+"y": 1895,
+"when": "1894–1895",
+"q": "China lost a war in 1894–1895 and had to hand Taiwan to which country?",
+"a": "Japan",
+"wrong": [
+"Britain",
+"Russia",
+"France"
+],
+"note": "China also lost its hold over Korea.",
+"src": [
+"Qing dynasty"
+]
+},
+{
+"y": 1905,
+"when": "1904–1905",
+"q": "Which two empires fought a war in 1904–1905 over Korea and Manchuria?",
+"a": "Russia and Japan",
+"wrong": [
+"Britain and China",
+"France and Siam",
+"Germany and Turkey"
+],
+"note": "Japan came out ahead, made Korea a protectorate in 1905 and took it over in 1910.",
+"src": [
+"Empire of Japan"
+]
+},
+{
+"y": 1916,
+"when": "1916",
+"q": "In the Arab Revolt of the First World War, Arab forces rose against which empire?",
+"a": "The Ottoman Empire",
+"wrong": [
+"The Russian Empire",
+"The Mughal Empire",
+"The Qing Empire"
+],
+"note": "Britain had promised Hussein of Mecca an independent Arab state, and left the fate of Palestine vague.",
+"src": [
+"Kingdom of Hejaz"
+]
+},
+{
+"y": 1919,
+"when": "1919",
+"q": "The Jallianwala Bagh massacre happened in which part of British India?",
+"a": "Punjab",
+"wrong": [
+"Burma",
+"Ceylon",
+"Nepal"
+],
+"note": "Troops violently put down protests there in 1919, which fed the drive for independence.",
+"src": [
+"Indian independence movement"
+]
+},
+{
+"y": 1945,
+"when": "6 August 1945",
+"q": "On which Japanese city did the United States drop the first atomic bomb?",
+"a": "Hiroshima",
+"wrong": [
+"Tokyo",
+"Kyoto",
+"Osaka"
+],
+"note": "A second bomb hit Nagasaki. Japan announced its surrender on 15 August.",
+"src": [
+"Surrender of Japan"
+]
+},
+{
+"y": 1947,
+"when": "1947",
+"q": "In 1947 British India was divided into India and which new country?",
+"a": "Pakistan",
+"wrong": [
+"Nepal",
+"Afghanistan",
+"Sri Lanka"
+],
+"note": "The eastern part of Pakistan later became Bangladesh.",
+"src": [
+"Indian independence movement"
+]
+},
+{
+"y": 1948,
+"when": "1948",
+"q": "Which country, then called Burma, became independent from Britain in January 1948?",
+"a": "Myanmar",
+"wrong": [
+"Thailand",
+"Laos",
+"Bhutan"
+],
+"note": "Burma’s independence came a few years after the Second World War.",
+"src": [
+"Decolonisation of Asia"
+]
+},
+{
+"y": 1949,
+"when": "1949",
+"q": "In 1949 the communists founded which state in China?",
+"a": "The People’s Republic of China",
+"wrong": [
+"The Republic of Korea",
+"The Empire of Japan",
+"The Qing Empire"
+],
+"note": "The Soviet Union allied with the new state. Mao Zedong led the Chinese communists.",
+"src": [
+"Cold War"
+]
+},
+{
+"y": 1950,
+"when": "1950–1953",
+"q": "Which war, from 1950 to 1953, ended in a stalemate on a divided peninsula?",
+"a": "The Korean War",
+"wrong": [
+"The Vietnam War",
+"The Gulf War",
+"The Opium War"
+],
+"note": "The war began in June 1950 and ended without a winner.",
+"src": [
+"Cold War"
+]
+},
+{
+"y": 1975,
+"when": "1955–1975",
+"q": "The Vietnam War ended in 1975 with a victory for which side?",
+"a": "North Vietnam",
+"wrong": [
+"South Vietnam",
+"The United States",
+"France"
+],
+"note": "It was a major conflict of the Cold War.",
+"src": [
+"Cold War"
+]
+},
+{
+"y": 1978,
+"when": "1978",
+"q": "Which neighbor invaded Cambodia in 1978 and threw out Pol Pot’s Khmer Rouge?",
+"a": "Vietnam",
+"wrong": [
+"Thailand",
+"China",
+"Japan"
+],
+"note": "Vietnam’s invasion ended Pol Pot’s rule. China attacked Vietnam in return.",
+"src": [
+"Cold War"
+]
+},
+{
+"y": 1979,
+"when": "1979",
+"q": "The 1979 revolution in Iran replaced the monarchy with what?",
+"a": "An Islamic republic",
+"wrong": [
+"A new shah",
+"A communist state",
+"A British colony"
+],
+"note": "Ruhollah Khomeini became the first supreme leader.",
+"src": [
+"Iran"
+]
+},
+{
+"y": 1991,
+"when": "December 1991",
+"q": "Which was the last Soviet republic to declare independence, in December 1991?",
+"a": "Kazakhstan",
+"wrong": [
+"Lithuania",
+"Armenia",
+"Estonia"
+],
+"note": "The other Central Asian republics became countries too, and the Soviet Union ended that month.",
+"src": [
+"Dissolution of the Soviet Union"
+]
+},
+{
+"y": 2002,
+"when": "2002",
+"q": "Which small country became independent from Indonesia in 2002?",
+"a": "East Timor",
+"wrong": [
+"Brunei",
+"Singapore",
+"Papua New Guinea"
+],
+"note": "Its official name is Timor-Leste.",
+"src": [
+"Decolonisation of Asia"
+]
 }
 ],
 "eu": [
