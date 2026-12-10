@@ -173,25 +173,26 @@
     [1933, 1945, "Hitler’s Nazi dictatorship"],
   ], ["German Empire", "Weimar Republic", "Nazi Germany"]);
   add(["Bavaria"], [
-    [1180, 1918, "the Wittelsbachs"],
-  ], ["List of rulers of Bavaria"]);
+    [1180, 1918, "the Wittelsbachs", "Otto of Wittelsbach became duke of Bavaria in 1180. From 1805 his family were kings."],
+  ], ["House of Wittelsbach"]);
   add(["Saxony"], [
-    [1089, 1918, "the Wettins"],
-  ], ["List of rulers of Saxony"]);
+    [1423, 1918, "the Wettins", "They had ruled nearby Meissen since 1089. In 1806 Saxony became a kingdom."],
+  ], ["House of Wettin"]);
   add(["Hanover"], [
-    [1692, 1866, "the House of Hanover", "Its ruler became a prince-elector in 1692. From 1714 the same family also ruled Britain; in 1837 Victoria became queen of Britain, but Hanover allowed only male heirs, so the two crowns split."],
-  ], ["House of Hanover", "List of British monarchs"]);
+    [1692, 1866, "the House of Hanover", "Its ruler became a prince-elector in 1692. In 1714 the elector, George I, also became king of Great Britain. Prussia annexed Hanover in 1866."],
+  ], ["House of Hanover"]);
   add(["Kingdom of Italy", "Italy"], [
-    [1861, 1946, "the House of Savoy", "From 1861 until Italy became a republic in 1946; the last king, Umberto II, went into exile."],
-  ], ["King of Italy", "Kingdom of Italy"]);
+    [1861, 1946, "the House of Savoy", "Victor Emmanuel II became the first king of united Italy."],
+    [1922, 1943, "Mussolini’s Fascist government, under the Savoy king", "Mussolini became prime minister in 1922; Italy surrendered to the Allies in 1943."],
+  ], ["Kingdom of Italy"]);
   add(["Kingdom of Sardinia"], [
     [1720, 1861, "the House of Savoy", "Spain’s rival claimants gave the island to the Duke of Savoy in 1720."],
   ], ["Kingdom of Sardinia"]);
   add(["Naples", "Kingdom of the Two Sicilies"], [
     [1504, 1713, "Spain’s kings", "Ferdinand II of Aragon won Naples from France."],
     [1713, 1734, "the Austrian Habsburgs"],
-    [1734, 1861, "the Bourbons"],
-  ], ["List of monarchs of Naples"]);
+    [1734, 1861, "the Bourbons", "Spanish troops took Naples for Charles of Bourbon in 1734."],
+  ], ["List of monarchs of Naples", "Kingdom of the Two Sicilies"]);
   add(["Sicily"], [
     [1266, 1282, "the Angevins (House of Anjou)"],
     [1282, 1409, "the House of Barcelona (Aragon)"],
@@ -220,9 +221,9 @@
     [1299, 1922, "the House of Osman", "All members of the House of Osman, named for its first ruler, Osman I."],
   ], ["List of sultans of the Ottoman Empire"]);
   add(["Visigoths", "Visigothic Kingdom"], [
-    [418, 531, "the Balthi family"],
-    [531, 711, "elected Visigothic kings"],
-  ], ["List of Visigothic kings"]);
+    [395, 531, "the Balt family", "Their king Alaric sacked Rome in 410."],
+    [531, 711, "chosen kings", "Kings were often deposed, and church councils elected some of them."],
+  ], ["Balt dynasty", "Visigothic Kingdom"]);
   add(["Ostrogoths"], [
     [493, 553, "the Amals", "Theodoric the Great conquered Italy. Their capital was Ravenna."],
   ], ["Ostrogothic Kingdom"]);
@@ -253,6 +254,6 @@
     [1945, 1980, "Tito, a communist leader", "Josip Broz Tito led communist Yugoslavia until he died in 1980."],
   ], ["Kingdom of Yugoslavia", "Socialist Federal Republic of Yugoslavia"]);
   add(["Montenegro"], [
-    [1696, 1918, "the Petrović-Njegoš family"],
-  ], ["List of rulers of Montenegro"]);
+    [1697, 1918, "the Petrović-Njegoš family"],
+  ], ["Petrović-Njegoš dynasty"]);
 })();
