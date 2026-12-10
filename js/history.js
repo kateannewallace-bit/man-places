@@ -228,9 +228,10 @@
         <p class="sub">${r.who === 'us' ? C.esc(TYPE[r.type] || 'United States') + ' · ' : C.esc(WHO[r.who]) + ' · '}${span(r)}</p>
         ${r.note ? `<p>${C.esc(r.note)}</p>` : ''}
         ${r.who === 'us' ? `<p class="fine">This shape from ${fmtDate(r.from)} to ${fmtDate(r.to)}. Source: Newberry Library.</p>` : ''}
+        ${r.note ? C.sources(((CLAIMS.find(c => c.name === r.name && c.note === r.note) || {}).src) || []) : ''}
       </article>`;
     } else if (s) {
-      body = `<h2 class="hist-title">${C.esc(s.title)}</h2><p>${C.esc(s.text)}</p>${s.people && !C.small() ? `<p class="people"><span class="tag">Who lived here</span> ${C.esc(s.people)}</p>` : ''}`;
+      body = `<h2 class="hist-title">${C.esc(s.title)}</h2><p>${C.esc(s.text)}</p>${s.people && !C.small() ? `<p class="people"><span class="tag">Who lived here</span> ${C.esc(s.people)}</p>` : ''}${C.sources(s.src || [])}`;
     } else if (last) {
       body = `<p class="fine">Last big change: <b>${C.esc(last.title)}</b> (${yearOf(last.date)}). Slide or use ‹ › to jump between changes.</p>`;
     } else body = '';
@@ -429,7 +430,7 @@
     const limit = opt.brief ? 1 : C.small() ? 2 : 5;
     facts = facts.slice(0, limit);
     return `<article class="card"><h2 class="place">${C.esc(it.name)}</h2>${it.sub ? `<p class="sub">${C.esc(it.sub)}</p>` : it.who ? `<p class="sub">${C.esc(WHO[it.who])} in ${yearOf(it.date)}</p>` : ''}
-      <dl class="facts">${facts.map(([t, x]) => `<div><dt>${C.esc(TAG[t] || t)}</dt><dd>${C.esc(x)}</dd></div>`).join('')}</dl></article>`;
+      <dl class="facts">${facts.map(([t, x]) => `<div><dt>${C.esc(TAG[t] || t)}</dt><dd>${C.esc(x)}</dd></div>`).join('')}</dl>${C.sources(it.src || (it.who ? ((CLAIMS.find(c => c.who === it.who && c.from <= it.date && it.date <= c.to && [].concat(c.shape).join() === [].concat(specOf(it)).join()) || {}).src) : null) || [])}</article>`;
   }
   function end() {
     const r = round, p = C.player();

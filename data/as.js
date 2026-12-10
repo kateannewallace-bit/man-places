@@ -74,7 +74,7 @@
   C('IDN', 'Indonesia', 'Jakarta', [
     ['where', 'The long chain of islands along the equator, from Sumatra to half of New Guinea.'],
     ['size', 'About 17,000 islands, the most of any country.'],
-    ['people', 'About 280 million people, the fourth most in the world.'],
+    ['people', 'Over 290 million people, the fourth most in the world.'],
     ['fact', 'It is building a new capital, Nusantara, on Borneo.'],
   ]);
   C('PHL', 'Philippines', 'Manila', [

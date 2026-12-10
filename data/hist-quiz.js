@@ -109,6 +109,12 @@
   Q('1994', 'In 1991 the Soviet Union broke up into how many countries?', '15', ['2', '6', '50']);
   Q('1994', 'In 1994, which country held its first election open to everyone?', 'South Africa', ['Canada', 'Brazil', 'Japan']);
   Q('2010', 'Which country became independent in 2011?', 'South Sudan', ['East Timor', 'Kosovo', 'Montenegro']);
+  // Added Dec 2026 (the slave trade). New questions go at the end so saved progress keeps its ids.
+  Q('1600', 'From the 1500s, ships carried enslaved people across the Atlantic from which continent?', 'Africa', ['Asia', 'Australia', 'Europe']);
+  Q('1700', 'About how many Africans were forced onto slave ships to the Americas, in all?', 'About 12.5 million', ['About 5,000', 'About 100,000', 'About 500 million']);
+  Q('1800', 'Who rose up against French rule in Haiti?', 'Enslaved people', ['Spanish soldiers', 'British sailors', 'French nobles']);
+  Q('1815', 'What did Britain ban in its empire in 1807?', 'The slave trade', ['Steam engines', 'Tea', 'Railroads']);
+  Q('1880', 'Which was the last country in the Americas to end slavery, in 1888?', 'Brazil', ['The United States', 'Canada', 'Mexico']);
 
   window.HIST_QUIZ = L;
 })();

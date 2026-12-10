@@ -818,6 +818,16 @@
     return `<details class="credits"><summary>Photo credits</summary><ul>${as.map(([b, a]) => `<li>${esc(b)}: ${credit(a)} · <a href="${esc(a.src)}" target="_blank" rel="noopener">source</a></li>`).join('')}</ul></details>`;
   }
 
+  // Where facts come from: English Wikipedia articles, checked by hand (data/place-sources.js).
+  const wikiUrl = t => 'https://en.wikipedia.org/wiki/' + encodeURIComponent(t.replace(/ /g, '_')).replace(/%2F/g, '/');
+  function sourcesHTML(list, map) {
+    const u = [...new Set((list || []).filter(Boolean))];
+    const parts = u.map(t => `<a href="${wikiUrl(t)}" target="_blank" rel="noopener">Wikipedia, “${esc(t)}”</a>`);
+    if (map) parts.push('<a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> map data (where it is)');
+    return parts.length ? `<p class="fine src">Source${parts.length > 1 ? 's' : ''}: ${parts.join(' · ')}</p>` : '';
+  }
+  const placeSrc = id => (window.PLACE_SRC || {})[id] || [];
+
   // ---------- fact card ----------
   const TAG = { where: 'Where it is', name: 'Name', native: 'In its own language', lang: 'Language', family: 'Language family', gov: 'Government',
     trade: 'Trade', next: 'Neighbors', water: 'Rivers & borders', people: 'People', history: 'History', nature: 'Nature',
@@ -848,6 +858,7 @@
       ${it.cap && !opt.brief ? `<p class="capline"><span class="tag">Capital</span> ${esc(it.cap)}</p>` : ''}
       <dl class="facts">${facts.map(([t, x]) => `<div><dt>${esc(TAG[t] || t)}</dt><dd>${esc(x)}</dd></div>`).join('')}</dl>
       ${animals}
+      ${sourcesHTML(placeSrc(it.id), facts.some(f => f[0] === 'where'))}
     </article>`;
   }
 
@@ -939,7 +950,9 @@
       <h1 class="screen-title">Animal cards</h1>
       <p class="fine">Get a place right to win one of its animals. Tap a card to flip it. ${Object.keys(have).length} of ${allAnimals().length} so far.</p>
       ${places.map(it => `<h2 class="zh">${esc(it.name)}</h2><div class="zoo">${[...new Map(it.animals.filter(photo).map(a => [animalBase(a), a])).values()].map(a => tile(a, it)).join('')}</div>`).join('')}
-      ${credits(places.flatMap(it => it.animals.filter(a => have[animalBase(a)])))}`);
+      ${credits(places.flatMap(it => it.animals.filter(a => have[animalBase(a)])))}
+      ${(() => { const got = [...new Set(places.flatMap(it => it.animals.map(animalBase)).filter(b => have[b] && placeSrc('animal:' + b).length))];
+        return got.length ? `<details class="credits"><summary>Fact sources</summary><ul>${got.map(b => `<li>${esc(b)}: ${sourcesHTML(placeSrc('animal:' + b)).replace(/^<p class="fine src">Sources?: /, '').replace(/<\/p>$/, '')}</li>`).join('')}</ul></details>` : ''; })()}`);
     $('#z-home').onclick = renderHome;
     panel.querySelectorAll('.zc.have').forEach(b => b.onclick = () => {
       const on = !b.classList.contains('flipped');
@@ -1084,7 +1097,7 @@
   }
 
   History.init({
-    map, show, esc, shuffle, pickLine, mapotaurSays,
+    map, show, esc, sources: sourcesHTML, shuffle, pickLine, mapotaurSays,
     player: () => player, kid, age, small: () => age() < 8, panel: () => panel,
     setScreen: s => { screen = s; }, home: renderHome, topics: () => renderTopics(null),
     exploreLayer: l => { explore.layers = l; explore.sel = null; renderExplore(); },

@@ -27,8 +27,8 @@ place('c-USA', { name: 'United States', short: 'United States', alt: ['United St
     ['trade', 'Exports refined fuels, crude oil, natural gas, airplanes, medicines, cars, soybeans and computer chips. Imports cars, phones and computers, medicines and machinery. Mexico, Canada and China are its biggest trading partners.'],
     ['next', 'Canada to the north and Mexico to the south. Across the Bering Strait, Alaska’s Little Diomede Island is under 4 km (2.4 miles) from Russia’s Big Diomede.'],
     ['water', 'The Rio Grande forms the border between Texas and Mexico. The Great Lakes, the St. Lawrence and the Niagara River form part of the border with Canada.'],
-    ['people', 'About 340 million people, the third most of any country, after India and China.'],
-    ['nature', 'Yellowstone, set aside in 1872, was the first national park in the world.'],
+    ['people', 'About 341 million people, the third most of any country, after India and China.'],
+    ['nature', 'Yellowstone, set aside in 1872, is widely seen as the first national park in the world.'],
     ['geo', 'The San Andreas Fault runs about 1,200 km (750 miles) through California, where the Pacific Plate grinds past the North American Plate.'],
   ],
   animals: ['Bald eagle (the national bird)', 'American bison (the national mammal)', 'Grizzly bear', 'American alligator', 'Roadrunner', 'Florida manatee', 'Rattlesnake', 'Monarch butterfly'] });
@@ -36,7 +36,7 @@ place('c-USA', { name: 'United States', short: 'United States', alt: ['United St
 place('c-MEX', { name: 'Mexico', kind: 'country', sub: 'Country', cap: 'Mexico City',
   facts: [
     ['name', 'From the Mexica, the people we call the Aztecs, whose capital was Tenochtitlan. The meaning of “Mexica” is uncertain; one old idea is “navel of the moon.”'],
-    ['native', 'México in Spanish; Mēxihco in Nahuatl, the Aztecs’ language.'],
+    ['native', 'México in Spanish; Mēxihko in Nahuatl, the Aztecs’ language.'],
     ['lang', 'Spanish, a Romance language related to Portuguese, Italian and French. Mexico has more Spanish speakers than any other country. It also recognizes 68 Indigenous languages; Nahuatl, the most spoken, is Uto-Aztecan, related to Hopi and Comanche.'],
     ['gov', 'A federal presidential republic: 31 states plus Mexico City. Claudia Sheinbaum, elected in 2024, is its first woman president.'],
     ['trade', 'Exports cars and car parts, computers, crude oil, TVs, avocados, tomatoes and beer, and mines more silver than any other country. Imports fuel, car parts, electronics and corn. The United States is by far its biggest partner.'],
@@ -371,7 +371,7 @@ place('c-TCA', { name: 'Turks and Caicos Islands', short: 'Turks & Caicos', alt:
 place('c-BMU', { name: 'Bermuda', kind: 'country', sub: 'British Overseas Territory', cap: 'Hamilton',
   facts: [
     ['belongs', 'A British Overseas Territory, the oldest one.'],
-    ['name', 'Named for the Spanish sailor Juan de Bermúdez, who found it around 1505.'],
+    ['name', 'Named for the Spanish sailor Juan de Bermúdez, who found it in the early 1500s.'],
     ['lang', 'English.'],
     ['trade', 'Insurance companies and tourism.'],
     ['next', 'Not in the Caribbean at all: it is alone in the Atlantic, about 1,000 km (640 miles) east of North Carolina.'],
@@ -460,11 +460,11 @@ place('c-BES', { name: 'Caribbean Netherlands', alt: ['Bonaire', 'Bonaire, Sint 
     ['lang', 'Dutch is official. Papiamentu is spoken on Bonaire, English on Saba and Sint Eustatius.'],
     ['trade', 'Tourism (Bonaire is famous for diving) and salt.'],
     ['history', 'In 1776 Sint Eustatius fired the first salute by a foreign country to the flag of the new United States.'],
-    ['nature', 'Mount Scenery on Saba, 887 m (2,910 ft), is the highest point in the Kingdom of the Netherlands.'],
+    ['nature', 'Mount Scenery on Saba, 870 m (2,850 ft), is the highest point in the Kingdom of the Netherlands.'],
   ],
   animals: ['Caribbean flamingos on Bonaire', 'Sea turtles', 'Parrotfish on the reefs'] });
 
-place('c-SPM', { name: 'Saint Pierre and Miquelon', short: 'St. Pierre & Miquelon', alt: ['St. Pierre and Miquelon', 'Saint-Pierre and Miquelon'], kind: 'country', sub: 'French overseas collectivity', cap: 'Saint-Pierre', capAlt: ['Saint Pierre', 'St. Pierre'],
+place('c-SPM', { name: 'Saint Pierre and Miquelon', short: 'St. Pierre & Miquelon', alt: ['St. Pierre and Miquelon', 'Saint-Pierre and Miquelon', 'Saint-Pierre-et-Miquelon', 'Saint Pierre et Miquelon'], kind: 'country', sub: 'French overseas collectivity', cap: 'Saint-Pierre', capAlt: ['Saint Pierre', 'St. Pierre'],
   facts: [
     ['belongs', 'A French overseas collectivity, the last piece of New France. It uses the euro.'],
     ['fact', 'Part of the French DOM-TOM, on the TOM side. TOM meant territoire d’outre-mer; since 2003 the official name is collectivité d’outre-mer (COM): French, with French citizens, but with its own local rules on things like taxes. The DOM, by contrast, are overseas departments run just like mainland France. Saint Pierre and Miquelon was itself a DOM from 1976 to 1985.'],

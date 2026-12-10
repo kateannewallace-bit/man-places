@@ -57,10 +57,11 @@
   C('SEN', 'Senegal', 'Dakar', [
     ['where', 'The westernmost point of mainland Africa, wrapped around the Gambia.'],
     ['lang', 'French and Wolof.'],
-    ['history', 'Gorée Island, off Dakar, is a memorial to the Atlantic slave trade.'],
+    ['history', 'Gorée Island, off Dakar, is a memorial to the Atlantic slave trade. Its House of Slaves and Door of No Return remember the people taken from Africa.'],
   ]);
   C('GMB', 'Gambia', 'Banjul', [
     ['where', 'The thin finger poking into Senegal along the Gambia River.'],
+    ['history', 'Kunta Kinteh Island, in the Gambia River, was a base for the West African slave trade. It is now a World Heritage Site.'],
     ['size', 'The smallest country on the African mainland.'],
     ['lang', 'English.'],
   ], { alt: ['The Gambia'] });
@@ -90,6 +91,7 @@
   ], { alt: ['Ivory Coast', "Cote d'Ivoire", "Côte d'Ivoire"] });
   C('GHA', 'Ghana', 'Accra', [
     ['where', 'On the Gulf of Guinea coast, between Côte d’Ivoire and Togo.'],
+    ['history', 'European traders built about forty forts on this coast, then called the Gold Coast. Elmina Castle (1482) and Cape Coast Castle held captives for the Atlantic slave trade; they are now World Heritage Sites.'],
     ['name', 'After an old West African empire, further north.'],
     ['history', 'In 1957 it became the first colony south of the Sahara to win independence.'],
     ['lang', 'English.'],
@@ -100,6 +102,7 @@
   ], { capAlt: ['Lome'] });
   C('BEN', 'Benin', 'Porto-Novo', [
     ['where', 'Another thin strip, between Togo and Nigeria.'],
+    ['history', 'Ouidah, on the coast, was one of the busiest slave ports in Africa. The kingdom of Dahomey captured people in wars and sold them to European slave traders.'],
     ['history', 'The kingdom of Dahomey was here; its women soldiers were famous.'],
     ['lang', 'French. The government works mostly from Cotonou.'],
   ]);
@@ -118,12 +121,14 @@
   ]);
   C('NGA', 'Nigeria', 'Abuja', [
     ['where', 'The big one at the inner corner of the Gulf of Guinea.'],
+    ['history', 'Badagry, near Lagos, was a port of the Atlantic slave trade. A memorial there is called the Point of No Return.'],
     ['people', 'About 230 million people, the most in Africa.'],
     ['fact', 'Its film industry, Nollywood, makes more movies a year than Hollywood.'],
     ['lang', 'English, plus Hausa, Yoruba, Igbo and hundreds more.'],
   ]);
   C('CPV', 'Cabo Verde', 'Praia', [
     ['where', 'Islands far out in the Atlantic, west of Senegal.'],
+    ['history', 'Its old capital, Ribeira Grande, was an important port for the slave trade from West Africa to the Americas.'],
     ['name', 'Portuguese for “green cape,” after the cape at Dakar.'],
     ['lang', 'Portuguese.'],
   ], { alt: ['Cape Verde'] });
@@ -159,12 +164,14 @@
   ], { alt: ['Congo-Brazzaville', 'Congo Republic'] });
   C('COD', 'Democratic Republic of the Congo', 'Kinshasa', [
     ['where', 'The huge one in the middle, with only a sliver of coast.'],
+    ['history', 'The Kingdom of Kongo, on the coast here and in northern Angola, sold war captives to Portuguese slave traders from the 1500s.'],
     ['size', 'The second-largest country in Africa.'],
     ['nature', 'The Congo River is the deepest river in the world, over 220 m (720 feet) deep in places.'],
     ['lang', 'French, plus Lingala, Swahili and others.'],
   ], { alt: ['DRC', 'DR Congo', 'Congo-Kinshasa'] });
   C('STP', 'São Tomé and Príncipe', 'São Tomé', [
     ['where', 'Two small islands in the Gulf of Guinea, right by the equator.'],
+    ['history', 'In the 1500s the Portuguese brought enslaved Africans here to grow sugar, and the islands became Africa’s biggest sugar exporter.'],
     ['lang', 'Portuguese.'],
   ], { alt: ['Sao Tome and Principe'], capAlt: ['Sao Tome'] });
 
@@ -207,6 +214,7 @@
   ]);
   C('TZA', 'Tanzania', 'Dodoma', [
     ['where', 'Below Kenya, on the Indian Ocean.'],
+    ['history', 'In the 1800s Stone Town, on Zanzibar, was a center of the Indian Ocean slave trade. A cathedral now stands where its biggest slave market was.'],
     ['nature', 'Kilimanjaro, Africa’s highest mountain, and the Serengeti are both here.'],
     ['fact', 'The name joins Tanganyika and Zanzibar, which united in 1964. Dar es Salaam is its biggest city.'],
   ]);
@@ -216,6 +224,7 @@
   ]);
   C('MOZ', 'Mozambique', 'Maputo', [
     ['where', 'The long one down the southeast coast, across from Madagascar.'],
+    ['history', 'The Island of Mozambique was a Portuguese trading post for slaves, spices and gold.'],
     ['lang', 'Portuguese.'],
   ]);
   C('MDG', 'Madagascar', 'Antananarivo', [
@@ -234,12 +243,13 @@
   ]);
   C('MUS', 'Mauritius', 'Port Louis', [
     ['where', 'A small island east of Madagascar.'],
-    ['history', 'The dodo lived only here. It was gone by about 1680.'],
+    ['history', 'The dodo lived only here. The last widely accepted sighting was in 1662.'],
   ]);
 
   // ---------- southern Africa ----------
   C('AGO', 'Angola', 'Luanda', [
     ['where', 'The big one on the Atlantic, below the two Congos.'],
+    ['history', 'Luanda, the capital, was for centuries the center of the slave trade to Brazil.'],
     ['fact', 'A small piece, Cabinda, sits apart, north of the Congo River.'],
     ['lang', 'Portuguese.'],
   ]);

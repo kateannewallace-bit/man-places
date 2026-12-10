@@ -47,7 +47,7 @@
   C('PYF', 'French Polynesia', 'Papeete', [
     ['where', 'The wide scatter of islands in the middle of the Polynesian Triangle, east of the Cook Islands.'],
     ['belongs', 'An overseas collectivity of France. ' + TOM],
-    ['fact', 'Its 118 islands are spread over an area of ocean as big as Western Europe. Tahiti and Bora Bora are here.'],
+    ['fact', 'Its 121 islands and atolls stretch more than 2,000 km (1,200 miles) across the South Pacific. Tahiti and Bora Bora are here.'],
   ], { sub: 'French overseas collectivity' });
   C('WSM', 'Samoa', 'Apia', [
     ['where', 'The two big western islands of the Samoan chain, northeast of Fiji.'],

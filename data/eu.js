@@ -146,8 +146,8 @@
   C('FIN', 'Finland', 'Helsinki', [
     ['where', 'Between Sweden and Russia, shaped like a person with one arm raised.'],
     ['lang', 'Finnish and Swedish. Finnish is related to Estonian and, more distantly, Hungarian.'],
-    ['nature', 'It has about 188,000 lakes.'],
-    ['fact', 'The sauna is a Finnish word. Finland has about 3 million saunas for 5.6 million people.'],
+    ['nature', 'It has more than 180,000 lakes.'],
+    ['fact', 'Sauna is an old Finnish word. Finland has at least 2 million saunas for about 5.7 million people.'],
   ]);
   C('DNK', 'Denmark', 'Copenhagen', [
     ['where', 'The thumb pointing north from Germany toward Norway, plus the islands beside it.'],
