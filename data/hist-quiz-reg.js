@@ -3419,6 +3419,506 @@ window.HIST_QUIZ_REG = {
 ]
 }
 ],
+"na": [
+{
+"y": -15000,
+"when": "At least 15,000 years ago",
+"q": "The first people of North America came from which part of Asia?",
+"a": "Siberia",
+"wrong": [
+"Arabia",
+"India",
+"Japan"
+],
+"note": "They crossed the Bering land bridge or came along the Ice Age coast.",
+"src": [
+"United States"
+]
+},
+{
+"y": -1500,
+"when": "From about 1500 BC",
+"q": "Maya civilization spread into the land of which small Central American country from about 1500 BC?",
+"a": "Belize",
+"wrong": [
+"Canada",
+"Cuba",
+"Greenland"
+],
+"note": "It flourished there until about AD 900.",
+"src": [
+"Belize"
+]
+},
+{
+"y": 1000,
+"when": "About 1000",
+"q": "The Norse explorer Leif Erikson is believed to be the first European to explore the east coast of which country?",
+"a": "Canada",
+"wrong": [
+"Mexico",
+"Cuba",
+"Panama"
+],
+"note": "He sailed from the Norse world across the North Atlantic.",
+"src": [
+"Canada"
+]
+},
+{
+"y": 1492,
+"when": "1492",
+"q": "Columbus called which island, shared today by Haiti and the Dominican Republic, “La Española”?",
+"a": "Hispaniola",
+"wrong": [
+"Cuba",
+"Jamaica",
+"Trinidad"
+],
+"note": "Its land reminded him of Spain.",
+"src": [
+"Dominican Republic"
+]
+},
+{
+"y": 1496,
+"when": "1496",
+"q": "Which Caribbean city, built in 1496, was Western Europe’s first permanent settlement in the Americas?",
+"a": "Santo Domingo",
+"wrong": [
+"Havana",
+"Kingston",
+"Boston"
+],
+"note": "It is the capital of the Dominican Republic.",
+"src": [
+"Dominican Republic"
+]
+},
+{
+"y": 1497,
+"when": "1497",
+"q": "John Cabot explored Canada’s Atlantic coast in 1497 for which country?",
+"a": "England",
+"wrong": [
+"Spain",
+"Portugal",
+"Sweden"
+],
+"note": "He claimed it in the name of King Henry VII.",
+"src": [
+"Canada"
+]
+},
+{
+"y": 1513,
+"when": "1513",
+"q": "In 1513 Balboa crossed which narrow strip of land and reached the Pacific Ocean?",
+"a": "Panama",
+"wrong": [
+"Florida",
+"Yucatán",
+"Alaska"
+],
+"note": "It showed there was a short path between the two seas.",
+"src": [
+"Panama"
+]
+},
+{
+"y": 1519,
+"when": "1519",
+"q": "Which city on the Pacific was founded in 1519?",
+"a": "Panama City",
+"wrong": [
+"Havana",
+"Quebec City",
+"Santo Domingo"
+],
+"note": "It became a crossroads of Spain’s empire.",
+"src": [
+"Panama"
+]
+},
+{
+"y": 1521,
+"when": "1521",
+"q": "Mexico City was built on the ruins of which city?",
+"a": "Tenochtitlan",
+"wrong": [
+"Teotihuacan",
+"Chichén Itzá",
+"Cahokia"
+],
+"note": "Spain captured it in 1521. The colony was called New Spain.",
+"src": [
+"Mexico"
+]
+},
+{
+"y": 1534,
+"when": "1534",
+"q": "Which French explorer claimed land around the Gulf of Saint Lawrence in 1534?",
+"a": "Jacques Cartier",
+"wrong": [
+"John Cabot",
+"Christopher Columbus",
+"Henry Morgan"
+],
+"note": "He put up a tall cross and took the land for the King of France.",
+"src": [
+"Canada"
+]
+},
+{
+"y": 1565,
+"when": "1565",
+"q": "Saint Augustine, Spain’s first permanent town in today’s United States, is in which present-day state?",
+"a": "Florida",
+"wrong": [
+"Texas",
+"California",
+"New York"
+],
+"note": "It was founded in 1565.",
+"src": [
+"United States"
+]
+},
+{
+"y": 1607,
+"when": "1607",
+"q": "Havana became the capital of which island in 1607?",
+"a": "Cuba",
+"wrong": [
+"Jamaica",
+"Haiti",
+"Barbados"
+],
+"note": "Its first Spanish settlement was at Baracoa, in 1511.",
+"src": [
+"Cuba"
+]
+},
+{
+"y": 1608,
+"when": "1608",
+"q": "Which city did Samuel de Champlain’s French settlers found in 1608?",
+"a": "Quebec City",
+"wrong": [
+"New Orleans",
+"Boston",
+"Toronto"
+],
+"note": "Port Royal came a few years before, in 1605.",
+"src": [
+"Canada"
+]
+},
+{
+"y": 1626,
+"when": "1626",
+"q": "The Dutch colony of New Netherland is in which present-day state?",
+"a": "New York",
+"wrong": [
+"Virginia",
+"Florida",
+"Ohio"
+],
+"note": "The Dutch settled it in 1626.",
+"src": [
+"United States"
+]
+},
+{
+"y": 1648,
+"when": "1648",
+"q": "The first English settlers in the Bahamas gave one island which name, from the Greek for free?",
+"a": "Eleuthera",
+"wrong": [
+"Bermuda",
+"Nassau",
+"Tortuga"
+],
+"note": "They were Puritans, and arrived in 1648.",
+"src": [
+"The Bahamas"
+]
+},
+{
+"y": 1655,
+"when": "1655",
+"q": "In 1655 England invaded and took which Caribbean island from Spain?",
+"a": "Jamaica",
+"wrong": [
+"Cuba",
+"Puerto Rico",
+"Haiti"
+],
+"note": "Spain formally gave it up in the Treaty of Madrid in 1670.",
+"src": [
+"Jamaica"
+]
+},
+{
+"y": 1697,
+"when": "1697",
+"q": "In 1697, France received the western third of Hispaniola. What did the French call it?",
+"a": "Saint-Domingue",
+"wrong": [
+"New France",
+"Louisiana",
+"Acadia"
+],
+"note": "It later became Haiti.",
+"src": [
+"Haiti"
+]
+},
+{
+"y": 1718,
+"when": "1718",
+"q": "Which city on the Gulf coast did the French found in 1718?",
+"a": "New Orleans",
+"wrong": [
+"Miami",
+"Houston",
+"Veracruz"
+],
+"note": "It was one of France’s main settlements in the south.",
+"src": [
+"United States"
+]
+},
+{
+"y": 1763,
+"when": "1763",
+"q": "After the Seven Years’ War, most of New France passed to which country?",
+"a": "Britain",
+"wrong": [
+"Spain",
+"The Netherlands",
+"Russia"
+],
+"note": "It happened in 1763.",
+"src": [
+"Canada"
+]
+},
+{
+"y": 1776,
+"when": "1776",
+"q": "In the 1770s, which Central American country moved its capital after earthquakes damaged Antigua?",
+"a": "Guatemala",
+"wrong": [
+"Costa Rica",
+"Panama",
+"Honduras"
+],
+"note": "The new capital became Guatemala City.",
+"src": [
+"Guatemala"
+]
+},
+{
+"y": 1791,
+"when": "1791",
+"q": "In 1791, Quebec was split into Upper and Lower Canada. Lower Canada is today which province?",
+"a": "Quebec",
+"wrong": [
+"Ontario",
+"Manitoba",
+"Nova Scotia"
+],
+"note": "Upper Canada later became Ontario.",
+"src": [
+"Canada"
+]
+},
+{
+"y": 1821,
+"when": "1821",
+"q": "In 1821, Central America declared independence from which country?",
+"a": "Spain",
+"wrong": [
+"Britain",
+"France",
+"Portugal"
+],
+"note": "Costa Rica still celebrates 15 September.",
+"src": [
+"Costa Rica",
+"Guatemala"
+]
+},
+{
+"y": 1803,
+"when": "1803",
+"q": "The Louisiana Purchase of 1803 nearly doubled the United States. Which country sold the land?",
+"a": "France",
+"wrong": [
+"Spain",
+"Britain",
+"Russia"
+],
+"note": "The land was bought from France.",
+"src": [
+"United States"
+]
+},
+{
+"y": 1848,
+"when": "1848",
+"q": "In 1848, California, Nevada and Utah passed to the United States from which country?",
+"a": "Mexico",
+"wrong": [
+"Canada",
+"Spain",
+"Russia"
+],
+"note": "This was the Mexican Cession, which also included Colorado.",
+"src": [
+"United States",
+"Mexico"
+]
+},
+{
+"y": 1867,
+"when": "1867",
+"q": "In 1867, the United States bought which huge northwestern land?",
+"a": "Alaska",
+"wrong": [
+"Greenland",
+"Yukon",
+"Siberia"
+],
+"note": "Its border with Canada was argued over afterwards.",
+"src": [
+"Canada"
+]
+},
+{
+"y": 1867,
+"when": "1867",
+"q": "In 1867, how many provinces did Canada start with?",
+"a": "Four",
+"wrong": [
+"Two",
+"Ten",
+"Thirteen"
+],
+"note": "They were Ontario, Quebec, Nova Scotia and New Brunswick.",
+"src": [
+"Canada"
+]
+},
+{
+"y": 1872,
+"when": "1872",
+"q": "Jamaica’s capital moved in 1872 from Spanish Town to which city?",
+"a": "Kingston",
+"wrong": [
+"Havana",
+"Nassau",
+"Bridgetown"
+],
+"note": "Kingston is still the capital.",
+"src": [
+"Jamaica"
+]
+},
+{
+"y": 1914,
+"when": "1904–1914",
+"q": "The canal built across Panama between 1904 and 1914 joins which two oceans?",
+"a": "The Atlantic and the Pacific",
+"wrong": [
+"The Atlantic and the Indian",
+"The Pacific and the Arctic",
+"The Indian and the Arctic"
+],
+"note": "The United States Army Corps of Engineers completed it.",
+"src": [
+"Panama"
+]
+},
+{
+"y": 1962,
+"when": "1962",
+"q": "Which two Caribbean countries became independent from Britain in August 1962?",
+"a": "Jamaica and Trinidad and Tobago",
+"wrong": [
+"Cuba and Haiti",
+"The Bahamas and Barbados",
+"Belize and Cuba"
+],
+"note": "Jamaica on 6 August and Trinidad and Tobago on 31 August.",
+"src": [
+"Jamaica",
+"Trinidad and Tobago"
+]
+},
+{
+"y": 1966,
+"when": "1966",
+"q": "Which Caribbean island country became independent on 30 November 1966?",
+"a": "Barbados",
+"wrong": [
+"Cuba",
+"Jamaica",
+"The Bahamas"
+],
+"note": "It had joined the short-lived West Indies Federation a few years before.",
+"src": [
+"Barbados"
+]
+},
+{
+"y": 1973,
+"when": "1973",
+"q": "The country called British Honduras took which new name in 1973?",
+"a": "Belize",
+"wrong": [
+"Honduras",
+"Guyana",
+"Nicaragua"
+],
+"note": "It became independent in 1981.",
+"src": [
+"Belize"
+]
+},
+{
+"y": 1973,
+"when": "1973",
+"q": "Which island country off Florida became independent from Britain in 1973?",
+"a": "The Bahamas",
+"wrong": [
+"Cuba",
+"Haiti",
+"Barbados"
+],
+"note": "Independence day was 10 July 1973.",
+"src": [
+"The Bahamas"
+]
+},
+{
+"y": 1999,
+"when": "1999",
+"q": "In 1999, the United States handed the Panama Canal to which country?",
+"a": "Panama",
+"wrong": [
+"Colombia",
+"Mexico",
+"Costa Rica"
+],
+"note": "The 1977 Torrijos–Carter Treaties had agreed to it.",
+"src": [
+"Panama"
+]
+}
+],
 "oc": [
 {
 "y": 1300,
@@ -5083,4 +5583,4 @@ window.HIST_QUIZ_REG = {
 ]
 };
 // World questions (data/hist-quiz.js ids) that also belong to each continent's quiz.
-window.HIST_QUIZ_SHARED = {"af": ["hq103", "hq9", "hq12", "hq17", "hq28", "hq50", "hq54", "hq61", "hq69", "hq88", "hq96", "hq99", "hq102", "hq104", "hq105"], "as": ["hq2", "hq6", "hq7", "hq11", "hq14", "hq15", "hq18", "hq19", "hq21", "hq23", "hq29", "hq30", "hq31", "hq38", "hq41", "hq44", "hq45", "hq47", "hq49", "hq53", "hq56", "hq57", "hq59", "hq60", "hq62", "hq64", "hq71", "hq73", "hq74", "hq75", "hq78", "hq100"], "eu": ["hq8", "hq10", "hq20", "hq22", "hq25", "hq34", "hq35", "hq39", "hq40", "hq42", "hq43", "hq46", "hq48", "hq51", "hq63", "hq65", "hq66", "hq70", "hq76", "hq77", "hq79", "hq80", "hq82", "hq83", "hq85", "hq86", "hq87", "hq90", "hq91", "hq92", "hq93", "hq94", "hq95", "hq97", "hq101", "hq107"], "oc": [], "sa": ["hq67", "hq72", "hq108"]};
+window.HIST_QUIZ_SHARED = {"af": ["hq103", "hq9", "hq12", "hq17", "hq28", "hq50", "hq54", "hq61", "hq69", "hq88", "hq96", "hq99", "hq102", "hq104", "hq105", "hq26", "hq68"], "as": ["hq2", "hq6", "hq7", "hq11", "hq14", "hq15", "hq18", "hq19", "hq21", "hq23", "hq29", "hq30", "hq31", "hq38", "hq41", "hq44", "hq45", "hq47", "hq49", "hq53", "hq56", "hq57", "hq59", "hq60", "hq62", "hq64", "hq71", "hq73", "hq74", "hq75", "hq78", "hq100", "hq4", "hq13", "hq24", "hq27", "hq33", "hq37", "hq55"], "eu": ["hq8", "hq10", "hq20", "hq22", "hq25", "hq34", "hq35", "hq39", "hq40", "hq42", "hq43", "hq46", "hq48", "hq51", "hq63", "hq65", "hq66", "hq70", "hq76", "hq77", "hq79", "hq80", "hq82", "hq83", "hq85", "hq86", "hq87", "hq90", "hq91", "hq92", "hq93", "hq94", "hq95", "hq97", "hq101", "hq107", "hq32"], "na": ["hq16", "hq36", "hq52", "hq58", "hq81", "hq84", "hq106"], "oc": [], "sa": ["hq67", "hq72", "hq108"]};
