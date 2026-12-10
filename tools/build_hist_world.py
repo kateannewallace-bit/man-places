@@ -75,6 +75,12 @@ for snap in SNAPS:
         if INDEX:
             r = seen.setdefault(n, [year(snap), year(snap)])
             r[0], r[1] = min(r[0], year(snap)), max(r[1], year(snap))
+    # The source leaves Switzerland out of 1994 and 2010 (an empty hole). Its borders haven't changed since 1815, so take them from 1960.
+    if snap in ('1994', '2010') and 'Switzerland' not in by:
+        for f in json.load(open(os.path.join(SRC, 'world_1960.geojson'), encoding='utf-8'))['features']:
+            if (f['properties'].get('NAME') or '').strip() == 'Switzerland' and f['geometry']:
+                g = f['geometry']; by.setdefault('Switzerland', []).extend(g['coordinates'] if g['type'] == 'MultiPolygon' else [g['coordinates']])
+        if INDEX and 'Switzerland' in by: seen['Switzerland'][1] = max(seen['Switzerland'][1], year(snap))
     shapes = []
     for n, cs in by.items():
         polys = poly_rings({'type': 'MultiPolygon', 'coordinates': cs}, 0.2, 0.03)
