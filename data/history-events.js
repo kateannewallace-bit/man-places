@@ -457,3 +457,22 @@ Object.assign(window.HIST_ITEMS, {
 });
 window.HIST_PATH.unshift('h-jamestown', 'h-1619', 'h-plymouth', 'h-who-newyork-1650', 'h-who-canada-1700', 'h-who-florida-1770', 'h-independence');
 window.HIST_PATH.push('h-gold-rush', 'h-who-georgia-1862', 'h-emancipation');
+// Added Dec 2026 with the stops from the California standards. Ids are keys, so order here doesn't affect saved progress.
+Object.assign(window.HIST_ITEMS, {
+  'h-rhode-island': { name: 'Rhode Island, a haven for religious freedom', shape: 'nb:158', date: 16360601, year: 1636, sub: 'Founded by Roger Williams', skills: ['year'],
+    facts: [['history', 'Roger Williams, exiled from the Massachusetts Bay Colony, founded Providence on former Narragansett land in 1636.']],
+    src: ['Colony of Rhode Island and Providence Plantations'] },
+  'h-stamp-act': { name: 'The Stamp Act', shape: 'nb:144', date: 17650322, year: 1765, sub: 'Passed by Parliament · March 22, 1765', skills: ['year'],
+    facts: [['history', 'A British tax on printed papers in the colonies. Colonists answered “No taxation without representation,” and the Stamp Act Congress met in New York City. It was repealed in 1766.']],
+    src: ['Stamp Act 1765'] },
+  'h-constitution': { name: 'The Constitution', shape: 'nb:156', date: 17870917, year: 1787, sub: 'Philadelphia · September 17, 1787', skills: ['year'],
+    facts: [['history', 'Written at the Constitutional Convention in Philadelphia, May 25 to September 17, 1787. It replaced the Articles of Confederation on March 4, 1789.']],
+    src: ['Constitution of the United States'] },
+  'h-kansas-nebraska': { name: 'The Kansas–Nebraska Act', rec: 69, date: 18540530, year: 1854, sub: 'Signed May 30, 1854', skills: ['year'],
+    facts: [['history', 'It let each territory’s settlers decide on slavery, undoing the Missouri Compromise. Fighting followed: “Bleeding Kansas.”']],
+    src: ['Kansas–Nebraska Act'] },
+});
+window.HIST_PATH.splice(window.HIST_PATH.indexOf('h-plymouth') + 1, 0, 'h-rhode-island');
+window.HIST_PATH.splice(window.HIST_PATH.indexOf('h-independence'), 0, 'h-stamp-act');
+window.HIST_PATH.splice(window.HIST_PATH.indexOf('h-independence') + 1, 0, 'h-constitution');
+window.HIST_PATH.splice(window.HIST_PATH.indexOf('h-gold-rush') + 1, 0, 'h-kansas-nebraska');

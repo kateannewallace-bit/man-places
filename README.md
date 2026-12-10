@@ -55,6 +55,10 @@ After every change, run `tools/bump.sh`. It bumps the `?v=` numbers and the serv
 - **Quiz:** "Quiz me on world history" (Explore → History, or the History row in Topics) asks questions from `data/hist-quiz.js` (written from the stories), "who ruled X in year Y" from the ruler lines, and 1–3 "find this kingdom on the map" taps per round. Three eras plus "all", each with a gold star. New questions go at the end of `hist-quiz.js`: the ids are positions, and saved progress uses them.
 - **Leaving a round:** every quiz screen has a ✕ Leave button at the top right.
 
+## History by continent
+- **Topics → History: <continent>:** each continent's own quiz, in five eras (to 500 CE, 500–1449, 1450–1799, 1800–1945, 1946 on). It mixes that continent's questions, the world questions about it and, for Europe, who ruled.
+- Questions are written and checked in `man-places-factcheck/quiz/<region>.json` (`scripts/quizcheck.py`), then `scripts/genquiz.py` writes `data/hist-quiz-reg.js`. Never edit that file by hand. Ids are positions, so new questions only go at the end.
+
 ## History: the United States, 1607–1959
 - **Explore → History:** a year slider from 1607 (Jamestown) to 1959, through the colonies, the Revolution, the gold rush and the Civil War. The ‹ › buttons jump between the 39 stops. Tap any area to see who held it.
 - **Topics → History:** quiz on 30 items in four eras. Question types: find it on the old map, who the U.S. got it from, which year, and who claimed an area in a given year.
