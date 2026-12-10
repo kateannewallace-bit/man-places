@@ -238,7 +238,7 @@
       const slop = 16 / this.k; // about a fingertip, in map units
       const pt = new DOMPoint(mx, my);
       let best = null, bestD = Infinity, tinyBest = null, tinyD = Infinity;
-      const tiny = 20 / this.k;
+      const tiny = 32 / this.k; // a generous fingertip circle for very small places (Gibraltar, Monaco)
       for (const id of ids) {
         const f = GEO.f[id] || this.cityFeature(id);
         if (!f) continue;
@@ -269,7 +269,8 @@
         // A place too small to aim at (Gibraltar, Monaco) owns a fingertip circle around it,
         // even where that circle lies inside a bigger country.
         const tw = (b[2] - b[0]) * this.k, th = (b[3] - b[1]) * this.k;
-        if (!f.pt && f.k !== 'river' && Math.max(tw, th) < 8) {
+        // It stays until the place itself is drawn big enough to aim at (30 px), so zooming in never makes it harder.
+        if (!f.pt && f.k !== 'river' && Math.max(tw, th) < 30) {
           const dc = Math.hypot(mx - (b[0] + b[2]) / 2, my - (b[1] + b[3]) / 2);
           if (dc <= tiny && dc < tinyD) { tinyD = dc; tinyBest = id; }
         }
