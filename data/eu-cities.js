@@ -57,7 +57,7 @@
   c('nantes', 'Nantes', ['Nantes', 'FRA'], fr, [['where', 'In western France, on the Loire near the Atlantic.'], ['history', 'Jules Verne, who wrote Twenty Thousand Leagues Under the Seas, was born here.']]);
 
   // ---------- Spain and Portugal ----------
-  c('seville', 'Seville', ['Seville', 'ESP'], 'City · Spain', [['where', 'In southern Spain, on the Guadalquivir River.'], ['history', 'Ships to and from the Americas sailed from here for 200 years.']], { alt: ['Sevilla'] });
+  c('seville', 'Seville', ['Seville', 'ESP'], 'City · Spain', [['where', 'In southern Spain, on the Guadalquivir River.'], ['history', 'For a time it was the only port allowed to trade with Spain’s colonies in the Americas.']], { alt: ['Sevilla'] });
   c('valencia-es', 'Valencia', ['Valencia', 'ESP'], 'City · Spain', [['where', 'On Spain’s Mediterranean coast, south of Barcelona.'], ['fact', 'Paella comes from here.']]);
   c('bilbao', 'Bilbao', ['Bilbao', 'ESP'], 'City · Spain', [['where', 'On Spain’s north coast, in the Basque Country.'], ['fact', 'Its Guggenheim Museum is covered in shining titanium curves.']]);
   c('malaga', 'Málaga', ['Málaga', 'ESP'], 'City · Spain', [['where', 'On Spain’s south coast.'], ['history', 'Picasso was born here.']], { alt: ['Malaga'] });
@@ -80,7 +80,7 @@
   c('zurich', 'Zürich', ['Zürich', 'CHE'], 'City · Switzerland', [['where', 'In northern Switzerland, on Lake Zürich.'], ['people', 'Switzerland’s biggest city.']], { alt: ['Zurich'] });
   c('gothenburg', 'Gothenburg', ['Göteborg', 'SWE'], 'City · Sweden', [['where', 'On Sweden’s west coast, facing Denmark.'], ['fact', 'Volvo cars come from here.']], { alt: ['Göteborg'] });
   c('thessaloniki', 'Thessaloniki', ['Thessaloniki', 'GRC'], 'City · Greece', [['where', 'In northern Greece, on the Aegean.'], ['people', 'Greece’s second city.']]);
-  c('krakow', 'Kraków', ['Kraków', 'POL'], 'City · Poland', [['where', 'In southern Poland.'], ['history', 'Poland’s royal capital for 500 years; its old town survived World War II.']], { alt: ['Krakow', 'Cracow'] });
+  c('krakow', 'Kraków', ['Kraków', 'POL'], 'City · Poland', [['where', 'In southern Poland.'], ['history', 'Poland’s royal capital until 1596; its old town still has its medieval street plan.']], { alt: ['Krakow', 'Cracow'] });
   c('gdansk', 'Gdańsk', ['Gdańsk', 'POL'], 'City · Poland', [['where', 'On Poland’s Baltic coast.'], ['history', 'World War II began here in 1939.']], { alt: ['Gdansk'] });
   c('wroclaw', 'Wrocław', ['Wrocław', 'POL'], 'City · Poland', [['where', 'In southwest Poland, on the Oder River.']], { alt: ['Wroclaw'] });
   c('lodz', 'Łódź', ['Łódź', 'POL'], 'City · Poland', [['where', 'In the middle of Poland.'], ['name', 'Said roughly “wootch.” It means “boat.”']], { alt: ['Lodz'] });

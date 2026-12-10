@@ -404,7 +404,7 @@
   c('city-barcelona', 'Barcelona', ['Barcelona', 'ESP'], 'City · Spain', [['where', 'On the Mediterranean in Spain’s northeast corner.'], ['fact', 'Its giant church, the Sagrada Família, has been under construction since 1882.']], { rank: 1 });
   c('city-athens', 'Athens', ['Athens', 'GRC'], 'Capital of Greece', [['where', 'Near the southern end of mainland Greece.'], ['history', 'The Parthenon temple on its Acropolis is about 2,450 years old.']], { rank: 1 });
   c('city-vienna', 'Vienna', ['Vienna', 'AUT'], 'Capital of Austria', [['where', 'On the Danube in eastern Austria.']], { rank: 1 });
-  c('city-amsterdam', 'Amsterdam', ['Amsterdam', 'NLD'], 'Capital of the Netherlands', [['where', 'In the northwest Netherlands, near the IJsselmeer.'], ['fact', 'It has about 165 canals and more bicycles than people.']], { rank: 1 });
+  c('city-amsterdam', 'Amsterdam', ['Amsterdam', 'NLD'], 'Capital of the Netherlands', [['where', 'In the northwest Netherlands, near the IJsselmeer.'], ['fact', 'It has more than 100 km (60 miles) of canals and about 1,500 bridges.']], { rank: 1 });
   c('city-kyiv', 'Kyiv', ['Kyiv', 'UKR'], 'Capital of Ukraine', [['where', 'On the Dnieper River in northern Ukraine.']], { alt: ['Kiev'], rank: 1 });
   c('city-warsaw', 'Warsaw', ['Warsaw', 'POL'], 'Capital of Poland', [['where', 'On the Vistula in eastern Poland.']], { rank: 1 });
   c('city-lisbon', 'Lisbon', ['Lisbon', 'PRT'], 'Capital of Portugal', [['where', 'Where the Tagus River meets the Atlantic.']], { rank: 1 });
