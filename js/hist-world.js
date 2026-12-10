@@ -471,7 +471,7 @@
       const sh = shapes.find(x => q.names.includes(x.n));
       if (sh) mark(sh);
     }
-    C.show(`${bar()}${verdict(ok, `It was ${C.esc(q.a)}.`)}${body}<button class="btn primary big" id="next">Next</button>`);
+    C.show(`${bar()}${verdict(ok, q.kind === 'reg' ? `The answer: ${C.esc(q.a)}.` : `It was ${C.esc(q.a)}.`)}${body}<button class="btn primary big" id="next">Next</button>`);
     if (q.kind === 'story') infoBox(true);
     document.getElementById('next').onclick = () => { round.i++; step(); };
   }
