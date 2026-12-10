@@ -71,8 +71,8 @@ window.HIST_STOPS = [
     text: 'Britain recognizes the United States. The new country reaches west to the Mississippi River. Spain holds Florida and everything west of the Mississippi; Britain keeps Canada.',
     people: 'Almost all the land west of the Appalachians was still Native country: Shawnee, Miami, Lenape (Delaware), Cherokee, Muscogee (Creek), Choctaw, Chickasaw and many more. The treaty was made without them.' },
   { date: 17870713, title: 'The Northwest Territory',
-    src: ['Northwest Ordinance', 'Northwest Indian War', 'Treaty of Greenville'],
-    text: 'Congress organizes the land north of the Ohio River and sets the rule that new states join as equals of the old ones. Slavery is banned there.',
+    src: ['Northwest Ordinance', 'Northwest Indian War', 'Treaty of Greenville', 'Constitution of the United States', 'Articles of Confederation'],
+    text: 'Congress organizes the land north of the Ohio River and sets the rule that new states join as equals of the old ones. Slavery is banned there. In September, the Constitutional Convention in Philadelphia finishes the Constitution, which replaces the Articles of Confederation in 1789.',
     people: 'The Shawnee, Miami and their allies defeated U.S. armies in 1790 and 1791, then lost at Fallen Timbers in 1794 and gave up most of Ohio in the Treaty of Greenville.' },
   { date: 17910304, title: 'Vermont joins',
     src: ['Vermont Republic'],
@@ -399,8 +399,8 @@ window.HIST_STOPS.push(
     people: 'For Native Californians the gold rush was a disaster: whole tribes were driven off their land, and many people died from disease, hunger and attacks.',
     src: ['California gold rush', 'Sutter\'s Mill', 'Nevada City, California', 'Grass Valley, California', 'Empire Mine State Historic Park'] },
   { date: 18500909, title: 'California, a free state',
-    text: 'California becomes the 31st state, as a free state, in the Compromise of 1850. The same deal forces people in free states to help return those who escaped slavery.',
-    src: ['California gold rush', 'Compromise of 1850', 'Fugitive Slave Act of 1850'] },
+    text: 'California becomes the 31st state, as a free state, in the Compromise of 1850. The same deal forces people in free states to help return those who escaped slavery. People still escape on the Underground Railroad, secret routes and safe houses leading to the free North and Canada; one estimate says about 100,000 had escaped this way by 1850. Harriet Tubman led others out of slavery along it.',
+    src: ['California gold rush', 'Compromise of 1850', 'Fugitive Slave Act of 1850', 'Underground Railroad'] },
   { date: 18601220, title: 'Lincoln, and secession',
     text: 'Abraham Lincoln, whose party opposes the spread of slavery, is elected president in November. In December South Carolina declares that it is leaving the Union.',
     src: ['1860 United States presidential election', 'Ordinances of Secession'] },
@@ -410,6 +410,22 @@ window.HIST_STOPS.push(
   { date: 18650619, title: 'The war ends',
     text: 'Lee surrenders at Appomattox on April 9. Five days later Lincoln is shot. On June 19, the order freeing enslaved people is enforced in Texas: Juneteenth. In December the 13th Amendment ends slavery everywhere in the country; about 4 million people had been enslaved. About 700,000 soldiers died in the war.',
     src: ['Battle of Appomattox Court House', 'Assassination of Abraham Lincoln', 'Juneteenth', 'Thirteenth Amendment to the United States Constitution', 'Slavery in the United States', 'American Civil War'] },
+);
+// Added Dec 2026, from the California grade 5 and 8 history standards.
+window.HIST_STOPS.push(
+  { date: 16360601, title: 'Colonies of faith',
+    text: 'Roger Williams, exiled from the Massachusetts Bay Colony, founds Providence: Rhode Island becomes a haven for religious freedom. Massachusetts Bay, settled from 1630 under Governor John Winthrop, is Puritan. Maryland, granted in 1632 to Cecil Calvert, Lord Baltimore, is meant as a refuge for Catholics.',
+    people: 'About 20,000 people moved to New England in the 1630s. Providence was built on Narragansett land.',
+    src: ['Colony of Rhode Island and Providence Plantations', 'Massachusetts Bay Colony', 'Province of Maryland'] },
+  { date: 17650322, title: 'The Stamp Act',
+    text: 'Britain’s Parliament taxes printed papers in the colonies. Most colonists say only their own assemblies can tax them: “No taxation without representation.” The Stamp Act Congress meets in New York City to protest, and Parliament repeals the act in 1766, but new taxes follow.',
+    src: ['Stamp Act 1765'] },
+  { date: 18540530, title: 'Bleeding Kansas',
+    text: 'The Kansas–Nebraska Act creates the Kansas and Nebraska territories and lets each territory’s settlers decide on slavery, undoing the Missouri Compromise. Fighting over slavery breaks out in Kansas, known as “Bleeding Kansas.”',
+    src: ['Kansas–Nebraska Act'] },
+  { date: 18700203, title: 'Reconstruction',
+    text: 'After the war, the 14th Amendment (1868) guarantees citizenship and equal protection under the law, above all for the freed slaves, and the 15th (1870) forbids denying the vote “on account of race, color, or previous condition of servitude.” Violent groups such as the Ku Klux Klan use terror against the new Reconstruction governments. In 1877 the last federal troops leave the South; white officials then take away Black citizens’ votes and impose Jim Crow laws.',
+    src: ['Reconstruction era', 'Fourteenth Amendment to the United States Constitution', 'Fifteenth Amendment to the United States Constitution'] },
 );
 window.HIST_STOPS.sort((a, b) => a.date - b.date);
 
