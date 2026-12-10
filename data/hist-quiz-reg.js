@@ -1023,6 +1023,136 @@ window.HIST_QUIZ_REG = {
 "src": [
 "Lesotho"
 ]
+},
+{
+"y": -2500,
+"when": "Ancient Egypt",
+"q": "What are the giant pointed buildings of ancient Egypt called?",
+"a": "Pyramids",
+"wrong": [
+"Igloos",
+"Castles",
+"Skyscrapers"
+],
+"note": "The pyramids at Giza are very, very old.",
+"src": [
+"Ancient Egypt",
+"Giza pyramid complex"
+],
+"kid": true
+},
+{
+"y": -2500,
+"when": "Ancient Egypt",
+"q": "Who were the pyramids built for?",
+"a": "Kings of Egypt",
+"wrong": [
+"Penguins",
+"Astronauts",
+"Pirates"
+],
+"note": "Egypt’s kings were called pharaohs, and the pyramids were their tombs.",
+"src": [
+"Giza pyramid complex"
+],
+"kid": true
+},
+{
+"y": -1500,
+"when": "Ancient Egypt",
+"q": "What did ancient Egyptians wrap in cloth to make a mummy?",
+"a": "A body",
+"wrong": [
+"A loaf of bread",
+"A boat",
+"A tree"
+],
+"note": "The body was wrapped in linen after someone had died.",
+"src": [
+"Ancient Egypt"
+],
+"kid": true
+},
+{
+"y": -2000,
+"when": "Ancient Egypt",
+"q": "Which great river did the ancient Egyptians live beside?",
+"a": "The Nile",
+"wrong": [
+"The Amazon",
+"The Mississippi",
+"The Yellow River"
+],
+"note": "Its floods helped their crops grow.",
+"src": [
+"Ancient Egypt"
+],
+"kid": true
+},
+{
+"y": -2500,
+"when": "Ancient Egypt",
+"q": "The Great Sphinx and the pyramids are in which country?",
+"a": "Egypt",
+"wrong": [
+"Canada",
+"Japan",
+"Brazil"
+],
+"note": "They are near the city of Cairo.",
+"src": [
+"Ancient Egypt",
+"Cairo"
+],
+"kid": true
+},
+{
+"y": 900,
+"when": "Long ago",
+"q": "Which animal carried traders across the big Sahara desert?",
+"a": "The camel",
+"wrong": [
+"The penguin",
+"The whale",
+"The polar bear"
+],
+"note": "Camels made the long desert journey easier.",
+"src": [
+"Trans-Saharan slave trade"
+],
+"kid": true
+},
+{
+"y": 1324,
+"when": "Long ago",
+"q": "Mansa Musa, a very rich king in West Africa, had lots of what?",
+"a": "Gold",
+"wrong": [
+"Snow",
+"Seaweed",
+"Plastic"
+],
+"note": "His kingdom was called Mali.",
+"src": [
+"Mansa Musa"
+],
+"kid": true
+},
+{
+"y": 1300,
+"when": "Long ago",
+"q": "What did people use to build the walls of Great Zimbabwe?",
+"a": "Stones",
+"wrong": [
+"Ice",
+"Paper",
+"Straw"
+],
+"note": "The stones were stacked without any glue or mortar.",
+"src": [
+"Great Zimbabwe"
+],
+"kid": true
 }
 ],
 "as": [
@@ -2120,6 +2250,118 @@ window.HIST_QUIZ_REG = {
 "src": [
 "Bangladesh"
 ]
+},
+{
+"y": 1500,
+"when": "China",
+"q": "What is the very long wall across China called?",
+"a": "The Great Wall",
+"wrong": [
+"The Berlin Wall",
+"The Climbing Wall",
+"Hadrian’s Wall"
+],
+"note": "Much of it is made of stone, brick or packed earth.",
+"src": [
+"Great Wall of China"
+],
+"kid": true
+},
+{
+"y": -210,
+"when": "China",
+"q": "China’s first emperor was buried with a huge army made of what?",
+"a": "Clay",
+"wrong": [
+"Chocolate",
+"Snow",
+"Wood"
+],
+"note": "It is called the Terracotta Army. Terracotta is baked clay.",
+"src": [
+"Terracotta Army"
+],
+"kid": true
+},
+{
+"y": 1648,
+"when": "India",
+"q": "What colour is the Taj Mahal in India?",
+"a": "White",
+"wrong": [
+"Black",
+"Green",
+"Purple"
+],
+"note": "It is built of white marble.",
+"src": [
+"Taj Mahal"
+],
+"kid": true
+},
+{
+"y": 1206,
+"when": "Mongolia",
+"q": "What did Genghis Khan’s soldiers ride?",
+"a": "Horses",
+"wrong": [
+"Bicycles",
+"Elephants",
+"Dolphins"
+],
+"note": "Mongol soldiers learned to ride as children.",
+"src": [
+"Mongol Empire"
+],
+"kid": true
+},
+{
+"y": -100,
+"when": "The Silk Road",
+"q": "The Silk Road is named after which soft cloth from China?",
+"a": "Silk",
+"wrong": [
+"Wool",
+"Denim",
+"Plastic"
+],
+"note": "People far away wanted Chinese silk.",
+"src": [
+"Silk Road"
+],
+"kid": true
+},
+{
+"y": 105,
+"when": "China",
+"q": "Which thing that we draw on was made in China long ago?",
+"a": "Paper",
+"wrong": [
+"Plastic",
+"Glass screens",
+"Aluminium foil"
+],
+"note": "A man named Cai Lun is credited with the way to make it.",
+"src": [
+"Han dynasty"
+],
+"kid": true
+},
+{
+"y": -1200,
+"when": "Ancient China",
+"q": "Long ago in China, people wrote on the shells of which animal?",
+"a": "Turtles",
+"wrong": [
+"Elephants",
+"Penguins",
+"Butterflies"
+],
+"note": "They wrote questions about the future on turtle shells and ox bones.",
+"src": [
+"Shang dynasty"
+],
+"kid": true
 }
 ],
 "eu": [
@@ -2166,7 +2408,8 @@ window.HIST_QUIZ_REG = {
 "note": "Lascaux has over 600 wall paintings, mostly large animals. Teenagers found the cave in September 1940.",
 "src": [
 "Lascaux"
-]
+],
+"kid": true
 },
 {
 "y": -30000,
@@ -3249,7 +3492,8 @@ window.HIST_QUIZ_REG = {
 "note": "He also saw craters on our Moon and spots on the Sun.",
 "src": [
 "Galileo Galilei"
-]
+],
+"kid": true
 },
 {
 "y": 1687,
@@ -3279,7 +3523,8 @@ window.HIST_QUIZ_REG = {
 "note": "A blight rotted the potatoes that many families lived on.",
 "src": [
 "Great Famine (Ireland)"
-]
+],
+"kid": true
 },
 {
 "y": 1906,
@@ -3417,6 +3662,86 @@ window.HIST_QUIZ_REG = {
 "United Nations General Assembly Resolution 68/262",
 "Annexation of Crimea by the Russian Federation"
 ]
+},
+{
+"y": -79,
+"when": "Long ago in Italy",
+"q": "What covered up the Roman town of Pompeii?",
+"a": "Ash from a volcano",
+"wrong": [
+"Snow from a blizzard",
+"Sand from a beach",
+"Water from a flood"
+],
+"note": "The volcano is called Vesuvius.",
+"src": [
+"Pompeii"
+],
+"kid": true
+},
+{
+"y": -3000,
+"when": "Long ago in England",
+"q": "What is Stonehenge in England made of?",
+"a": "Huge standing stones",
+"wrong": [
+"Blocks of ice",
+"Piles of hay",
+"Glass windows"
+],
+"note": "The stones stand in a ring.",
+"src": [
+"Stonehenge"
+],
+"kid": true
+},
+{
+"y": 800,
+"when": "Viking times",
+"q": "How did the Vikings travel across the sea?",
+"a": "In longships",
+"wrong": [
+"In airplanes",
+"In submarines",
+"In hot-air balloons"
+],
+"note": "Their long ships could go in deep water and shallow water.",
+"src": [
+"Viking Age"
+],
+"kid": true
+},
+{
+"y": 80,
+"when": "Ancient Rome",
+"q": "In which city is the Colosseum, the huge round arena?",
+"a": "Rome",
+"wrong": [
+"Sydney",
+"Tokyo",
+"New York"
+],
+"note": "Crowds watched shows there.",
+"src": [
+"Roman Empire"
+],
+"kid": true
+},
+{
+"y": 1066,
+"when": "Long ago in England",
+"q": "After William conquered England, what did he build to hold on to the land?",
+"a": "Castles",
+"wrong": [
+"Airports",
+"Igloos",
+"Skyscrapers"
+],
+"note": "He built castles at strong points all around the country.",
+"src": [
+"Norman Conquest"
+],
+"kid": true
 }
 ],
 "na": [
@@ -3917,6 +4242,135 @@ window.HIST_QUIZ_REG = {
 "src": [
 "Panama"
 ]
+},
+{
+"y": -1000,
+"when": "Long ago in Mexico",
+"q": "What did the people of Teotihuacan in Mexico build very big?",
+"a": "Pyramids",
+"wrong": [
+"Skyscrapers",
+"Airports",
+"Windmills"
+],
+"note": "Some of the biggest pyramids in the old Americas are there.",
+"src": [
+"Mexico"
+],
+"kid": true
+},
+{
+"y": 1000,
+"when": "Viking times",
+"q": "Vikings sailed to North America long ago. How did they get there?",
+"a": "In ships",
+"wrong": [
+"In airplanes",
+"In cars",
+"On trains"
+],
+"note": "They set up a small camp in Newfoundland, in Canada.",
+"src": [
+"Canada"
+],
+"kid": true
+},
+{
+"y": 1492,
+"when": "1492",
+"q": "How did Christopher Columbus cross the ocean?",
+"a": "In ships",
+"wrong": [
+"In an airplane",
+"In a submarine",
+"On a bicycle"
+],
+"note": "He sailed from Spain and reached islands in the Caribbean.",
+"src": [
+"United States",
+"Cuba"
+],
+"kid": true
+},
+{
+"y": 1000,
+"when": "Long ago in Greenland",
+"q": "In the cold of Greenland, which animals pull sleds?",
+"a": "Dogs",
+"wrong": [
+"Cats",
+"Giraffes",
+"Frogs"
+],
+"note": "People brought dog sleds to Greenland long ago.",
+"src": [
+"Greenland"
+],
+"kid": true
+},
+{
+"y": 1849,
+"when": "1849",
+"q": "In the gold rush, many people hurried to California to find what?",
+"a": "Gold",
+"wrong": [
+"Dinosaurs",
+"Snow",
+"Bananas"
+],
+"note": "The rush was in 1848 and 1849.",
+"src": [
+"United States"
+],
+"kid": true
+},
+{
+"y": 1914,
+"when": "1914",
+"q": "What goes through the Panama Canal?",
+"a": "Ships",
+"wrong": [
+"Trains",
+"Camels",
+"Rockets"
+],
+"note": "It lets ships cross from one ocean to the other.",
+"src": [
+"Panama"
+],
+"kid": true
+},
+{
+"y": 1867,
+"when": "1867",
+"q": "In which country is maple syrup a famous food?",
+"a": "Canada",
+"wrong": [
+"Egypt",
+"India",
+"Australia"
+],
+"note": "The maple leaf is on Canada’s flag.",
+"src": [
+"Canada"
+],
+"kid": true
+},
+{
+"y": 1000,
+"when": "Greenland",
+"q": "What covers most of the big island of Greenland?",
+"a": "Ice",
+"wrong": [
+"Sand",
+"Jungle",
+"Cornfields"
+],
+"note": "The giant sheet of ice covers about four fifths of it.",
+"src": [
+"Greenland"
+],
+"kid": true
 }
 ],
 "oc": [
@@ -4008,7 +4462,8 @@ window.HIST_QUIZ_REG = {
 "note": "They became states of the Commonwealth of Australia. Edmund Barton was the caretaker prime minister.",
 "src": [
 "Federation of Australia"
-]
+],
+"kid": true
 },
 {
 "y": 1200,
@@ -4160,7 +4615,8 @@ window.HIST_QUIZ_REG = {
 "note": "They were Polynesians, the ancestors of the Māori, who came in several waves.",
 "src": [
 "New Zealand"
-]
+],
+"kid": true
 },
 {
 "y": 1521,
@@ -4733,6 +5189,102 @@ window.HIST_QUIZ_REG = {
 "src": [
 "Samoa"
 ]
+},
+{
+"y": 1300,
+"when": "Easter Island",
+"q": "What are the giant statues on Easter Island made of?",
+"a": "Stone",
+"wrong": [
+"Ice",
+"Gold",
+"Chocolate"
+],
+"note": "They are called moai, and there are nearly 1,000 of them.",
+"src": [
+"Easter Island"
+],
+"kid": true
+},
+{
+"y": 1770,
+"when": "1770",
+"q": "How did Captain Cook get to Australia?",
+"a": "In a sailing ship",
+"wrong": [
+"In an airplane",
+"On a train",
+"In a car"
+],
+"note": "Cook sailed along the east coast and made a map of it.",
+"src": [
+"Australia"
+],
+"kid": true
+},
+{
+"y": 1769,
+"when": "1769",
+"q": "Captain Cook sailed all around which country and made a map of its coast?",
+"a": "New Zealand",
+"wrong": [
+"Switzerland",
+"Mongolia",
+"Bolivia"
+],
+"note": "It has two main islands.",
+"src": [
+"New Zealand"
+],
+"kid": true
+},
+{
+"y": 1300,
+"when": "Long ago",
+"q": "The Māori came to New Zealand across the what?",
+"a": "Sea",
+"wrong": [
+"Mountains",
+"Desert",
+"Moon"
+],
+"note": "They came in big canoes from islands to the north.",
+"src": [
+"New Zealand"
+],
+"kid": true
+},
+{
+"y": 1960,
+"when": "Australia",
+"q": "Which hopping animal lives in Australia?",
+"a": "The kangaroo",
+"wrong": [
+"The giraffe",
+"The polar bear",
+"The tiger"
+],
+"note": "A small cousin of the kangaroo is called a wallaby.",
+"src": [
+"Australia"
+],
+"kid": true
+},
+{
+"y": 1810,
+"when": "Hawaii",
+"q": "Hawaii is made of what?",
+"a": "Islands",
+"wrong": [
+"Glaciers",
+"One big desert",
+"Castles"
+],
+"note": "King Kamehameha joined the islands into one kingdom.",
+"src": [
+"Kingdom of Hawaii"
+],
+"kid": true
 }
 ],
 "sa": [
@@ -4794,7 +5346,8 @@ window.HIST_QUIZ_REG = {
 "note": "The strings are called quipu. The Incas also built a huge road network, without wheels or iron.",
 "src": [
 "Inca Empire"
-]
+],
+"kid": true
 },
 {
 "y": 1532,
@@ -4974,7 +5527,8 @@ window.HIST_QUIZ_REG = {
 "note": "Llamas and alpacas were the only large tame animals in the Americas before Europeans came.",
 "src": [
 "Inca Empire"
-]
+],
+"kid": true
 },
 {
 "y": 1450,
@@ -5579,8 +6133,107 @@ window.HIST_QUIZ_REG = {
 "src": [
 "Ecuador"
 ]
+},
+{
+"y": 1450,
+"when": "The Incas",
+"q": "Machu Picchu, built by the Incas, is high up in what?",
+"a": "Mountains",
+"wrong": [
+"A city of ice",
+"Under the sea",
+"On the Moon"
+],
+"note": "It is in Peru.",
+"src": [
+"Inca Empire",
+"Peru"
+],
+"kid": true
+},
+{
+"y": 1400,
+"when": "The Incas",
+"q": "Which woolly animal did the Incas keep?",
+"a": "The llama",
+"wrong": [
+"The panda",
+"The kangaroo",
+"The walrus"
+],
+"note": "Llamas carried loads for them.",
+"src": [
+"Inca Empire"
+],
+"kid": true
+},
+{
+"y": 1500,
+"when": "South America",
+"q": "What is the name of the giant river that flows through the rainforest in Brazil?",
+"a": "The Amazon",
+"wrong": [
+"The Nile",
+"The Thames",
+"The Mississippi"
+],
+"note": "Its rainforest is the biggest of its kind.",
+"src": [
+"Brazil"
+],
+"kid": true
+},
+{
+"y": 1911,
+"when": "Antarctica",
+"q": "What covers the ground at the South Pole?",
+"a": "Thick ice",
+"wrong": [
+"Hot sand",
+"Green grass",
+"Tall trees"
+],
+"note": "The ice is about 3 kilometres thick.",
+"src": [
+"South Pole"
+],
+"kid": true
+},
+{
+"y": 1911,
+"when": "Antarctica",
+"q": "Where did the explorer Amundsen go in 1911?",
+"a": "The South Pole",
+"wrong": [
+"The Moon",
+"The bottom of the sea",
+"The top of a pyramid"
+],
+"note": "He and his team were the first people to get there.",
+"src": [
+"South Pole"
+],
+"kid": true
+},
+{
+"y": 1835,
+"when": "Galápagos",
+"q": "Which giant, slow animal lives on the Galápagos Islands?",
+"a": "The tortoise",
+"wrong": [
+"The giraffe",
+"The elephant",
+"The polar bear"
+],
+"note": "Charles Darwin saw these islands on a voyage around the world.",
+"src": [
+"Charles Darwin"
+],
+"kid": true
 }
 ]
 };
 // World questions (data/hist-quiz.js ids) that also belong to each continent's quiz.
 window.HIST_QUIZ_SHARED = {"af": ["hq103", "hq9", "hq12", "hq17", "hq28", "hq50", "hq54", "hq61", "hq69", "hq88", "hq96", "hq99", "hq102", "hq104", "hq105", "hq26", "hq68"], "as": ["hq2", "hq6", "hq7", "hq11", "hq14", "hq15", "hq18", "hq19", "hq21", "hq23", "hq29", "hq30", "hq31", "hq38", "hq41", "hq44", "hq45", "hq47", "hq49", "hq53", "hq56", "hq57", "hq59", "hq60", "hq62", "hq64", "hq71", "hq73", "hq74", "hq75", "hq78", "hq100", "hq4", "hq13", "hq24", "hq27", "hq33", "hq37", "hq55"], "eu": ["hq8", "hq10", "hq20", "hq22", "hq25", "hq34", "hq35", "hq39", "hq40", "hq42", "hq43", "hq46", "hq48", "hq51", "hq63", "hq65", "hq66", "hq70", "hq76", "hq77", "hq79", "hq80", "hq82", "hq83", "hq85", "hq86", "hq87", "hq90", "hq91", "hq92", "hq93", "hq94", "hq95", "hq97", "hq101", "hq107", "hq32"], "na": ["hq16", "hq36", "hq52", "hq58", "hq81", "hq84", "hq106"], "oc": [], "sa": ["hq67", "hq72", "hq108"]};
+// The easy ones kids get (with the questions marked kid: true): famous things a six-year-old can picture.
+window.HIST_QUIZ_KID_SHARED = {"af": [], "as": ["hq30"], "eu": [], "na": [], "oc": [], "sa": []};
