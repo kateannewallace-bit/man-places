@@ -422,6 +422,142 @@ window.HIST_QUIZ_REG = {
 "src": [
 "Anglo-Egyptian Sudan"
 ]
+},
+{
+"y": -2600,
+"when": "Old Kingdom",
+"q": "In which period were the Giza pyramids and the Great Sphinx built?",
+"a": "Ancient Egypt’s Old Kingdom",
+"wrong": [
+"The Roman Empire",
+"The Mali Empire",
+"The Ottoman Empire"
+],
+"note": "The ancient Egyptians also developed hieroglyphs for writing and a practical system of medicine.",
+"src": [
+"Ancient Egypt"
+]
+},
+{
+"y": -30,
+"when": "30 BC",
+"q": "Egypt became a province of which empire after the defeat of Queen Cleopatra?",
+"a": "The Roman Empire",
+"wrong": [
+"The Mali Empire",
+"The Mongol Empire",
+"The Aksumite Empire"
+],
+"note": "Octavian, later the emperor Augustus, defeated Mark Antony and Cleopatra at the Battle of Actium.",
+"src": [
+"Ancient Egypt"
+]
+},
+{
+"y": 970,
+"when": "969",
+"q": "Which city was founded in Egypt in 969?",
+"a": "Cairo",
+"wrong": [
+"Timbuktu",
+"Carthage",
+"Dakar"
+],
+"note": "Its al-Azhar Mosque grew into one of the oldest universities in the world.",
+"src": [
+"Cairo"
+]
+},
+{
+"y": 1621,
+"when": "1600s",
+"q": "Which queen of Ndongo, in today’s Angola, first went to negotiate with the Portuguese for her brother?",
+"a": "Nzinga",
+"wrong": [
+"Cleopatra",
+"Hatshepsut",
+"Nefertiti"
+],
+"note": "In 1621 her brother, the king, sent her to Luanda. After he died she took over the country.",
+"src": [
+"Kingdom of Ndongo"
+]
+},
+{
+"y": 1878,
+"when": "1878–1898",
+"q": "Samori built the short-lived Wassoulou Empire in West Africa. Which European power did his state border and fight?",
+"a": "France",
+"wrong": [
+"Sweden",
+"Russia",
+"Spain"
+],
+"note": "Samori’s state lasted from about 1878 until 1898.",
+"src": [
+"Wassoulou Empire"
+]
+},
+{
+"y": 1896,
+"when": "1896",
+"q": "The war between Britain and Zanzibar in 1896 is famous for what?",
+"a": "Being the shortest war in recorded history",
+"wrong": [
+"Lasting a hundred years",
+"Being fought on skis",
+"Having no ships"
+],
+"note": "It lasted between 38 and 45 minutes.",
+"src": [
+"Anglo-Zanzibar War"
+]
+},
+{
+"y": 1909,
+"when": "1909",
+"q": "On which island sultanate off East Africa, a centre of the slave trade, did slavery finally end in 1909?",
+"a": "Zanzibar",
+"wrong": [
+"Madagascar",
+"Sicily",
+"Malta"
+],
+"note": "Britain pressed the Sultan with treaties from 1822 to 1897 that restricted and then ended the trade.",
+"src": [
+"Zanzibar slave trade"
+]
+},
+{
+"y": 1910,
+"when": "1910",
+"q": "In 1910, four colonies joined to form the Union of which country?",
+"a": "South Africa",
+"wrong": [
+"Nigeria",
+"Kenya",
+"Egypt"
+],
+"note": "The colonies were the Cape, Natal, Transvaal and Orange River. It became a republic in 1961.",
+"src": [
+"Union of South Africa",
+"Cape Colony"
+]
+},
+{
+"y": 1974,
+"when": "1974",
+"q": "Who was the last emperor of Ethiopia, removed in 1974?",
+"a": "Haile Selassie",
+"wrong": [
+"Mansa Musa",
+"Menelik II",
+"Sunni Ali"
+],
+"note": "A group called the Derg took power after a famine and unrest.",
+"src": [
+"Ethiopian Empire"
+]
 }
 ],
 "as": [
@@ -1957,6 +2093,307 @@ window.HIST_QUIZ_REG = {
 "src": [
 "Dissolution of the Soviet Union"
 ]
+},
+{
+"y": 911,
+"when": "911",
+"q": "The Frankish king gave Normandy to which Viking leader?",
+"a": "Rollo",
+"wrong": [
+"Attila",
+"Hannibal",
+"Odoacer"
+],
+"note": "King Charles the Simple made Rollo duke of Normandy to hold off attacks by other Vikings.",
+"src": [
+"Viking Age"
+]
+},
+{
+"y": 1204,
+"when": "1204",
+"q": "In 1204, crusaders sacked which great Christian city?",
+"a": "Constantinople",
+"wrong": [
+"Paris",
+"London",
+"Moscow"
+],
+"note": "The Fourth Crusade was meant to go to Egypt. Instead the crusaders looted Constantinople, and its lands were split up.",
+"src": [
+"Byzantine Empire"
+]
+},
+{
+"y": 1429,
+"when": "Hundred Years’ War",
+"q": "Which French peasant girl led forces against the English?",
+"a": "Joan of Arc",
+"wrong": [
+"Marie Antoinette",
+"Anne Frank",
+"Catherine the Great"
+],
+"note": "Joan of Arc (1412–1431) became a national heroine of France.",
+"src": [
+"History of France"
+]
+},
+{
+"y": 1492,
+"when": "1492",
+"q": "In 1492, Spain’s rulers told the country’s Jews to do what?",
+"a": "Become Christian or leave",
+"wrong": [
+"Join the army",
+"Move to Rome",
+"Pay one extra tax and stay"
+],
+"note": "Ferdinand and Isabella ordered the remaining Jews to convert or be expelled. This was the Alhambra Decree.",
+"src": [
+"History of Spain",
+"Granada War"
+]
+},
+{
+"y": 1789,
+"when": "1789",
+"q": "What did France’s new Assembly declare in 1789?",
+"a": "The Rights of Man and of the Citizen",
+"wrong": [
+"The end of the Roman Empire",
+"The Magna Carta",
+"The Iron Curtain"
+],
+"note": "The same Assembly abolished feudalism after the storming of the Bastille.",
+"src": [
+"French Revolution"
+]
+},
+{
+"y": 1793,
+"when": "The Reign of Terror",
+"q": "About how many people were sentenced by the Revolutionary Tribunal and executed in France’s Reign of Terror?",
+"a": "About 16,000",
+"wrong": [
+"About 100",
+"About 1,000",
+"About 5 million"
+],
+"note": "Another 40,000 may have been killed without trial or died in prison waiting for one. The Terror ended in July 1794.",
+"src": [
+"French Revolution"
+]
+},
+{
+"y": 1815,
+"when": "1815",
+"q": "Napoleon spent his last years as a prisoner on which island?",
+"a": "Saint Helena",
+"wrong": [
+"Sicily",
+"Iceland",
+"Crete"
+],
+"note": "Saint Helena is a remote island in the South Atlantic. Napoleon died there in 1821, aged 51.",
+"src": [
+"Napoleon"
+]
+},
+{
+"y": 1861,
+"when": "1861",
+"q": "In 1861, Tsar Alexander II of Russia freed about 23 million what?",
+"a": "Serfs",
+"wrong": [
+"Soldiers",
+"Prisoners of war",
+"Monks"
+],
+"note": "Serfs had to work their owners’ land. The emancipation was one of Alexander II’s big reforms.",
+"src": [
+"Russian Empire"
+]
+},
+{
+"y": 1833,
+"when": "1833",
+"q": "When Britain abolished slavery in its empire in 1833, who was paid compensation?",
+"a": "The slave owners",
+"wrong": [
+"The freed people",
+"The sailors",
+"The King of France"
+],
+"note": "The Slavery Abolition Act paid the owners, and many freed people had to keep working for them for years as “apprentices”.",
+"src": [
+"Slavery Abolition Act 1833"
+]
+},
+{
+"y": 1918,
+"when": "1918",
+"q": "On what day did the First World War end with an armistice?",
+"a": "11 November 1918",
+"wrong": [
+"4 July 1918",
+"8 May 1918",
+"1 January 1919"
+],
+"note": "Kaiser Wilhelm II had given up his throne two days earlier.",
+"src": [
+"World War I"
+]
+},
+{
+"y": 1919,
+"when": "1919",
+"q": "Which treaty made Germany accept responsibility for the First World War and pay for the damage?",
+"a": "The Treaty of Versailles",
+"wrong": [
+"The Treaty of Rome",
+"The Peace of Westphalia",
+"The Treaty of Waitangi"
+],
+"note": "It was signed on 28 June 1919.",
+"src": [
+"Aftermath of World War I"
+]
+},
+{
+"y": 1938,
+"when": "1938",
+"q": "What was Kristallnacht, the “Night of Broken Glass”?",
+"a": "A violent attack on Germany’s Jews",
+"wrong": [
+"A glass makers’ strike",
+"A great hailstorm",
+"A battle at sea"
+],
+"note": "At least 91 German Jews were murdered, and the Jewish community was then made to pay for the damage.",
+"src": [
+"Nazi Germany"
+]
+},
+{
+"y": 1939,
+"when": "1939",
+"q": "Germany’s invasion of which country on 1 September 1939 began the Second World War in Europe?",
+"a": "Poland",
+"wrong": [
+"Spain",
+"Sweden",
+"Switzerland"
+],
+"note": "Germany had just signed a non-aggression pact with the Soviet Union.",
+"src": [
+"Nazi Germany"
+]
+},
+{
+"y": 1942,
+"when": "The Holocaust",
+"q": "Auschwitz, Treblinka and Sobibor were what?",
+"a": "Nazi death camps",
+"wrong": [
+"Battlefields in France",
+"Royal palaces",
+"Submarine bases"
+],
+"note": "The Nazis murdered millions of people in their camps. Gas chambers were built at these three and others.",
+"src": [
+"Nazi Germany"
+]
+},
+{
+"y": 1945,
+"when": "1945",
+"q": "V-E Day, when Europe celebrates Germany’s surrender, falls on which day?",
+"a": "8 May",
+"wrong": [
+"4 July",
+"11 November",
+"25 December"
+],
+"note": "Field Marshal Keitel signed an unconditional surrender in Berlin.",
+"src": [
+"End of World War II in Europe"
+]
+},
+{
+"y": 1948,
+"when": "1948–1949",
+"q": "When the Soviets blocked the roads to West Berlin, how was the city supplied?",
+"a": "By airlift",
+"wrong": [
+"By submarine",
+"By tunnel",
+"By horse cart"
+],
+"note": "The Berlin airlift flew in supplies, and one American pilot dropped candy for the children.",
+"src": [
+"Cold War"
+]
+},
+{
+"y": 1956,
+"when": "1956",
+"q": "In 1956, the Soviet Union crushed a revolution in which country?",
+"a": "Hungary",
+"wrong": [
+"Portugal",
+"Norway",
+"Ireland"
+],
+"note": "In 1968, Warsaw Pact armies also invaded Czechoslovakia.",
+"src": [
+"Cold War"
+]
+},
+{
+"y": 1961,
+"when": "1961",
+"q": "Who was the first person ever launched into space?",
+"a": "Yuri Gagarin",
+"wrong": [
+"Isaac Newton",
+"Mikhail Gorbachev",
+"Winston Churchill"
+],
+"note": "The Soviet Union launched him in Vostok 1 on 12 April 1961. It had launched Sputnik, the first satellite, a few years before.",
+"src": [
+"Soviet Union"
+]
+},
+{
+"y": 1990,
+"when": "1990",
+"q": "What happened to East Germany on 3 October 1990?",
+"a": "It joined West Germany",
+"wrong": [
+"It joined Poland",
+"It became part of the Soviet Union",
+"It split in two"
+],
+"note": "The day is when Germany became one country again.",
+"src": [
+"German reunification"
+]
+},
+{
+"y": 1945,
+"when": "1945",
+"q": "Which organization was set up by a charter signed in June 1945 to keep the peace?",
+"a": "The United Nations",
+"wrong": [
+"NATO",
+"The European Union",
+"The Warsaw Pact"
+],
+"note": "Its headquarters is in New York City, and it now has 193 member states.",
+"src": [
+"United Nations"
+]
 }
 ],
 "oc": [
@@ -2295,4 +2732,4 @@ window.HIST_QUIZ_REG = {
 ]
 };
 // World questions (data/hist-quiz.js ids) that also belong to each continent's quiz.
-window.HIST_QUIZ_SHARED = {"af": ["hq9", "hq12", "hq17", "hq28", "hq50", "hq54", "hq61", "hq69", "hq88", "hq96", "hq99", "hq102", "hq104", "hq105"], "as": ["hq2", "hq6", "hq7", "hq11", "hq14", "hq15", "hq18", "hq19", "hq21", "hq23", "hq29", "hq30", "hq31", "hq38", "hq41", "hq44", "hq45", "hq47", "hq49", "hq53", "hq56", "hq57", "hq59", "hq60", "hq62", "hq64", "hq71", "hq73", "hq74", "hq75", "hq78", "hq100"], "eu": ["hq8", "hq10", "hq20", "hq22", "hq25", "hq34", "hq35", "hq39", "hq40", "hq42", "hq43", "hq46", "hq48", "hq51", "hq63", "hq65", "hq66", "hq70", "hq76", "hq77", "hq79", "hq80", "hq82", "hq83", "hq85", "hq86", "hq87", "hq90", "hq91", "hq92", "hq93", "hq94", "hq95", "hq97", "hq101", "hq107"], "oc": [], "sa": ["hq67", "hq72", "hq108"]};
+window.HIST_QUIZ_SHARED = {"af": ["hq103", "hq9", "hq12", "hq17", "hq28", "hq50", "hq54", "hq61", "hq69", "hq88", "hq96", "hq99", "hq102", "hq104", "hq105"], "as": ["hq2", "hq6", "hq7", "hq11", "hq14", "hq15", "hq18", "hq19", "hq21", "hq23", "hq29", "hq30", "hq31", "hq38", "hq41", "hq44", "hq45", "hq47", "hq49", "hq53", "hq56", "hq57", "hq59", "hq60", "hq62", "hq64", "hq71", "hq73", "hq74", "hq75", "hq78", "hq100"], "eu": ["hq8", "hq10", "hq20", "hq22", "hq25", "hq34", "hq35", "hq39", "hq40", "hq42", "hq43", "hq46", "hq48", "hq51", "hq63", "hq65", "hq66", "hq70", "hq76", "hq77", "hq79", "hq80", "hq82", "hq83", "hq85", "hq86", "hq87", "hq90", "hq91", "hq92", "hq93", "hq94", "hq95", "hq97", "hq101", "hq107"], "oc": [], "sa": ["hq67", "hq72", "hq108"]};
