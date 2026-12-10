@@ -76,7 +76,7 @@
   s('IT-67', 'Molise', 'Campobasso', it, [['where', 'The small one below Abruzzo, on the Adriatic.']]);
   s('IT-72', 'Campania', 'Naples', it, [['where', 'On the west coast near the ankle, around the Bay of Naples.'], ['history', 'Pompeii, buried by Vesuvius in the year 79, is here.']], { capAlt: ['Napoli'] });
   s('IT-75', 'Apulia', 'Bari', it, [['where', 'The heel of Italy’s boot, and the spur above it.'], ['fact', 'Famous for olive oil and trulli, round stone houses with cone roofs.']], { alt: ['Puglia'] });
-  s('IT-77', 'Basilicata', 'Potenza', it, [['where', 'The instep of Italy’s boot, between the heel and the toe.'], ['history', 'Matera’s cave houses are among the oldest homes in the world still lived in.']]);
+  s('IT-77', 'Basilicata', 'Potenza', it, [['where', 'The instep of Italy’s boot, between the heel and the toe.'], ['history', 'Matera, with its ancient cave houses, may be one of the oldest places people have lived without stopping.']]);
   s('IT-78', 'Calabria', 'Catanzaro', it, [['where', 'The toe of Italy’s boot.']]);
   s('IT-82', 'Sicily', 'Palermo', it, [['where', 'The big island kicked by the toe of Italy’s boot.'], ['nature', 'Mount Etna, one of the world’s most active volcanoes, is here.']], { alt: ['Sicilia'] });
   s('IT-88', 'Sardinia', 'Cagliari', it, [['where', 'The big island west of Italy, below Corsica.'], ['history', 'Covered in nuraghi, stone towers over 3,000 years old.']], { alt: ['Sardegna'] });
@@ -93,7 +93,7 @@
   s('PL-MZ', 'Masovian', 'Warsaw', pl, [['where', 'The big one in the east-middle, around Warsaw.']], { alt: ['Masovia', 'Mazowieckie'] });
   s('PL-MA', 'Lesser Poland', 'Kraków', pl, [['where', 'In the south, against Slovakia and the Tatra Mountains.'], ['history', 'Kraków was Poland’s royal capital for centuries; its salt mine has chapels carved from salt.']], { alt: ['Małopolskie', 'Malopolska'], capAlt: ['Krakow', 'Cracow'] });
   s('PL-SL', 'Silesian', 'Katowice', pl, [['where', 'In the south, against Czechia, west of Lesser Poland.'], ['fact', 'Poland’s coal-mining and factory heartland.']], { alt: ['Silesia', 'Śląskie'] });
-  s('PL-DS', 'Lower Silesian', 'Wrocław', pl, [['where', 'The southwest corner, against Germany and Czechia.'], ['fact', 'Wrocław has hundreds of little bronze dwarf statues hidden around town.']], { alt: ['Lower Silesia', 'Dolnośląskie'], capAlt: ['Wroclaw'] });
+  s('PL-DS', 'Lower Silesian', 'Wrocław', pl, [['where', 'The southwest corner, against Germany and Czechia.'], ['fact', 'Wrocław has hundreds of little dwarf statues all over town.']], { alt: ['Lower Silesia', 'Dolnośląskie'], capAlt: ['Wroclaw'] });
   s('PL-OP', 'Opole', 'Opole', pl, [['where', 'The small one in the south, between Lower Silesian and Silesian.']], { alt: ['Opolskie'] });
   s('PL-WP', 'Greater Poland', 'Poznań', pl, [['where', 'The big one in the west-middle.'], ['history', 'The first Polish kingdom began here more than 1,000 years ago.']], { alt: ['Wielkopolskie'], capAlt: ['Poznan'] });
   s('PL-LB', 'Lubusz', 'Gorzów Wielkopolski', pl, [['where', 'In the west, against Germany, between West Pomeranian and Lower Silesian.'], ['gov', 'It splits its government between two cities, Gorzów and Zielona Góra.']], { alt: ['Lubuskie'], capAlt: ['Zielona Góra', 'Gorzow Wielkopolski'] });
