@@ -2924,6 +2924,580 @@ window.HIST_QUIZ_REG = {
 "src": [
 "Kingdom of Hawaii"
 ]
+},
+{
+"y": -7000,
+"when": "About 7000 BCE",
+"q": "In which island’s highlands did people begin farming on their own, about 9,000 years ago?",
+"a": "New Guinea",
+"wrong": [
+"Tahiti",
+"Tasmania",
+"Fiji"
+],
+"note": "It is one of the few places in the world where people first tamed plants by themselves.",
+"src": [
+"Papua New Guinea"
+]
+},
+{
+"y": -1000,
+"when": "Long ago",
+"q": "Which ancient seafaring people carried their pottery from island to island across the Pacific?",
+"a": "The Lapita",
+"wrong": [
+"The Vikings",
+"The Romans",
+"The Aztecs"
+],
+"note": "Their sites are found from near New Guinea to Vanuatu and beyond.",
+"src": [
+"Vanuatu",
+"Solomon Islands"
+]
+},
+{
+"y": -500,
+"when": "About 500 BCE",
+"q": "The Torres Strait Islands lie between Australia and which big island?",
+"a": "New Guinea",
+"wrong": [
+"Tasmania",
+"New Zealand",
+"Fiji"
+],
+"note": "Torres Strait Islander people settled their islands at least 2,500 years ago.",
+"src": [
+"Australia",
+"Papua New Guinea"
+]
+},
+{
+"y": -888,
+"when": "About 888 BCE",
+"q": "Nukuleka, an early settled town, is in which island kingdom of today?",
+"a": "Tonga",
+"wrong": [
+"Hawaii",
+"Nauru",
+"Palau"
+],
+"note": "Dating shows that settlers had arrived there by about 888 BCE.",
+"src": [
+"Tonga"
+]
+},
+{
+"y": 1300,
+"when": "About 1280–1350",
+"q": "The first people to reach New Zealand came in what?",
+"a": "Ocean-going canoes",
+"wrong": [
+"Steamships",
+"Hot-air balloons",
+"Viking longships"
+],
+"note": "They were Polynesians, the ancestors of the Māori, who came in several waves.",
+"src": [
+"New Zealand"
+]
+},
+{
+"y": 1521,
+"when": "1521",
+"q": "Sailors from whose voyage around the world sighted islands of Palau in 1521?",
+"a": "Ferdinand Magellan",
+"wrong": [
+"James Cook",
+"Abel Tasman",
+"William Bligh"
+],
+"note": "They saw two small islands from the ship Trinidad.",
+"src": [
+"Palau"
+]
+},
+{
+"y": 1568,
+"when": "1568",
+"q": "The Spanish sailor Mendaña reached the Solomon Islands after sailing from which South American country?",
+"a": "Peru",
+"wrong": [
+"Brazil",
+"Argentina",
+"Venezuela"
+],
+"note": "He was the first European to visit the islands.",
+"src": [
+"Solomon Islands"
+]
+},
+{
+"y": 1606,
+"when": "1606",
+"q": "The first recorded European landing in Australia was made by a ship from which country?",
+"a": "The Netherlands",
+"wrong": [
+"France",
+"Portugal",
+"Italy"
+],
+"note": "Willem Janszoon was captain of the Dutch ship Duyfken.",
+"src": [
+"Australia"
+]
+},
+{
+"y": 1642,
+"when": "1642",
+"q": "Van Diemen’s Land, reached by Abel Tasman in 1642, is the island we now call what?",
+"a": "Tasmania",
+"wrong": [
+"New Guinea",
+"Fiji",
+"Tahiti"
+],
+"note": "Tasman’s was the first known European voyage to reach it.",
+"src": [
+"Australia"
+]
+},
+{
+"y": 1644,
+"when": "1600s",
+"q": "Dutch sailors gave which name to the continent of Australia?",
+"a": "New Holland",
+"wrong": [
+"New Spain",
+"New England",
+"New France"
+],
+"note": "Holland is part of the Netherlands.",
+"src": [
+"Australia"
+]
+},
+{
+"y": 1722,
+"when": "1722",
+"q": "The Dutch sailor Jacob Roggeveen was the first known European to sight which islands, in 1722?",
+"a": "Samoa",
+"wrong": [
+"The Canary Islands",
+"Iceland",
+"Japan"
+],
+"note": "A French explorer later named them the Navigator Islands.",
+"src": [
+"Samoa"
+]
+},
+{
+"y": 1770,
+"when": "1770",
+"q": "Captain James Cook named the east coast of Australia what?",
+"a": "New South Wales",
+"wrong": [
+"New Holland",
+"Victoria",
+"Queensland"
+],
+"note": "He mapped the coast and claimed it for Great Britain.",
+"src": [
+"Australia"
+]
+},
+{
+"y": 1774,
+"when": "1774",
+"q": "Captain Cook named which islands the New Hebrides, after islands off Scotland?",
+"a": "Vanuatu",
+"wrong": [
+"Samoa",
+"Tonga",
+"Hawaii"
+],
+"note": "The name lasted until independence in 1980.",
+"src": [
+"Vanuatu"
+]
+},
+{
+"y": 1788,
+"when": "1788",
+"q": "The First Fleet of British ships arrived in 1788 at the place that grew into which city?",
+"a": "Sydney",
+"wrong": [
+"Melbourne",
+"Perth",
+"Auckland"
+],
+"note": "Captain Arthur Phillip commanded the fleet, which landed at Sydney Cove.",
+"src": [
+"Australia"
+]
+},
+{
+"y": 1789,
+"when": "1789",
+"q": "Bligh Water, a strait in which country, is named after Captain William Bligh?",
+"a": "Fiji",
+"wrong": [
+"New Zealand",
+"Samoa",
+"Australia"
+],
+"note": "Bligh sailed between Fiji’s two main islands after the mutiny on the Bounty.",
+"src": [
+"Fiji"
+]
+},
+{
+"y": 1813,
+"when": "1813",
+"q": "In 1813, explorers found a way across which mountains west of Sydney?",
+"a": "The Blue Mountains",
+"wrong": [
+"The Andes",
+"The Rocky Mountains",
+"The Alps"
+],
+"note": "The crossing opened the inland to European settlers.",
+"src": [
+"Australia"
+]
+},
+{
+"y": 1829,
+"when": "1829",
+"q": "The Swan River Colony of 1829 is today’s which city?",
+"a": "Perth",
+"wrong": [
+"Darwin",
+"Hobart",
+"Brisbane"
+],
+"note": "It grew into Western Australia, the largest colony by area.",
+"src": [
+"Australia"
+]
+},
+{
+"y": 1840,
+"when": "1840",
+"q": "The Treaty of Waitangi was first signed in which bay of New Zealand?",
+"a": "The Bay of Islands",
+"wrong": [
+"Botany Bay",
+"Hudson Bay",
+"The Bay of Bengal"
+],
+"note": "Māori chiefs and the British first signed it on 6 February 1840.",
+"src": [
+"New Zealand"
+]
+},
+{
+"y": 1845,
+"when": "1845",
+"q": "In 1845, Tāufaʻāhau united which Pacific islands into a kingdom?",
+"a": "Tonga",
+"wrong": [
+"Fiji",
+"Samoa",
+"Kiribati"
+],
+"note": "He later took the name George and gave his country a constitution.",
+"src": [
+"Tonga"
+]
+},
+{
+"y": 1854,
+"when": "1850s",
+"q": "The gold rushes of the 1850s brought many newcomers to which country?",
+"a": "Australia",
+"wrong": [
+"Iceland",
+"Norway",
+"Nauru"
+],
+"note": "People came from China, North America and Europe. Ballarat was one of the goldfields.",
+"src": [
+"Australia"
+]
+},
+{
+"y": 1865,
+"when": "1865",
+"q": "Which city became New Zealand’s capital, with Parliament sitting there from 1865?",
+"a": "Wellington",
+"wrong": [
+"Auckland",
+"Christchurch",
+"Sydney"
+],
+"note": "It was chosen because it is in the middle of the country, near Cook Strait.",
+"src": [
+"New Zealand"
+]
+},
+{
+"y": 1861,
+"when": "1860s",
+"q": "Settlers rushed to Fiji in the 1860s to grow which crop?",
+"a": "Cotton",
+"wrong": [
+"Wheat",
+"Coffee",
+"Potatoes"
+],
+"note": "The American Civil War had made the price of cotton rise.",
+"src": [
+"Fiji"
+]
+},
+{
+"y": 1893,
+"when": "1893",
+"q": "Which country was the first in the world to give all women the right to vote?",
+"a": "New Zealand",
+"wrong": [
+"France",
+"The United States",
+"Switzerland"
+],
+"note": "This happened in 1893.",
+"src": [
+"New Zealand"
+]
+},
+{
+"y": 1899,
+"when": "1899",
+"q": "In 1899, Germany and the United States divided which islands between them?",
+"a": "Samoa",
+"wrong": [
+"Hawaii",
+"Japan",
+"The Philippines"
+],
+"note": "The eastern part is still a United States territory, American Samoa.",
+"src": [
+"Samoa"
+]
+},
+{
+"y": 1900,
+"when": "1900",
+"q": "What valuable rock was found on Nauru and Banaba around 1900?",
+"a": "Phosphate",
+"wrong": [
+"Gold",
+"Diamonds",
+"Oil"
+],
+"note": "Nauru’s first shipment of phosphate was sent in 1907.",
+"src": [
+"Nauru",
+"Kiribati"
+]
+},
+{
+"y": 1911,
+"when": "1911",
+"q": "Which city was built to be the capital of Australia?",
+"a": "Canberra",
+"wrong": [
+"Sydney",
+"Melbourne",
+"Adelaide"
+],
+"note": "While it was being built, Melbourne served as the capital until 1927.",
+"src": [
+"Australia"
+]
+},
+{
+"y": 1914,
+"when": "1914",
+"q": "Troops from which country took over German-ruled Western Samoa in 1914?",
+"a": "New Zealand",
+"wrong": [
+"Japan",
+"France",
+"Spain"
+],
+"note": "New Zealand went on to govern Samoa until 1962.",
+"src": [
+"Samoa"
+]
+},
+{
+"y": 1942,
+"when": "1942",
+"q": "In the Kokoda Track campaign of 1942, Japanese forces tried to reach which city overland?",
+"a": "Port Moresby",
+"wrong": [
+"Suva",
+"Auckland",
+"Apia"
+],
+"note": "Port Moresby is today the capital of Papua New Guinea.",
+"src": [
+"Papua New Guinea"
+]
+},
+{
+"y": 1947,
+"when": "1947",
+"q": "In 1947, Palau came under the care of which country, with the United Nations?",
+"a": "The United States",
+"wrong": [
+"Japan",
+"Germany",
+"Spain"
+],
+"note": "Palau became part of the Trust Territory of the Pacific Islands.",
+"src": [
+"Palau"
+]
+},
+{
+"y": 1979,
+"when": "1979",
+"q": "The Gilbert Islands became which independent country in 1979?",
+"a": "Kiribati",
+"wrong": [
+"Tuvalu",
+"Vanuatu",
+"Nauru"
+],
+"note": "Independence day was 12 July 1979.",
+"src": [
+"Kiribati"
+]
+},
+{
+"y": 1953,
+"when": "Mount Everest",
+"q": "Sir Edmund Hillary, who famously climbed to the top of Mount Everest, came from which country?",
+"a": "New Zealand",
+"wrong": [
+"Australia",
+"The United States",
+"France"
+],
+"note": "He is part of New Zealand’s strong mountain climbing tradition.",
+"src": [
+"New Zealand"
+]
+},
+{
+"y": 1962,
+"when": "1962",
+"q": "In 1962, Western Samoa won independence from which country?",
+"a": "New Zealand",
+"wrong": [
+"Australia",
+"France",
+"Japan"
+],
+"note": "It is the country now called Samoa.",
+"src": [
+"Samoa"
+]
+},
+{
+"y": 1967,
+"when": "1967",
+"q": "A 1967 vote let which country’s national government make laws for Aboriginal people and count them fully in the census?",
+"a": "Australia",
+"wrong": [
+"New Zealand",
+"Fiji",
+"Canada"
+],
+"note": "The vote was a referendum.",
+"src": [
+"Australia"
+]
+},
+{
+"y": 1968,
+"when": "1968",
+"q": "Which small island country won independence from Australia in 1968?",
+"a": "Nauru",
+"wrong": [
+"Fiji",
+"Samoa",
+"Tonga"
+],
+"note": "It then joined the Commonwealth of Nations.",
+"src": [
+"Nauru"
+]
+},
+{
+"y": 1970,
+"when": "1970",
+"q": "The British flag came down for the last time in Suva in 1970. Which country became independent?",
+"a": "Fiji",
+"wrong": [
+"Samoa",
+"Vanuatu",
+"Kiribati"
+],
+"note": "Suva is Fiji’s capital.",
+"src": [
+"Fiji"
+]
+},
+{
+"y": 1975,
+"when": "1975",
+"q": "Which country on the eastern side of New Guinea became independent in 1975?",
+"a": "Papua New Guinea",
+"wrong": [
+"Solomon Islands",
+"Fiji",
+"Vanuatu"
+],
+"note": "Independence day was 16 September 1975.",
+"src": [
+"Papua New Guinea"
+]
+},
+{
+"y": 1978,
+"when": "1978",
+"q": "Which two Pacific countries became independent in 1978?",
+"a": "Tuvalu and the Solomon Islands",
+"wrong": [
+"Fiji and Tonga",
+"Samoa and Nauru",
+"Vanuatu and Palau"
+],
+"note": "The Solomons became independent in July and Tuvalu in October.",
+"src": [
+"Tuvalu",
+"Solomon Islands"
+]
+},
+{
+"y": 1980,
+"when": "1980",
+"q": "The New Hebrides took which name at independence in 1980?",
+"a": "Vanuatu",
+"wrong": [
+"Tuvalu",
+"Kiribati",
+"Samoa"
+],
+"note": "Captain Cook had given the islands their old name.",
+"src": [
+"Vanuatu"
+]
 }
 ],
 "sa": [
