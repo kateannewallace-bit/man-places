@@ -96,7 +96,7 @@ Started 2026-12-09, at country level (no states or provinces yet). Each continen
 ## US cities
 
 `data/us-cities.js` and `data/eu-cities.js`: every US state capital and every European capital (topic "State capitals," in four regions) and the big or well-known cities the first list missed ("More US cities"). Each `at` names the state, because many share names (Portland, Charleston, Columbia).
-- In Explore, the 40 biggest cities always have dots; the rest appear as you zoom in, with their names. Hidden dots can't be tapped.
+- In Explore, the 40 biggest cities always have dots; the rest appear as you zoom in, with their names. Cities and states can only be tapped once you zoom in (the same zoom at which state names show); before that a tap picks the country.
 - A city name tries above its dot, then below, then right, then left.
 
 ## Oceania

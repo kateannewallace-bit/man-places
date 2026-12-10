@@ -1048,7 +1048,7 @@
     map.clearMarks();
     const physical = explore.layers === 'physical';
     map.setLayerMode(explore.layers); map.setFocus('explore-' + explore.layers);
-    map.setCities(physical ? [] : cityDots(200));
+    map.setCities(physical ? [] : cityDots(40));
     map.setLabels(physical ? physicalLabels() : politicalLabels());
     const sel = explore.sel && ITEMS[explore.sel];
     if (sel) map.mark(sel.id, 'mark');
@@ -1062,12 +1062,14 @@
     if ($('#x-his')) $('#x-his').onclick = () => { explore.sel = null; History.explore(); };
     const kinds = physical ? ['peak', 'river', 'lake', 'sea', 'range', 'desert', 'plain', 'peninsula', 'island'] : ['city', 'state', 'country', 'sea'];
     map.onTap = (mx, my) => {
-      // States and provinces can be tapped only once you've zoomed in far enough to see their names; before that a tap picks the country.
+      // States, provinces and cities can be tapped only once you've zoomed in far enough to see state names; before that a tap picks the country.
       const z = map.k / Math.min(map.vw / map.W, map.vh / map.H);
       for (const k of kinds) {
-        if (k === 'state' && z < 1.6) continue;
-        const ids = k === 'city' ? cityDots(200).map(c => c.id) : Object.values(ITEMS).filter(o => o.kind === k && here(o)).map(o => o.id);
-        const h = map.hit(mx, my, ids);
+        if ((k === 'state' || k === 'city') && z < 1.6) continue; // cities too: zoom in to pick one
+        const ids = k === 'city' ? cityDots(40).map(c => c.id) : Object.values(ITEMS).filter(o => o.kind === k && here(o)).map(o => o.id);
+        let h = map.hit(mx, my, ids);
+        // A city wins only for a tap close to its dot (about 9 pixels); otherwise the country or state under the finger does.
+        if (h && k === 'city') { const p = ITEMS[h].geo.pt; if (Math.hypot(mx - p[0], my - p[1]) * map.k > 9) h = null; }
         if (h) { explore.sel = h; return renderExplore(); }
       }
     };
