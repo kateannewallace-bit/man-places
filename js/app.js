@@ -236,6 +236,12 @@
       </section>
 
       <section>
+        <h2>Screen</h2>
+        <div class="setrow"><span class="lab">Night mode</span>${seg('screen', [['auto', 'Auto'], ['day', 'Day'], ['night', 'Night']], Theme.get())}</div>
+        <p class="note">Auto follows this iPad’s dark mode. Night mode is set for this iPad, for every player.</p>
+      </section>
+
+      <section>
         <h2>Difficulty</h2>
         <div class="setrow">${seg('level', LEVELS.map(l => [l.id, l.name]), L)}</div>
         <p class="note">${esc(levelNote)}</p>
@@ -286,6 +292,7 @@
       $('#g-saved').textContent = 'Saved.';
     };
     panel.querySelectorAll('[data-look]').forEach(b => b.onclick = () => { player.look = b.dataset.look; SRS.touchRoster(); brand(); redo(); });
+    panel.querySelectorAll('[data-screen]').forEach(b => b.onclick = () => { Theme.set(b.dataset.screen); renderGrownups(); });
     panel.querySelectorAll('[data-level]').forEach(b => b.onclick = () => {
       player.level = b.dataset.level === 'auto' ? undefined : b.dataset.level;
       delete player.hardTopics; // the Hard topics switch follows the new level until it is changed by hand

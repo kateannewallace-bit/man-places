@@ -11,7 +11,22 @@
 <title>Man, Places</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
-<link rel="stylesheet" href="styles.css?v=115">
+<link rel="stylesheet" href="styles.css?v=116">
+<script>
+// Night mode, set before the page draws so it never flashes white. Kept per iPad, not per player.
+window.Theme = (() => {
+  const KEY = 'man-places:theme', dark = matchMedia('(prefers-color-scheme: dark)');
+  const get = () => { try { return localStorage.getItem(KEY) || 'auto'; } catch (e) { return 'auto'; } };
+  const apply = () => {
+    const m = get(), night = m === 'night' || (m === 'auto' && dark.matches);
+    document.documentElement.dataset.theme = night ? 'night' : 'day';
+    const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.content = night ? '#1d1e22' : '#f6f1e6';
+  };
+  dark.addEventListener('change', apply);
+  apply();
+  return { get, set(m) { try { localStorage.setItem(KEY, m); } catch (e) {} apply(); } };
+})();
+</script>
 </head>
 <body>
 <div id="app">
@@ -22,51 +37,51 @@
   </header>
   <section id="panel" hidden></section>
 </div>
-<script src="config.js?v=115"></script>
-<script src="data/geo.js?v=115"></script>
-<script src="data/geo-sa.js?v=115"></script>
-<script src="data/geo-eu.js?v=115"></script>
-<script src="data/geo-af.js?v=115"></script>
-<script src="data/geo-as.js?v=115"></script>
-<script src="data/geo-an.js?v=115"></script>
-<script src="data/geo-oc.js?v=115"></script>
-<script src="data/places.js?v=115"></script>
-<script src="data/places-states.js?v=115"></script>
-<script src="data/places-physical.js?v=115"></script>
-<script src="data/places-cities.js?v=115"></script>
-<script src="data/na-where.js?v=115"></script>
-<script src="data/sa-places.js?v=115"></script>
-<script src="data/sa-states.js?v=115"></script>
-<script src="data/sa-physical.js?v=115"></script>
-<script src="data/sa-cities.js?v=115"></script>
-<script src="data/topics.js?v=115"></script>
-<script src="data/us-cities.js?v=115"></script>
-<script src="data/sa-topics.js?v=115"></script>
-<script src="data/eu.js?v=115"></script>
-<script src="data/eu-states.js?v=115"></script>
-<script src="data/eu-cities.js?v=115"></script>
-<script src="data/af.js?v=115"></script>
-<script src="data/as.js?v=115"></script>
-<script src="data/an.js?v=115"></script>
-<script src="data/oc.js?v=115"></script>
-<script src="data/history-events.js?v=115"></script>
-<script src="js/mapotaur.js?v=115"></script>
-<script src="js/characters.js?v=115"></script>
-<script src="data/animals.js?v=115"></script>
-<script src="data/animal-facts.js?v=115"></script>
-<script src="js/cast.js?v=115"></script>
-<script src="js/map.js?v=115"></script>
-<script src="js/srs.js?v=115"></script>
-<script src="data/ancient.js?v=115"></script>
-<script src="data/hist-world.js?v=115"></script>
-<script src="data/hist-cards.js?v=115"></script>
-<script src="data/hist-rulers.js?v=115"></script>
-<script src="data/place-sources.js?v=115"></script>
-<script src="data/artifacts.js?v=115"></script>
-<script src="js/artifacts.js?v=115"></script>
-<script src="js/hist-world.js?v=115"></script>
-<script src="js/history.js?v=115"></script>
-<script src="js/app.js?v=115"></script>
+<script src="config.js?v=116"></script>
+<script src="data/geo.js?v=116"></script>
+<script src="data/geo-sa.js?v=116"></script>
+<script src="data/geo-eu.js?v=116"></script>
+<script src="data/geo-af.js?v=116"></script>
+<script src="data/geo-as.js?v=116"></script>
+<script src="data/geo-an.js?v=116"></script>
+<script src="data/geo-oc.js?v=116"></script>
+<script src="data/places.js?v=116"></script>
+<script src="data/places-states.js?v=116"></script>
+<script src="data/places-physical.js?v=116"></script>
+<script src="data/places-cities.js?v=116"></script>
+<script src="data/na-where.js?v=116"></script>
+<script src="data/sa-places.js?v=116"></script>
+<script src="data/sa-states.js?v=116"></script>
+<script src="data/sa-physical.js?v=116"></script>
+<script src="data/sa-cities.js?v=116"></script>
+<script src="data/topics.js?v=116"></script>
+<script src="data/us-cities.js?v=116"></script>
+<script src="data/sa-topics.js?v=116"></script>
+<script src="data/eu.js?v=116"></script>
+<script src="data/eu-states.js?v=116"></script>
+<script src="data/eu-cities.js?v=116"></script>
+<script src="data/af.js?v=116"></script>
+<script src="data/as.js?v=116"></script>
+<script src="data/an.js?v=116"></script>
+<script src="data/oc.js?v=116"></script>
+<script src="data/history-events.js?v=116"></script>
+<script src="js/mapotaur.js?v=116"></script>
+<script src="js/characters.js?v=116"></script>
+<script src="data/animals.js?v=116"></script>
+<script src="data/animal-facts.js?v=116"></script>
+<script src="js/cast.js?v=116"></script>
+<script src="js/map.js?v=116"></script>
+<script src="js/srs.js?v=116"></script>
+<script src="data/ancient.js?v=116"></script>
+<script src="data/hist-world.js?v=116"></script>
+<script src="data/hist-cards.js?v=116"></script>
+<script src="data/hist-rulers.js?v=116"></script>
+<script src="data/place-sources.js?v=116"></script>
+<script src="data/artifacts.js?v=116"></script>
+<script src="js/artifacts.js?v=116"></script>
+<script src="js/hist-world.js?v=116"></script>
+<script src="js/history.js?v=116"></script>
+<script src="js/app.js?v=116"></script>
 <script>
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js');
 </script>
