@@ -558,6 +558,351 @@ window.HIST_QUIZ_REG = {
 "src": [
 "Ethiopian Empire"
 ]
+},
+{
+"y": -2500,
+"when": "About 2500 BC",
+"q": "The ancient Kingdom of Kerma, in Nubia, lay in which modern country?",
+"a": "Sudan",
+"wrong": [
+"Ghana",
+"Angola",
+"Morocco"
+],
+"note": "It grew into a rival of Egypt along the Nile.",
+"src": [
+"Sudan"
+]
+},
+{
+"y": -630,
+"when": "630 BC",
+"q": "Which ancient people founded the city of Cyrene in what is now Libya?",
+"a": "The Greeks",
+"wrong": [
+"The Vikings",
+"The Chinese",
+"The Portuguese"
+],
+"note": "Eastern Libya’s region is still called Cyrenaica after it.",
+"src": [
+"Libya"
+]
+},
+{
+"y": -500,
+"when": "1500 BC to AD 200",
+"q": "The Nok civilisation, famous for its clay figures, thrived in which modern country?",
+"a": "Nigeria",
+"wrong": [
+"Egypt",
+"Namibia",
+"Madagascar"
+],
+"note": "Its life-sized terracotta figures are some of Africa’s earliest known sculptures.",
+"src": [
+"Nigeria"
+]
+},
+{
+"y": -200,
+"when": "About 200 BC",
+"q": "Numidia, a Berber kingdom with its capital at Constantine, lay mostly in which modern country?",
+"a": "Algeria",
+"wrong": [
+"Kenya",
+"Mali",
+"Sudan"
+],
+"note": "King Masinissa united it after helping Rome against Hannibal.",
+"src": [
+"Algeria"
+]
+},
+{
+"y": 350,
+"when": "350 BC–AD 550",
+"q": "The first settlers of Madagascar are thought to have come by canoe from which faraway island?",
+"a": "Borneo",
+"wrong": [
+"Iceland",
+"Cuba",
+"Britain"
+],
+"note": "Borneo is in Southeast Asia, across the whole Indian Ocean.",
+"src": [
+"Madagascar"
+]
+},
+{
+"y": 900,
+"when": "900s",
+"q": "Which sailors first recorded visiting Mauritius, then an island with no people?",
+"a": "Arab sailors",
+"wrong": [
+"Viking sailors",
+"Aztec sailors",
+"Inuit sailors"
+],
+"note": "They came at the end of the 900s.",
+"src": [
+"Mauritius"
+]
+},
+{
+"y": 1000,
+"when": "About 1000",
+"q": "The Idrisid rulers of Morocco made which city their capital?",
+"a": "Fes",
+"wrong": [
+"Cairo",
+"Lagos",
+"Nairobi"
+],
+"note": "Fes became a centre of Muslim learning.",
+"src": [
+"Morocco"
+]
+},
+{
+"y": 1414,
+"when": "1414",
+"q": "Which Chinese explorer visited the East African coast in 1414?",
+"a": "Zheng He",
+"wrong": [
+"Marco Polo",
+"Confucius",
+"Ibn Battuta"
+],
+"note": "He visited on one of the great treasure voyages of the Ming dynasty.",
+"src": [
+"Kenya"
+]
+},
+{
+"y": 1462,
+"when": "1462",
+"q": "Which Portuguese explorer’s 1462 mapping gave Sierra Leone its name, meaning lion mountains?",
+"a": "Pedro de Sintra",
+"wrong": [
+"Vasco da Gama",
+"Ferdinand Magellan",
+"Christopher Columbus"
+],
+"note": "He named it after the lioness mountains.",
+"src": [
+"Sierra Leone"
+]
+},
+{
+"y": 1575,
+"when": "1575",
+"q": "The Portuguese founded Luanda in 1575. It is the capital of which country today?",
+"a": "Angola",
+"wrong": [
+"Mozambique",
+"Senegal",
+"Kenya"
+],
+"note": "Diogo Cão had reached the area in 1484.",
+"src": [
+"Angola"
+]
+},
+{
+"y": 1598,
+"when": "1598",
+"q": "The Dutch named an Indian Ocean island after Prince Maurice. What is it called?",
+"a": "Mauritius",
+"wrong": [
+"Madagascar",
+"Zanzibar",
+"Cyprus"
+],
+"note": "The Dutch brought sugar cane there.",
+"src": [
+"Mauritius"
+]
+},
+{
+"y": 1677,
+"when": "1677",
+"q": "Gorée, an island France took in 1677, lies near which city today?",
+"a": "Dakar",
+"wrong": [
+"Cairo",
+"Cape Town",
+"Lagos"
+],
+"note": "Dakar is the capital of Senegal. Gorée was used in the slave trade.",
+"src": [
+"Senegal"
+]
+},
+{
+"y": 1792,
+"when": "1792",
+"q": "Which city was founded in Sierra Leone in 1792 by settlers who had crossed the Atlantic from Nova Scotia?",
+"a": "Freetown",
+"wrong": [
+"Monrovia",
+"Accra",
+"Windhoek"
+],
+"note": "Nearly 1,200 people made the voyage.",
+"src": [
+"Sierra Leone"
+]
+},
+{
+"y": 1822,
+"when": "1822",
+"q": "From 1822, free Black Americans settled on the coast that became which country?",
+"a": "Liberia",
+"wrong": [
+"Libya",
+"Ethiopia",
+"Somalia"
+],
+"note": "The coast was then called the Pepper Coast.",
+"src": [
+"Liberia"
+]
+},
+{
+"y": 1855,
+"when": "1855",
+"q": "David Livingstone named Africa’s great waterfall on the Zambezi after which queen?",
+"a": "Queen Victoria",
+"wrong": [
+"Queen Elizabeth I",
+"Queen Nzinga",
+"Cleopatra"
+],
+"note": "The Victoria Falls are on the Zambezi River.",
+"src": [
+"Zambia"
+]
+},
+{
+"y": 1884,
+"when": "1884",
+"q": "Which European country made Namibia its colony in 1884?",
+"a": "Germany",
+"wrong": [
+"Spain",
+"Sweden",
+"Russia"
+],
+"note": "It was called German South West Africa.",
+"src": [
+"Namibia"
+]
+},
+{
+"y": 1894,
+"when": "1894",
+"q": "In 1894, Britain set up a protectorate in which country on the upper Nile?",
+"a": "Uganda",
+"wrong": [
+"Morocco",
+"Senegal",
+"Angola"
+],
+"note": "Britain wanted to protect the Nile trade route.",
+"src": [
+"Uganda"
+]
+},
+{
+"y": 1964,
+"when": "1964",
+"q": "Northern Rhodesia became which independent country in 1964?",
+"a": "Zambia",
+"wrong": [
+"Zimbabwe",
+"Malawi",
+"Botswana"
+],
+"note": "Independence came on 24 October 1964.",
+"src": [
+"Zambia"
+]
+},
+{
+"y": 1990,
+"when": "1990",
+"q": "Which country, once called South West Africa, became independent in 1990?",
+"a": "Namibia",
+"wrong": [
+"Botswana",
+"Angola",
+"Eritrea"
+],
+"note": "South Africa had ruled it.",
+"src": [
+"Namibia"
+]
+},
+{
+"y": 1960,
+"when": "1960",
+"q": "Who was Senegal’s first president?",
+"a": "Léopold Sédar Senghor",
+"wrong": [
+"Kwame Nkrumah",
+"Nelson Mandela",
+"Haile Selassie"
+],
+"note": "Senegal had briefly joined with French Sudan, now Mali, in the Mali Federation.",
+"src": [
+"Senegal"
+]
+},
+{
+"y": 1957,
+"when": "1957",
+"q": "The Gold Coast became which country, led by Kwame Nkrumah?",
+"a": "Ghana",
+"wrong": [
+"Guinea",
+"Gabon",
+"Gambia"
+],
+"note": "On 6 March 1957 it became the first colony south of the Sahara to rule itself.",
+"src": [
+"Ghana"
+]
+},
+{
+"y": 1964,
+"when": "1964",
+"q": "The British protectorate of Nyasaland, beside a great lake, is now which country?",
+"a": "Malawi",
+"wrong": [
+"Uganda",
+"Botswana",
+"Eritrea"
+],
+"note": "David Livingstone reached Lake Malawi in 1859.",
+"src": [
+"Malawi"
+]
+},
+{
+"y": 1966,
+"when": "1966",
+"q": "The Bechuanaland Protectorate is now which country?",
+"a": "Botswana",
+"wrong": [
+"Zambia",
+"Lesotho",
+"Namibia"
+],
+"note": "Three Tswana chiefs travelled to Britain in 1895 to keep it from Cecil Rhodes’s company.",
+"src": [
+"Botswana"
+]
 }
 ],
 "as": [
