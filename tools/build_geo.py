@@ -49,7 +49,7 @@ def proj(lon, lat):
 pts = [proj(*p) for p in ({'na': [(172.5, 52.5), (-160, 18.5), (-77, 6.5), (-11.5, 70), (-20, 83.6), (-70, 83.2), (-60, 9.5)],
                           'sa': [(-92, -1.5), (-80, 12.8), (-60, 12.5), (-34.5, -7), (-67.5, -56), (-57, -52.5), (-80, -34), (-74, -55), (-64, -59.5)],
                           # Europe: Iceland, Portugal, Crete and Malta, the Caspian, the Urals, North Cape.
-                          'eu': [(-24.5, 66), (-9.8, 37), (-9.5, 43), (14.5, 35.7), (25, 34.8), (34, 36), (50, 41), (60, 55), (60, 68), (28, 71.3), (15, 69.5)],
+                          'eu': [(-24.5, 66), (-31.3, 39.5), (-18.2, 27.6), (-9.8, 37), (-9.5, 43), (14.5, 35.7), (25, 34.8), (34, 36), (50, 41), (60, 55), (60, 68), (28, 71.3), (15, 69.5)],
                           # Africa: Cape Verde, the Strait of Gibraltar, Tunisia, Sinai, the Horn, Seychelles, Mauritius, the Cape.
                           'af': [(-25.4, 17), (-17.5, 14.7), (-6, 36), (10, 37.4), (34.5, 31.5), (51.4, 11.9), (55.8, -4.6), (57.9, -20.3), (45, -25.6), (20, -34.9), (11.5, -17.5)],
                           # Asia: Turkey, Yemen, the Maldives, Java, Timor, Papua, Japan, Kazakhstan, Mongolia.
@@ -413,6 +413,12 @@ if REGION == 'eu':
     for k, gs in sorted(groups.items()):
         d = dissolve(gs)
         add_poly('s-' + k, 'state', d, tol=0.12, min_area=0.01, tiny=True)
+    # The Atlantic islands, as islands with their own names: Portugal's Azores and Madeira, Spain's Canaries.
+    ISL = {'PT-20': 'g-azores', 'PT-30': 'g-madeira', 'ES-CN': 'g-canary-islands-eu'}
+    for f in adm1:
+        p = f['properties']
+        fid = ISL.get(p['iso_3166_2']) or (ISL['ES-CN'] if p.get('region_cod') == 'ES.CN' else None)
+        if fid: gather('', fid, fid, 'island', f['geometry'], tol=0.03, min_area=0.002, tiny=True)
 
 # ---------- water ----------
 MARINE = {

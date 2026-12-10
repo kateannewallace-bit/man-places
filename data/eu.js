@@ -362,6 +362,9 @@
   p('g-sicily', 'Sicily', 'Island', [['where', 'The ball at the toe of Italy’s boot.'], ['size', 'The biggest island in the Mediterranean.']]);
   p('g-sardinia', 'Sardinia', 'Island', [['where', 'The big island west of Italy, below Corsica.']]);
   p('g-corsica', 'Corsica', 'Island', [['where', 'The island above Sardinia. It belongs to France.'], ['fact', 'Napoleon was born there.']]);
+  p('g-azores', 'Azores', 'Islands · Portugal', [['where', 'Nine volcanic islands far out in the Atlantic, about a third of the way from Portugal to North America.'], ['gov', 'A self-governing region of Portugal.'], ['name', 'In Portuguese, Açores.'], ['fact', 'Mount Pico, a volcano, is the highest mountain in Portugal.']], { mapLabel: true, alt: ['Açores'] });
+  p('g-madeira', 'Madeira', 'Islands · Portugal', [['where', 'Out in the Atlantic, off the coast of Morocco, north of the Canary Islands.'], ['gov', 'A self-governing region of Portugal.'], ['name', 'Portuguese for “wood,” for the forests sailors found there in 1419.'], ['fact', 'Cristiano Ronaldo was born here.']], { mapLabel: true });
+  p('g-canary-islands-eu', 'Canary Islands', 'Islands · Spain', [['where', 'Off the coast of Morocco, in the Atlantic: geographically part of Africa, but part of Spain.'], ['name', 'In Spanish, Islas Canarias. Named for dogs (Latin canis), not the birds; the birds are named for the islands.'], ['fact', 'Mount Teide, a volcano on Tenerife, is the highest mountain in Spain. Columbus stopped here on his way west in 1492.']], { mapLabel: true, alt: ['Islas Canarias', 'Canaries'] });
   p('g-crete', 'Crete', 'Island', [['where', 'The long island across the bottom of the Aegean Sea.'], ['history', 'Home of the Minoans, who built palaces there 4,000 years ago.']]);
   p('g-balearic-islands', 'Balearic Islands', 'Islands', [['where', 'Spanish islands off Spain’s east coast: Mallorca, Menorca, Ibiza and Formentera.']]);
   p('g-svalbard', 'Svalbard', 'Islands', [['where', 'The Norwegian islands far up in the Arctic, at the top of the map.'], ['fact', 'A seed vault there stores seeds of the world’s crops, in case of disaster.']]);
@@ -443,7 +446,7 @@
     ] },
     { id: 'eu-land', region: 'eu', name: 'Mountains & land', children: [
       { id: 'eu-ranges', name: 'Mountain ranges', items: ['g-alps', 'g-pyrenees', 'g-carpathian-mountains', 'g-ural-mountains', 'g-caucasus-mountains', 'g-apennine-mountains', 'g-scandinavian-mountains', 'g-balkan-mountains', 'g-dinaric-alps'] },
-      { id: 'eu-peninsulas', name: 'Peninsulas & islands', items: ['g-scandinavian-peninsula', 'g-iberian-peninsula', 'g-balkan-peninsula', 'g-jutland', 'g-crimea', 'g-kola-peninsula', 'g-great-britain', 'g-british-isles', 'g-sicily', 'g-sardinia', 'g-corsica', 'g-crete', 'g-balearic-islands', 'g-svalbard', 'g-novaya-zemlya'] },
+      { id: 'eu-peninsulas', name: 'Peninsulas & islands', items: ['g-scandinavian-peninsula', 'g-iberian-peninsula', 'g-balkan-peninsula', 'g-jutland', 'g-crimea', 'g-kola-peninsula', 'g-great-britain', 'g-british-isles', 'g-sicily', 'g-sardinia', 'g-corsica', 'g-crete', 'g-balearic-islands', 'g-canary-islands-eu', 'g-azores', 'g-madeira', 'g-svalbard', 'g-novaya-zemlya'] },
       { id: 'eu-wonders', name: 'Regions & wonders', items: ['g-lapland', 'g-danube-delta', 'g-volga-delta', 'g-pontic-steppe', 'g-dalmatia', 'g-white-cliffs-of-dover', 'g-north-cape', 'g-black-forest', 'g-fjords'] },
       { id: 'eu-peaks', name: 'Mountains & volcanoes', items: ['m-mount-elbrus', 'm-mont-blanc', 'm-matterhorn', 'm-mount-olympus', 'm-mount-etna', 'm-mount-vesuvius', 'm-ben-nevis', 'm-zugspitze', 'm-mulhacen', 'm-galdhøpiggen', 'm-triglav', 'm-snowdon-yr-wyddfa'] },
     ] },

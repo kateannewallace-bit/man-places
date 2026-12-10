@@ -1060,13 +1060,14 @@
     $('#x-pol').onclick = () => { explore.layers = 'political'; explore.sel = null; renderExplore(); };
     $('#x-phy').onclick = () => { explore.layers = 'physical'; explore.sel = null; renderExplore(); };
     if ($('#x-his')) $('#x-his').onclick = () => { explore.sel = null; HistWorld.explore(); };
-    const kinds = physical ? ['peak', 'river', 'lake', 'sea', 'range', 'desert', 'plain', 'peninsula', 'island'] : ['city', 'state', 'country', 'sea'];
+    const kinds = physical ? ['peak', 'river', 'lake', 'sea', 'range', 'desert', 'plain', 'peninsula', 'island'] : ['city', 'state', 'named-island', 'country', 'sea'];
     map.onTap = (mx, my) => {
       // States, provinces and cities can be tapped only once you've zoomed in far enough to see state names; before that a tap picks the country.
       const z = map.k / Math.min(map.vw / map.W, map.vh / map.H);
       for (const k of kinds) {
         if ((k === 'state' || k === 'city') && z < 1.6) continue; // cities too: zoom in to pick one
-        const ids = k === 'city' ? cityDots(40).map(c => c.id) : Object.values(ITEMS).filter(o => o.kind === k && here(o)).map(o => o.id);
+        // Named islands (the Azores, Easter Island) can be tapped in Political view too: their names are on that map.
+        const ids = k === 'city' ? cityDots(40).map(c => c.id) : k === 'named-island' ? Object.values(ITEMS).filter(o => o.mapLabel && here(o)).map(o => o.id) : Object.values(ITEMS).filter(o => o.kind === k && here(o)).map(o => o.id);
         let h = map.hit(mx, my, ids);
         // A city wins only for a tap close to its dot (about 9 pixels); otherwise the country or state under the finger does.
         if (h && k === 'city') { const p = ITEMS[h].geo.pt; if (Math.hypot(mx - p[0], my - p[1]) * map.k > 9) h = null; }

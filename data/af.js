@@ -336,7 +336,7 @@
   p('g-sudd', 'Sudd', 'Swamp', [['where', 'In South Sudan, along the Nile.'], ['name', 'Arabic for “barrier”: its floating plants blocked boats.']]);
   p('g-libyan-desert', 'Libyan Desert', 'Desert', [['where', 'The eastern Sahara, across Libya, Egypt and Sudan.']]);
   p('g-nubian-desert', 'Nubian Desert', 'Desert', [['where', 'In northeastern Sudan, east of the Nile.']]);
-  p('g-canary-islands', 'Canary Islands', 'Islands', [['where', 'Islands off Morocco’s Atlantic coast. They belong to Spain.'], ['name', 'From the Latin for “dog islands”; canaries are named after the islands, not the other way around.']], { alt: ['Canaries'] });
+  p('g-canary-islands', 'Canary Islands', 'Islands', [['where', 'Islands off Morocco’s Atlantic coast. They belong to Spain.'], ['name', 'From the Latin for “dog islands”; canaries are named after the islands, not the other way around.']], { alt: ['Canaries'], mapLabel: true });
   p('g-tenere', 'Ténéré', 'Desert', [['where', 'In the Sahara, in northeast Niger.'], ['name', 'Tuareg for “desert.” A lone tree there, the Tree of Ténéré, was the most isolated tree on Earth until a truck hit it in 1973.']], { alt: ['Tenere'] });
   p('g-victoria-falls', 'Victoria Falls', 'Waterfall', [['where', 'On the Zambezi, between Zambia and Zimbabwe.'], ['name', 'Locally Mosi-oa-Tunya, “the smoke that thunders.”']]);
   p('g-zanzibar', 'Zanzibar', 'Island', [['where', 'The island off Tanzania’s coast.'], ['fact', 'Famous for spices, especially cloves.']]);
