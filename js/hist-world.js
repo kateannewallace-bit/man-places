@@ -166,12 +166,21 @@
     // Fetch the dates on either side, so the arrows feel instant.
     for (const j of [state.i - 1, state.i + 1]) if (j >= 0 && j < SN().length) loadSnap(j).catch(() => {});
   }
+  // The ruling house in a year, for the kingdoms in data/hist-rulers.js (the last match wins, so a narrower reign can sit inside a wider one).
+  function ruler(n, y) {
+    let hit = null;
+    for (const r of window.HIST_RULERS || []) if (r.names.includes(n)) for (const g of r.reigns) if (g[0] <= y && y <= g[1]) hit = g;
+    if (!hit) return '';
+    const [a, b, who, note] = hit, e = C.esc;
+    const span = b >= 2100 ? `since ${a}` : `${a}–${b}`;
+    return `<p class="capline"><span class="tag">Ruled by</span> ${e(who[0].toUpperCase() + who.slice(1))} (${span}).${note ? ' ' + e(note) : ''}</p>`;
+  }
   function infoBox() {
     const snap = SN()[state.i], s = state.sel, e = C.esc;
     const local = (window.HIST_LOCAL[map.region] || {})[snap.id];
     let body;
     if (s && s.info) {
-      body = `<article class="card"><h2 class="place">${e(s.info.name)}</h2><p class="sub">${e(s.info.sub)} · ${e(snap.label)}</p>
+      body = `<article class="card"><h2 class="place">${e(s.info.name)}</h2><p class="sub">${e(s.info.sub)} · ${e(snap.label)}</p>${ruler(s.n, snap.y)}
         <dl class="facts">${s.info.facts.map(([t, x]) => `<div><dt>${e(C.tagName(t))}</dt><dd>${e(x)}</dd></div>`).join('')}</dl></article>`;
     } else if (s) {
       const sp = (window.HIST_SPAN || {})[s.n];
@@ -182,7 +191,7 @@
       if (s.s) facts.push(['belongs', `Part of, or ruled by: ${s.s}.`]);
       if (sp) facts.push(['history', sp[0] === sp[1] ? `On these maps only in ${fmtY(sp[0])}.` : `On these maps from ${fmtY(sp[0])} to ${fmtY(sp[1])}.`]);
       const sub = today ? 'Country' : hc ? hc.sub : s.p ? 'A people' : 'A kingdom or state';
-      body = `<article class="card"><h2 class="place">${e(s.n)}</h2><p class="sub">${e(sub)} · ${e(snap.label)}</p>
+      body = `<article class="card"><h2 class="place">${e(s.n)}</h2><p class="sub">${e(sub)} · ${e(snap.label)}</p>${ruler(s.n, snap.y)}
         ${s.p && !hc ? '<p>A people or culture of this time, with no fixed borders. Its edges on the map are rough guesses.</p>' : ''}
         <dl class="facts">${facts.map(([t, x]) => `<div><dt>${e(C.tagName(t))}</dt><dd>${e(x)}</dd></div>`).join('')}</dl></article>`;
     } else {
