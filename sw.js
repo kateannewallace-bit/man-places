@@ -1,8 +1,8 @@
 // Offline support. Bump VERSION (and ?v= in index.html) on every change so iPads pick it up.
-const VERSION = 'man-places-53';
-const FILES = ['./', 'index.html', 'styles.css?v=53', 'config.js?v=53', 'manifest.webmanifest',
-  'data/geo.js?v=53', 'data/places.js?v=53', 'data/places-states.js?v=53', 'data/places-physical.js?v=53',
-  'data/places-cities.js?v=53', 'data/topics.js?v=53', 'data/us-cities.js?v=53', 'data/geo-sa.js?v=53', 'data/geo-eu.js?v=53', 'data/geo-af.js?v=53', 'data/geo-as.js?v=53', 'data/geo-an.js?v=53', 'data/geo-oc.js?v=53', 'data/sa-places.js?v=53', 'data/sa-states.js?v=53', 'data/sa-physical.js?v=53', 'data/sa-cities.js?v=53', 'data/sa-topics.js?v=53', 'data/eu.js?v=53', 'data/eu-states.js?v=53', 'data/eu-cities.js?v=53', 'data/af.js?v=53', 'data/as.js?v=53', 'data/an.js?v=53', 'data/oc.js?v=53', 'data/na-where.js?v=53', 'js/mapotaur.js?v=53', 'js/map.js?v=53', 'js/srs.js?v=53', 'js/app.js?v=53', 'js/history.js?v=53', 'js/characters.js?v=53', 'data/animals.js?v=53', 'data/animal-facts.js?v=53', 'js/cast.js?v=53', 'voices.md', 'data/history-events.js?v=53', 'data/history.js?v=53',
+const VERSION = 'man-places-56';
+const FILES = ['./', 'index.html', 'styles.css?v=56', 'config.js?v=56', 'manifest.webmanifest',
+  'data/geo.js?v=56', 'data/places.js?v=56', 'data/places-states.js?v=56', 'data/places-physical.js?v=56',
+  'data/places-cities.js?v=56', 'data/topics.js?v=56', 'data/us-cities.js?v=56', 'data/geo-sa.js?v=56', 'data/geo-eu.js?v=56', 'data/geo-af.js?v=56', 'data/geo-as.js?v=56', 'data/geo-an.js?v=56', 'data/geo-oc.js?v=56', 'data/sa-places.js?v=56', 'data/sa-states.js?v=56', 'data/sa-physical.js?v=56', 'data/sa-cities.js?v=56', 'data/sa-topics.js?v=56', 'data/eu.js?v=56', 'data/eu-states.js?v=56', 'data/eu-cities.js?v=56', 'data/af.js?v=56', 'data/as.js?v=56', 'data/an.js?v=56', 'data/oc.js?v=56', 'data/na-where.js?v=56', 'js/mapotaur.js?v=56', 'js/map.js?v=56', 'js/srs.js?v=56', 'js/app.js?v=56', 'js/history.js?v=56', 'data/ancient.js?v=56', 'js/ancient.js?v=56', 'data/ancient-eu.js?v=56', 'data/ancient-af.js?v=56', 'js/characters.js?v=56', 'data/animals.js?v=56', 'data/animal-facts.js?v=56', 'js/cast.js?v=56', 'voices.md', 'data/history-events.js?v=56', 'data/history.js?v=56',
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

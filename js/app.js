@@ -1054,12 +1054,12 @@
     if (sel) map.mark(sel.id, 'mark');
     show(`
       <div class="crumbs"><button class="link" id="x-home">‹ Home</button></div>
-      <div class="seg"><button class="${!physical ? 'on' : ''}" id="x-pol">Political</button><button class="${physical ? 'on' : ''}" id="x-phy">Physical</button>${map.region === 'na' ? '<button id="x-his">History</button>' : ''}</div>
+      <div class="seg"><button class="${!physical ? 'on' : ''}" id="x-pol">Political</button><button class="${physical ? 'on' : ''}" id="x-phy">Physical</button>${map.region === 'na' || Ancient.has(map.region) ? '<button id="x-his">History</button>' : ''}</div>
       ${sel ? factCard(sel) : `<p class="hint">Tap any ${physical ? 'mountain range, river, lake, sea or desert' : 'country, state, province or city'} to learn about it.</p>`}`);
     $('#x-home').onclick = () => { explore.sel = null; renderHome(); };
     $('#x-pol').onclick = () => { explore.layers = 'political'; explore.sel = null; renderExplore(); };
     $('#x-phy').onclick = () => { explore.layers = 'physical'; explore.sel = null; renderExplore(); };
-    if ($('#x-his')) $('#x-his').onclick = () => { explore.sel = null; History.explore(); };
+    if ($('#x-his')) $('#x-his').onclick = () => { explore.sel = null; map.region === 'na' ? History.explore() : Ancient.explore(); };
     const kinds = physical ? ['peak', 'river', 'lake', 'sea', 'range', 'desert', 'plain', 'peninsula', 'island'] : ['city', 'state', 'country', 'sea'];
     map.onTap = (mx, my) => {
       // States, provinces and cities can be tapped only once you've zoomed in far enough to see state names; before that a tap picks the country.
@@ -1081,6 +1081,11 @@
     setScreen: s => { screen = s; }, home: renderHome, topics: () => renderTopics(null),
     exploreLayer: l => { explore.layers = l; explore.sel = null; renderExplore(); },
     starHTML: names => celebrate(names),
+  });
+
+  Ancient.init({
+    map, show, esc, home: renderHome, setScreen: s => { screen = s; }, tagName: t => TAG[t] || t,
+    exploreLayer: l => { explore.layers = l; explore.sel = null; renderExplore(); },
   });
 
   // ---------- start ----------

@@ -232,6 +232,13 @@ svg[data-layers="history"] .layer-phys, svg[data-layers="history"] .layer-river 
 .h-sel { fill: rgba(37, 33, 27, .10); stroke: var(--ink); stroke-width: 2.5px; }
 .h-ok { fill: rgba(47, 107, 58, .22); stroke: var(--ok); stroke-width: 3px; }
 .h-wrong { fill: rgba(107, 90, 168, .22); stroke: var(--wrong); stroke-width: 2px; }
+/* the ancient world */
+.anc-state { stroke: #6f6453; }
+.anc-people, .sw.anc-people { fill: #ece6da; background: #ece6da; }
+path.anc-people { stroke: #c9c0b0; stroke-width: .5px; }
+.lbl.anc-people { font-style: italic; fill: var(--ink-2); }
+.anc-snaps { margin-top: 8px; }
+.anc-snaps button { font-variant-numeric: lining-nums; }
 .lbl.hist.country { font-variant: small-caps; letter-spacing: .06em; }
 .hist-ctl { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 4px 0 2px; }
 .hist-year { font-family: var(--serif); font-size: 2.6rem; font-weight: 600; font-variant-numeric: lining-nums tabular-nums; }

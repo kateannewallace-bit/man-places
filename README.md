@@ -42,6 +42,13 @@ This app uses the Chalkboard's Supabase functions (`chalkboard_get` / `chalkboar
 ## Changing things
 After every change, run `tools/bump.sh`. It bumps the `?v=` numbers and the service worker version, so iPads load the new files.
 
+## History: the ancient world (Europe and Africa)
+
+- **Explore → History** on the Europe and Africa maps: four moments, 1500 BCE, 500 BCE, 323 BCE and 100 CE. Kingdoms and empires are colored and have cards (`data/ancient.js`); every other people of the time is pale, and tapping it says so.
+- Borders: `data/ancient-eu.js` and `data/ancient-af.js`, built by `tools/build_ancient.py` from historical-basemaps by André Ourednik (github.com/aourednik/historical-basemaps, GPL-3.0). They are approximate.
+- The 1500 BCE source has peoples from later centuries (Urartu, Saba, Phrygians, Arameans, Cimmerians, Celtiberians, Illyrians, and "David and Solomon"): the build leaves them out or renames them (FIX in the tool).
+- No quiz yet.
+
 ## History: how the U.S. grew
 - **Explore → History:** a year slider from 1783 to 1959. The ‹ › buttons jump between the 20 big changes. Tap any area to see who held it.
 - **Topics → History:** quiz on 20 items in three eras. Question types: find it on the old map, who the U.S. got it from, which year, and who claimed an area in a given year.
@@ -66,7 +73,7 @@ Photos come from Wikimedia Commons under Creative Commons or public-domain licen
 
 ## South America
 
-The home screen has a North America / South America switch; each player remembers their choice, and Today's round, Topics, Explore and speed runs stay in that region. History is North America only.
+The home screen has a North America / South America switch; each player remembers their choice, and Today's round, Topics, Explore and speed runs stay in that region. History: North America (how the U.S. grew), Europe and Africa (the ancient world).
 
 - `data/geo-sa.js`: the South America map, built with `python3 -I tools/build_geo.py <naturalearth-dir> sa` (centered on 60°W, 22°S).
 - `data/sa-places.js` (countries), `sa-states.js` (the states, provinces, departments and regions of every South American country that has them), `sa-physical.js`, `sa-cities.js`, `sa-topics.js` (topics and teaching order).
