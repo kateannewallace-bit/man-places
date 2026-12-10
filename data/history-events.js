@@ -462,10 +462,12 @@ Object.assign(window.HIST_ITEMS, {
   'h-rhode-island': { name: 'Rhode Island, a haven for religious freedom', shape: 'nb:158', date: 16360601, year: 1636, sub: 'Founded by Roger Williams', skills: ['year', 'where'], pt: [671.6, 392.6], whereQ: 'Find <b>Providence</b>, the town Roger Williams founded',
     facts: [['history', 'Roger Williams, exiled from the Massachusetts Bay Colony, founded Providence on former Narragansett land in 1636.']],
     src: ['Colony of Rhode Island and Providence Plantations'] },
-  'h-stamp-act': { name: 'The Stamp Act', shape: 'nb:144', date: 17650322, year: 1765, sub: 'Passed by Parliament · March 22, 1765', skills: ['year'],
+  'h-stamp-act': { name: 'The Stamp Act', shape: 'nb:144', date: 17650322, year: 1765, sub: 'Passed by Parliament · March 22, 1765', skills: ['where'], pt: [658.9, 407.6],
+    whereQ: 'Find <b>New York City</b>, where the Stamp Act Congress met',
     facts: [['history', 'A British tax on printed papers in the colonies. Colonists answered “No taxation without representation,” and the Stamp Act Congress met in New York City. It was repealed in 1766.']],
     src: ['Stamp Act 1765'] },
-  'h-constitution': { name: 'The Constitution', shape: 'nb:156', date: 17870917, year: 1787, sub: 'Philadelphia · September 17, 1787', skills: ['year'],
+  'h-constitution': { name: 'The Constitution', shape: 'nb:156', date: 17870917, year: 1787, sub: 'Philadelphia · September 17, 1787', skills: ['where'], pt: [653.6, 416.4],
+    whereQ: 'Find <b>Philadelphia</b>, where the Constitution was written',
     facts: [['history', 'Written at the Constitutional Convention in Philadelphia, May 25 to September 17, 1787. It replaced the Articles of Confederation on March 4, 1789.']],
     src: ['Constitution of the United States'] },
   'h-kansas-nebraska': { name: 'The Kansas–Nebraska Act', rec: 69, date: 18540530, year: 1854, sub: 'Signed May 30, 1854', skills: ['year', 'where'], whereQ: 'Find the new <b>Kansas Territory</b>',
@@ -478,7 +480,7 @@ window.HIST_PATH.splice(window.HIST_PATH.indexOf('h-independence') + 1, 0, 'h-co
 window.HIST_PATH.splice(window.HIST_PATH.indexOf('h-gold-rush') + 1, 0, 'h-kansas-nebraska');
 // Added Dec 2026: places to find on the map (geography over time). Each is a spot, not a whole state.
 Object.assign(window.HIST_ITEMS, {
-  'h-lexington': { name: 'Lexington and Concord', shape: 'nb:80', date: 17750419, year: 1775, sub: 'Massachusetts · April 19, 1775', skills: ['where'], pt: [670.8, 387.0],
+  'h-lexington': { name: 'Lexington and Concord', shape: 'nb:80', date: 17750419, year: 1775, sub: 'Massachusetts · April 19, 1775', skills: ['where'], pt: [670.9, 387.0], pts: [[670.9, 387.0, 'Lexington'], [670.1, 387.2, 'Concord']],
     whereQ: 'Find <b>Lexington</b>, where the Revolutionary War began',
     facts: [['history', 'British soldiers and colonial militias fought in the towns of Lexington and Concord: the first battles of the American Revolutionary War.']],
     src: ['Battles of Lexington and Concord'] },

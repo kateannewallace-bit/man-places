@@ -147,13 +147,27 @@
     p.setAttribute('class', cls);
     map.layers.hl.appendChild(p);
   }
-  // A dot for a spot (Jamestown), the same size on screen at any zoom.
-  function markPt(pt, cls, keep) {
+  // A dot for a spot (Jamestown), the same size on screen at any zoom (CSS sizes it from --k).
+  function markPt(pt, cls) {
     const c = document.createElementNS(NS, 'circle');
-    c.setAttribute('cx', pt[0]); c.setAttribute('cy', pt[1]); c.setAttribute('r', 6 / map.k);
+    c.setAttribute('cx', pt[0]); c.setAttribute('cy', pt[1]); c.setAttribute('r', 5 / map.k);
     c.setAttribute('class', cls);
     map.layers.hl.appendChild(c);
   }
+  // A landmark's spots: usually one (named as in its question), sometimes two (Lexington and Concord).
+  const spotsOf = it => it.pts || (it.pt ? [[it.pt[0], it.pt[1], ((it.whereQ || '').match(/<b>(.*?)<\/b>/) || [])[1] || it.name]] : []);
+  const markSpots = it => spotsOf(it).forEach(p => markPt(p, 'h-pt'));
+  // Their names, as map labels beside the dots: placed first, kept clear of each other, the same size at any zoom.
+  // Spots closer than about 40 px on screen share one label (the landmark's name) until zoomed in enough to split.
+  const spotLabels = it => {
+    const sp = spotsOf(it), L = p => ({ x: p[0], y: p[1], text: p[2].replace(/<[^>]+>/g, ''), size: 13, cls: 'city h-pt-lbl', dot: true, rank: -1e12, always: true });
+    if (sp.length < 2) return sp.map(L);
+    let near = Infinity;
+    for (let i = 0; i < sp.length; i++) for (let j = i + 1; j < sp.length; j++) near = Math.min(near, Math.hypot(sp[i][0] - sp[j][0], sp[i][1] - sp[j][1]));
+    const k0 = Math.min(map.vw / map.W, map.vh / map.H), split = 40 / near / k0; // the zoom (z) where they're 40 px apart
+    const mx = sp.reduce((a, p) => a + p[0], 0) / sp.length, my = sp.reduce((a, p) => a + p[1], 0) / sp.length;
+    return [{ ...L([mx, my, it.name]), maxZ: split }, ...sp.map(p => ({ ...L(p), minZ: split }))];
+  };
   // The lower 48 with a little room: where most history happens.
   function mainBox() {
     const bs = Object.values(HIST.recs).filter(r => r.b[0] > 300).map(r => r.b);
@@ -253,7 +267,9 @@
 
   // ---------- mastery ----------
   // Kids only find places on the map; the year and who-claimed-it questions are for grown-ups.
-  const skillsOf = id => C.kid() ? ITEMS[id].skills.filter(sk => sk === 'where') : ITEMS[id].skills;
+  // It's a geography game: the answer is never a year (the year still shows in the question and the card).
+  // Kids only find places on the map.
+  const skillsOf = id => ITEMS[id].skills.filter(sk => C.kid() ? sk === 'where' : sk !== 'year');
   const cardKey = (id, sk) => id + '|' + sk;
   const MASTER_DAYS = 3, KEEP = 90 * 864e5;
   function itemMastered(p, id, now = Date.now()) {
@@ -383,8 +399,12 @@
       C.show(`${bar()}<p class="prompt">${it.whereQ || `Find <b>${C.esc(it.name)}</b>`}</p><p class="hint">The map shows ${yearOf(it.date)}. Tap the spot. Pinch to zoom.</p>`);
       map.onTap = (mx, my) => {
         map.onTap = null;
-        const d = Math.hypot(mx - it.pt[0], my - it.pt[1]);
-        const ok = d * map.k <= 28 || d <= 3;
+        // Near the spot counts (about 150 km, or two fingertips when zoomed far in). So does anywhere in a small
+        // state that holds it (Lexington: anywhere in Massachusetts), but not a big one (Jamestown: not all of Virginia).
+        const d = Math.min(...spotsOf(it).map(p => Math.hypot(mx - p[0], my - p[1])));
+        const i = hit(mx, my), r = i >= 0 ? regions[i] : null;
+        const inSmallState = !!(r && r.b && (r.spec === specOf(it) || (it.rec && r.rec === it.rec)) && Math.max(r.b[2] - r.b[0], r.b[3] - r.b[1]) < 30);
+        const ok = d <= 15 || d * map.k <= 40 || inSmallState;
         answer(it, sk, ok, ok ? '' : 'Not quite. The dot shows where it is.');
       };
       return;
@@ -446,8 +466,8 @@
     SRS.touch(p);
     if (sk === 'where') { stageItem(it, 'near'); }
     markSpec(specOf(it), ok ? 'h-ok' : 'h-mark');
-    if (it.pt && sk === 'where') markPt(it.pt, 'h-pt', true);
-    map.setLabels(labels());
+    if (it.pt) markSpots(it); // every landmark gets its dot once answered, whatever the question
+    map.setLabels(it.pt ? spotLabels(it).concat(labels()) : labels());
     const head = ok ? `<p class="verdict ok">${C.pickLine(C.kid() ? ['Yes!', 'That’s it!', 'Right!'] : ['Right.', 'Correct.', 'Yes.'])}</p>` : `<p class="verdict no">${note}</p>`;
     C.show(`${bar()}${head}${card(it, { brief: !ok })}<button class="btn primary big" id="next">Next</button>`);
     document.getElementById('next').onclick = () => { round.i++; step(); };

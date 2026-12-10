@@ -673,10 +673,11 @@
       const ids = it.kind === 'city' ? cityPeers(it).map(c => c.id) : peers(it).map(o => o.id);
       map.onTap = (mx, my) => {
         const hitId = map.hit(mx, my, ids);
-        if (!hitId) return; // tapped somewhere that isn't a candidate: ignore, no penalty
-        map.onTap = null;
         // A smaller place can sit inside the one asked for (the Libyan Desert in the Sahara): a tap inside it still counts.
-        const inside = hitId !== id && it.kind !== 'city' && map.hit(mx, my, [id]) === id;
+        // A tap near a thin or small place counts too (the Blue Ridge inside the Appalachians): about two fingertips' margin.
+        const inside = hitId !== id && it.kind !== 'city' && map.hit(mx, my, [id], 40) === id;
+        if (!hitId && !inside) return; // tapped somewhere that isn't a candidate: ignore, no penalty
+        map.onTap = null;
         answer(it, skill, hitId === id || inside, inside ? id : hitId);
       };
       return;

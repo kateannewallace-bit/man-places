@@ -234,8 +234,8 @@
 
     // ---------- hit testing ----------
     // Which of the candidate features is at this map point? Small places get a finger-sized margin.
-    hit(mx, my, ids) {
-      const slop = 16 / this.k; // about a fingertip, in map units
+    hit(mx, my, ids, slopPx = 16) {
+      const slop = slopPx / this.k; // about a fingertip, in map units (wider when checking only the place asked for)
       const pt = new DOMPoint(mx, my);
       let best = null, bestD = Infinity, tinyBest = null, tinyD = Infinity;
       const tiny = 32 / this.k; // a generous fingertip circle for very small places (Gibraltar, Monaco)
@@ -375,6 +375,7 @@
       const sorted = this.labels.slice().sort((a, b) => (a.rank || 0) - (b.rank || 0));
       for (const L of sorted) {
         if (L.minZ && z < L.minZ) continue;
+        if (L.maxZ && z >= L.maxZ) continue;
         const [sx, sy] = this.toScreen(L.x, L.y);
         if (sx < -50 || sy < -20 || sx > this.vw + 50 || sy > this.vh + 20) continue;
         const size = (L.size || 14) * grow;
