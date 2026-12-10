@@ -303,10 +303,10 @@
     QS = {};
     for (const q of window.HIST_QUIZ || []) {
       const sn = SN().find(x => x.id === q.snap);
-      if (sn) QS[q.id] = { kind: 'story', id: q.id, y: sn.y, snap: q.snap, q: q.q, a: q.a, wrong: q.wrong };
+      if (sn) QS[q.id] = { kind: 'story', id: q.id, y: sn.y, snap: q.snap, q: q.q, a: q.a, wrong: q.wrong, kidWrong: (window.HIST_QUIZ_KID_WRONG || {})[q.id] };
     }
     for (const [reg, list] of Object.entries(window.HIST_QUIZ_REG || {}))
-      list.forEach((q, k) => { const id = `hc-${reg}-q${k}`; QS[id] = { kind: 'reg', reg, id, y: q.y, when: q.when, q: q.q, a: q.a, wrong: q.wrong, note: q.note, src: q.src, kid: !!q.kid }; });
+      list.forEach((q, k) => { const id = `hc-${reg}-q${k}`; QS[id] = { kind: 'reg', reg, id, y: q.y, when: q.when, q: q.q, a: q.a, wrong: q.wrong, note: q.note, src: q.src, kid: !!q.kid, kidWrong: q.kidWrong, find: q.find, findQ: q.findQ }; });
     // Who ruled: only kingdoms with at least four ruling families, so the wrong answers are the same kingdom's
     // other families, none of which ruled it in the year asked.
     for (const r of window.HIST_RULERS || []) {
@@ -373,6 +373,7 @@
   // Show a date's map with no names on it (they would give answers away).
   function stageSnap(i) {
     state.i = i; state.region = map.region; state.sel = null;
+    map.clearMarks(); map.setCities([]); map.setFocus(''); // a place find leaves today's map set up
     return loadSnap(i).then(() => { paint(); map.setLabels([]); mark(null); map.fitAll(true); });
   }
   const snapIndexFor = y => { let k = 0; SN().forEach((s, j) => { if (s.y <= y) k = j; }); return k; };
@@ -434,6 +435,9 @@
     const s = round.steps[round.i];
     map.layers.hl.innerHTML = '';
     if (s.t === 'find') return askFind(s);
+    // Grown-ups answer some questions on the map: the answer is a place on today's map (find, findQ).
+    const q = questions()[s.id];
+    if (!C.kid() && q.findQ && placeFor(q.find)) return askPlace(s, q);
     askChoice(s);
   }
   function askChoice(s) {
@@ -443,7 +447,8 @@
     const i = q.kind === 'story' ? SN().findIndex(x => x.id === q.snap) : snapIndexFor(Math.min(q.y, 2010));
     const the = theOf(q.name || '');
     const text = q.kind === 'story' || q.kind === 'reg' ? q.q : `In ${q.y < 0 ? (-q.y) + ' BCE' : q.y}, who ruled ${the}${q.name}?`;
-    const opts = C.shuffle([q.a, ...C.shuffle(q.wrong).slice(0, C.kid() ? 1 : 3)]); // kids choose between two
+    // Kids choose between two, and the other one is plainly silly (kidWrong, else the first wrong answer).
+    const opts = C.shuffle([q.a, ...(C.kid() ? [q.kidWrong || q.wrong[0]] : C.shuffle(q.wrong).slice(0, 3))]);
     C.show(`${bar()}<p class="eyebrow">${q.kind === 'story' ? C.esc(SN()[i].label) : q.kind === 'reg' ? C.esc(q.when || yr(q.y)) : 'Map of ' + C.esc(SN()[i].label)}</p><p class="prompt">${C.esc(text)}</p>
       <div class="choices">${opts.map(o => `<button class="choice" data-v="${C.esc(o)}">${C.esc(cap(o))}</button>`).join('')}</div>`);
     stageSnap(i);
@@ -485,6 +490,50 @@
     document.getElementById('next').onclick = () => { round.i++; step(); };
   }
 
+  // ---------- find a place on today's map ----------
+  // The places, from app.js (window.__places), on the continent in view.
+  const places = () => (window.__places || {}).ITEMS || {};
+  const placeFor = id => { const it = id && places()[id]; return it && it.region === map.region ? it : null; };
+  function boxAround(it) {
+    // The same framing as an ordinary "Find" question: the place's own topic, with a little room.
+    const t = ((window.__places || {}).TOPIC || {})[it.topic];
+    const bs = (t ? t.items : [it.id]).map(id => places()[id]).filter(Boolean).map(p => p.geo.b);
+    bs.push(it.geo.b);
+    const x0 = Math.min(...bs.map(b => b[0])), y0 = Math.min(...bs.map(b => b[1])), x1 = Math.max(...bs.map(b => b[2])), y1 = Math.max(...bs.map(b => b[3]));
+    const px = Math.max((x1 - x0) * 0.08, (40 - (x1 - x0)) / 2), py = Math.max((y1 - y0) * 0.08, (40 - (y1 - y0)) / 2);
+    return [x0 - px, y0 - py, x1 + px, y1 + py];
+  }
+  function askPlace(s, q) {
+    const it = placeFor(q.find);
+    const same = Object.values(places()).filter(o => o.kind === it.kind && o.region === it.region);
+    // Cities: the fourteen nearest the answer get dots, as in an ordinary city question.
+    const near = it.kind !== 'city' ? same : same.map(o => [o, Math.hypot(o.geo.pt[0] - it.geo.pt[0], o.geo.pt[1] - it.geo.pt[1])]).sort((a, b) => a[1] - b[1]).slice(0, 15).map(x => x[0]);
+    const ids = near.map(o => o.id);
+    s.t0 = Date.now();
+    state.sel = null;
+    map.clearMarks(); map.setLabels([]);
+    map.svg.querySelectorAll('g.layer-hist').forEach(g => { g.style.display = 'none'; });
+    map.setLayerMode(['country', 'state', 'city'].includes(it.kind) ? 'political' : 'physical');
+    map.setFocus(it.kind);
+    map.setCities(it.kind === 'city' ? near.map(o => ({ id: o.id, pt: o.geo.pt, cap: o.cap })) : []);
+    C.show(`${bar()}<p class="eyebrow">${C.esc(q.when || yr(q.y))}</p><p class="prompt" id="hq-ask">${C.esc(q.findQ)}</p><p class="hint">${it.kind === 'city' ? 'Tap its dot on today’s map.' : 'Tap it on today’s map.'} Pinch to zoom.</p>`);
+    map.fit(boxAround(it), 30);
+    map.onTap = (mx, my) => {
+      if (!asking()) return;
+      const hitId = map.hit(mx, my, ids);
+      if (!hitId) return; // not one of the candidates: no penalty
+      map.onTap = null;
+      // A smaller place can sit inside the one asked for: a tap inside it still counts.
+      const ok = hitId === it.id || (it.kind !== 'city' && map.hit(mx, my, [it.id]) === it.id);
+      grade(s, cardKey(q.id), ok, q.q);
+      map.mark(it.id, ok ? 'mark-ok' : 'mark');
+      if (!ok) map.mark(hitId, 'mark-wrong');
+      const nameIt = o => `${theOf(o.name)}${o.name}`;
+      C.show(`${bar()}${verdict(ok, `That’s ${C.esc(nameIt(places()[hitId]))}. The answer, ${C.esc(it.name)}, is marked.`)}<article class="card"><h2 class="place">${C.esc(it.name)}</h2><p class="sub">${C.esc(q.when || yr(q.y))}</p><p>${C.esc(q.note)}</p>${sources(q.src || [])}</article><button class="btn primary big" id="next">Next</button>`);
+      document.getElementById('next').onclick = () => { round.i++; step(); };
+    };
+  }
+
   // Find it: a kingdom or empire with a checked card, big enough to tap, shown once on that date's map.
   function findTarget() {
     const snap = SN()[state.i];
@@ -507,6 +556,8 @@
     if (C.kid()) { const area = s => (s.b[2] - s.b[0]) * (s.b[3] - s.b[1]); return C.shuffle(ok2.sort((a, b) => area(b) - area(a)).slice(0, 3))[0] || null; }
     return C.shuffle(ok2)[0] || null;
   }
+  // Is a find still on screen? Leaving a round doesn't clear the map's tap handler, so a later tap must do nothing.
+  const asking = () => !!document.getElementById('hq-ask');
   function askFind(s) {
     C.show(`${bar()}<p class="hint">Loading the map…</p>`);
     stageSnap(s.snapI).then(() => {
@@ -514,8 +565,9 @@
       if (!target) { round.steps.splice(round.i, 1); return step(); }
       s.target = target.n; s.t0 = Date.now();
       const snap = SN()[state.i];
-      C.show(`${bar()}<p class="eyebrow">${C.esc(snap.label)}</p><p class="prompt">Find ${theOf(nameOf(target))}<b>${C.esc(nameOf(target))}</b></p><p class="hint">The map shows ${C.esc(snap.label)}, with no names. Tap it.</p>`);
+      C.show(`${bar()}<p class="eyebrow">${C.esc(snap.label)}</p><p class="prompt" id="hq-ask">Find ${theOf(nameOf(target))}<b>${C.esc(nameOf(target))}</b></p><p class="hint">The map shows ${C.esc(snap.label)}, with no names. Tap it.</p>`);
       map.onTap = (mx, my) => {
+        if (!asking()) return;
         const hitS = hit(mx, my);
         if (!hitS) return;
         map.onTap = null;
@@ -535,7 +587,8 @@
     const r = round, p = C.player();
     const won = checkStar(p);
     SRS.touch(p);
-    map.onTap = null; map.layers.hl.innerHTML = ''; map.setLabels(labels());
+    map.onTap = null; map.layers.hl.innerHTML = '';
+    if (state.i != null) stageSnap(state.i).then(() => map.setLabels(labels())); // back to the old map, in case the last find was on today's
     const total = r.right + r.wrong;
     C.show(`${C.kid() ? C.mapotaurSays(r.right / Math.max(1, total) > .8 ? 'You know your centuries. The ages are pleased.' : 'History is long. We will walk it together, a little each day.') : ''}
       <h1 class="screen-title">${C.kid() ? 'Round done' : 'Done'}</h1>

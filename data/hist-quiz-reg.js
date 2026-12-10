@@ -46,7 +46,9 @@ window.HIST_QUIZ_REG = {
 "src": [
 "Kingdom of Kush",
 "Twenty-fifth Dynasty of Egypt"
-]
+],
+"find": "c-SDN",
+"findQ": "Find the country where many of the pyramids of the kingdom of Kush stand."
 },
 {
 "y": -146,
@@ -61,7 +63,9 @@ window.HIST_QUIZ_REG = {
 "note": "Legend says the Phoenician queen Dido founded it. Rome took it after a siege of nearly three years.",
 "src": [
 "Carthage"
-]
+],
+"find": "c-TUN",
+"findQ": "Find the country that holds the site of ancient Carthage."
 },
 {
 "y": 340,
@@ -271,7 +275,9 @@ window.HIST_QUIZ_REG = {
 "note": "Estimates run from 10 to 18 million people between the 600s and the 1900s, many marched along camel routes.",
 "src": [
 "Trans-Saharan slave trade"
-]
+],
+"find": "g-sahara",
+"findQ": "Find the desert across which millions of enslaved Africans were taken north."
 },
 {
 "y": 1885,
@@ -331,7 +337,9 @@ window.HIST_QUIZ_REG = {
 "note": "At times it ruled parts of what are now Nigeria, Niger, Libya, Sudan and more.",
 "src": [
 "Kanem–Bornu Empire"
-]
+],
+"find": "l-lake-chad",
+"findQ": "Find the lake around which the Kanem–Bornu Empire was built."
 },
 {
 "y": 1270,
@@ -466,7 +474,9 @@ window.HIST_QUIZ_REG = {
 "note": "Its al-Azhar Mosque grew into one of the oldest universities in the world.",
 "src": [
 "Cairo"
-]
+],
+"find": "city-cairo",
+"findQ": "Find the city founded in Egypt in 969."
 },
 {
 "y": 1621,
@@ -526,7 +536,9 @@ window.HIST_QUIZ_REG = {
 "note": "Britain pressed the Sultan with treaties from 1822 to 1897 that restricted and then ended the trade.",
 "src": [
 "Zanzibar slave trade"
-]
+],
+"find": "g-zanzibar",
+"findQ": "Find the island sultanate where slavery finally ended in 1909."
 },
 {
 "y": 1910,
@@ -572,7 +584,9 @@ window.HIST_QUIZ_REG = {
 "note": "It grew into a rival of Egypt along the Nile.",
 "src": [
 "Sudan"
-]
+],
+"find": "c-SDN",
+"findQ": "Find the country where the ancient Kingdom of Kerma lay."
 },
 {
 "y": -630,
@@ -602,7 +616,9 @@ window.HIST_QUIZ_REG = {
 "note": "Its life-sized terracotta figures are some of Africa’s earliest known sculptures.",
 "src": [
 "Nigeria"
-]
+],
+"find": "c-NGA",
+"findQ": "Find the country where the Nok civilisation made its clay figures."
 },
 {
 "y": -200,
@@ -617,7 +633,9 @@ window.HIST_QUIZ_REG = {
 "note": "King Masinissa united it after helping Rome against Hannibal.",
 "src": [
 "Algeria"
-]
+],
+"find": "c-DZA",
+"findQ": "Find the country where most of the Berber kingdom of Numidia lay."
 },
 {
 "y": 350,
@@ -707,7 +725,9 @@ window.HIST_QUIZ_REG = {
 "note": "Diogo Cão had reached the area in 1484.",
 "src": [
 "Angola"
-]
+],
+"find": "c-AGO",
+"findQ": "Find the country whose capital is Luanda, founded by the Portuguese in 1575."
 },
 {
 "y": 1598,
@@ -722,7 +742,9 @@ window.HIST_QUIZ_REG = {
 "note": "The Dutch brought sugar cane there.",
 "src": [
 "Mauritius"
-]
+],
+"find": "c-MUS",
+"findQ": "Find the Indian Ocean island the Dutch named after Prince Maurice."
 },
 {
 "y": 1677,
@@ -737,7 +759,9 @@ window.HIST_QUIZ_REG = {
 "note": "Dakar is the capital of Senegal. Gorée was used in the slave trade.",
 "src": [
 "Senegal"
-]
+],
+"find": "city-dakar",
+"findQ": "Find the city that the island of Gorée lies near."
 },
 {
 "y": 1792,
@@ -767,7 +791,9 @@ window.HIST_QUIZ_REG = {
 "note": "The coast was then called the Pepper Coast.",
 "src": [
 "Liberia"
-]
+],
+"find": "c-LBR",
+"findQ": "Find the country on the coast where free Black Americans began settling in 1822."
 },
 {
 "y": 1855,
@@ -797,7 +823,9 @@ window.HIST_QUIZ_REG = {
 "note": "It was called German South West Africa.",
 "src": [
 "Namibia"
-]
+],
+"find": "c-NAM",
+"findQ": "Find the land Germany made its colony in 1884."
 },
 {
 "y": 1894,
@@ -812,7 +840,9 @@ window.HIST_QUIZ_REG = {
 "note": "Britain wanted to protect the Nile trade route.",
 "src": [
 "Uganda"
-]
+],
+"find": "c-UGA",
+"findQ": "Find the country on the upper Nile where Britain set up a protectorate in 1894."
 },
 {
 "y": 1964,
@@ -827,7 +857,9 @@ window.HIST_QUIZ_REG = {
 "note": "Independence came on 24 October 1964.",
 "src": [
 "Zambia"
-]
+],
+"find": "c-ZMB",
+"findQ": "Find the country that Northern Rhodesia became in 1964."
 },
 {
 "y": 1990,
@@ -872,7 +904,9 @@ window.HIST_QUIZ_REG = {
 "note": "On 6 March 1957 it became the first colony south of the Sahara to rule itself.",
 "src": [
 "Ghana"
-]
+],
+"find": "c-GHA",
+"findQ": "Find the country the Gold Coast became, led by Kwame Nkrumah."
 },
 {
 "y": 1964,
@@ -887,7 +921,9 @@ window.HIST_QUIZ_REG = {
 "note": "David Livingstone reached Lake Malawi in 1859.",
 "src": [
 "Malawi"
-]
+],
+"find": "c-MWI",
+"findQ": "Find the country that was once the British protectorate of Nyasaland."
 },
 {
 "y": 1966,
@@ -902,7 +938,9 @@ window.HIST_QUIZ_REG = {
 "note": "Three Tswana chiefs travelled to Britain in 1895 to keep it from Cecil Rhodes’s company.",
 "src": [
 "Botswana"
-]
+],
+"find": "c-BWA",
+"findQ": "Find the country that was once the Bechuanaland Protectorate."
 },
 {
 "y": 1971,
@@ -917,7 +955,9 @@ window.HIST_QUIZ_REG = {
 "note": "It later went back to the name Democratic Republic of the Congo.",
 "src": [
 "Democratic Republic of the Congo"
-]
+],
+"find": "r-congo-river",
+"findQ": "Find the great river whose old name gave Zaire its name."
 },
 {
 "y": 1975,
@@ -932,7 +972,9 @@ window.HIST_QUIZ_REG = {
 "note": "It is named after the Bight of Benin, a bay on its coast.",
 "src": [
 "Benin"
-]
+],
+"find": "c-BEN",
+"findQ": "Find the country once called Dahomey."
 },
 {
 "y": 1984,
@@ -947,7 +989,9 @@ window.HIST_QUIZ_REG = {
 "note": "The new name means something like “land of the upright people”.",
 "src": [
 "Burkina Faso"
-]
+],
+"find": "c-BFA",
+"findQ": "Find the country once called Upper Volta."
 },
 {
 "y": 1977,
@@ -962,7 +1006,9 @@ window.HIST_QUIZ_REG = {
 "note": "It sits in the Horn of Africa, and had been French for over a century.",
 "src": [
 "Djibouti"
-]
+],
+"find": "c-DJI",
+"findQ": "Find the country that was once French Somaliland."
 },
 {
 "y": 2018,
@@ -977,7 +1023,9 @@ window.HIST_QUIZ_REG = {
 "note": "It is the name used in the Swazi language.",
 "src": [
 "Eswatini"
-]
+],
+"find": "c-SWZ",
+"findQ": "Find the kingdom that changed its name from Swaziland in 2018."
 },
 {
 "y": 1983,
@@ -1022,7 +1070,9 @@ window.HIST_QUIZ_REG = {
 "note": "King Moshoeshoe I had united its people.",
 "src": [
 "Lesotho"
-]
+],
+"find": "c-LSO",
+"findQ": "Find the mountain kingdom that was once Basutoland."
 },
 {
 "y": -2500,
@@ -1087,7 +1137,10 @@ window.HIST_QUIZ_REG = {
 "src": [
 "Ancient Egypt"
 ],
-"kid": true
+"kid": true,
+"kidWrong": "A river of chocolate",
+"find": "r-nile-river",
+"findQ": "Find the great river the ancient Egyptians lived beside."
 },
 {
 "y": -2500,
@@ -1104,7 +1157,8 @@ window.HIST_QUIZ_REG = {
 "Ancient Egypt",
 "Cairo"
 ],
-"kid": true
+"kid": true,
+"kidWrong": "The Moon"
 },
 {
 "y": 900,
@@ -1136,7 +1190,8 @@ window.HIST_QUIZ_REG = {
 "src": [
 "Mansa Musa"
 ],
-"kid": true
+"kid": true,
+"kidWrong": "Seaweed"
 },
 {
 "y": 1300,
@@ -1152,7 +1207,8 @@ window.HIST_QUIZ_REG = {
 "src": [
 "Great Zimbabwe"
 ],
-"kid": true
+"kid": true,
+"kidWrong": "Paper"
 },
 {
 "y": 1482,
@@ -1349,7 +1405,9 @@ window.HIST_QUIZ_REG = {
 "note": "The Buddha reached enlightenment at Bodh Gaya, in what is now India. Buddha is a title meaning one who has woken up.",
 "src": [
 "The Buddha"
-]
+],
+"find": "c-NPL",
+"findQ": "Find the country that holds Lumbini, where legend says the Buddha was born."
 },
 {
 "y": -250,
@@ -1409,7 +1467,9 @@ window.HIST_QUIZ_REG = {
 "note": "The city was then called Yathrib. There Muhammad united the tribes under the Constitution of Medina.",
 "src": [
 "Muhammad"
-]
+],
+"find": "city-mecca",
+"findQ": "Find the city Muhammad and the first Muslims left in 622 to move to Medina."
 },
 {
 "y": 661,
@@ -1829,7 +1889,9 @@ window.HIST_QUIZ_REG = {
 "note": "The new government set out to build a modern state that could stand up to Western powers.",
 "src": [
 "Empire of Japan"
-]
+],
+"find": "c-JPN",
+"findQ": "Find the country where the Meiji Restoration began a new age in 1868."
 },
 {
 "y": 1910,
@@ -1949,7 +2011,9 @@ window.HIST_QUIZ_REG = {
 "note": "China also lost its hold over Korea.",
 "src": [
 "Qing dynasty"
-]
+],
+"find": "c-TWN",
+"findQ": "Find the island China had to hand to Japan after the war of 1894–1895."
 },
 {
 "y": 1905,
@@ -2009,7 +2073,9 @@ window.HIST_QUIZ_REG = {
 "note": "A second bomb hit Nagasaki. Japan announced its surrender on 15 August.",
 "src": [
 "Surrender of Japan"
-]
+],
+"find": "c-JPN",
+"findQ": "Find the country where the first atomic bomb was dropped on the city of Hiroshima."
 },
 {
 "y": 1947,
@@ -2039,7 +2105,9 @@ window.HIST_QUIZ_REG = {
 "note": "Burma’s independence came a few years after the Second World War.",
 "src": [
 "Decolonisation of Asia"
-]
+],
+"find": "c-MMR",
+"findQ": "Find the country, then called Burma, that became independent from Britain in 1948."
 },
 {
 "y": 1949,
@@ -2144,7 +2212,9 @@ window.HIST_QUIZ_REG = {
 "note": "Its official name is Timor-Leste.",
 "src": [
 "Decolonisation of Asia"
-]
+],
+"find": "c-TLS",
+"findQ": "Find the small country that became independent from Indonesia in 2002."
 },
 {
 "y": 794,
@@ -2159,7 +2229,9 @@ window.HIST_QUIZ_REG = {
 "note": "The old name was Heian-kyō.",
 "src": [
 "Japan"
-]
+],
+"find": "city-kyoto",
+"findQ": "Find the city where Japan’s emperor settled on a new capital in 794."
 },
 {
 "y": 1603,
@@ -2174,7 +2246,9 @@ window.HIST_QUIZ_REG = {
 "note": "The Tokugawa shogunate began there in 1603.",
 "src": [
 "Japan"
-]
+],
+"find": "city-tokyo",
+"findQ": "Find the city the shoguns knew as Edo."
 },
 {
 "y": 1619,
@@ -2189,7 +2263,9 @@ window.HIST_QUIZ_REG = {
 "note": "Jakarta is in Indonesia.",
 "src": [
 "Indonesia"
-]
+],
+"find": "city-jakarta",
+"findQ": "Find the city the Dutch renamed Batavia."
 },
 {
 "y": 1782,
@@ -2204,7 +2280,9 @@ window.HIST_QUIZ_REG = {
 "note": "Bangkok is still the capital today.",
 "src": [
 "Thailand"
-]
+],
+"find": "city-bangkok",
+"findQ": "Find the city King Rama I made the capital of Siam in 1782."
 },
 {
 "y": 1939,
@@ -2219,7 +2297,9 @@ window.HIST_QUIZ_REG = {
 "note": "Siam was the only country in Southeast Asia that European powers did not make a colony.",
 "src": [
 "Thailand"
-]
+],
+"find": "c-THA",
+"findQ": "Find the country once known abroad as Siam."
 },
 {
 "y": 1921,
@@ -2279,7 +2359,9 @@ window.HIST_QUIZ_REG = {
 "note": "It became independent in 1948 and took its new name in 1972.",
 "src": [
 "Sri Lanka"
-]
+],
+"find": "c-LKA",
+"findQ": "Find the island once called Ceylon."
 },
 {
 "y": 1953,
@@ -2309,7 +2391,9 @@ window.HIST_QUIZ_REG = {
 "note": "Lee Kuan Yew was its first prime minister.",
 "src": [
 "Singapore"
-]
+],
+"find": "c-SGP",
+"findQ": "Find the island city that became its own country after leaving Malaysia in 1965."
 },
 {
 "y": 1997,
@@ -2355,7 +2439,8 @@ window.HIST_QUIZ_REG = {
 "src": [
 "Great Wall of China"
 ],
-"kid": true
+"kid": true,
+"kidWrong": "The Jelly Wall"
 },
 {
 "y": -210,
@@ -2387,7 +2472,8 @@ window.HIST_QUIZ_REG = {
 "src": [
 "Taj Mahal"
 ],
-"kid": true
+"kid": true,
+"kidWrong": "Rainbow stripes"
 },
 {
 "y": 1206,
@@ -2419,7 +2505,8 @@ window.HIST_QUIZ_REG = {
 "src": [
 "Silk Road"
 ],
-"kid": true
+"kid": true,
+"kidWrong": "Plastic"
 },
 {
 "y": 105,
@@ -2435,7 +2522,8 @@ window.HIST_QUIZ_REG = {
 "src": [
 "Han dynasty"
 ],
-"kid": true
+"kid": true,
+"kidWrong": "Cheese"
 },
 {
 "y": -1200,
@@ -2451,7 +2539,8 @@ window.HIST_QUIZ_REG = {
 "src": [
 "Shang dynasty"
 ],
-"kid": true
+"kid": true,
+"kidWrong": "Butterflies"
 },
 {
 "y": 1511,
@@ -2466,7 +2555,9 @@ window.HIST_QUIZ_REG = {
 "note": "The Dutch took it from Portugal in 1641.",
 "src": [
 "Malaysia"
-]
+],
+"find": "w-strait-of-malacca",
+"findQ": "Find the strait named after the trading port Portugal conquered in 1511."
 },
 {
 "y": 1571,
@@ -2481,7 +2572,9 @@ window.HIST_QUIZ_REG = {
 "note": "It was the centre of Spain’s lands in Asia and the Pacific.",
 "src": [
 "Philippines"
-]
+],
+"find": "city-manila",
+"findQ": "Find the city that became the capital of the Spanish Philippines in 1571."
 },
 {
 "y": 1582,
@@ -2588,7 +2681,9 @@ window.HIST_QUIZ_REG = {
 "note": "Hannibal of Carthage invaded Italy by crossing the Alps with North African war elephants, starting in the spring of 218 BCE.",
 "src": [
 "Hannibal"
-]
+],
+"find": "g-alps",
+"findQ": "Find the mountains Hannibal crossed to invade Italy."
 },
 {
 "y": -27,
@@ -2619,7 +2714,8 @@ window.HIST_QUIZ_REG = {
 "src": [
 "Lascaux"
 ],
-"kid": true
+"kid": true,
+"kidWrong": "Pictures of airplanes"
 },
 {
 "y": -30000,
@@ -2769,7 +2865,9 @@ window.HIST_QUIZ_REG = {
 "note": "Pompeii was buried under 4 to 6 metres of ash and pumice. Diggers later poured plaster into hollows in the ash to show the shapes of people who died there.",
 "src": [
 "Pompeii"
-]
+],
+"find": "m-mount-vesuvius",
+"findQ": "Find the volcano that buried the Roman town of Pompeii in 79 CE."
 },
 {
 "y": 450,
@@ -2980,7 +3078,9 @@ window.HIST_QUIZ_REG = {
 "note": "The French Revolution soon ended feudalism and issued the Declaration of the Rights of Man and of the Citizen.",
 "src": [
 "French Revolution"
-]
+],
+"find": "city-paris",
+"findQ": "Find the city where crowds stormed the Bastille on 14 July 1789."
 },
 {
 "y": 1804,
@@ -3010,7 +3110,9 @@ window.HIST_QUIZ_REG = {
 "note": "Napoleon briefly held Moscow, then lost much of the army on the way back.",
 "src": [
 "Napoleon"
-]
+],
+"find": "c-RUS",
+"findQ": "Find the country Napoleon invaded in 1812, only to retreat through the winter."
 },
 {
 "y": 1833,
@@ -3040,7 +3142,9 @@ window.HIST_QUIZ_REG = {
 "note": "After taking Sicily and Naples, Garibaldi hailed Victor Emmanuel as king. The Kingdom of Italy was proclaimed in 1861.",
 "src": [
 "Italian unification"
-]
+],
+"find": "g-sicily",
+"findQ": "Find the island where Giuseppe Garibaldi led about a thousand volunteers in 1860."
 },
 {
 "y": 1871,
@@ -3115,7 +3219,9 @@ window.HIST_QUIZ_REG = {
 "note": "Stalin forced farmers onto shared state farms, and state policy helped cause the famine. Ukrainians call it the Holodomor.",
 "src": [
 "Joseph Stalin"
-]
+],
+"find": "c-UKR",
+"findQ": "Find the land which, with Kazakhstan, was hit hardest by the famine of 1930–1933."
 },
 {
 "y": 1946,
@@ -3205,7 +3311,9 @@ window.HIST_QUIZ_REG = {
 "note": "By the end of 1991 the Soviet Union had broken apart, and Gorbachev had resigned.",
 "src": [
 "Dissolution of the Soviet Union"
-]
+],
+"find": "c-LTU",
+"findQ": "Find the first Soviet republic to declare independence, in March 1990."
 },
 {
 "y": 911,
@@ -3401,7 +3509,9 @@ window.HIST_QUIZ_REG = {
 "note": "Germany had just signed a non-aggression pact with the Soviet Union.",
 "src": [
 "Nazi Germany"
-]
+],
+"find": "c-POL",
+"findQ": "Find the country Germany invaded on 1 September 1939."
 },
 {
 "y": 1942,
@@ -3446,7 +3556,9 @@ window.HIST_QUIZ_REG = {
 "note": "The Berlin airlift flew in supplies, and one American pilot dropped candy for the children.",
 "src": [
 "Cold War"
-]
+],
+"find": "city-berlin",
+"findQ": "Find the city whose western half was supplied by airlift when the Soviets blocked the roads."
 },
 {
 "y": 1956,
@@ -3461,7 +3573,9 @@ window.HIST_QUIZ_REG = {
 "note": "In 1968, Warsaw Pact armies also invaded Czechoslovakia.",
 "src": [
 "Cold War"
-]
+],
+"find": "c-HUN",
+"findQ": "Find the country whose revolution the Soviet Union crushed in 1956."
 },
 {
 "y": 1961,
@@ -3703,7 +3817,8 @@ window.HIST_QUIZ_REG = {
 "src": [
 "Galileo Galilei"
 ],
-"kid": true
+"kid": true,
+"kidWrong": "A banana"
 },
 {
 "y": 1687,
@@ -3734,7 +3849,8 @@ window.HIST_QUIZ_REG = {
 "src": [
 "Great Famine (Ireland)"
 ],
-"kid": true
+"kid": true,
+"kidWrong": "Lollipops"
 },
 {
 "y": 1906,
@@ -3749,7 +3865,9 @@ window.HIST_QUIZ_REG = {
 "note": "New Zealand had led the world in 1893.",
 "src": [
 "Women's suffrage"
-]
+],
+"find": "c-FIN",
+"findQ": "Find the first place in Europe where women could vote in national elections."
 },
 {
 "y": 1917,
@@ -3779,7 +3897,9 @@ window.HIST_QUIZ_REG = {
 "note": "Her family hid because they were Jews. Her father Otto published the diary in 1947.",
 "src": [
 "Anne Frank"
-]
+],
+"find": "city-amsterdam",
+"findQ": "Find the city where Anne Frank wrote her diary in hiding."
 },
 {
 "y": 1944,
@@ -3871,7 +3991,9 @@ window.HIST_QUIZ_REG = {
 "src": [
 "United Nations General Assembly Resolution 68/262",
 "Annexation of Crimea by the Russian Federation"
-]
+],
+"find": "g-crimea",
+"findQ": "Find the peninsula Russia seized in 2014, which the United Nations says belongs to Ukraine."
 },
 {
 "y": -79,
@@ -3887,7 +4009,8 @@ window.HIST_QUIZ_REG = {
 "src": [
 "Pompeii"
 ],
-"kid": true
+"kid": true,
+"kidWrong": "A giant heap of jelly"
 },
 {
 "y": -3000,
@@ -3903,7 +4026,8 @@ window.HIST_QUIZ_REG = {
 "src": [
 "Stonehenge"
 ],
-"kid": true
+"kid": true,
+"kidWrong": "Marshmallows"
 },
 {
 "y": 800,
@@ -3935,7 +4059,10 @@ window.HIST_QUIZ_REG = {
 "src": [
 "Roman Empire"
 ],
-"kid": true
+"kid": true,
+"kidWrong": "The Moon",
+"find": "city-rome",
+"findQ": "Find the city of the Colosseum."
 },
 {
 "y": 1066,
@@ -3983,7 +4110,9 @@ window.HIST_QUIZ_REG = {
 "note": "It flourished there until about AD 900.",
 "src": [
 "Belize"
-]
+],
+"find": "c-BLZ",
+"findQ": "Find the small Central American country that the Maya spread into from about 1500 BC."
 },
 {
 "y": 1000,
@@ -4013,7 +4142,9 @@ window.HIST_QUIZ_REG = {
 "note": "Its land reminded him of Spain.",
 "src": [
 "Dominican Republic"
-]
+],
+"find": "g-hispaniola",
+"findQ": "Find the island Columbus called “La Española”."
 },
 {
 "y": 1496,
@@ -4028,7 +4159,9 @@ window.HIST_QUIZ_REG = {
 "note": "It is the capital of the Dominican Republic.",
 "src": [
 "Dominican Republic"
-]
+],
+"find": "city-santo-domingo",
+"findQ": "Find the Caribbean city, built in 1496, that was Western Europe’s first permanent settlement in the Americas."
 },
 {
 "y": 1497,
@@ -4058,7 +4191,9 @@ window.HIST_QUIZ_REG = {
 "note": "It showed there was a short path between the two seas.",
 "src": [
 "Panama"
-]
+],
+"find": "g-isthmus-of-panama",
+"findQ": "Find the narrow neck of land Balboa crossed in 1513 to reach the Pacific."
 },
 {
 "y": 1519,
@@ -4073,7 +4208,9 @@ window.HIST_QUIZ_REG = {
 "note": "It became a crossroads of Spain’s empire.",
 "src": [
 "Panama"
-]
+],
+"find": "city-panama-city",
+"findQ": "Find the city founded on the Pacific coast of the Americas in 1519."
 },
 {
 "y": 1521,
@@ -4088,7 +4225,9 @@ window.HIST_QUIZ_REG = {
 "note": "Spain captured it in 1521. The colony was called New Spain.",
 "src": [
 "Mexico"
-]
+],
+"find": "city-mexico-city",
+"findQ": "Find the city built on the ruins of Tenochtitlan."
 },
 {
 "y": 1534,
@@ -4148,7 +4287,9 @@ window.HIST_QUIZ_REG = {
 "note": "Port Royal came a few years before, in 1605.",
 "src": [
 "Canada"
-]
+],
+"find": "city-quebec-city",
+"findQ": "Find the city Samuel de Champlain’s French settlers founded in 1608."
 },
 {
 "y": 1626,
@@ -4193,7 +4334,9 @@ window.HIST_QUIZ_REG = {
 "note": "Spain formally gave it up in the Treaty of Madrid in 1670.",
 "src": [
 "Jamaica"
-]
+],
+"find": "c-JAM",
+"findQ": "Find the Caribbean island England took from Spain in 1655."
 },
 {
 "y": 1697,
@@ -4223,7 +4366,9 @@ window.HIST_QUIZ_REG = {
 "note": "It was one of France’s main settlements in the south.",
 "src": [
 "United States"
-]
+],
+"find": "city-new-orleans",
+"findQ": "Find the city the French founded on the Gulf coast in 1718."
 },
 {
 "y": 1763,
@@ -4253,7 +4398,9 @@ window.HIST_QUIZ_REG = {
 "note": "The new capital became Guatemala City.",
 "src": [
 "Guatemala"
-]
+],
+"find": "c-GTM",
+"findQ": "Find the Central American country that moved its capital in the 1770s after earthquakes damaged Antigua."
 },
 {
 "y": 1791,
@@ -4360,7 +4507,9 @@ window.HIST_QUIZ_REG = {
 "note": "Kingston is still the capital.",
 "src": [
 "Jamaica"
-]
+],
+"find": "city-kingston",
+"findQ": "Find the city that took over from Spanish Town as Jamaica’s capital in 1872."
 },
 {
 "y": 1914,
@@ -4406,7 +4555,9 @@ window.HIST_QUIZ_REG = {
 "note": "It had joined the short-lived West Indies Federation a few years before.",
 "src": [
 "Barbados"
-]
+],
+"find": "c-BRB",
+"findQ": "Find the Caribbean island country that became independent on 30 November 1966."
 },
 {
 "y": 1973,
@@ -4436,7 +4587,9 @@ window.HIST_QUIZ_REG = {
 "note": "Independence day was 10 July 1973.",
 "src": [
 "The Bahamas"
-]
+],
+"find": "c-BHS",
+"findQ": "Find the island country off Florida that became independent from Britain in 1973."
 },
 {
 "y": 1999,
@@ -4564,7 +4717,8 @@ window.HIST_QUIZ_REG = {
 "src": [
 "Canada"
 ],
-"kid": true
+"kid": true,
+"kidWrong": "The Moon"
 },
 {
 "y": 1000,
@@ -4580,7 +4734,8 @@ window.HIST_QUIZ_REG = {
 "src": [
 "Greenland"
 ],
-"kid": true
+"kid": true,
+"kidWrong": "Jungle"
 },
 {
 "y": -900,
@@ -4610,7 +4765,9 @@ window.HIST_QUIZ_REG = {
 "note": "It was the city’s largest pyramid, finished by about AD 100.",
 "src": [
 "Teotihuacan"
-]
+],
+"find": "city-mexico-city",
+"findQ": "Find the modern city that lies southwest of the Pyramid of the Sun at Teotihuacan."
 },
 {
 "y": 400,
@@ -4655,7 +4812,9 @@ window.HIST_QUIZ_REG = {
 "note": "Its biggest earth mound, Monks Mound, is about 100 feet high.",
 "src": [
 "Cahokia"
-]
+],
+"find": "r-mississippi-river",
+"findQ": "Find the river that ran between the city of Cahokia and today’s St. Louis."
 },
 {
 "y": 1100,
@@ -4715,7 +4874,9 @@ window.HIST_QUIZ_REG = {
 "note": "Its revolution ended slavery there.",
 "src": [
 "Haiti"
-]
+],
+"find": "c-HTI",
+"findQ": "Find the Caribbean country that declared independence from France on 1 January 1804."
 },
 {
 "y": 1810,
@@ -4776,7 +4937,9 @@ window.HIST_QUIZ_REG = {
 "note": "The wagon route was about 2,170 miles long.",
 "src": [
 "Oregon Trail"
-]
+],
+"find": "r-missouri-river",
+"findQ": "Find the river where the wagons of the Oregon Trail set out from."
 },
 {
 "y": 1848,
@@ -4836,7 +4999,9 @@ window.HIST_QUIZ_REG = {
 "note": "Its people voted to join after two referendums.",
 "src": [
 "Canada"
-]
+],
+"find": "g-newfoundland",
+"findQ": "Find the island that joined Canada as a province in 1949."
 },
 {
 "y": 1959,
@@ -4866,7 +5031,9 @@ window.HIST_QUIZ_REG = {
 "note": "Batista fled the country on 1 January 1959.",
 "src": [
 "Cuba"
-]
+],
+"find": "c-CUB",
+"findQ": "Find the island where Fidel Castro’s revolution took power in 1959."
 },
 {
 "y": 1979,
@@ -4881,7 +5048,9 @@ window.HIST_QUIZ_REG = {
 "note": "Most people who live in Greenland are Inuit.",
 "src": [
 "Greenland"
-]
+],
+"find": "c-GRL",
+"findQ": "Find the island that got home rule from Denmark in 1979."
 },
 {
 "y": -3500,
@@ -4941,7 +5110,9 @@ window.HIST_QUIZ_REG = {
 "note": "It sits in a mountain valley near Guatemala.",
 "src": [
 "Copán"
-]
+],
+"find": "c-HND",
+"findQ": "Find the country whose west holds the ancient Maya city of Copán."
 },
 {
 "y": 650,
@@ -4972,7 +5143,9 @@ window.HIST_QUIZ_REG = {
 "src": [
 "Chichen Itza",
 "Cenote"
-]
+],
+"find": "g-yucatan-peninsula",
+"findQ": "Find the peninsula where the Maya city of Chichen Itza stands."
 },
 {
 "y": 1000,
@@ -4987,7 +5160,9 @@ window.HIST_QUIZ_REG = {
 "note": "It was dug up in the 1960s.",
 "src": [
 "L'Anse aux Meadows"
-]
+],
+"find": "g-newfoundland",
+"findQ": "Find the island where the Norse camp at L’Anse aux Meadows was found."
 },
 {
 "y": 1400,
@@ -5047,7 +5222,9 @@ window.HIST_QUIZ_REG = {
 "note": "It stands between Nevada and Arizona.",
 "src": [
 "Hoover Dam"
-]
+],
+"find": "r-colorado-river",
+"findQ": "Find the river that Hoover Dam holds back."
 },
 {
 "y": 1959,
@@ -5077,7 +5254,9 @@ window.HIST_QUIZ_REG = {
 "note": "His rule began in 1930.",
 "src": [
 "Dominican Republic"
-]
+],
+"find": "c-DOM",
+"findQ": "Find the country Rafael Trujillo ruled as a dictator until 1961."
 },
 {
 "y": 1981,
@@ -5092,7 +5271,9 @@ window.HIST_QUIZ_REG = {
 "note": "Independence came on 21 September 1981.",
 "src": [
 "Belize"
-]
+],
+"find": "c-BLZ",
+"findQ": "Find the Central American country that became independent from the United Kingdom in 1981."
 },
 {
 "y": 1999,
@@ -5107,7 +5288,9 @@ window.HIST_QUIZ_REG = {
 "note": "The handover date was 31 December 1999.",
 "src": [
 "Panama"
-]
+],
+"find": "r-panama-canal",
+"findQ": "Find the waterway the United States agreed to hand over by 1999."
 },
 {
 "y": 2021,
@@ -5154,7 +5337,9 @@ window.HIST_QUIZ_REG = {
 "note": "The early Rapa Nui people made nearly 1,000 of them. A Dutch explorer named the island on Easter Sunday 1722.",
 "src": [
 "Easter Island"
-]
+],
+"find": "g-easter-island",
+"findQ": "Find the island of the great stone statues called moai."
 },
 {
 "y": 1810,
@@ -5215,7 +5400,8 @@ window.HIST_QUIZ_REG = {
 "src": [
 "Federation of Australia"
 ],
-"kid": true
+"kid": true,
+"kidWrong": "They turned into one giant pizza"
 },
 {
 "y": 1200,
@@ -5305,7 +5491,9 @@ window.HIST_QUIZ_REG = {
 "note": "It is one of the few places in the world where people first tamed plants by themselves.",
 "src": [
 "Papua New Guinea"
-]
+],
+"find": "g-new-guinea-oc",
+"findQ": "Find the island whose highlands saw people begin farming about 9,000 years ago."
 },
 {
 "y": -1000,
@@ -5368,7 +5556,8 @@ window.HIST_QUIZ_REG = {
 "src": [
 "New Zealand"
 ],
-"kid": true
+"kid": true,
+"kidWrong": "Hot-air balloons"
 },
 {
 "y": 1521,
@@ -5428,7 +5617,9 @@ window.HIST_QUIZ_REG = {
 "note": "Tasman’s was the first known European voyage to reach it.",
 "src": [
 "Australia"
-]
+],
+"find": "g-tasmania",
+"findQ": "Find the island Abel Tasman called Van Diemen’s Land."
 },
 {
 "y": 1644,
@@ -5488,7 +5679,9 @@ window.HIST_QUIZ_REG = {
 "note": "The name lasted until independence in 1980.",
 "src": [
 "Vanuatu"
-]
+],
+"find": "c-VUT",
+"findQ": "Find the islands Captain Cook named the New Hebrides."
 },
 {
 "y": 1788,
@@ -5503,7 +5696,9 @@ window.HIST_QUIZ_REG = {
 "note": "Captain Arthur Phillip commanded the fleet, which landed at Sydney Cove.",
 "src": [
 "Australia"
-]
+],
+"find": "city-sydney",
+"findQ": "Find the city that grew where the First Fleet arrived in 1788."
 },
 {
 "y": 1789,
@@ -5548,7 +5743,9 @@ window.HIST_QUIZ_REG = {
 "note": "It grew into Western Australia, the largest colony by area.",
 "src": [
 "Australia"
-]
+],
+"find": "city-perth",
+"findQ": "Find the city that began as the Swan River Colony in 1829."
 },
 {
 "y": 1840,
@@ -5578,7 +5775,9 @@ window.HIST_QUIZ_REG = {
 "note": "He later took the name George and gave his country a constitution.",
 "src": [
 "Tonga"
-]
+],
+"find": "c-TON",
+"findQ": "Find the islands Tāufaʻāhau united into a kingdom in 1845."
 },
 {
 "y": 1854,
@@ -5608,7 +5807,9 @@ window.HIST_QUIZ_REG = {
 "note": "It was chosen because it is in the middle of the country, near Cook Strait.",
 "src": [
 "New Zealand"
-]
+],
+"find": "city-wellington",
+"findQ": "Find the city where New Zealand’s Parliament has sat since 1865."
 },
 {
 "y": 1861,
@@ -5684,7 +5885,9 @@ window.HIST_QUIZ_REG = {
 "note": "While it was being built, Melbourne served as the capital until 1927.",
 "src": [
 "Australia"
-]
+],
+"find": "city-canberra",
+"findQ": "Find the city built to be Australia’s capital."
 },
 {
 "y": 1914,
@@ -5714,7 +5917,9 @@ window.HIST_QUIZ_REG = {
 "note": "Port Moresby is today the capital of Papua New Guinea.",
 "src": [
 "Papua New Guinea"
-]
+],
+"find": "city-port-moresby",
+"findQ": "Find the town Japanese forces tried to reach over the Kokoda Track in 1942."
 },
 {
 "y": 1947,
@@ -5804,7 +6009,9 @@ window.HIST_QUIZ_REG = {
 "note": "It then joined the Commonwealth of Nations.",
 "src": [
 "Nauru"
-]
+],
+"find": "c-NRU",
+"findQ": "Find the small island country that won independence from Australia in 1968."
 },
 {
 "y": 1970,
@@ -5880,7 +6087,9 @@ window.HIST_QUIZ_REG = {
 "note": "The capital moved to Honiara, on Guadalcanal, in 1952.",
 "src": [
 "Solomon Islands"
-]
+],
+"find": "g-guadalcanal",
+"findQ": "Find the large island where Honiara now stands, taking over from little Tulagi as the capital."
 },
 {
 "y": 1952,
@@ -5910,7 +6119,9 @@ window.HIST_QUIZ_REG = {
 "note": "Nearly three quarters of Fijians live on Viti Levu.",
 "src": [
 "Fiji"
-]
+],
+"find": "g-viti-levu",
+"findQ": "Find the island on which Suva, the capital of Fiji, stands."
 },
 {
 "y": 1976,
@@ -5956,7 +6167,8 @@ window.HIST_QUIZ_REG = {
 "src": [
 "Easter Island"
 ],
-"kid": true
+"kid": true,
+"kidWrong": "Chocolate"
 },
 {
 "y": 1770,
@@ -5972,7 +6184,8 @@ window.HIST_QUIZ_REG = {
 "src": [
 "Australia"
 ],
-"kid": true
+"kid": true,
+"kidWrong": "On a bicycle"
 },
 {
 "y": 1769,
@@ -5988,7 +6201,8 @@ window.HIST_QUIZ_REG = {
 "src": [
 "New Zealand"
 ],
-"kid": true
+"kid": true,
+"kidWrong": "The Moon"
 },
 {
 "y": 1300,
@@ -6004,7 +6218,8 @@ window.HIST_QUIZ_REG = {
 "src": [
 "New Zealand"
 ],
-"kid": true
+"kid": true,
+"kidWrong": "Moon"
 },
 {
 "y": 1960,
@@ -6020,7 +6235,8 @@ window.HIST_QUIZ_REG = {
 "src": [
 "Australia"
 ],
-"kid": true
+"kid": true,
+"kidWrong": "The polar bear"
 },
 {
 "y": 1810,
@@ -6036,7 +6252,8 @@ window.HIST_QUIZ_REG = {
 "src": [
 "Kingdom of Hawaii"
 ],
-"kid": true
+"kid": true,
+"kidWrong": "Cheese"
 },
 {
 "y": -50000,
@@ -6081,7 +6298,9 @@ window.HIST_QUIZ_REG = {
 "note": "The channels and traps gave food all year round. Budj Bim is a World Heritage Site.",
 "src": [
 "Budj Bim heritage areas"
-]
+],
+"find": "c-AUS",
+"findQ": "Find the country where the Gunditjmara people built eel traps at Budj Bim."
 },
 {
 "y": -4500,
@@ -6111,7 +6330,9 @@ window.HIST_QUIZ_REG = {
 "note": "Lapita pottery is stamped with patterns of little teeth marks.",
 "src": [
 "Lapita culture"
-]
+],
+"find": "c-NCL",
+"findQ": "Find the islands where the dig of 1952 gave the Lapita culture its name."
 },
 {
 "y": 1000,
@@ -6396,7 +6617,9 @@ window.HIST_QUIZ_REG = {
 "note": "Jørn Utzon designed it. It opened in 1973.",
 "src": [
 "Sydney Opera House"
-]
+],
+"find": "city-sydney",
+"findQ": "Find the city whose Opera House a Danish architect designed."
 },
 {
 "y": 1985,
@@ -6411,7 +6634,9 @@ window.HIST_QUIZ_REG = {
 "note": "French agents sank it before it could protest nuclear testing.",
 "src": [
 "Sinking of the Rainbow Warrior"
-]
+],
+"find": "city-auckland",
+"findQ": "Find the city in whose harbour the Rainbow Warrior was sunk in 1985."
 },
 {
 "y": 2000,
@@ -6563,7 +6788,9 @@ window.HIST_QUIZ_REG = {
 "note": "Tiwanaku is in western Bolivia. Its people saw the lake as the spiritual birthplace of their beliefs.",
 "src": [
 "Tiwanaku"
-]
+],
+"find": "l-lake-titicaca",
+"findQ": "Find the lake near which the ancient city of Tiwanaku stood."
 },
 {
 "y": 1450,
@@ -6579,7 +6806,8 @@ window.HIST_QUIZ_REG = {
 "src": [
 "Inca Empire"
 ],
-"kid": true
+"kid": true,
+"kidWrong": "Video cameras"
 },
 {
 "y": 1532,
@@ -6699,7 +6927,9 @@ window.HIST_QUIZ_REG = {
 "note": "Cerro Rico there became the world’s largest silver mine. The viceroy ruled from Lima.",
 "src": [
 "Viceroyalty of Peru"
-]
+],
+"find": "city-potosi",
+"findQ": "Find the town of the great silver mountain in Spain’s colony of Peru."
 },
 {
 "y": 1808,
@@ -6714,7 +6944,9 @@ window.HIST_QUIZ_REG = {
 "note": "The court stayed in Brazil until 1821.",
 "src": [
 "Transfer of the Portuguese Court to Brazil"
-]
+],
+"find": "city-rio-de-janeiro",
+"findQ": "Find the city the Portuguese royal court made its capital after fleeing across the ocean in 1808."
 },
 {
 "y": -900,
@@ -6760,7 +6992,8 @@ window.HIST_QUIZ_REG = {
 "src": [
 "Inca Empire"
 ],
-"kid": true
+"kid": true,
+"kidWrong": "The penguin"
 },
 {
 "y": 1450,
@@ -6775,7 +7008,9 @@ window.HIST_QUIZ_REG = {
 "note": "The Incas began as a people living around Cusco, and also stored freeze-dried potatoes called chuño.",
 "src": [
 "Inca Empire"
-]
+],
+"find": "city-cusco",
+"findQ": "Find the city that was the centre of the Inca Empire."
 },
 {
 "y": 1817,
@@ -6805,7 +7040,9 @@ window.HIST_QUIZ_REG = {
 "note": "Bolívar led several countries to independence from Spain. Venezuela’s official name honours him too.",
 "src": [
 "Simón Bolívar"
-]
+],
+"find": "c-BOL",
+"findQ": "Find the country named after Simón Bolívar."
 },
 {
 "y": 1888,
@@ -6850,7 +7087,9 @@ window.HIST_QUIZ_REG = {
 "note": "They made fine pottery and built mounds.",
 "src": [
 "Brazil"
-]
+],
+"find": "r-amazon-river",
+"findQ": "Find the river whose delta holds the island where the Marajoara people lived."
 },
 {
 "y": 1400,
@@ -6895,7 +7134,9 @@ window.HIST_QUIZ_REG = {
 "note": "Ferdinand Magellan was trying to sail around the world.",
 "src": [
 "Chile"
-]
+],
+"find": "w-strait-of-magellan",
+"findQ": "Find the sea passage an explorer sailed through in 1520, now named after him."
 },
 {
 "y": 1533,
@@ -6910,7 +7151,9 @@ window.HIST_QUIZ_REG = {
 "note": "Santa Marta, also on the coast, is a few years older.",
 "src": [
 "Colombia"
-]
+],
+"find": "city-cartagena",
+"findQ": "Find the Colombian city on the Caribbean coast founded in 1533."
 },
 {
 "y": 1537,
@@ -6925,7 +7168,9 @@ window.HIST_QUIZ_REG = {
 "note": "It is the capital of Paraguay.",
 "src": [
 "Paraguay"
-]
+],
+"find": "city-asuncion",
+"findQ": "Find the capital city the Spanish founded in 1537 in the middle of the continent."
 },
 {
 "y": 1541,
@@ -6940,7 +7185,9 @@ window.HIST_QUIZ_REG = {
 "note": "Santiago is the capital of Chile.",
 "src": [
 "Chile"
-]
+],
+"find": "city-santiago",
+"findQ": "Find the capital city Pedro de Valdivia founded in 1541."
 },
 {
 "y": 1567,
@@ -6955,7 +7202,9 @@ window.HIST_QUIZ_REG = {
 "note": "Mountains and the valley helped protect it from pirates.",
 "src": [
 "Venezuela"
-]
+],
+"find": "city-caracas",
+"findQ": "Find the capital city founded in 1567 in a valley near the Caribbean coast."
 },
 {
 "y": 1667,
@@ -6985,7 +7234,9 @@ window.HIST_QUIZ_REG = {
 "note": "It is the capital of Uruguay.",
 "src": [
 "Uruguay"
-]
+],
+"find": "city-montevideo",
+"findQ": "Find the capital city the Spanish founded in 1726 as a fortress by a natural harbour."
 },
 {
 "y": 1809,
@@ -7000,7 +7251,9 @@ window.HIST_QUIZ_REG = {
 "note": "Ecuador’s Independence Day is 24 May, for 1822.",
 "src": [
 "Ecuador"
-]
+],
+"find": "city-quito",
+"findQ": "Find the city, now a capital, that called for independence from Spain in 1809."
 },
 {
 "y": 1822,
@@ -7030,7 +7283,9 @@ window.HIST_QUIZ_REG = {
 "note": "It had formed its own junta back in 1810.",
 "src": [
 "Chile"
-]
+],
+"find": "c-CHL",
+"findQ": "Find the long, thin country on the Pacific proclaimed independent in 1818."
 },
 {
 "y": 1825,
@@ -7168,7 +7423,9 @@ window.HIST_QUIZ_REG = {
 "note": "Venezuela claims land in the west of it.",
 "src": [
 "Guyana"
-]
+],
+"find": "c-GUY",
+"findQ": "Find the country on the north coast that became independent from Britain in 1966."
 },
 {
 "y": 2015,
@@ -7213,7 +7470,9 @@ window.HIST_QUIZ_REG = {
 "note": "One of the first universities in the Americas was set up there in 1551.",
 "src": [
 "Peru"
-]
+],
+"find": "city-lima",
+"findQ": "Find the capital the Spanish ruled their Viceroyalty of Peru from."
 },
 {
 "y": 1549,
@@ -7229,7 +7488,9 @@ window.HIST_QUIZ_REG = {
 "src": [
 "Brazil",
 "Colonial Brazil"
-]
+],
+"find": "city-salvador",
+"findQ": "Find the city that was Brazil’s first single capital under the Portuguese, in 1549."
 },
 {
 "y": 1816,
@@ -7244,7 +7505,9 @@ window.HIST_QUIZ_REG = {
 "note": "Its people celebrate Independence Day on 9 July.",
 "src": [
 "Argentina"
-]
+],
+"find": "c-ARG",
+"findQ": "Find the country that declared independence at Tucumán on 9 July 1816."
 },
 {
 "y": 1828,
@@ -7259,7 +7522,9 @@ window.HIST_QUIZ_REG = {
 "note": "Britain helped bring about the treaty.",
 "src": [
 "Uruguay"
-]
+],
+"find": "c-URY",
+"findQ": "Find the small country that became independent in 1828, between Brazil and Argentina."
 },
 {
 "y": 1830,
@@ -7304,7 +7569,9 @@ window.HIST_QUIZ_REG = {
 "note": "It is called the Chaco War.",
 "src": [
 "Paraguay"
-]
+],
+"find": "g-gran-chaco",
+"findQ": "Find the dry lowland Paraguay and Bolivia fought over in the 1930s."
 },
 {
 "y": 1960,
@@ -7319,7 +7586,9 @@ window.HIST_QUIZ_REG = {
 "note": "It was built to help develop the middle of the country.",
 "src": [
 "Brazil"
-]
+],
+"find": "city-brasilia",
+"findQ": "Find the new capital Brazil opened in its interior in 1960."
 },
 {
 "y": 1975,
@@ -7334,7 +7603,9 @@ window.HIST_QUIZ_REG = {
 "note": "Many people moved to the Netherlands around then.",
 "src": [
 "Suriname"
-]
+],
+"find": "c-SUR",
+"findQ": "Find the country that became independent from the Netherlands in 1975."
 },
 {
 "y": 2000,
@@ -7364,7 +7635,9 @@ window.HIST_QUIZ_REG = {
 "note": "They are about 1,000 kilometres west of the mainland.",
 "src": [
 "Ecuador"
-]
+],
+"find": "g-galapagos-islands",
+"findQ": "Find the Pacific islands that belong to Ecuador, where Darwin saw giant tortoises."
 },
 {
 "y": 1450,
@@ -7381,7 +7654,8 @@ window.HIST_QUIZ_REG = {
 "Inca Empire",
 "Peru"
 ],
-"kid": true
+"kid": true,
+"kidWrong": "Under the sea"
 },
 {
 "y": 1400,
@@ -7397,7 +7671,8 @@ window.HIST_QUIZ_REG = {
 "src": [
 "Inca Empire"
 ],
-"kid": true
+"kid": true,
+"kidWrong": "The walrus"
 },
 {
 "y": 1500,
@@ -7413,7 +7688,8 @@ window.HIST_QUIZ_REG = {
 "src": [
 "Brazil"
 ],
-"kid": true
+"kid": true,
+"kidWrong": "The Lemonade River"
 },
 {
 "y": 1911,
@@ -7461,7 +7737,8 @@ window.HIST_QUIZ_REG = {
 "src": [
 "Charles Darwin"
 ],
-"kid": true
+"kid": true,
+"kidWrong": "The polar bear"
 },
 {
 "y": 100,
@@ -7521,7 +7798,9 @@ window.HIST_QUIZ_REG = {
 "note": "Atahualpa had an army of about 80,000; there were 168 Spaniards.",
 "src": [
 "Atahualpa"
-]
+],
+"find": "c-PER",
+"findQ": "Find the country where Pizarro’s Spaniards captured Atahualpa at Cajamarca."
 },
 {
 "y": 1545,
@@ -7641,7 +7920,9 @@ window.HIST_QUIZ_REG = {
 "note": "They lived on the Pacific coast and ate food from the sea.",
 "src": [
 "Chinchorro mummies"
-]
+],
+"find": "g-atacama-desert",
+"findQ": "Find the desert beside which the Chinchorro made their mummies."
 },
 {
 "y": 1400,
@@ -7656,7 +7937,9 @@ window.HIST_QUIZ_REG = {
 "note": "The Muisca farmed on terraces in the highlands of Colombia.",
 "src": [
 "Muisca"
-]
+],
+"find": "city-bogota",
+"findQ": "Find the city that was once Bacatá, the southern Muisca capital."
 },
 {
 "y": 1500,
@@ -7731,7 +8014,9 @@ window.HIST_QUIZ_REG = {
 "note": "He travelled with Aimé Bonpland.",
 "src": [
 "Alexander von Humboldt"
-]
+],
+"find": "r-orinoco-river",
+"findQ": "Find the great Venezuelan river Alexander von Humboldt explored."
 },
 {
 "y": 1822,
@@ -7746,7 +8031,9 @@ window.HIST_QUIZ_REG = {
 "note": "It happened on 7 September 1822.",
 "src": [
 "Independence of Brazil"
-]
+],
+"find": "city-sao-paulo",
+"findQ": "Find the city where Pedro declared Brazil’s independence in 1822."
 },
 {
 "y": 1879,
@@ -7776,7 +8063,9 @@ window.HIST_QUIZ_REG = {
 "note": "Belém grew rich on rubber too.",
 "src": [
 "Amazon rubber cycle"
-]
+],
+"find": "city-manaus",
+"findQ": "Find the Amazon city that grew rich on rubber and got electric trams and grand buildings."
 },
 {
 "y": 1911,
@@ -7791,7 +8080,9 @@ window.HIST_QUIZ_REG = {
 "note": "It sits above the Urubamba River, about 80 kilometres from Cusco.",
 "src": [
 "Machu Picchu"
-]
+],
+"find": "g-machu-picchu",
+"findQ": "Find the mountain-top Inca site Hiram Bingham made famous."
 },
 {
 "y": 1945,
@@ -7836,7 +8127,9 @@ window.HIST_QUIZ_REG = {
 "note": "In Spanish they are called the Malvinas.",
 "src": [
 "Falklands War"
-]
+],
+"find": "c-FLK",
+"findQ": "Find the islands Argentina and Britain fought over in 1982."
 },
 {
 "y": 1982,
@@ -7926,7 +8219,9 @@ window.HIST_QUIZ_REG = {
 "note": "They stand near the upper Magdalena River.",
 "src": [
 "San Agustín Archaeological Park"
-]
+],
+"find": "c-COL",
+"findQ": "Find the country where the old carved stone statues of San Agustín stand."
 },
 {
 "y": 550,
@@ -7964,3 +8259,5 @@ window.HIST_QUIZ_REG = {
 window.HIST_QUIZ_SHARED = {"af": ["hq103", "hq9", "hq12", "hq17", "hq28", "hq50", "hq54", "hq61", "hq69", "hq88", "hq96", "hq99", "hq102", "hq104", "hq105", "hq26", "hq68"], "as": ["hq2", "hq6", "hq7", "hq11", "hq14", "hq15", "hq18", "hq19", "hq21", "hq23", "hq29", "hq30", "hq31", "hq38", "hq41", "hq44", "hq45", "hq47", "hq49", "hq53", "hq56", "hq57", "hq59", "hq60", "hq62", "hq64", "hq71", "hq73", "hq74", "hq75", "hq78", "hq100", "hq4", "hq13", "hq24", "hq27", "hq33", "hq37", "hq55"], "eu": ["hq8", "hq10", "hq20", "hq22", "hq25", "hq34", "hq35", "hq39", "hq40", "hq42", "hq43", "hq46", "hq48", "hq51", "hq63", "hq65", "hq66", "hq70", "hq76", "hq77", "hq79", "hq80", "hq82", "hq83", "hq85", "hq86", "hq87", "hq90", "hq91", "hq92", "hq93", "hq94", "hq95", "hq97", "hq101", "hq107", "hq32"], "na": ["hq16", "hq36", "hq52", "hq58", "hq81", "hq84", "hq106"], "oc": [], "sa": ["hq67", "hq72", "hq108"]};
 // The easy ones kids get (with the questions marked kid: true): famous things a six-year-old can picture.
 window.HIST_QUIZ_KID_SHARED = {"af": [], "as": ["hq30"], "eu": [], "na": [], "oc": [], "sa": []};
+// The one silly wrong answer kids see beside the right one, for those shared world questions.
+window.HIST_QUIZ_KID_WRONG = {"hq30": "Dinosaurs"};
