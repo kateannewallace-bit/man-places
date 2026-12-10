@@ -906,14 +906,14 @@
       <div class="crumbs"><button class="link" id="t-up">${parent ? '‹ ' + esc(parent.parent ? parent.parent.name : 'All topics') : '‹ Home'}</button></div>
       <h1 class="screen-title">${parent ? esc(parent.name) : 'Topics' + (REGIONS.length > 1 ? ': ' + esc(regionName(homeRegion())) : '')}</h1>
       ${parent ? `<div class="row"><button class="btn primary" id="t-practice">Practice this</button>${leavesUnder(parent).length === 1 || itemsUnder(parent).length <= 60 ? `<button class="btn" id="t-speed">Speed run</button>` : ''}</div>` : '<p class="fine">A gold star means every place in it was answered right on 3 different days. Keep it up, or after 3 months it fades.</p>'}
-      ${parent && parent.items ? `<ul class="itemlist">${parent.items.map(id => `<li class="${itemMastered(id, now) ? 'm' : player.seen[id] ? 's' : ''}">${esc(ITEMS[id].name)}</li>`).join('')}</ul>` : `<ul class="topics">${list.map(row).join('')}${parent || homeRegion() !== 'na' ? '' : histRow()}${parent || !HistWorld.hasReg(homeRegion()) ? '' : regRow(homeRegion())}${parent || !HistWorld.has(homeRegion()) ? '' : worldRow()}</ul>${parent ? '' : '<p class="fine"><button class="link" id="t-choose">Choose what’s in Today’s round</button></p>'}`}
+      ${parent && parent.items ? `<ul class="itemlist">${parent.items.map(id => `<li class="${itemMastered(id, now) ? 'm' : player.seen[id] ? 's' : ''}">${esc(ITEMS[id].name)}</li>`).join('')}</ul>` : `<ul class="topics">${list.map(row).join('')}${parent || homeRegion() !== 'na' ? '' : histRow()}${parent || !HistWorld.hasReg(homeRegion()) ? '' : regRow(homeRegion())}</ul>${parent ? '' : '<p class="fine"><button class="link" id="t-choose">Choose what’s in Today’s round</button></p>'}`}
       ${parent ? `<label class="incl"><input type="checkbox" id="t-incl" ${topicOff(parent) ? '' : 'checked'} ${parent.parent && topicOff(parent.parent) ? 'disabled' : ''}> Include in Today’s round</label>` : ''}`);
     $('#t-up').onclick = () => parent ? renderTopics(parent.parent ? parent.parent.id : null) : renderHome();
     panel.querySelectorAll('.topic[data-id]').forEach(b => b.onclick = () => renderTopics(b.dataset.id));
     const hb = $('[data-hist]', panel); if (hb) hb.onclick = () => { useRegion('na'); History.topic(); };
-    const wb = $('[data-world]', panel); if (wb) wb.onclick = () => HistWorld.topic();
     const rb = $('[data-reghist]', panel); if (rb) rb.onclick = () => { useRegion(rb.dataset.reghist); HistWorld.topic('hc-' + rb.dataset.reghist); };
-    if (wb && !HistWorld.status(player).total) HistWorld.ready().then(() => { if (screen === 'topics' && !parent && $('[data-world]', panel)) renderTopics(null); });
+    // The continent history quizzes load on demand: draw the row once they have.
+    if (!parent && !window.HIST_QUIZ_REG) HistWorld.ready().then(() => { if (screen === 'topics' && window.HIST_QUIZ_REG) renderTopics(null); });
     const ch = $('#t-choose'); if (ch) ch.onclick = renderChoose;
     const inc = $('#t-incl'); if (inc) inc.onchange = () => { player.off = player.off || {}; player.off[parent.id] = !inc.checked; SRS.touch(player); };
     if (parent) {

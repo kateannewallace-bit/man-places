@@ -161,7 +161,7 @@
       <div class="crumbs"><button class="link" id="x-home">‹ Home</button></div>
       <div class="seg"><button id="x-pol">Political</button><button id="x-phy">Physical</button><button class="on">History</button></div>
       ${map.region === 'na' ? '<p class="fine"><button class="link" id="x-us">U.S. history, 1607 to 1959 ›</button></p>' : ''}
-      <p class="fine"><button class="link" id="x-quiz">Quiz me on world history ›</button></p>
+      ${hasReg(map.region) ? `<p class="fine"><button class="link" id="x-quiz">Quiz me on the history of ${C.esc(REG_NAME[map.region])} ›</button></p>` : ''}
       <div class="hist-ctl">
         <button class="btn round" id="h-prev" aria-label="Earlier">‹</button>
         <div class="hist-year" id="h-year"></div>
@@ -174,7 +174,8 @@
     document.getElementById('x-pol').onclick = () => C.exploreLayer('political');
     document.getElementById('x-phy').onclick = () => C.exploreLayer('physical');
     if (document.getElementById('x-us')) document.getElementById('x-us').onclick = C.usHistory;
-    document.getElementById('x-quiz').onclick = () => topic();
+    // History quizzes belong to the map you're on; there is no all-world quiz.
+    if (document.getElementById('x-quiz')) document.getElementById('x-quiz').onclick = () => topic('hc-' + map.region);
     const slider = document.getElementById('h-slider');
     slider.oninput = () => go(+slider.value);
     document.getElementById('h-prev').onclick = () => go(state.i - 1);
@@ -285,7 +286,8 @@
   ];
   const regTopic = tid => { const m = /^hc-([a-z]+)(?:-(\d))?$/.exec(tid || ''); return m && { reg: m[1], era: m[2] == null ? null : REG_ERAS[+m[2]] }; };
   const regQs = reg => (window.HIST_QUIZ_REG || {})[reg] || [];
-  const hasReg = reg => regQs(reg).length > 0;
+  // A continent has a quiz if it has its own questions or world questions shared to it (North America has only those).
+  const hasReg = reg => regQs(reg).length > 0 || (((window.HIST_QUIZ_SHARED || {})[reg]) || []).length > 0;
   function topicsFor(tid) {
     const t = regTopic(tid);
     if (!t) return { all: { id: ALL_ID, name: 'World history' }, eras: ERAS };
@@ -304,7 +306,7 @@
       if (sn) QS[q.id] = { kind: 'story', id: q.id, y: sn.y, snap: q.snap, q: q.q, a: q.a, wrong: q.wrong };
     }
     for (const [reg, list] of Object.entries(window.HIST_QUIZ_REG || {}))
-      list.forEach((q, k) => { const id = `hc-${reg}-q${k}`; QS[id] = { kind: 'reg', reg, id, y: q.y, when: q.when, q: q.q, a: q.a, wrong: q.wrong, note: q.note, src: q.src }; });
+      list.forEach((q, k) => { const id = `hc-${reg}-q${k}`; QS[id] = { kind: 'reg', reg, id, y: q.y, when: q.when, q: q.q, a: q.a, wrong: q.wrong, note: q.note, src: q.src, kid: !!q.kid }; });
     // Who ruled: only kingdoms with at least four ruling families, so the wrong answers are the same kingdom's
     // other families, none of which ruled it in the year asked.
     for (const r of window.HIST_RULERS || []) {
@@ -335,6 +337,12 @@
     const t = regTopic(tid);
     if (!t) return Object.values(questions()).filter(q => q.kind !== 'reg' && (!tid || tid === ALL_ID || eraOf(q.y).id === tid)).map(q => q.id);
     const shared = new Set(((window.HIST_QUIZ_SHARED || {})[t.reg]) || []);
+    // Kids get only the easy ones: famous things a six-year-old can picture (marked kid in the quiz files).
+    if (C.kid()) {
+      const kidShared = new Set(((window.HIST_QUIZ_KID_SHARED || {})[t.reg]) || []);
+      return Object.values(questions()).filter(q => (q.kind === 'reg' ? q.reg === t.reg && q.kid : q.kind === 'story' && kidShared.has(q.id))
+        && (!t.era || (t.era.lo <= q.y && q.y <= t.era.hi))).map(q => q.id);
+    }
     return Object.values(questions()).filter(q => (q.kind === 'reg' ? q.reg === t.reg : q.kind === 'ruler' ? t.reg === 'eu' : shared.has(q.id))
       && (!t.era || (t.era.lo <= q.y && q.y <= t.era.hi))).map(q => q.id);
   }
@@ -408,7 +416,8 @@
       // A few map taps, spread through the round.
       const era = topicsFor(tid).eras.find(e => e.id === tid);
       const dates = SN().map((s, j) => j).filter(j => { const y = SN()[j].y; return y >= -1500 && (!era || (era.lo <= y && y <= era.hi)); });
-      const nFind = C.age() < 8 ? 1 : 3;
+      // Kids: mostly map finds, filling the round when there are few easy questions.
+      const nFind = C.kid() ? Math.max(3, size - picks.length) : C.age() < 8 ? 1 : 3;
       C.shuffle(dates).slice(0, nFind).forEach((j, k) => steps.splice(Math.min(steps.length, 2 + k * 3), 0, { t: 'find', snapI: j }));
       round = { tid, steps, i: 0, right: 0, wrong: 0, misses: [] };
       C.setScreen('quiz');
@@ -434,7 +443,7 @@
     const i = q.kind === 'story' ? SN().findIndex(x => x.id === q.snap) : snapIndexFor(Math.min(q.y, 2010));
     const the = theOf(q.name || '');
     const text = q.kind === 'story' || q.kind === 'reg' ? q.q : `In ${q.y < 0 ? (-q.y) + ' BCE' : q.y}, who ruled ${the}${q.name}?`;
-    const opts = C.shuffle([q.a, ...C.shuffle(q.wrong).slice(0, 3)]);
+    const opts = C.shuffle([q.a, ...C.shuffle(q.wrong).slice(0, C.kid() ? 1 : 3)]); // kids choose between two
     C.show(`${bar()}<p class="eyebrow">${q.kind === 'story' ? C.esc(SN()[i].label) : q.kind === 'reg' ? C.esc(q.when || yr(q.y)) : 'Map of ' + C.esc(SN()[i].label)}</p><p class="prompt">${C.esc(text)}</p>
       <div class="choices">${opts.map(o => `<button class="choice" data-v="${C.esc(o)}">${C.esc(cap(o))}</button>`).join('')}</div>`);
     stageSnap(i);
@@ -493,7 +502,10 @@
       if (c && /people|culture|tribe|nomad|horde/i.test(c.sub || '')) return false;
       return !!(c && c.src && c.src.length && !(snap.y >= 1800 && !c.modern && C.countryNamed(s.n)));
     };
-    return C.shuffle(shapes.filter(ok))[0] || null;
+    const ok2 = shapes.filter(ok);
+    // Kids get one of the three biggest, easiest to find and to tap.
+    if (C.kid()) { const area = s => (s.b[2] - s.b[0]) * (s.b[3] - s.b[1]); return C.shuffle(ok2.sort((a, b) => area(b) - area(a)).slice(0, 3))[0] || null; }
+    return C.shuffle(ok2)[0] || null;
   }
   function askFind(s) {
     C.show(`${bar()}<p class="hint">Loading the map…</p>`);

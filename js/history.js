@@ -252,7 +252,8 @@
   }
 
   // ---------- mastery ----------
-  const skillsOf = id => ITEMS[id].skills;
+  // Kids only find places on the map; the year and who-claimed-it questions are for grown-ups.
+  const skillsOf = id => C.kid() ? ITEMS[id].skills.filter(sk => sk === 'where') : ITEMS[id].skills;
   const cardKey = (id, sk) => id + '|' + sk;
   const MASTER_DAYS = 3, KEEP = 90 * 864e5;
   function itemMastered(p, id, now = Date.now()) {
@@ -267,7 +268,7 @@
   ];
   const itemsIn = tid => {
     const era = ERAS.find(e => e.id === tid);
-    return PATH.filter(id => !era || era.test(ITEMS[id]));
+    return PATH.filter(id => (!era || era.test(ITEMS[id])) && skillsOf(id).length);
   };
   function status(p, tid = TOPIC_ID, now = Date.now()) {
     const ids = itemsIn(tid);
@@ -316,7 +317,7 @@
       const p = C.player(), now = Date.now();
       const ids = itemsIn(tid);
       const size = C.age() < 8 ? 8 : C.age() < 12 ? 10 : 14;
-      const cards = Object.entries(p.cards).filter(([k]) => ITEMS[k.split('|')[0]] && ids.includes(k.split('|')[0]));
+      const cards = Object.entries(p.cards).filter(([k]) => ITEMS[k.split('|')[0]] && ids.includes(k.split('|')[0]) && skillsOf(k.split('|')[0]).includes(k.split('|')[1]));
       const due = cards.filter(([, c]) => c.due <= now).sort((a, b) => SRS.R(a[1], now) - SRS.R(b[1], now)).map(([k]) => k);
       const fresh = ids.filter(id => !p.seen[id]).slice(0, C.age() < 8 ? 2 : C.age() < 12 ? 3 : 5);
       let picks = due.slice(0, size);
@@ -486,7 +487,7 @@
   window.History = {
     init(ctx) { C = ctx; map = ctx.map; },
     explore, topic, status: p => status(p), dueCount(p, now = Date.now()) {
-      return Object.entries(p.cards).filter(([k, c]) => ITEMS[k.split('|')[0]] && c.due <= now).length;
+      return Object.entries(p.cards).filter(([k, c]) => ITEMS[k.split('|')[0]] && skillsOf(k.split('|')[0]).includes(k.split('|')[1]) && c.due <= now).length;
     },
     hasAnyMastered: p => checkStar,
   };
