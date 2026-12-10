@@ -64,12 +64,21 @@
       this.split(G.context, { class: 'ctx' }, this.layers.ctx);
       el('path', { d: G.lakes, class: 'lake-all' }, this.layers.lake);
       this.nodes = {};
+      // Each country gets one of six pale tints, never the same as a neighbor's (neighbors: boxes that touch).
+      const tint = {}, cs = Object.keys(G.f).filter(id => G.f[id].k === 'country').sort((a, b) => G.f[b].a - G.f[a].a);
+      const near = (a, b) => a[0] - 0.5 < b[2] && b[0] - 0.5 < a[2] && a[1] - 0.5 < b[3] && b[1] - 0.5 < a[3];
+      for (const id of cs) {
+        const used = new Set(cs.filter(o => tint[o] != null && near(G.f[id].b, G.f[o].b)).map(o => tint[o]));
+        let t = [0, 1, 2, 3, 4, 5].find(i => !used.has(i));
+        if (t == null) t = cs.indexOf(id) % 6;
+        tint[id] = t;
+      }
       for (const id in G.f) {
         const f = G.f[id];
         const layer = this.layers[LAYER[f.k] || 'phys'];
         let n;
         if (f.d && (f.k === 'country' || f.k === 'state')) {
-          const r = this.split(f.d, { class: 'f k-' + f.k, 'data-id': id }, layer);
+          const r = this.split(f.d, { class: 'f k-' + f.k + (tint[id] != null ? ' t' + tint[id] : ''), 'data-id': id }, layer);
           n = r.main; this.parts[id] = r.parts;
         } else if (f.d) n = el('path', { d: f.d, class: 'f k-' + f.k, 'data-id': id }, layer);
         else n = el('circle', { cx: f.pt[0], cy: f.pt[1], r: f.r, class: 'f k-' + f.k + ' pt', 'data-id': id }, layer);

@@ -35,7 +35,13 @@ svg.map { width: 100%; height: 100%; display: block; user-select: none; -webkit-
 .ocean { fill: var(--water); }
 .ctx { fill: var(--land-ctx); stroke: #b9b2a6; stroke-width: .6px; vector-effect: non-scaling-stroke; }
 .f { vector-effect: non-scaling-stroke; }
-.k-country { fill: var(--land); stroke: var(--land); stroke-width: 1.6px; vector-effect: non-scaling-stroke; } /* the edge in the land color makes specks of islands visible when zoomed out */
+.k-country { fill: var(--tint, var(--land)); stroke: var(--tint, var(--land)); stroke-width: 1.6px; vector-effect: non-scaling-stroke; } /* the edge in the land color makes specks of islands visible when zoomed out */
+/* Pale tints so neighboring countries stand apart (Political view only). */
+svg[data-layers="political"] .k-country.t1 { --tint: #e8edd8; }
+svg[data-layers="political"] .k-country.t2 { --tint: #f4e2d4; }
+svg[data-layers="political"] .k-country.t3 { --tint: #e9e2ee; }
+svg[data-layers="political"] .k-country.t4 { --tint: #f2ebc8; }
+svg[data-layers="political"] .k-country.t5 { --tint: #e0e9e8; }
 .k-state { fill: none; stroke: var(--state); stroke-width: .7px; }
 .border { fill: none; stroke: var(--border); stroke-width: 1px; vector-effect: non-scaling-stroke; stroke-linejoin: round; pointer-events: none; }
 .lake-all, .k-lake { fill: var(--water); stroke: #8fb3c8; stroke-width: .5px; vector-effect: non-scaling-stroke; }
