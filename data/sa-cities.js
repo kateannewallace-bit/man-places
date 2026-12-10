@@ -45,5 +45,5 @@
   c('city-georgetown', 'Georgetown', ['Georgetown', 'GUY'], 'Capital of Guyana', [['where', 'On Guyana’s Atlantic coast, at the mouth of the Demerara River.'], ['geo', 'Partly below sea level, protected by a seawall built by the Dutch and British.']], { cap: 2, rank: 50 });
   c('city-paramaribo', 'Paramaribo', ['Paramaribo', 'SUR'], 'Capital of Suriname', [['where', 'On Suriname’s coast, a little way up the Suriname River.'], ['fact', 'Its old Dutch wooden buildings are a World Heritage Site. A mosque and a synagogue stand side by side.']], { cap: 2, rank: 51 });
   c('city-cayenne', 'Cayenne', ['Cayenne', 'FRA'], 'Capital of French Guiana', [['where', 'On the coast of French Guiana, near the middle.'], ['name', 'Cayenne pepper is thought to be named after it.']], { cap: 2, rank: 52 });
-  c('city-stanley', 'Stanley', ['Stanley', 'FLK'], 'Capital of the Falkland Islands', [['where', 'On the east end of East Falkland, the biggest of the Falkland Islands.'], ['people', 'About 2,500 people, most of the islands’ population.']], { cap: 2, rank: 53 });
+  c('city-stanley', 'Stanley', ['Stanley', 'FLK'], 'Capital of the Falkland Islands', [['where', 'On the east end of East Falkland, the biggest of the Falkland Islands.'], ['people', 'About 3,000 people, most of the islands’ population.']], { cap: 2, rank: 53 });
 })();
