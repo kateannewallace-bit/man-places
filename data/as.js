@@ -271,7 +271,7 @@
   p('w-laccadive-sea', 'Laccadive Sea', 'Sea', [['where', 'Off India’s southwest coast, by the Maldives.']]);
   p('l-lake-baikal', 'Lake Baikal', 'Lake', [['where', 'The long crescent lake in Siberia, Russia, north of Mongolia.'], ['size', 'The deepest and oldest lake in the world. It holds about a fifth of all the fresh lake water on Earth.']], { alt: ['Baikal'] });
   p('l-lake-balkhash', 'Lake Balkhash', 'Lake', [['where', 'The long lake in eastern Kazakhstan.'], ['nature', 'Fresh water at one end, salty at the other.']]);
-  p('l-issyk-kul', 'Issyk-Kul', 'Lake', [['where', 'High in the mountains of Kyrgyzstan.'], ['name', '“Warm lake”: it never freezes.']], { alt: ['Lake Issyk-Kul'] });
+  p('l-issyk-kul', 'Issyk-Kul', 'Lake', [['where', 'High in the mountains of Kyrgyzstan.'], ['name', '“Warm lake”: it rarely freezes, even in winter.']], { alt: ['Lake Issyk-Kul'] });
   p('l-aral-sea', 'Aral Sea', 'Lake', [['where', 'Between Kazakhstan and Uzbekistan.'], ['history', 'Once the fourth-largest lake in the world, it has mostly dried up since its rivers were used to water cotton fields.']]);
   p('l-dead-sea', 'Dead Sea', 'Lake', [['where', 'Between Israel and Jordan.'], ['nature', 'Its shore is the lowest land on Earth, and the water is so salty you float.']]);
   p('l-qinghai-lake', 'Qinghai Lake', 'Lake', [['where', 'On the Tibetan Plateau in western China.'], ['size', 'China’s largest lake.']]);
@@ -374,7 +374,7 @@
   p('m-mount-pinatubo', 'Mount Pinatubo', 'Volcano', [['where', 'On Luzon, in the Philippines.'], ['history', 'Its 1991 eruption cooled the whole Earth by about half a degree Celsius for a year.']], { alt: ['Pinatubo'] });
   p('m-hallasan', 'Hallasan', 'Volcano', [['where', 'On Jeju Island, south of Korea.'], ['size', 'South Korea’s highest mountain.']], { alt: ['Mount Halla'] });
   p('m-paektu-mountain', 'Paektu Mountain', 'Volcano', [['where', 'On the border of North Korea and China.'], ['fact', 'A lake fills its crater.']], { alt: ['Mount Paektu', 'Baekdu'] });
-  p('m-mount-kailash', 'Mount Kailash', 'Mountain', [['where', 'In western Tibet, north of the Himalayas.'], ['fact', 'Sacred to four religions, and never climbed.']], { alt: ['Kailash'] });
+  p('m-mount-kailash', 'Mount Kailash', 'Mountain', [['where', 'In western Tibet, north of the Himalayas.'], ['fact', 'Sacred to several religions, so climbing it is not allowed.']], { alt: ['Kailash'] });
   p('m-yushan', 'Yushan', 'Mountain', [['where', 'In the middle of Taiwan.'], ['name', '“Jade Mountain.”']], { alt: ['Jade Mountain'] });
   p('m-fansipan', 'Fansipan', 'Mountain', [['where', 'In northern Vietnam.'], ['size', 'The highest mountain in Indochina.']]);
   p('m-mount-tambora', 'Mount Tambora', 'Volcano', [['where', 'On Sumbawa, in Indonesia’s chain east of Java.'], ['history', 'Its 1815 eruption, the biggest in recorded history, made 1816 the “year without a summer.”']], { alt: ['Tambora'] });

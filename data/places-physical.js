@@ -59,7 +59,7 @@
   p('w-lake-pontchartrain', 'Lake Pontchartrain', 'Lagoon', [['fact', 'A brackish lagoon north of New Orleans. The Lake Pontchartrain Causeway across it is about 38 km (24 miles) long.']], { kind: 'lake' });
 
   // ---------- lakes ----------
-  p('l-lake-superior', 'Lake Superior', 'Great Lake', [['size', 'The largest freshwater lake in the world by area, and the deepest and coldest Great Lake.'], ['fact', 'It holds enough water to cover all of North and South America 30 cm (1 foot) deep.'], ['name', 'French explorers called it lac supérieur, “upper lake,” because it is above Lake Huron.']], { alt: ['Superior'] });
+  p('l-lake-superior', 'Lake Superior', 'Great Lake', [['size', 'The largest freshwater lake in the world by area, and the biggest of the Great Lakes.'], ['fact', 'It holds enough water to cover all of North and South America 30 cm (1 foot) deep.'], ['name', 'French explorers called it lac supérieur, “upper lake,” because it is above Lake Huron.']], { alt: ['Superior'] });
   p('l-lake-michigan', 'Lake Michigan', 'Great Lake', [['fact', 'The only Great Lake entirely inside the United States.'], ['geo', 'Lake Michigan and Lake Huron are really one lake, joined at the Straits of Mackinac.'], ['name', 'From the Ojibwe mishigami, “large water.”']], { alt: ['Michigan'] });
   p('l-lake-huron', 'Lake Huron', 'Great Lake', [['name', 'Named by the French for the Huron (Wendat) people.'], ['fact', 'Its Manitoulin Island is the largest island in any lake in the world.']], { alt: ['Huron'] });
   p('l-lake-erie', 'Lake Erie', 'Great Lake', [['name', 'From the Erie people, whose name may mean “long tail,” after a panther.'], ['fact', 'The shallowest Great Lake, so it is the warmest in summer and the first to freeze.'], ['water', 'It pours over Niagara Falls into Lake Ontario.']], { alt: ['Erie'] });
@@ -125,12 +125,12 @@
   p('r-pecos-river', 'Pecos River', 'River', [['fact', 'Flows from New Mexico through west Texas to the Rio Grande. “West of the Pecos” once meant the Wild West.']], { alt: ['Pecos'] });
   p('r-yellowstone-river', 'Yellowstone River', 'River', [['fact', 'The longest undammed river in the lower 48 states. It flows from Yellowstone Lake through Montana to the Missouri.']], { alt: ['Yellowstone'] });
   p('r-saint-john-river', 'Saint John River', 'River', [['water', 'Forms part of the border between Maine and New Brunswick.'], ['nature', 'At its mouth the Bay of Fundy’s tides make it flow backward: the Reversing Falls.']], { alt: ['St. John River'] });
-  p('r-brazos-river', 'Brazos River', 'River', [['name', 'Spanish for “arms,” from El Río de los Brazos de Dios, “river of the arms of God.”'], ['fact', 'The longest river entirely in Texas.']], { alt: ['Brazos'] });
+  p('r-brazos-river', 'Brazos River', 'River', [['name', 'Spanish for “arms,” from El Río de los Brazos de Dios, “river of the arms of God.”'], ['fact', 'Early Spanish explorers called it “the River of the Arms of God.”']], { alt: ['Brazos'] });
   p('r-gila-river', 'Gila River', 'River', [['fact', 'Crosses Arizona from New Mexico to the Colorado River. The Gila monster lizard is named for it.']], { alt: ['Gila'] });
   p('r-willamette-river', 'Willamette River', 'River', [['fact', 'Flows north through Oregon’s farm valley to the Columbia at Portland; the end of the Oregon Trail.']], { alt: ['Willamette'] });
   p('r-churchill-river', 'Churchill River', 'River', [['fact', 'Crosses Saskatchewan and Manitoba to Hudson Bay at Churchill, where belugas gather in summer.']], { alt: ['Churchill'] });
   p('r-athabasca-river', 'Athabasca River', 'River', [['fact', 'Begins at the Columbia Icefield in the Rockies and flows past Alberta’s oil sands to Lake Athabasca.']], { alt: ['Athabasca'] });
-  p('r-panama-canal', 'Panama Canal', 'Canal', [['history', 'Opened in 1914. Building it took ten years and the lives of thousands of workers, many from Barbados and Jamaica.'], ['fact', 'Locks lift ships up to Gatun Lake and down again. A crossing takes about 8 to 10 hours and saves a 13,000 km (8,000 mile) trip around South America.']], { kind: 'river' });
+  p('r-panama-canal', 'Panama Canal', 'Canal', [['history', 'Opened in 1914. Building it took ten years and the lives of thousands of workers, many from Barbados and Jamaica.'], ['fact', 'Locks lift ships up to Gatun Lake and down again, so they don’t have to sail all the way around South America.']], { kind: 'river' });
 
   // ---------- mountains ----------
   p('g-rocky-mountains', 'Rocky Mountains', 'Mountain range', [['size', 'Run about 4,800 km (3,000 miles) from British Columbia to New Mexico.'], ['geo', 'Their crest is the Continental Divide: rain on one side flows to the Pacific, on the other to the Atlantic or the Arctic.'], ['nature', 'Home to grizzly bears, elk, bighorn sheep and mountain goats.']], { alt: ['Rockies'] });
@@ -150,9 +150,9 @@
 
   // ---------- peaks ----------
   p('m-denali', 'Denali', 'Mountain, Alaska · 6,190 m (20,310 ft)', [['size', 'The highest mountain in North America.'], ['name', 'Koyukon Athabaskan for “the high one.” It was officially Mount McKinley from 1917 to 2015, and again since 2025.']], { alt: ['Mount McKinley', 'Mt. McKinley'] });
-  p('m-mount-logan', 'Mount Logan', 'Mountain, Yukon · 5,959 m (19,551 ft)', [['size', 'The highest mountain in Canada, and maybe the biggest mountain on Earth by bulk.']]);
+  p('m-mount-logan', 'Mount Logan', 'Mountain, Yukon · 5,959 m (19,551 ft)', [['size', 'The highest mountain in Canada. It has the biggest base of any mountain on Earth that isn’t a volcano.']]);
   p('m-pico-de-orizaba', 'Pico de Orizaba', 'Volcano, Mexico · 5,636 m (18,491 ft)', [['size', 'The highest mountain in Mexico and the highest volcano in North America.'], ['name', 'Also called Citlaltépetl, Nahuatl for “star mountain.”']], { alt: ['Citlaltépetl', 'Orizaba'] });
-  p('m-popocatepetl', 'Popocatépetl', 'Volcano, Mexico · 5,426 m (17,802 ft)', [['name', 'Nahuatl for “smoking mountain,” and it often is.'], ['fact', 'About 25 million people live within 100 km (60 miles) of it.']], { alt: ['Popocatepetl', 'Popo'] });
+  p('m-popocatepetl', 'Popocatépetl', 'Volcano, Mexico · 5,426 m (17,802 ft)', [['name', 'Nahuatl for “smoking mountain,” and it often is.'], ['fact', 'Its eruptions have cancelled flights at the airports of Mexico City and Puebla.']], { alt: ['Popocatepetl', 'Popo'] });
   p('m-mount-whitney', 'Mount Whitney', 'Mountain, California · 4,421 m (14,505 ft)', [['size', 'The highest point in the lower 48 states, in the Sierra Nevada.']]);
   p('m-mount-elbert', 'Mount Elbert', 'Mountain, Colorado · 4,401 m (14,440 ft)', [['size', 'The highest peak in the Rocky Mountains.']]);
   p('m-mount-rainier', 'Mount Rainier', 'Volcano, Washington · 4,392 m (14,410 ft)', [['geo', 'An active volcano covered in glaciers, looming over Seattle.'], ['name', 'Also known by its Lushootseed name, Tahoma.']], { alt: ['Tahoma'] });
