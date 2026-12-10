@@ -5856,6 +5856,246 @@ window.HIST_QUIZ_REG = {
 "src": [
 "Moai"
 ]
+},
+{
+"y": 1642,
+"when": "1642",
+"q": "Which Dutch explorer was the first European to reach New Zealand, in 1642?",
+"a": "Abel Tasman",
+"wrong": [
+"James Cook",
+"Ferdinand Magellan",
+"Willem Janszoon"
+],
+"note": "He also reached Tasmania, which he called Van Diemen’s Land.",
+"src": [
+"Abel Tasman"
+]
+},
+{
+"y": 1788,
+"when": "1788",
+"q": "The First Fleet carried convicts to Australia in 1788 from which country?",
+"a": "Britain",
+"wrong": [
+"France",
+"Spain",
+"The Netherlands"
+],
+"note": "Eleven ships sailed from Portsmouth, taking more than 250 days.",
+"src": [
+"First Fleet"
+]
+},
+{
+"y": 1854,
+"when": "1854",
+"q": "The Eureka Stockade, where gold miners rose up in 1854, was at which town?",
+"a": "Ballarat",
+"wrong": [
+"Perth",
+"Darwin",
+"Hobart"
+],
+"note": "The miners fought colonial forces on 3 December.",
+"src": [
+"Eureka Rebellion"
+]
+},
+{
+"y": 1860,
+"when": "1860–1861",
+"q": "Burke and Wills set out to cross Australia from Melbourne to which gulf in the north?",
+"a": "The Gulf of Carpentaria",
+"wrong": [
+"The Gulf of Mexico",
+"The Persian Gulf",
+"The Gulf of Guinea"
+],
+"note": "The distance was around 3,250 kilometres.",
+"src": [
+"Burke and Wills expedition"
+]
+},
+{
+"y": 1880,
+"when": "1880",
+"q": "The bushranger Ned Kelly’s gang took over a hotel in which small town?",
+"a": "Glenrowan",
+"wrong": [
+"Ballarat",
+"Alice Springs",
+"Broome"
+],
+"note": "The police confronted the gang there.",
+"src": [
+"Ned Kelly"
+]
+},
+{
+"y": 1915,
+"when": "1915",
+"q": "In 1915, Australians and New Zealanders landed on the Gallipoli peninsula in which of today’s countries?",
+"a": "Turkey",
+"wrong": [
+"Greece",
+"Egypt",
+"Italy"
+],
+"note": "The landings began in April.",
+"src": [
+"Gallipoli campaign"
+]
+},
+{
+"y": 1932,
+"when": "1932",
+"q": "Which famous harbour bridge opened in Australia in 1932?",
+"a": "Sydney Harbour Bridge",
+"wrong": [
+"Golden Gate Bridge",
+"Tower Bridge",
+"Brooklyn Bridge"
+],
+"note": "It is held together by six million rivets.",
+"src": [
+"Sydney Harbour Bridge"
+]
+},
+{
+"y": 1942,
+"when": "1942",
+"q": "In 1942, Japanese troops marched over mountains on the Kokoda Track, trying to reach which town?",
+"a": "Port Moresby",
+"wrong": [
+"Suva",
+"Auckland",
+"Honiara"
+],
+"note": "The track crosses the Owen Stanley Range in New Guinea.",
+"src": [
+"Kokoda Track campaign"
+]
+},
+{
+"y": 1942,
+"when": "1942–1943",
+"q": "The long fight for Guadalcanal took place in which island group?",
+"a": "The Solomon Islands",
+"wrong": [
+"Hawaii",
+"Fiji",
+"Samoa"
+],
+"note": "The Allies landed in August 1942.",
+"src": [
+"Guadalcanal campaign"
+]
+},
+{
+"y": 1946,
+"when": "1946–1958",
+"q": "The United States tested nuclear bombs at Bikini Atoll. Which island country is it part of?",
+"a": "The Marshall Islands",
+"wrong": [
+"Tonga",
+"Tuvalu",
+"Vanuatu"
+],
+"note": "The people of Bikini had to leave their home.",
+"src": [
+"Nuclear testing at Bikini Atoll"
+]
+},
+{
+"y": 1953,
+"when": "1953",
+"q": "Edmund Hillary of New Zealand and Tenzing Norgay were the first confirmed to reach the top of which mountain?",
+"a": "Everest",
+"wrong": [
+"Kilimanjaro",
+"Aoraki",
+"Denali"
+],
+"note": "They reached the summit on 29 May 1953.",
+"src": [
+"Edmund Hillary"
+]
+},
+{
+"y": 1966,
+"when": "1966",
+"q": "Vincent Lingiari led Aboriginal stock workers to walk off which cattle station?",
+"a": "Wave Hill",
+"wrong": [
+"Bondi",
+"Glenrowan",
+"Uluru"
+],
+"note": "It is in the Northern Territory.",
+"src": [
+"Vincent Lingiari"
+]
+},
+{
+"y": 1972,
+"when": "1972",
+"q": "The Aboriginal Tent Embassy was set up across from Parliament House in which city?",
+"a": "Canberra",
+"wrong": [
+"Sydney",
+"Perth",
+"Darwin"
+],
+"note": "It stands opposite what is now Old Parliament House.",
+"src": [
+"Aboriginal Tent Embassy"
+]
+},
+{
+"y": 1973,
+"when": "1973",
+"q": "The Sydney Opera House was designed by an architect from which country?",
+"a": "Denmark",
+"wrong": [
+"France",
+"Japan",
+"Italy"
+],
+"note": "Jørn Utzon designed it. It opened in 1973.",
+"src": [
+"Sydney Opera House"
+]
+},
+{
+"y": 1985,
+"when": "1985",
+"q": "The Greenpeace ship Rainbow Warrior was sunk in 1985 in the harbour of which city?",
+"a": "Auckland",
+"wrong": [
+"Sydney",
+"Honolulu",
+"Suva"
+],
+"note": "French agents sank it before it could protest nuclear testing.",
+"src": [
+"Sinking of the Rainbow Warrior"
+]
+},
+{
+"y": 2000,
+"when": "2000",
+"q": "Cathy Freeman, an Aboriginal runner, won the 400 metres at the Olympics in which city?",
+"a": "Sydney",
+"wrong": [
+"Athens",
+"Atlanta",
+"Beijing"
+],
+"note": "She had also lit the Olympic flame there.",
+"src": [
+"Cathy Freeman"
+]
 }
 ],
 "sa": [
@@ -6950,6 +7190,291 @@ window.HIST_QUIZ_REG = {
 "note": "It took over from Rio de Janeiro.",
 "src": [
 "Brasília"
+]
+},
+{
+"y": -12000,
+"when": "Early people",
+"q": "Monte Verde, a very old campsite studied by archaeologists, is in which country?",
+"a": "Chile",
+"wrong": [
+"Brazil",
+"Venezuela",
+"Ecuador"
+],
+"note": "It is near Puerto Montt. Scientists still argue about how old it is.",
+"src": [
+"Monte Verde"
+]
+},
+{
+"y": -5000,
+"when": "7000–1500 BCE",
+"q": "The Chinchorro, who made mummies thousands of years ago, lived by which desert?",
+"a": "The Atacama",
+"wrong": [
+"The Sahara",
+"The Gobi",
+"The Kalahari"
+],
+"note": "They lived on the Pacific coast and ate food from the sea.",
+"src": [
+"Chinchorro mummies"
+]
+},
+{
+"y": 1400,
+"when": "Muisca",
+"q": "The southern Muisca capital, Bacatá, is today which city?",
+"a": "Bogotá",
+"wrong": [
+"Lima",
+"Quito",
+"Caracas"
+],
+"note": "The Muisca farmed on terraces in the highlands of Colombia.",
+"src": [
+"Muisca"
+]
+},
+{
+"y": 1500,
+"when": "The Incas",
+"q": "About how long was the whole Inca road system?",
+"a": "40,000 kilometres",
+"wrong": [
+"400 kilometres",
+"4 kilometres",
+"4 million kilometres"
+],
+"note": "It had stairways and bridges to cross the Andes.",
+"src": [
+"Inca road system"
+]
+},
+{
+"y": 1494,
+"when": "1494",
+"q": "The 1494 Treaty of Tordesillas divided newly found lands between Spain and which country?",
+"a": "Portugal",
+"wrong": [
+"England",
+"France",
+"The Netherlands"
+],
+"note": "Spain got most of the Americas.",
+"src": [
+"Treaty of Tordesillas"
+]
+},
+{
+"y": 1542,
+"when": "1542",
+"q": "Francisco de Orellana’s Spaniards were carried by which river all the way to the Atlantic?",
+"a": "The Amazon",
+"wrong": [
+"The Orinoco",
+"The Paraná",
+"The Magdalena"
+],
+"note": "They reached the mouth of the river in August 1542.",
+"src": [
+"Francisco de Orellana"
+]
+},
+{
+"y": 1650,
+"when": "1600s",
+"q": "Palmares, a settlement of people who had escaped slavery, was in which country?",
+"a": "Brazil",
+"wrong": [
+"Peru",
+"Argentina",
+"Chile"
+],
+"note": "It was in what is now the state of Alagoas.",
+"src": [
+"Quilombo dos Palmares"
+]
+},
+{
+"y": 1800,
+"when": "1800",
+"q": "The scientist Alexander von Humboldt explored which great river in Venezuela?",
+"a": "The Orinoco",
+"wrong": [
+"The Nile",
+"The Mississippi",
+"The Danube"
+],
+"note": "He travelled with Aimé Bonpland.",
+"src": [
+"Alexander von Humboldt"
+]
+},
+{
+"y": 1822,
+"when": "1822",
+"q": "Pedro declared Brazil’s independence beside the Ipiranga brook, in which city?",
+"a": "São Paulo",
+"wrong": [
+"Salvador",
+"Brasília",
+"Manaus"
+],
+"note": "It happened on 7 September 1822.",
+"src": [
+"Independence of Brazil"
+]
+},
+{
+"y": 1879,
+"when": "War of the Pacific",
+"q": "After the War of the Pacific, which country gained desert land from Peru and Bolivia?",
+"a": "Chile",
+"wrong": [
+"Argentina",
+"Brazil",
+"Ecuador"
+],
+"note": "The quarrel was about nitrates in the Atacama Desert.",
+"src": [
+"War of the Pacific"
+]
+},
+{
+"y": 1900,
+"when": "About 1890–1920",
+"q": "Which Amazon city grew rich on rubber and got electric trams and grand buildings?",
+"a": "Manaus",
+"wrong": [
+"Cusco",
+"Santiago",
+"Montevideo"
+],
+"note": "Belém grew rich on rubber too.",
+"src": [
+"Amazon rubber cycle"
+]
+},
+{
+"y": 1911,
+"when": "1911",
+"q": "Hiram Bingham made Machu Picchu famous. Near which city is it?",
+"a": "Cusco",
+"wrong": [
+"Lima",
+"La Paz",
+"Quito"
+],
+"note": "It sits above the Urubamba River, about 80 kilometres from Cusco.",
+"src": [
+"Machu Picchu"
+]
+},
+{
+"y": 1945,
+"when": "1945",
+"q": "Gabriela Mistral, the first Latin American author to win the Nobel Prize in Literature, came from which country?",
+"a": "Chile",
+"wrong": [
+"Mexico",
+"Brazil",
+"Peru"
+],
+"note": "She was a poet.",
+"src": [
+"Gabriela Mistral"
+]
+},
+{
+"y": 1962,
+"when": "1958–1970",
+"q": "Pelé won three World Cups playing for which country?",
+"a": "Brazil",
+"wrong": [
+"Argentina",
+"Uruguay",
+"Portugal"
+],
+"note": "He joined the Santos club at 15.",
+"src": [
+"Pelé"
+]
+},
+{
+"y": 1982,
+"when": "1982",
+"q": "Argentina and Britain fought in 1982 over which islands?",
+"a": "The Falklands",
+"wrong": [
+"The Galápagos",
+"The Canaries",
+"Easter Island"
+],
+"note": "In Spanish they are called the Malvinas.",
+"src": [
+"Falklands War"
+]
+},
+{
+"y": 1982,
+"when": "1982",
+"q": "The writer Gabriel García Márquez, who won the Nobel Prize, was born in which country?",
+"a": "Colombia",
+"wrong": [
+"Spain",
+"Cuba",
+"Argentina"
+],
+"note": "His made-up village of Macondo was inspired by his home town.",
+"src": [
+"Gabriel García Márquez"
+]
+},
+{
+"y": 1985,
+"when": "1985",
+"q": "In 1985, scientists reported a hole in the ozone layer over which place?",
+"a": "Antarctica",
+"wrong": [
+"The Sahara",
+"The Amazon",
+"India"
+],
+"note": "It shows up in the southern spring.",
+"src": [
+"Ozone depletion"
+]
+},
+{
+"y": 2006,
+"when": "2006",
+"q": "In 2006 Michelle Bachelet became the first woman elected president of which country?",
+"a": "Chile",
+"wrong": [
+"Brazil",
+"Peru",
+"Colombia"
+],
+"note": "She had also been health and defense minister.",
+"src": [
+"Michelle Bachelet"
+]
+},
+{
+"y": 2006,
+"when": "2006",
+"q": "Evo Morales, widely called its first Indigenous leader, became president of which country?",
+"a": "Bolivia",
+"wrong": [
+"Paraguay",
+"Uruguay",
+"Guyana"
+],
+"note": "He won more than half the vote in 2005.",
+"src": [
+"Evo Morales"
 ]
 }
 ]
