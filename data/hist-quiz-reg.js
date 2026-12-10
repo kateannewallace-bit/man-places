@@ -1805,6 +1805,201 @@ window.HIST_QUIZ_REG = {
 "src": [
 "Decolonisation of Asia"
 ]
+},
+{
+"y": 794,
+"when": "794",
+"q": "In 794, Japan’s emperor settled on a new capital. What is that city called today?",
+"a": "Kyoto",
+"wrong": [
+"Tokyo",
+"Osaka",
+"Hiroshima"
+],
+"note": "The old name was Heian-kyō.",
+"src": [
+"Japan"
+]
+},
+{
+"y": 1603,
+"when": "1603",
+"q": "The shoguns ruled Japan from Edo. What is Edo called today?",
+"a": "Tokyo",
+"wrong": [
+"Kyoto",
+"Nagasaki",
+"Beijing"
+],
+"note": "The Tokugawa shogunate began there in 1603.",
+"src": [
+"Japan"
+]
+},
+{
+"y": 1619,
+"when": "1619",
+"q": "The Dutch renamed Jayakarta as Batavia. What is the city called now?",
+"a": "Jakarta",
+"wrong": [
+"Manila",
+"Bangkok",
+"Hanoi"
+],
+"note": "Jakarta is in Indonesia.",
+"src": [
+"Indonesia"
+]
+},
+{
+"y": 1782,
+"when": "1782",
+"q": "In 1782, King Rama I moved the capital of Siam to which city?",
+"a": "Bangkok",
+"wrong": [
+"Hanoi",
+"Phnom Penh",
+"Singapore"
+],
+"note": "Bangkok is still the capital today.",
+"src": [
+"Thailand"
+]
+},
+{
+"y": 1939,
+"when": "1939",
+"q": "The country once known abroad as Siam is now called what?",
+"a": "Thailand",
+"wrong": [
+"Cambodia",
+"Laos",
+"Myanmar"
+],
+"note": "Siam was the only country in Southeast Asia that European powers did not make a colony.",
+"src": [
+"Thailand"
+]
+},
+{
+"y": 1921,
+"when": "1921",
+"q": "The Emirate of Transjordan, set up in 1921, is now which country?",
+"a": "Jordan",
+"wrong": [
+"Lebanon",
+"Kuwait",
+"Yemen"
+],
+"note": "It became independent in 1946.",
+"src": [
+"Jordan"
+]
+},
+{
+"y": 1946,
+"when": "1946",
+"q": "Which island country in Southeast Asia became independent in 1946, after the United States retook it from Japan?",
+"a": "The Philippines",
+"wrong": [
+"Japan",
+"Sri Lanka",
+"Cyprus"
+],
+"note": "It is made of many islands.",
+"src": [
+"Philippines"
+]
+},
+{
+"y": 1947,
+"when": "1947",
+"q": "In 1947, the United Nations proposed dividing which land between Jews and Arabs?",
+"a": "Palestine",
+"wrong": [
+"Persia",
+"Siam",
+"Ceylon"
+],
+"note": "War followed, and Israel ended up with more land than the UN plan had given it.",
+"src": [
+"Israel"
+]
+},
+{
+"y": 1948,
+"when": "1948",
+"q": "The island once called Ceylon is now known as what?",
+"a": "Sri Lanka",
+"wrong": [
+"Taiwan",
+"Java",
+"Borneo"
+],
+"note": "It became independent in 1948 and took its new name in 1972.",
+"src": [
+"Sri Lanka"
+]
+},
+{
+"y": 1953,
+"when": "1953",
+"q": "Cambodia gained independence from which country in 1953?",
+"a": "France",
+"wrong": [
+"Britain",
+"Japan",
+"The Netherlands"
+],
+"note": "King Norodom Sihanouk was on the throne.",
+"src": [
+"Cambodia"
+]
+},
+{
+"y": 1965,
+"when": "1965",
+"q": "Which island city became its own country after leaving Malaysia in 1965?",
+"a": "Singapore",
+"wrong": [
+"Hong Kong",
+"Bangkok",
+"Jakarta"
+],
+"note": "Lee Kuan Yew was its first prime minister.",
+"src": [
+"Singapore"
+]
+},
+{
+"y": 1997,
+"when": "1997",
+"q": "In 1997, Kazakhstan moved its capital from Almaty to which city?",
+"a": "Astana",
+"wrong": [
+"Tashkent",
+"Kabul",
+"Ulaanbaatar"
+],
+"note": "Astana was called Nur-Sultan for a time from 2019.",
+"src": [
+"Kazakhstan"
+]
+},
+{
+"y": 1947,
+"when": "1947",
+"q": "After the partition of India in 1947, East Bengal joined which new country?",
+"a": "Pakistan",
+"wrong": [
+"Burma",
+"Nepal",
+"Sri Lanka"
+],
+"note": "It was renamed East Pakistan, and is now Bangladesh.",
+"src": [
+"Bangladesh"
+]
 }
 ],
 "eu": [
@@ -3843,6 +4038,81 @@ window.HIST_QUIZ_REG = {
 "src": [
 "Vanuatu"
 ]
+},
+{
+"y": 1896,
+"when": "1896",
+"q": "Before Honiara, the British ran the Solomon Islands from a small island. Which one?",
+"a": "Tulagi",
+"wrong": [
+"Tahiti",
+"Tasmania",
+"Nauru"
+],
+"note": "The capital moved to Honiara, on Guadalcanal, in 1952.",
+"src": [
+"Solomon Islands"
+]
+},
+{
+"y": 1952,
+"when": "1952",
+"q": "Which capital of the Solomon Islands sits on the island of Guadalcanal?",
+"a": "Honiara",
+"wrong": [
+"Suva",
+"Apia",
+"Port Moresby"
+],
+"note": "The capital moved there from Tulagi in 1952.",
+"src": [
+"Solomon Islands"
+]
+},
+{
+"y": 1970,
+"when": "1970",
+"q": "Suva, the capital of Fiji, is on which island?",
+"a": "Viti Levu",
+"wrong": [
+"Guadalcanal",
+"Tasmania",
+"Tongatapu"
+],
+"note": "Nearly three quarters of Fijians live on Viti Levu.",
+"src": [
+"Fiji"
+]
+},
+{
+"y": 1976,
+"when": "1976",
+"q": "The Gilbert and Ellice Islands colony split into Kiribati and which other country?",
+"a": "Tuvalu",
+"wrong": [
+"Vanuatu",
+"Nauru",
+"Samoa"
+],
+"note": "The Ellice Islands became Tuvalu, a name meaning “eight standing together”.",
+"src": [
+"Tuvalu"
+]
+},
+{
+"y": 1997,
+"when": "1997",
+"q": "In 1997, Western Samoa changed its name to what?",
+"a": "Samoa",
+"wrong": [
+"American Samoa",
+"Tonga",
+"Tuvalu"
+],
+"note": "The nearby United States territory is still called American Samoa.",
+"src": [
+"Samoa"
+]
 }
 ],
 "sa": [
@@ -4522,6 +4792,172 @@ window.HIST_QUIZ_REG = {
 "note": "The Antarctic Treaty System also bans industrial development there.",
 "src": [
 "Antarctic Peninsula"
+]
+},
+{
+"y": 1551,
+"when": "1551",
+"q": "The Spanish ran their Viceroyalty of Peru from which capital city?",
+"a": "Lima",
+"wrong": [
+"Buenos Aires",
+"Rio de Janeiro",
+"Montevideo"
+],
+"note": "One of the first universities in the Americas was set up there in 1551.",
+"src": [
+"Peru"
+]
+},
+{
+"y": 1549,
+"when": "1549",
+"q": "Which city was Brazil’s first single capital under the Portuguese, in 1549?",
+"a": "Salvador",
+"wrong": [
+"Brasília",
+"São Paulo",
+"Lima"
+],
+"note": "The capital later moved to Rio de Janeiro.",
+"src": [
+"Brazil",
+"Colonial Brazil"
+]
+},
+{
+"y": 1816,
+"when": "1816",
+"q": "Which country declared independence on 9 July 1816 at Tucumán?",
+"a": "Argentina",
+"wrong": [
+"Brazil",
+"Venezuela",
+"Guyana"
+],
+"note": "Its people celebrate Independence Day on 9 July.",
+"src": [
+"Argentina"
+]
+},
+{
+"y": 1828,
+"when": "1828",
+"q": "Which small country became independent in 1828, between its big neighbors Brazil and Argentina?",
+"a": "Uruguay",
+"wrong": [
+"Paraguay",
+"Bolivia",
+"Suriname"
+],
+"note": "Britain helped bring about the treaty.",
+"src": [
+"Uruguay"
+]
+},
+{
+"y": 1830,
+"when": "1830",
+"q": "Gran Colombia broke up into Venezuela, Ecuador and which other country’s forerunner?",
+"a": "Colombia",
+"wrong": [
+"Peru",
+"Brazil",
+"Chile"
+],
+"note": "Gran Colombia came apart in 1830.",
+"src": [
+"Colombia"
+]
+},
+{
+"y": 1903,
+"when": "1903",
+"q": "Which country broke away from Colombia in 1903?",
+"a": "Panama",
+"wrong": [
+"Ecuador",
+"Peru",
+"Cuba"
+],
+"note": "The United States and France backed it.",
+"src": [
+"Colombia"
+]
+},
+{
+"y": 1932,
+"when": "1932–1935",
+"q": "Paraguay and Bolivia fought a war in the 1930s over which dry lowland region?",
+"a": "The Chaco",
+"wrong": [
+"The Atacama",
+"Patagonia",
+"The Amazon"
+],
+"note": "It is called the Chaco War.",
+"src": [
+"Paraguay"
+]
+},
+{
+"y": 1960,
+"when": "1960",
+"q": "Which new capital did Brazil open in its interior in 1960?",
+"a": "Brasília",
+"wrong": [
+"Rio de Janeiro",
+"Salvador",
+"São Paulo"
+],
+"note": "It was built to help develop the middle of the country.",
+"src": [
+"Brazil"
+]
+},
+{
+"y": 1975,
+"when": "1975",
+"q": "Suriname became independent in 1975 from which country?",
+"a": "The Netherlands",
+"wrong": [
+"Britain",
+"France",
+"Portugal"
+],
+"note": "Many people moved to the Netherlands around then.",
+"src": [
+"Suriname"
+]
+},
+{
+"y": 2000,
+"when": "Today",
+"q": "Bolivia has two capitals: La Paz, where the government sits, and which other city?",
+"a": "Sucre",
+"wrong": [
+"Lima",
+"Quito",
+"Santiago"
+],
+"note": "Sucre is the capital in the constitution.",
+"src": [
+"Bolivia"
+]
+},
+{
+"y": 2000,
+"when": "Galápagos",
+"q": "The Galápagos Islands, in the Pacific, belong to which country?",
+"a": "Ecuador",
+"wrong": [
+"Peru",
+"Chile",
+"Colombia"
+],
+"note": "They are about 1,000 kilometres west of the mainland.",
+"src": [
+"Ecuador"
 ]
 }
 ]
