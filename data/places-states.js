@@ -220,7 +220,7 @@
   s('s-CR-SJ', 'San José Province', 'San José', CR, [['where', 'In the middle of Costa Rica, around San José, the capital.'], ['people', 'The most crowded province.']], { alt: ['San José', 'San Jose'] });
   s('s-CR-C', 'Cartago', 'Cartago', CR, [['where', 'A small province just east of San José.'], ['history', 'Cartago was Costa Rica’s capital until 1823.'], ['nature', 'Irazú Volcano: from the top, on a clear day, you can see both oceans.']]);
   s('s-CR-L', 'Limón', 'Limón', CR, [['where', 'Costa Rica’s whole Caribbean coast.'], ['nature', 'Green sea turtles nest by the thousands at Tortuguero.'], ['people', 'Many people here speak an English Creole and have Jamaican roots.']], { alt: ['Limon'] });
-  s('s-CR-P', 'Puntarenas', 'Puntarenas', CR, [['where', 'The long Pacific coast, from the Gulf of Nicoya down to Panama.'], ['nature', 'Corcovado, on the Osa Peninsula, is one of the most wildlife-packed places on Earth.'], ['fact', 'Cocos Island, far out in the Pacific, belongs to it.']]);
+  s('s-CR-P', 'Puntarenas', 'Puntarenas', CR, [['where', 'The long Pacific coast, from the Gulf of Nicoya down to Panama.'], ['nature', 'Corcovado, on the Osa Peninsula, is packed with wildlife: tapirs, jaguars, sloths and four kinds of monkeys.'], ['fact', 'Cocos Island, far out in the Pacific, belongs to it.']]);
 
   // ---------- Panama ----------
   s('s-PA-1', 'Bocas del Toro', 'Bocas del Toro', PA, [['where', 'The northwest corner of Panama, on the Caribbean, against Costa Rica.'], ['nature', 'Tiny red poison dart frogs live on its islands.']]);
