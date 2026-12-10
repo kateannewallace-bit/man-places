@@ -476,3 +476,25 @@ window.HIST_PATH.splice(window.HIST_PATH.indexOf('h-plymouth') + 1, 0, 'h-rhode-
 window.HIST_PATH.splice(window.HIST_PATH.indexOf('h-independence'), 0, 'h-stamp-act');
 window.HIST_PATH.splice(window.HIST_PATH.indexOf('h-independence') + 1, 0, 'h-constitution');
 window.HIST_PATH.splice(window.HIST_PATH.indexOf('h-gold-rush') + 1, 0, 'h-kansas-nebraska');
+// Added Dec 2026: places to find on the map (geography over time). Each is a spot, not a whole state.
+Object.assign(window.HIST_ITEMS, {
+  'h-lexington': { name: 'Lexington and Concord', shape: 'nb:80', date: 17750419, year: 1775, sub: 'Massachusetts · April 19, 1775', skills: ['where'], pt: [670.8, 387.0],
+    whereQ: 'Find <b>Lexington</b>, where the Revolutionary War began',
+    facts: [['history', 'British soldiers and colonial militias fought in the towns of Lexington and Concord: the first battles of the American Revolutionary War.']],
+    src: ['Battles of Lexington and Concord'] },
+  'h-yorktown': { name: 'Yorktown', shape: 'nb:202', date: 17811019, year: 1781, sub: 'Virginia · 1781', skills: ['where'], pt: [651.3, 442.0],
+    whereQ: 'Find <b>Yorktown</b>, where the British army surrendered in 1781',
+    facts: [['history', 'George Washington’s army, with French soldiers and a French fleet, made the British army surrender here: the last major land battle of the Revolutionary War.']],
+    src: ['Siege of Yorktown'] },
+  'h-gettysburg': { name: 'Gettysburg', shape: 'nb:156', date: 18630701, year: 1863, sub: 'Pennsylvania · July 1–3, 1863', skills: ['where'], pt: [640.7, 421.4],
+    whereQ: 'Find <b>Gettysburg</b>, where the Union army stopped Lee’s invasion of the North',
+    facts: [['history', 'The Union army stopped Robert E. Lee’s invasion of the North here. The battle is seen as the turning point of the Civil War.']],
+    src: ['Battle of Gettysburg'] },
+  'h-golden-spike': { name: 'The golden spike', shape: 'nb:194', date: 18690510, year: 1869, sub: 'Promontory Summit, Utah Territory · May 10, 1869', skills: ['where'], pt: [408.8, 420.7],
+    whereQ: 'Find <b>Promontory Summit</b>, where the first railroad across the country was joined',
+    facts: [['history', 'A gold spike joined the Central Pacific line from Sacramento to the Union Pacific line from Omaha, finishing the first transcontinental railroad.']],
+    src: ['Golden spike'] },
+});
+window.HIST_PATH.splice(window.HIST_PATH.indexOf('h-independence'), 0, 'h-lexington');
+window.HIST_PATH.splice(window.HIST_PATH.indexOf('h-independence') + 1, 0, 'h-yorktown');
+window.HIST_PATH.splice(window.HIST_PATH.indexOf('h-emancipation') + 1, 0, 'h-gettysburg', 'h-golden-spike');
