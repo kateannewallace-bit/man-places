@@ -146,6 +146,8 @@
       clearTimeout(this._hdT);
       this._hdT = setTimeout(() => {
         if (!this.G || !this.vw) return;
+        // Swapping thousands of outlines takes a moment; never while a finger or animation is moving the map.
+        if (this._live || this._pointers.size) return this._checkHD();
         const z = this.k / Math.min(this.vw / this.W, this.vh / this.H);
         const want = this.hdOn ? z >= HD_OFF : z >= HD_ON;
         if (want === this.hdOn) return;
@@ -256,11 +258,12 @@
       // or sooner if the view has moved far from the last sharp picture.
       if (!this._live || this._ck == null) return this._commit();
       const sc = this.k / this._ck, dx = this.tx - this._ctx * sc, dy = this.ty - this._cty * sc;
-      const far = sc < 0.67 || sc > 2.5 || Math.abs(dx) > this.vw * 0.4 || Math.abs(dy) > this.vh * 0.4;
-      if (far && performance.now() - this._lastCommit > 350) return this._commit(true);
+      const far = sc < 0.5 || sc > 3 || Math.abs(dx) > this.vw * 0.6 || Math.abs(dy) > this.vh * 0.6;
+      if (far && performance.now() - this._lastCommit > 500) return this._commit(true);
       this.svg.style.transform = `translate(${dx}px,${dy}px) scale(${sc})`;
       clearTimeout(this._idleT);
-      this._idleT = setTimeout(() => { if (!this._pointers.size && !this._animating) this._live = false; this._commit(); }, 180);
+      // A pause with fingers still down keeps the slid picture: a sharp redraw then would stall the next move.
+      this._idleT = setTimeout(() => { if (this._pointers.size || this._animating) return; this._live = false; this._commit(); }, 180);
     }
     // Draws the map sharp at the current view.
     _commit(keepLive) {
