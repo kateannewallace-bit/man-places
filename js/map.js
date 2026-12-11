@@ -229,6 +229,7 @@
       cancelAnimationFrame(this._anim);
       if (!ms || document.hidden) { this.k = k; this.tx = tx; this.ty = ty; return this.apply(); }
       const k0 = this.k, x0 = this.tx, y0 = this.ty, t0 = performance.now();
+      this._animating = true; this._goLive();
       // Zoom in log space so it feels even.
       const step = now => {
         const t = Math.min(1, (now - t0) / ms), e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
@@ -240,6 +241,7 @@
         this.k = kk; this.tx = cxs - mx * kk; this.ty = cys - my * kk;
         this.apply();
         if (t < 1) this._anim = requestAnimationFrame(step);
+        else { this._animating = false; this._endLive(); }
       };
       this._anim = requestAnimationFrame(step);
     }
@@ -249,12 +251,32 @@
       const qx = Math.max(0, Math.min(this.W, cx)), qy = Math.max(0, Math.min(this.H, cy));
       if (qx !== cx) this.tx = this.vw / 2 - qx * this.k;
       if (qy !== cy) this.ty = this.vh / 2 - qy * this.k;
+      // While a finger, wheel or animation is moving the map, the picture already drawn is slid and scaled
+      // (the graphics chip does that almost for free); the map is redrawn sharp once it pauses or ends,
+      // or sooner if the view has moved far from the last sharp picture.
+      if (!this._live || this._ck == null) return this._commit();
+      const sc = this.k / this._ck, dx = this.tx - this._ctx * sc, dy = this.ty - this._cty * sc;
+      const far = sc < 0.67 || sc > 2.5 || Math.abs(dx) > this.vw * 0.4 || Math.abs(dy) > this.vh * 0.4;
+      if (far && performance.now() - this._lastCommit > 350) return this._commit(true);
+      this.svg.style.transform = `translate(${dx}px,${dy}px) scale(${sc})`;
+      clearTimeout(this._idleT);
+      this._idleT = setTimeout(() => { if (!this._pointers.size && !this._animating) this._live = false; this._commit(); }, 180);
+    }
+    // Draws the map sharp at the current view.
+    _commit(keepLive) {
+      clearTimeout(this._idleT);
+      if (!keepLive && !this._pointers.size && !this._animating) this._live = false;
+      this.svg.style.transform = '';
       this.world.setAttribute('transform', `translate(${this.tx},${this.ty}) scale(${this.k})`);
       this.svg.style.setProperty('--k', this.k);
       for (const b of this.fine || []) b.g.style.visibility = this.k >= b.minK ? '' : 'hidden';
       this.drawLabels();
       this._checkHD();
+      this._ck = this.k; this._ctx = this.tx; this._cty = this.ty; this._lastCommit = performance.now();
     }
+    // A gesture is under way: cheap moves until it ends.
+    _goLive() { this._live = true; }
+    _endLive() { this._live = false; this._commit(); }
     toMap(sx, sy) { return [(sx - this.tx) / this.k, (sy - this.ty) / this.k]; }
     toScreen(mx, my) { return [mx * this.k + this.tx, my * this.k + this.ty]; }
     zoomAt(sx, sy, factor) {
@@ -268,13 +290,14 @@
     // ---------- gestures ----------
     _bind() {
       const s = this.svg;
-      const pos = e => { const r = s.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+      // Measured against the map's frame, which never moves (the picture itself slides during a gesture).
+      const pos = e => { const r = this.host.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
       s.addEventListener('pointerdown', e => {
         s.setPointerCapture(e.pointerId);
         this._pointers.set(e.pointerId, pos(e));
         if (this._pointers.size === 1) this._tap = { p: pos(e), t: Date.now(), moved: false };
         else this._tap = null;
-        cancelAnimationFrame(this._anim);
+        cancelAnimationFrame(this._anim); this._animating = false;
       });
       s.addEventListener('pointermove', e => {
         if (!this._pointers.has(e.pointerId)) return;
@@ -285,6 +308,7 @@
         if (this._tap && Math.hypot(p[0] - this._tap.p[0], p[1] - this._tap.p[1]) > 8) this._tap.moved = true;
         if (this._pointers.size === 1) {
           if (this._tap && !this._tap.moved) return;
+          this._goLive();
           this.tx += p[0] - old[0]; this.ty += p[1] - old[1]; this._lastFit = null; this.apply();
         } else if (this._pointers.size === 2) {
           const now = [...this._pointers.values()];
@@ -292,6 +316,7 @@
           const d1 = Math.hypot(now[0][0] - now[1][0], now[0][1] - now[1][1]);
           const c0 = [(prev[0][0] + prev[1][0]) / 2, (prev[0][1] + prev[1][1]) / 2];
           const c1 = [(now[0][0] + now[1][0]) / 2, (now[0][1] + now[1][1]) / 2];
+          this._goLive();
           this.tx += c1[0] - c0[0]; this.ty += c1[1] - c0[1];
           if (d0 > 0) this.zoomAt(c1[0], c1[1], d1 / d0); else this.apply();
         }
@@ -304,12 +329,14 @@
           this.onTap(mx, my, this._tap.p);
         }
         this._tap = null;
+        if (!this._pointers.size && this._live) this._endLive();
       };
       s.addEventListener('pointerup', end);
-      s.addEventListener('pointercancel', e => { this._pointers.delete(e.pointerId); this._tap = null; });
+      s.addEventListener('pointercancel', e => { this._pointers.delete(e.pointerId); this._tap = null; if (!this._pointers.size && this._live) this._endLive(); });
       s.addEventListener('wheel', e => {
         e.preventDefault();
         const [sx, sy] = pos(e);
+        this._goLive();
         this.zoomAt(sx, sy, Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0025)));
       }, { passive: false });
       s.addEventListener('dblclick', e => { const [sx, sy] = pos(e); this.zoomAt(sx, sy, 2); });

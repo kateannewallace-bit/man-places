@@ -30,13 +30,15 @@ pre = s[:s.index('.na = ') + 6]
 H = json.loads(s[len(pre):].rstrip().rstrip(';'))
 
 TOL, MIN_A = 0.12, 0.002
+MIN_A_CA = 0.02   # and its thousands of islets (Lake of the Woods, the Shield's lakes) under about 2 km² are left out
 TOL_CA = 0.3   # Canada's Arctic coast is enormous: a little more simplified keeps the file a sensible size
 # The game's own boxes (data/geo.js), to catch a wrong match.
 g0 = open(os.path.join(HERE, '..', 'data', 'geo.js'), encoding='utf-8').read()
 GAME = json.JSONDecoder().raw_decode(g0[g0.index('.na = ') + 6:])[0]['f']
 POLYS = {}
-def put(fid, g, tol=TOL):
-    polys = poly_rings(g, tol, MIN_A)
+def put(fid, g, tol=TOL, min_a=MIN_A):
+    G['keep_tiny'] = min_a == MIN_A   # Canada's cutoff is meant: no keeping islets below it
+    polys = poly_rings(g, tol, min_a)
     old = GAME[fid]['b']
     # Only pieces inside the game's own box for the place (the Census adds the far northwestern Hawaiian islands, which the game leaves off).
     polys = [poly for poly in polys if any(old[0] - 3 <= x <= old[2] + 3 and old[1] - 3 <= y <= old[3] + 3 for x, y in poly[0])]
@@ -53,7 +55,7 @@ done = {}
 for fid in list(H['f']):
     m = re.match(r's-(US|CA)-(\w+)$', fid)
     if m and m.group(1) + '-' + m.group(2) in src:
-        done[fid] = put(fid, src[m.group(1) + '-' + m.group(2)], TOL if m.group(1) == 'US' else TOL_CA)
+        done[fid] = put(fid, src[m.group(1) + '-' + m.group(2)], *((TOL, MIN_A) if m.group(1) == 'US' else (TOL_CA, MIN_A_CA)))
 print('states and provinces:', sum(1 for v in done.values() if v), 'of', len(done))
 
 # The U.S. outline: the Census states share their border points exactly, so joining them leaves one clean outline.
