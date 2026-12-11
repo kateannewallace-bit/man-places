@@ -711,7 +711,7 @@
         const m = matchAnswer(v, it, skill);
         answer(it, skill, m.ok, null, v, m);
       };
-      $('#idk').onclick = () => answer(it, skill, false, null, '');
+      $('#idk').onclick = () => { s.idk = true; answer(it, skill, false, null, ''); };
     }
   }
 
@@ -773,9 +773,32 @@
       : `<p class="verdict no">${tapped ? `That’s ${esc(tapped.name)}. ` : given ? `Not ${esc(given)}. ` : ''}This is <b>${esc(skill === 'capital' ? it.cap : it.name)}</b>${skill === 'capital' ? `, the capital of ${esc(it.name)}` : ''}.</p>`;
     const cheer = kid() && ok && STREAK[round.streak] ? mapotaurSays(STREAK[round.streak]) : '';
     const card = got ? `<div class="newcard"><p class="eyebrow">New animal card!</p>${animalTile(got, { big: true })}</div>` : '';
-    show(`${progressBar()}${head}${cheer}${card}${factCard(it, { brief: !ok })}<button class="btn primary big" id="next">Next</button>`);
+    // After "I don't know", the player types the answer once before moving on, to fix it and its spelling in mind.
+    const copy = s.idk ? `<form class="typed copy" autocomplete="off"><label for="copy">Type it to remember it:</label>
+        <input id="copy" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="${esc(skill === 'capital' ? it.cap : it.name)}">
+        <button class="btn primary">Check</button><p class="fine copy-hint" hidden></p></form>` : '';
+    show(`${progressBar()}${head}${cheer}${card}${copy}${factCard(it, { brief: !ok })}<button class="btn primary big" id="next"${s.idk ? ' hidden' : ''}>Next</button>`);
     if (kid() && ok) confetti();
     $('#next').onclick = () => { round.i++; step(); };
+    if (s.idk) {
+      s.idk = false;
+      const inp = $('#copy'), f = $('form.copy', panel), hint = $('.copy-hint', panel);
+      const want = skill === 'capital' ? [it.cap, ...(it.capAlt || [])] : [it.name, ...(it.alt || [])];
+      setTimeout(() => inp.focus(), 50);
+      f.onsubmit = e => {
+        e.preventDefault();
+        if (!inp.value.trim()) return;
+        const hit = want.find(a => norm(a) === norm(inp.value));
+        if (hit) {
+          f.innerHTML = `<p class="verdict ok">${esc(hit)} ✓</p>`;
+          const nx = $('#next'); nx.hidden = false; nx.focus();
+        } else {
+          hint.hidden = false;
+          hint.innerHTML = `Not quite. It’s spelled <b>${esc(want[0])}</b>.`;
+          inp.select();
+        }
+      };
+    }
   }
   // Mapotaur speaks up during a round only for a good streak.
   const STREAK = { 3: 'Three in a row. The map is starting to trust you.', 5: 'Five! I have not seen footwork like that since the labyrinth.',
@@ -896,6 +919,7 @@
     if (map) parts.push('<a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> map data (where it is)');
     // The zoomed-in outlines of U.S. states and Canadian provinces come from these (tools/build_hd_na.py).
     if (map === 'US') parts.push('<a href="https://www.census.gov/" target="_blank" rel="noopener">U.S. Census Bureau</a> outlines when zoomed in, via <a href="https://www.geoboundaries.org/" target="_blank" rel="noopener">geoBoundaries</a>');
+    if (map === 'MOJ') parts.push('<a href="https://www.epa.gov/eco-research/ecoregions" target="_blank" rel="noopener">U.S. EPA</a> outline (Mojave Basin and Range ecoregion)');
     if (map === 'CA') parts.push('<a href="https://www.statcan.gc.ca/" target="_blank" rel="noopener">Statistics Canada</a> outlines when zoomed in (Statistics Canada Open Licence), via <a href="https://www.geoboundaries.org/" target="_blank" rel="noopener">geoBoundaries</a>');
     return parts.length ? `<p class="fine src">Source${parts.length > 1 ? 's' : ''}: ${parts.join(' · ')}</p>` : '';
   }
@@ -931,7 +955,7 @@
       ${it.cap && !opt.brief ? `<p class="capline"><span class="tag">Capital</span> ${esc(it.cap)}</p>` : ''}
       <dl class="facts">${facts.map(([t, x]) => `<div><dt>${esc(TAG[t] || t)}</dt><dd>${esc(x)}</dd></div>`).join('')}</dl>
       ${animals}
-      ${sourcesHTML(placeSrc(it.id), facts.some(f => f[0] === 'where') && ((/^s-(US|CA)-/.exec(it.id) || [])[1] || (it.id === 'c-USA' ? 'US' : it.id === 'c-CAN' ? 'CA' : true)))}
+      ${sourcesHTML(placeSrc(it.id), facts.some(f => f[0] === 'where') && ((/^s-(US|CA)-/.exec(it.id) || [])[1] || (it.id === 'c-USA' ? 'US' : it.id === 'c-CAN' ? 'CA' : it.id === 'g-mojave-desert' ? 'MOJ' : true)))}
     </article>`;
   }
 

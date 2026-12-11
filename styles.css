@@ -81,6 +81,8 @@ svg[data-focus="peak"] .k-peak, svg[data-focus="explore-physical"] .k-peak { fil
 .k-country.mark-dim, .k-state.mark-dim { fill: rgba(168, 68, 42, .10); }
 .hl-copy { pointer-events: none; }
 .hl-copy.k-sea, .hl-copy.k-lake, .hl-copy.k-range, .hl-copy.k-desert, .hl-copy.k-plain, .hl-copy.k-peninsula, .hl-copy.k-island { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2px; }
+/* A marked region is a solid tint with a strong edge. (The physical view's dot and hatch patterns used to win over the tint, leaving only a thin line.) */
+svg.map .hl-copy.k-range, svg.map .hl-copy.k-desert, svg.map .hl-copy.k-plain, svg.map .hl-copy.k-peninsula { fill: rgba(168, 68, 42, .34); stroke: var(--accent); stroke-width: 3px; stroke-linejoin: round; }
 .hl-copy.mark-ok { fill: var(--ok-soft) !important; stroke: var(--ok) !important; }
 .hl-copy.mark-wrong { fill: rgba(107, 90, 168, .2) !important; stroke: var(--wrong) !important; }
 /* The river being asked about: bright green with a white glow, so it stands out from the blue rivers around it. */
@@ -167,6 +169,9 @@ fieldset.look label { display: block; font-weight: 400; margin: 6px 0; }
 .choice.ok { border-color: var(--ok); background: #e7f1e7; }
 .choice.no { border-color: var(--wrong); background: #ecebf6; }
 form.typed { display: flex; gap: 8px; margin: 12px 0 6px; }
+form.typed.copy { flex-wrap: wrap; align-items: center; }
+form.typed.copy label, form.typed.copy .copy-hint, form.typed.copy .verdict { flex-basis: 100%; margin: 0; }
+form.typed.copy input::placeholder { color: var(--ink); opacity: .28; }
 form.typed input { flex: 1; font: inherit; font-family: var(--serif); font-size: 1.2rem; padding: 12px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--card); min-width: 0; }
 .verdict { font-family: var(--serif); font-size: 1.3rem; margin: .2em 0 .4em; }
 .verdict.ok { color: var(--ok); }
