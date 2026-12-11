@@ -73,6 +73,7 @@ svg[data-focus="island"] .k-range, svg[data-focus="island"] .k-desert, svg[data-
 svg[data-focus="peak"] .k-peak, svg[data-focus="explore-physical"] .k-peak { fill: #7a5a3a; }
 
 /* Highlights */
+.k-lake.hd-open { fill: none; stroke: none; }
 .k-country.mark, .k-state.mark, .k-lake.mark { fill: var(--accent-soft); }
 .k-state.mark, .k-country.mark { stroke: var(--accent); stroke-width: 2px; }
 .k-country.mark-ok, .k-state.mark-ok { fill: var(--ok-soft); stroke: var(--ok); stroke-width: 2px; }

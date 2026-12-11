@@ -894,6 +894,9 @@
     const u = [...new Set((list || []).filter(Boolean))];
     const parts = u.map(t => `<a href="${wikiUrl(t)}" target="_blank" rel="noopener">Wikipedia, “${esc(t)}”</a>`);
     if (map) parts.push('<a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> map data (where it is)');
+    // The zoomed-in outlines of U.S. states and Canadian provinces come from these (tools/build_hd_na.py).
+    if (map === 'US') parts.push('<a href="https://www.census.gov/" target="_blank" rel="noopener">U.S. Census Bureau</a> outlines when zoomed in, via <a href="https://www.geoboundaries.org/" target="_blank" rel="noopener">geoBoundaries</a>');
+    if (map === 'CA') parts.push('<a href="https://www.statcan.gc.ca/" target="_blank" rel="noopener">Statistics Canada</a> outlines when zoomed in (Statistics Canada Open Licence), via <a href="https://www.geoboundaries.org/" target="_blank" rel="noopener">geoBoundaries</a>');
     return parts.length ? `<p class="fine src">Source${parts.length > 1 ? 's' : ''}: ${parts.join(' · ')}</p>` : '';
   }
   const placeSrc = id => (window.PLACE_SRC || {})[id] || [];
@@ -928,7 +931,7 @@
       ${it.cap && !opt.brief ? `<p class="capline"><span class="tag">Capital</span> ${esc(it.cap)}</p>` : ''}
       <dl class="facts">${facts.map(([t, x]) => `<div><dt>${esc(TAG[t] || t)}</dt><dd>${esc(x)}</dd></div>`).join('')}</dl>
       ${animals}
-      ${sourcesHTML(placeSrc(it.id), facts.some(f => f[0] === 'where'))}
+      ${sourcesHTML(placeSrc(it.id), facts.some(f => f[0] === 'where') && ((/^s-(US|CA)-/.exec(it.id) || [])[1] || (it.id === 'c-USA' ? 'US' : it.id === 'c-CAN' ? 'CA' : true)))}
     </article>`;
   }
 

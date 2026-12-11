@@ -15,6 +15,19 @@
 
   // A piece of land smaller than this on screen is dust: it stays hidden until you zoom in far enough.
   const FINE_PX = 4;
+  // Zoomed in this far (times the whole-map view), outlines swap to the detailed copy; back below HD_OFF.
+  const HD_ON = 3, HD_OFF = 2;
+  const VER = ((document.currentScript && document.currentScript.src.match(/[?&]v=(\d+)/)) || [])[1] || '';
+  const hdLoading = {};
+  function loadHD(key, done) {
+    if (hdLoading[key]) return hdLoading[key].push(done);
+    hdLoading[key] = [done];
+    const s = document.createElement('script');
+    s.src = `data/hd/geo-${key}.js?v=${VER}`;
+    s.onload = () => { const cbs = hdLoading[key]; hdLoading[key] = []; cbs.forEach(f => f()); };
+    s.onerror = () => { /* offline or missing: the simpler outlines stay */ };
+    document.head.appendChild(s);
+  }
   function pieces(d) {
     return d.split(/(?=M)/).filter(Boolean).map(sp => {
       const n = sp.match(/-?[\d.]+/g).map(Number);
@@ -61,6 +74,7 @@
       for (const name of ['sea', 'ctx', 'land', 'state', 'lake', 'phys', 'river', 'hl', 'point', 'hit'])
         this.layers[name] = el('g', { class: 'layer-' + name }, this.world);
       this.fine = []; this.parts = {};
+      this.G = G; this.hdOn = false; this._hdData = null; clearTimeout(this._hdT);
       this.split(G.context, { class: 'ctx' }, this.layers.ctx);
       el('path', { d: G.lakes, class: 'lake-all' }, this.layers.lake);
       this.nodes = {};
@@ -96,7 +110,22 @@
     // Draws a shape's big pieces in one path and its tiny pieces (islets, slivers) in groups
     // that only show once the piece would be at least FINE_PX across on screen.
     split(d, attrs, layer) {
-      const big = [], parts = [], byZoom = {};
+      const { big, byZoom } = this._pieceGroups(d), parts = [];
+      const main = el('path', Object.assign({}, attrs, { d: big.join('') }), layer);
+      for (const e in byZoom) parts.push(el('path', Object.assign({}, attrs, { d: byZoom[e].join('') }), this._fineGroup(layer, e)));
+      return { main, parts };
+    }
+    _fineGroup(layer, e) {
+      const key = '_fine' + e;
+      let g = layer[key];
+      if (!g) {
+        g = layer[key] = el('g', { class: 'fine' }, layer); this.fine.push({ g, minK: Math.pow(2, +e) });
+        g.style.visibility = this.k >= Math.pow(2, +e) ? '' : 'hidden';
+      }
+      return g;
+    }
+    _pieceGroups(d) {
+      const big = [], byZoom = {};
       const all = pieces(d || '');
       // A place made only of tiny islands (Tonga, Kiribati) still shows its biggest one at every zoom.
       const keep = all.every(p => FINE_PX / Math.sqrt(Math.max(p.a, 1e-6)) > 0.25) ? all.reduce((m, p) => (!m || p.a > m.a ? p : m), null) : null;
@@ -107,14 +136,67 @@
         const e = Math.ceil(Math.log2(minK));
         (byZoom[e] = byZoom[e] || []).push(p.d);
       }
-      const main = el('path', Object.assign({}, attrs, { d: big.join('') }), layer);
-      for (const e in byZoom) {
-        const key = '_fine' + e;
-        let g = layer[key];
-        if (!g) { g = layer[key] = el('g', { class: 'fine' }, layer); this.fine.push({ g, minK: Math.pow(2, +e) }); }
-        parts.push(el('path', Object.assign({}, attrs, { d: byZoom[e].join('') }), g));
+      return { big, byZoom };
+    }
+
+    // ---------- detail when zoomed in ----------
+    // Each continent has a detailed copy of its land, state, lake and island outlines (tools/build_geo.py --hd).
+    // It loads the first time you zoom in past HD_ON and swaps in once zooming settles; zoomed back out, the light outlines return.
+    _checkHD() {
+      clearTimeout(this._hdT);
+      this._hdT = setTimeout(() => {
+        if (!this.G || !this.vw) return;
+        const z = this.k / Math.min(this.vw / this.W, this.vh / this.H);
+        const want = this.hdOn ? z >= HD_OFF : z >= HD_ON;
+        if (want === this.hdOn) return;
+        const key = Object.keys(window.GEOS || {}).find(k => GEOS[k] === this.G);
+        if (!key) return;
+        const H = (window.GEOHD || {})[key];
+        if (want && !H) return loadHD(key, () => this._checkHD());
+        this._swapHD(want ? H : null);
+      }, 180);
+    }
+    _swapHD(H) {
+      const G = this.G, data = H || this._hdData;
+      if (!data) return;
+      // A detailed shape can be built from others ("join": Canada from its provinces).
+      const hd = id => { const h = H && H.f[id]; return h && (h.join ? h.join.map(j => (H.f[j] || {}).d || '').join('') : h.d); };
+      const dOf = id => (H ? hd(id) : G.f[id].d);
+      const clear = layer => { for (const c of [...layer.children]) { if (c.classList.contains('fine')) c.innerHTML = ''; else c.remove(); } };
+      for (const id in data.f) {
+        const f = G.f[id], n = this.nodes[id];
+        if (!f || !n || !f.d) continue;
+        if (f.k === 'country' || f.k === 'state') {
+          for (const q of this.parts[id] || []) q.remove();
+          const { big, byZoom } = this._pieceGroups(dOf(id));
+          n.setAttribute('d', big.join(''));
+          const attrs = { class: n.getAttribute('class'), 'data-id': id };
+          this.parts[id] = Object.keys(byZoom).map(e => el('path', Object.assign({}, attrs, { d: byZoom[e].join('') }), this._fineGroup(n.parentNode, e)));
+        } else n.setAttribute('d', dOf(id));
+        // An "open" lake: the detailed land already shows its shore, so its own outline is drawn only when highlighted.
+        n.classList.toggle('hd-open', !!(H && H.f[id].open));
       }
-      return { main, parts };
+      clear(this.borders);
+      for (const id in G.f) {
+        if (G.f[id].k !== 'country') continue;
+        // A separate border line ("bd") when the shape's own outline would also trace inner borders (Canada's provinces).
+        if (H && H.f[id] && H.f[id].bd) el('path', { d: H.f[id].bd, class: 'border' }, this.borders);
+        else this.split(H && H.f[id] ? hd(id) : G.f[id].d, { class: 'border' }, this.borders);
+      }
+      clear(this.layers.ctx);
+      this.split(H ? H.context : G.context, { class: 'ctx' }, this.layers.ctx);
+      // A shape drawn underneath in a neighbor's color (Mexico), so two sources' borders don't leave a strip of water.
+      for (const u of this.layers.land.querySelectorAll('.hd-under')) u.remove();
+      if (H && H.under && this.nodes[H.under.as]) {
+        const as = this.nodes[H.under.as];
+        const cls = (as.getAttribute('class') || '').split(' ').filter(c => !/^mark/.test(c)).join(' ') + ' hd-under';
+        this.layers.land.insertBefore(el('path', { d: H.under.d, class: cls }), this.layers.land.firstChild);
+        const [a, b] = H.under.below || [], na = this.nodes[a], nb = this.nodes[b];
+        if (na && nb && na.parentNode === nb.parentNode) nb.parentNode.insertBefore(na, nb);
+      }
+      const lakes = this.layers.lake.querySelector('.lake-all');
+      if (lakes) lakes.setAttribute('d', H ? H.lakes : G.lakes);
+      this.hdOn = !!H; if (H) this._hdData = H;
     }
 
     // ---------- view ----------
@@ -171,6 +253,7 @@
       this.svg.style.setProperty('--k', this.k);
       for (const b of this.fine || []) b.g.style.visibility = this.k >= b.minK ? '' : 'hidden';
       this.drawLabels();
+      this._checkHD();
     }
     toMap(sx, sy) { return [(sx - this.tx) / this.k, (sy - this.ty) / this.k]; }
     toScreen(mx, my) { return [mx * this.k + this.tx, my * this.k + this.ty]; }
