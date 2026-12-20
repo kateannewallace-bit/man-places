@@ -91,6 +91,7 @@
     if (!r || map.region === r || !GEOS[r]) return;
     window.GEO = GEOS[r]; map.region = r; map.setGeo(GEO);
   }
+  const idkCount = {}; // "I don't know" per player and place, this sitting only
   const homeRegion = () => (player && player.region && GEOS[player.region]) ? player.region : 'na';
   const here = it => it.region === map.region;
   const regionName = r => (REGIONS.find(x => x.id === r) || {}).name || r;
@@ -711,7 +712,11 @@
         const m = matchAnswer(v, it, skill);
         answer(it, skill, m.ok, null, v, m);
       };
-      $('#idk').onclick = () => { s.idk = true; answer(it, skill, false, null, ''); };
+      $('#idk').onclick = () => {
+        // "I don't know" is counted per place in this sitting (not saved); from the third time on, the answer is typed three times.
+        const k = player.name + '|' + it.id; idkCount[k] = (idkCount[k] || 0) + 1;
+        s.idk = idkCount[k] > 2 ? 3 : 1; answer(it, skill, false, null, '');
+      };
     }
   }
 
@@ -765,22 +770,24 @@
     map.clearMarks();
     if (tappedId && !ok) map.mark(tappedId, 'mark-wrong');
     map.mark(it.id, ok ? 'mark-ok' : 'mark');
-    if (skill === 'where' && !ok) map.fit(contextBox(it), 30);
-    labelAfter(it);
     const tapped = tappedId && !ok ? ITEMS[tappedId] : null;
+    // A wrong tap: show both places, the one tapped in purple with its name, so the mix-up can be seen.
+    if (skill === 'where' && !ok) map.fit(tapped && tapped.geo ? unionBox([contextBox(it), padBox(tapped.geo.b, 0.3, 20)]) : contextBox(it), 30);
+    labelAfter(it, tapped);
     const head = ok
       ? `<p class="verdict ok">${pickLine(kid() ? ['Yes!', 'That’s it!', 'Right!', 'Well found!'] : ['Right.', 'Correct.', 'Yes.'])}${m && !m.exact ? ` <span class="fine">(spelled ${esc(skill === 'capital' ? it.cap : it.name)})</span>` : ''}</p>`
       : `<p class="verdict no">${tapped ? `That’s ${esc(tapped.name)}. ` : given ? `Not ${esc(given)}. ` : ''}This is <b>${esc(skill === 'capital' ? it.cap : it.name)}</b>${skill === 'capital' ? `, the capital of ${esc(it.name)}` : ''}.</p>`;
     const cheer = kid() && ok && STREAK[round.streak] ? mapotaurSays(STREAK[round.streak]) : '';
     const card = got ? `<div class="newcard"><p class="eyebrow">New animal card!</p>${animalTile(got, { big: true })}</div>` : '';
     // After "I don't know", the player types the answer once before moving on, to fix it and its spelling in mind.
-    const copy = s.idk ? `<form class="typed copy" autocomplete="off"><label for="copy">Type it to remember it:</label>
+    const copy = s.idk ? `<form class="typed copy" autocomplete="off"><label for="copy">${s.idk > 1 ? `This one keeps slipping away. Type it ${s.idk} times to remember it:` : 'Type it to remember it:'}</label>
         <input id="copy" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="${esc(skill === 'capital' ? it.cap : it.name)}">
         <button class="btn primary">Check</button><p class="fine copy-hint" hidden></p></form>` : '';
     show(`${progressBar()}${head}${cheer}${card}${copy}${factCard(it, { brief: !ok })}<button class="btn primary big" id="next"${s.idk ? ' hidden' : ''}>Next</button>`);
     if (kid() && ok) confetti();
     $('#next').onclick = () => { round.i++; step(); };
     if (s.idk) {
+      const need = s.idk; let typed = 0;
       s.idk = false;
       const inp = $('#copy'), f = $('form.copy', panel), hint = $('.copy-hint', panel);
       const want = skill === 'capital' ? [it.cap, ...(it.capAlt || [])] : [it.name, ...(it.alt || [])];
@@ -789,8 +796,12 @@
         e.preventDefault();
         if (!inp.value.trim()) return;
         const hit = want.find(a => norm(a) === norm(inp.value));
-        if (hit) {
-          f.innerHTML = `<p class="verdict ok">${esc(hit)} ✓</p>`;
+        if (hit && ++typed < need) {
+          hint.hidden = false;
+          hint.innerHTML = `${esc(hit)} ✓ ${typed} of ${need}. Again.`;
+          inp.value = ''; inp.focus();
+        } else if (hit) {
+          f.innerHTML = `<p class="verdict ok">${esc(hit)} ✓${need > 1 ? ` ${need} of ${need}` : ''}</p>`;
           const nx = $('#next'); nx.hidden = false; nx.focus();
         } else {
           hint.hidden = false;
@@ -814,8 +825,9 @@
     }
     panel.appendChild(box); setTimeout(() => box.remove(), 1600);
   }
-  function labelAfter(it) {
+  function labelAfter(it, tapped) {
     const L = [{ x: it.geo.c[0], y: it.geo.c[1], text: it.name, size: 17, cls: 'answer ' + it.kind, always: true, rank: -1, dot: !!it.geo.pt }];
+    if (tapped && tapped.geo) L.push({ x: tapped.geo.c[0], y: tapped.geo.c[1], text: tapped.name, size: 15, cls: 'tapped ' + tapped.kind, always: true, rank: -0.5, dot: !!tapped.geo.pt });
     if (it.cap) {
       const pt = capitalPoint(it);
       if (pt) {
@@ -990,18 +1002,22 @@
     // A continent's own history quiz, once its questions are loaded.
     const regRow = r => { const s = HistWorld.status(player, 'hc-' + r); const pct = Math.round(100 * s.done / Math.max(1, s.total));
       return `<li><button class="topic" data-reghist="${r}"><span class="tname">History: ${esc(regionName(r))}</span><span class="tmeta">${s.star ? '<span class="star">★</span>' : ''}<span class="bar"><span style="width:${pct}%"></span></span><span class="count">${s.done}/${s.total}</span></span></button></li>`; };
+    // History maps: each continent's eras, learned like ordinary geography (js/hist-eras.js).
+    const mapsRow = r => { const s = HistEras.status(player, 'he-' + r); const pct = Math.round(100 * s.done / Math.max(1, s.total));
+      return `<li><button class="topic" data-histmaps="${r}"><span class="tname">History maps: ${esc(regionName(r))}</span><span class="tmeta">${s.star ? '<span class="star">★</span>' : ''}<span class="bar"><span style="width:${pct}%"></span></span><span class="count">${s.done}/${s.total}</span></span></button></li>`; };
     const histRow = () => { const s = History.status(player); const pct = Math.round(100 * s.done / Math.max(1, s.total));
       return `<li><button class="topic" data-hist><span class="tname">History: the United States, 1607–1959</span><span class="tmeta">${s.star ? '<span class="star">★</span>' : ''}<span class="bar"><span style="width:${pct}%"></span></span><span class="count">${s.done}/${s.total}</span></span></button></li>`; };
     show(`
       <div class="crumbs"><button class="link" id="t-up">${parent ? '‹ ' + esc(parent.parent ? parent.parent.name : 'All topics') : '‹ Home'}</button></div>
       <h1 class="screen-title">${parent ? esc(parent.name) : 'Topics' + (REGIONS.length > 1 ? ': ' + esc(regionName(homeRegion())) : '')}</h1>
       ${parent ? `<div class="row"><button class="btn primary" id="t-practice">Practice this</button>${leavesUnder(parent).length === 1 || itemsUnder(parent).length <= 60 ? `<button class="btn" id="t-speed">Speed run</button>` : ''}</div>` : '<p class="fine">A gold star means every place in it was answered right on 3 different days. Keep it up, or after 3 months it fades.</p>'}
-      ${parent && parent.items ? `<ul class="itemlist">${parent.items.map(id => `<li class="${itemMastered(id, now) ? 'm' : player.seen[id] ? 's' : ''}">${esc(ITEMS[id].name)}</li>`).join('')}</ul>` : `<ul class="topics">${list.map(row).join('')}${parent || homeRegion() !== 'na' ? '' : histRow()}${parent ? '' : [homeRegion(), ...REGIONS.map(x => x.id).filter(r => r !== homeRegion())].filter(r => HistWorld.hasReg(r)).map(regRow).join('')}</ul>${parent ? '' : '<p class="fine"><button class="link" id="t-choose">Choose what’s in Today’s round</button></p>'}`}
+      ${parent && parent.items ? `<ul class="itemlist">${parent.items.map(id => `<li class="${itemMastered(id, now) ? 'm' : player.seen[id] ? 's' : ''}">${esc(ITEMS[id].name)}</li>`).join('')}</ul>` : `<ul class="topics">${list.map(row).join('')}${parent || homeRegion() !== 'na' ? '' : histRow()}${parent ? '' : [homeRegion(), ...REGIONS.map(x => x.id).filter(r => r !== homeRegion())].filter(r => HistEras.has(r)).map(mapsRow).join('')}${parent ? '' : [homeRegion(), ...REGIONS.map(x => x.id).filter(r => r !== homeRegion())].filter(r => HistWorld.hasReg(r)).map(regRow).join('')}</ul>${parent ? '' : '<p class="fine"><button class="link" id="t-choose">Choose what’s in Today’s round</button></p>'}`}
       ${parent ? `<label class="incl"><input type="checkbox" id="t-incl" ${topicOff(parent) ? '' : 'checked'} ${parent.parent && topicOff(parent.parent) ? 'disabled' : ''}> Include in Today’s round</label>` : ''}`);
     $('#t-up').onclick = () => parent ? renderTopics(parent.parent ? parent.parent.id : null) : renderHome();
     panel.querySelectorAll('.topic[data-id]').forEach(b => b.onclick = () => renderTopics(b.dataset.id));
     const hb = $('[data-hist]', panel); if (hb) hb.onclick = () => { useRegion('na'); History.topic(); };
     // Every continent's history quiz is listed (this map's first); opening another continent's switches the map to it.
+    panel.querySelectorAll('[data-histmaps]').forEach(rb => { rb.onclick = () => { useRegion(rb.dataset.histmaps); HistEras.topic(rb.dataset.histmaps); }; });
     panel.querySelectorAll('[data-reghist]').forEach(rb => { rb.onclick = () => { useRegion(rb.dataset.reghist); HistWorld.topic('hc-' + rb.dataset.reghist); }; });
     // The continent history quizzes load on demand: draw the row once they have.
     if (!parent && !window.HIST_QUIZ_REG) HistWorld.ready().then(() => { if (screen === 'topics' && window.HIST_QUIZ_REG) renderTopics(null); });
@@ -1215,6 +1231,11 @@
     player: () => player, topics: () => renderTopics(null), starHTML: names => celebrate(names), setScreen: s => { screen = s; }, tagName: t => TAG[t] || t, usHistory: () => History.explore(),
     countryNamed: n => Object.values(ITEMS).find(it => it.kind === 'country' && (it.name === n || it.short === n || (it.alt || []).includes(n))) || null,
     exploreLayer: l => { explore.layers = l; explore.sel = null; renderExplore(); },
+  });
+
+  HistEras.init({
+    map, show, esc, useRegion, home: renderHome, shuffle, pickLine, mapotaurSays, kid, age, panel: () => panel,
+    player: () => player, topics: () => renderTopics(null), starHTML: names => celebrate(names), setScreen: s => { screen = s; },
   });
 
   // ---------- start ----------

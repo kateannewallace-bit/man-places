@@ -511,5 +511,7 @@
       return Object.entries(p.cards).filter(([k, c]) => ITEMS[k.split('|')[0]] && skillsOf(k.split('|')[0]).includes(k.split('|')[1]) && c.due <= now).length;
     },
     hasAnyMastered: p => checkStar,
+    // For the history maps (js/hist-eras.js): the U.S. map's outlines on a date (yyyymmdd), once data/history.js is loaded.
+    load, regionsAt: date => regionsAt(date),
   };
 })();

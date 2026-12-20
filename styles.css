@@ -77,14 +77,14 @@ svg[data-focus="peak"] .k-peak, svg[data-focus="explore-physical"] .k-peak { fil
 .k-country.mark, .k-state.mark, .k-lake.mark { fill: var(--accent-soft); }
 .k-state.mark, .k-country.mark { stroke: var(--accent); stroke-width: 2px; }
 .k-country.mark-ok, .k-state.mark-ok { fill: var(--ok-soft); stroke: var(--ok); stroke-width: 2px; }
-.k-country.mark-wrong, .k-state.mark-wrong { fill: rgba(107, 90, 168, .22); stroke: var(--wrong); stroke-width: 1.5px; }
+.k-country.mark-wrong, .k-state.mark-wrong { fill: rgba(107, 90, 168, .42); stroke: var(--wrong); stroke-width: 2.5px; }
 .k-country.mark-dim, .k-state.mark-dim { fill: rgba(168, 68, 42, .10); }
 .hl-copy { pointer-events: none; }
 .hl-copy.k-sea, .hl-copy.k-lake, .hl-copy.k-range, .hl-copy.k-desert, .hl-copy.k-plain, .hl-copy.k-peninsula, .hl-copy.k-island { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2px; }
 /* A marked region is a solid tint with a strong edge. (The physical view's dot and hatch patterns used to win over the tint, leaving only a thin line.) */
 svg.map .hl-copy.k-range, svg.map .hl-copy.k-desert, svg.map .hl-copy.k-plain, svg.map .hl-copy.k-peninsula { fill: rgba(168, 68, 42, .34); stroke: var(--accent); stroke-width: 3px; stroke-linejoin: round; }
 .hl-copy.mark-ok { fill: var(--ok-soft) !important; stroke: var(--ok) !important; }
-.hl-copy.mark-wrong { fill: rgba(107, 90, 168, .2) !important; stroke: var(--wrong) !important; }
+.hl-copy.mark-wrong { fill: rgba(107, 90, 168, .4) !important; stroke: var(--wrong) !important; stroke-width: 2.5px !important; }
 /* The river being asked about: bright green with a white glow, so it stands out from the blue rivers around it. */
 .hl-copy.k-river { stroke: #1fd65a; stroke-width: 5px !important; stroke-opacity: 1 !important; filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff); }
 .hl-copy.k-river.mark-ok { stroke: var(--ok) !important; fill: none !important; }
@@ -110,6 +110,7 @@ svg.map .hl-copy.k-range, svg.map .hl-copy.k-desert, svg.map .hl-copy.k-plain, s
 .lbl.phys { fill: #5e4630; font-style: italic; letter-spacing: .08em; }
 .lbl.peak { fill: #5e4630; font-family: var(--sans); }
 .lbl.answer { font-weight: 700; fill: var(--ink); }
+.lbl.tapped { font-weight: 700; fill: var(--wrong); }
 
 /* ---------- chrome ---------- */
 #top { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: calc(env(safe-area-inset-top) + 10px) 16px 10px; pointer-events: none; }
