@@ -11,7 +11,8 @@
 
   // Which layer each kind of feature sits in, bottom to top.
   const LAYER = { sea: 'sea', lake: 'lake', country: 'land', state: 'state', range: 'phys', desert: 'phys', plain: 'phys',
-    peninsula: 'phys', island: 'phys', river: 'river', peak: 'point', city: 'point' };
+    peninsula: 'phys', island: 'phys', river: 'river', peak: 'point', city: 'point',
+    road: 'river', spot: 'point', region: 'phys' };  // (road, spot, region: the Spotlight maps)
 
   // A piece of land smaller than this on screen is dust: it stays hidden until you zoom in far enough.
   const FINE_PX = 4;
@@ -361,7 +362,7 @@
         let d;
         // Dots: the nearest one wins, so two close towns (Grass Valley, Nevada City) never tie.
         if (f.pt) d = Math.hypot(mx - f.pt[0], my - f.pt[1]) - f.r;
-        else if (f.k === 'river') { d = this._strokeDist(id, pt, slop); }
+        else if (f.k === 'river' || f.k === 'road') { d = this._strokeDist(id, pt, slop); }
         else {
           const n = this.nodes[id];
           if (n.isPointInFill(pt) || (this.parts[id] || []).some(q => q.isPointInFill(pt))) d = 0;
@@ -386,7 +387,7 @@
         // even where that circle lies inside a bigger country.
         const tw = (b[2] - b[0]) * this.k, th = (b[3] - b[1]) * this.k;
         // It stays until the place itself is drawn big enough to aim at (30 px), so zooming in never makes it harder.
-        if (slopPx >= 8 && !f.pt && f.k !== 'river' && Math.max(tw, th) < 30) { // a near-exact check (slopPx under 8) skips it
+        if (slopPx >= 8 && !f.pt && f.k !== 'river' && f.k !== 'road' && Math.max(tw, th) < 30) { // a near-exact check (slopPx under 8) skips it
           const dc = Math.hypot(mx - (b[0] + b[2]) / 2, my - (b[1] + b[3]) / 2);
           if (dc <= tiny && dc < tinyD) { tinyD = dc; tinyBest = id; }
         }
@@ -441,9 +442,9 @@
       for (const q of (this.parts && this.parts[id]) || []) q.classList.add(cls);
       const f = GEO.f[id] || this.cityFeature(id);
       // Tiny places also get a ring so they can be seen at any zoom.
-      if (f && cls !== 'mark-dim' && (f.pt || f.k === 'river' || Math.max(f.b[2] - f.b[0], f.b[3] - f.b[1]) * this.k < 26)) {
+      if (f && cls !== 'mark-dim' && (f.pt || f.k === 'river' || f.k === 'road' || Math.max(f.b[2] - f.b[0], f.b[3] - f.b[1]) * this.k < 26)) {
         const cx = f.pt ? f.pt[0] : (f.b[0] + f.b[2]) / 2, cy = f.pt ? f.pt[1] : (f.b[1] + f.b[3]) / 2;
-        if (f.k !== 'river') el('circle', { cx, cy, r: 1, class: 'ring ' + cls }, this.layers.hl);
+        if (f.k !== 'river' && f.k !== 'road') el('circle', { cx, cy, r: 1, class: 'ring ' + cls }, this.layers.hl);
       }
       // Draw the marked river / shape again on top so it isn't hidden under other layers.
       if (f && f.d && f.k !== 'country' && f.k !== 'state') {

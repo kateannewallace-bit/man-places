@@ -10,6 +10,8 @@
   // Each continent has its own map, in its own projection. A place belongs to the map its shape is on.
   const GEOS = window.GEOS || { na: GEO };
   const REGIONS = [{ id: 'na', name: 'North America' }, { id: 'sa', name: 'South America' }, { id: 'eu', name: 'Europe' }, { id: 'af', name: 'Africa' }, { id: 'as', name: 'Asia' }, { id: 'oc', name: 'Oceania' }, { id: 'an', name: 'Antarctica' }].filter(r => GEOS[r.id]);
+  // Spotlights: small, detailed maps learned like a continent (their own Topics, rounds and stars), opened from the Spotlight tile.
+  const SPOTS = [{ id: 'cal', name: 'California', sub: 'Coast, rivers, mountains, cities, regions and highways' }].filter(r => GEOS[r.id]);
   const cityIndex = {};
   for (const r in GEOS) for (const c of GEOS[r].cities) {
     const k = c.n + '|' + c.a3;
@@ -67,7 +69,7 @@
   const itemOff = id => { const t = TOPIC[ITEMS[id] && ITEMS[id].topic]; return t ? topicOff(t) : false; };
   const itemsUnder = t => [...new Set(leavesUnder(t).flatMap(l => l.items))];
 
-  const POLITICAL = new Set(['country', 'state', 'city']);
+  const POLITICAL = new Set(['country', 'state', 'city', 'region', 'road']);
   const skillsFor = it => {
     const s = ['where', 'name'];
     if (it.cap) s.push('capital');
@@ -92,9 +94,10 @@
     window.GEO = GEOS[r]; map.region = r; map.setGeo(GEO);
   }
   const idkCount = {}; // "I don't know" per player and place, this sitting only
+  const inSpot = () => SPOTS.some(x => x.id === homeRegion());
   const homeRegion = () => (player && player.region && GEOS[player.region]) ? player.region : 'na';
   const here = it => it.region === map.region;
-  const regionName = r => (REGIONS.find(x => x.id === r) || {}).name || r;
+  const regionName = r => (REGIONS.find(x => x.id === r) || {}).name || ((SPOTS.find(x => x.id === r) || {}).name ? 'Spotlight: ' + SPOTS.find(x => x.id === r).name : r);
   const kid = () => player && player.look === 'kid';
   const age = () => (player && player.age) || 30;
   function brand() {
@@ -536,11 +539,13 @@
     show(`
       ${kid() ? mapotaurSays(homeLine(due, known)) : ''}
       <h1 class="screen-title">${kid() ? 'Hello, ' + esc(player.name) : esc(player.name)}</h1>
+      ${SPOTS.some(x => x.id === homeRegion()) ? `<p class="eyebrow">${esc(regionName(homeRegion()))}</p>` : ''}
       ${REGIONS.length > 1 ? `<div class="seg regions">${REGIONS.map(r => { const d = r.id === homeRegion() ? 0 : dueIn(r.id); return `<button class="${r.id === homeRegion() ? 'on' : ''}" data-r="${r.id}">${esc(r.name)}${d ? ` <span class="badge">${d}</span>` : ''}</button>`; }).join('')}</div>` : ''}
       <button class="btn primary big" id="go-daily">${doneToday ? 'Another round' : 'Today’s round'}<span class="sub">${roundSize()} questions${due ? ` · ${due} due for review` : ''}${player.off && Object.values(player.off).some(Boolean) ? ' · some topics off' : ''}</span></button>
       <div class="grid2">
         <button class="btn tile" id="go-topics"><b>Topics</b><span>${stars.length ? `${stars.length} ★` : 'Pick a region'}</span></button>
         <button class="btn tile" id="go-explore"><b>Explore</b><span>Tap any place</span></button>
+        ${SPOTS.length ? `<button class="btn tile wide" id="go-spot"><b>Spotlight</b><span>${SPOTS.map(x => esc(x.name)).join(' · ')}</span></button>` : ''}
         ${!kid() && window.Artifacts && Artifacts.total() ? `<button class="btn tile wide" id="go-arts"><b>Artifacts</b><span>${Artifacts.count(player)} of ${Artifacts.total()} collected</span></button>` : ''}
         ${kid() ? `<button class="btn tile wide" id="go-zoo"><b>Animal cards</b><span>${allAnimals().filter(k => zoo()[k]).length} of ${allAnimals().length} collected</span></button>` : ''}
       </div>
@@ -551,10 +556,24 @@
     $('#go-daily').onclick = () => startRound(null);
     $('#go-topics').onclick = () => renderTopics(null);
     $('#go-explore').onclick = renderExplore;
+    if ($('#go-spot')) $('#go-spot').onclick = renderSpotlights;
     if ($('#go-zoo')) $('#go-zoo').onclick = renderZoo;
     if ($('#go-arts')) $('#go-arts').onclick = Artifacts.render;
     $('#go-settings').onclick = renderSettings;
     $('#go-who').onclick = renderWho;
+  }
+
+  // ---------- Spotlights ----------
+  function renderSpotlights() {
+    screen = 'spot';
+    const now = Date.now();
+    show(`<div class="crumbs"><button class="link" id="sp-up">‹ Home</button></div>
+      <h1 class="screen-title">Spotlight</h1>
+      <p class="fine">Smaller places, in much more detail. Each one is learned like a continent: its own Topics, rounds and stars.</p>
+      <ul class="topics">${SPOTS.map(r => { const all = Object.values(ITEMS).filter(it => it.region === r.id), done = all.filter(it => itemMastered(it.id, now)).length;
+        return `<li><button class="topic" data-spot="${r.id}"><span class="tname">${esc(r.name)}<br><span class="fine">${esc(r.sub)}</span></span><span class="tmeta"><span class="bar"><span style="width:${Math.round(100 * done / Math.max(1, all.length))}%"></span></span><span class="count">${done}/${all.length}</span></span></button></li>`; }).join('')}</ul>`);
+    $('#sp-up').onclick = renderHome;
+    panel.querySelectorAll('[data-spot]').forEach(b => b.onclick = () => { player.region = b.dataset.spot; SRS.touch(player); renderHome(); });
   }
 
   // ---------- Mapotaur ----------
@@ -628,7 +647,8 @@
     // Big places (Antarctica, Russia) get less room around them, so the view stays inside the map.
     const m = Math.min(Math.max(w, h) * 1.6, Math.max(map.W, map.H) * 0.35) + 30;
     const cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2;
-    const s = Math.max(w, h) + m;
+    // On a Spotlight map a point (Trinidad Head) still shows a good stretch of the state around it.
+    const s = Math.max(Math.max(w, h) + m, inSpot() ? Math.max(map.W, map.H) * 0.3 : 0);
     return [cx - s / 2, cy - s / 2, cx + s / 2, cy + s / 2];
   }
   const unionBox = bs => [Math.min(...bs.map(b => b[0])), Math.min(...bs.map(b => b[1])), Math.max(...bs.map(b => b[2])), Math.max(...bs.map(b => b[3]))];
@@ -661,7 +681,8 @@
     return mode === 'type' ? `Name this ${what}` : `Which ${what} is this?`;
   }
   const KIND_WORD = { country: 'place', state: 'state or province', sea: 'body of water', lake: 'lake', river: 'river', range: 'mountain range',
-    desert: 'region', plain: 'region', peninsula: 'peninsula', island: 'island or island group', peak: 'mountain', city: 'city' };
+    desert: 'region', plain: 'region', peninsula: 'peninsula', island: 'island or island group', peak: 'mountain', city: 'city',
+    spot: 'place', region: 'region', road: 'highway' };
 
   function ask(id, skill, s) {
     const it = ITEMS[id];
@@ -932,10 +953,12 @@
     // The zoomed-in outlines of U.S. states and Canadian provinces come from these (tools/build_hd_na.py).
     if (map === 'US') parts.push('<a href="https://www.census.gov/" target="_blank" rel="noopener">U.S. Census Bureau</a> outlines when zoomed in, via <a href="https://www.geoboundaries.org/" target="_blank" rel="noopener">geoBoundaries</a>');
     if (map === 'MOJ') parts.push('<a href="https://www.epa.gov/eco-research/ecoregions" target="_blank" rel="noopener">U.S. EPA</a> outline (Mojave Basin and Range ecoregion)');
+    // Spotlight: California (tools/build_spot.py).
+    if (map === 'CAL') parts.splice(parts.length - 1, 1, 'map from <a href="https://www.census.gov/" target="_blank" rel="noopener">U.S. Census Bureau</a> outlines via <a href="https://www.geoboundaries.org/" target="_blank" rel="noopener">geoBoundaries</a>, <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> rivers, lakes and roads, <a href="https://www.epa.gov/eco-research/ecoregions" target="_blank" rel="noopener">U.S. EPA</a> ecoregions and Wikipedia’s coordinates');
     if (map === 'CA') parts.push('<a href="https://www.statcan.gc.ca/" target="_blank" rel="noopener">Statistics Canada</a> outlines when zoomed in (Statistics Canada Open Licence), via <a href="https://www.geoboundaries.org/" target="_blank" rel="noopener">geoBoundaries</a>');
     return parts.length ? `<p class="fine src">Source${parts.length > 1 ? 's' : ''}: ${parts.join(' · ')}</p>` : '';
   }
-  const placeSrc = id => (window.PLACE_SRC || {})[id] || [];
+  const placeSrc = id => (window.PLACE_SRC || {})[id] || (ITEMS[id] && ITEMS[id].src) || [];
 
   // ---------- fact card ----------
   const TAG = { where: 'Where it is', name: 'Name', native: 'In its own language', lang: 'Language', family: 'Language family', gov: 'Government',
@@ -967,7 +990,7 @@
       ${it.cap && !opt.brief ? `<p class="capline"><span class="tag">Capital</span> ${esc(it.cap)}</p>` : ''}
       <dl class="facts">${facts.map(([t, x]) => `<div><dt>${esc(TAG[t] || t)}</dt><dd>${esc(x)}</dd></div>`).join('')}</dl>
       ${animals}
-      ${sourcesHTML(placeSrc(it.id), facts.some(f => f[0] === 'where') && ((/^s-(US|CA)-/.exec(it.id) || [])[1] || (it.id === 'c-USA' ? 'US' : it.id === 'c-CAN' ? 'CA' : it.id === 'g-mojave-desert' ? 'MOJ' : true)))}
+      ${it.region === 'cal' ? sourcesHTML(placeSrc(it.id), 'CAL') : sourcesHTML(placeSrc(it.id), facts.some(f => f[0] === 'where') && ((/^s-(US|CA)-/.exec(it.id) || [])[1] || (it.id === 'c-USA' ? 'US' : it.id === 'c-CAN' ? 'CA' : it.id === 'g-mojave-desert' ? 'MOJ' : true)))}
     </article>`;
   }
 
@@ -1009,9 +1032,9 @@
       return `<li><button class="topic" data-hist><span class="tname">History: the United States, 1607–1959</span><span class="tmeta">${s.star ? '<span class="star">★</span>' : ''}<span class="bar"><span style="width:${pct}%"></span></span><span class="count">${s.done}/${s.total}</span></span></button></li>`; };
     show(`
       <div class="crumbs"><button class="link" id="t-up">${parent ? '‹ ' + esc(parent.parent ? parent.parent.name : 'All topics') : '‹ Home'}</button></div>
-      <h1 class="screen-title">${parent ? esc(parent.name) : 'Topics' + (REGIONS.length > 1 ? ': ' + esc(regionName(homeRegion())) : '')}</h1>
+      <h1 class="screen-title">${parent ? esc(parent.name) : 'Topics' + (REGIONS.length > 1 ? ': ' + esc(regionName(homeRegion()).replace(/^Spotlight: /, '')) : '')}</h1>
       ${parent ? `<div class="row"><button class="btn primary" id="t-practice">Practice this</button>${leavesUnder(parent).length === 1 || itemsUnder(parent).length <= 60 ? `<button class="btn" id="t-speed">Speed run</button>` : ''}</div>` : '<p class="fine">A gold star means every place in it was answered right on 3 different days. Keep it up, or after 3 months it fades.</p>'}
-      ${parent && parent.items ? `<ul class="itemlist">${parent.items.map(id => `<li class="${itemMastered(id, now) ? 'm' : player.seen[id] ? 's' : ''}">${esc(ITEMS[id].name)}</li>`).join('')}</ul>` : `<ul class="topics">${list.map(row).join('')}${parent || homeRegion() !== 'na' ? '' : histRow()}${parent ? '' : [homeRegion(), ...REGIONS.map(x => x.id).filter(r => r !== homeRegion())].filter(r => HistEras.has(r)).map(mapsRow).join('')}${parent ? '' : [homeRegion(), ...REGIONS.map(x => x.id).filter(r => r !== homeRegion())].filter(r => HistWorld.hasReg(r)).map(regRow).join('')}</ul>${parent ? '' : '<p class="fine"><button class="link" id="t-choose">Choose what’s in Today’s round</button></p>'}`}
+      ${parent && parent.items ? `<ul class="itemlist">${parent.items.map(id => `<li class="${itemMastered(id, now) ? 'm' : player.seen[id] ? 's' : ''}">${esc(ITEMS[id].name)}</li>`).join('')}</ul>` : `<ul class="topics">${list.map(row).join('')}${parent || homeRegion() !== 'na' ? '' : histRow()}${parent || inSpot() ? '' : [homeRegion(), ...REGIONS.map(x => x.id).filter(r => r !== homeRegion())].filter(r => HistEras.has(r)).map(mapsRow).join('')}${parent || inSpot() ? '' : [homeRegion(), ...REGIONS.map(x => x.id).filter(r => r !== homeRegion())].filter(r => HistWorld.hasReg(r)).map(regRow).join('')}</ul>${parent ? '' : '<p class="fine"><button class="link" id="t-choose">Choose what’s in Today’s round</button></p>'}`}
       ${parent ? `<label class="incl"><input type="checkbox" id="t-incl" ${topicOff(parent) ? '' : 'checked'} ${parent.parent && topicOff(parent.parent) ? 'disabled' : ''}> Include in Today’s round</label>` : ''}`);
     $('#t-up').onclick = () => parent ? renderTopics(parent.parent ? parent.parent.id : null) : renderHome();
     panel.querySelectorAll('.topic[data-id]').forEach(b => b.onclick = () => renderTopics(b.dataset.id));
@@ -1170,6 +1193,7 @@
       if (!here(it)) continue;
       if (['range', 'desert', 'plain', 'peninsula', 'island'].includes(it.kind)) L.push({ x: g.c[0], y: g.c[1], text: it.name, size: 12.5, cls: 'phys ' + it.kind, rank: -g.a, minZ: g.a > 2000 ? 0 : g.a > 300 ? 1.6 : 2.8 });
       else if (it.kind === 'sea' || it.kind === 'lake') L.push({ x: g.c[0], y: g.c[1], text: it.name, size: 13, cls: 'water', rank: -g.a, minZ: g.a > 3000 ? 0 : g.a > 200 ? 1.5 : 2.6 });
+      else if (it.kind === 'spot') L.push({ x: g.pt[0], y: g.pt[1], text: it.name, size: 10.5, cls: 'peak', rank: 6500, minZ: 2.2 });
       else if (it.kind === 'river') L.push({ x: g.c[0], y: g.c[1], text: it.name, size: 11.5, cls: 'water river', rank: 5000, minZ: 1.5 });
       else if (it.kind === 'peak') L.push({ x: g.pt[0], y: g.pt[1], text: '▲ ' + it.name, size: 11, cls: 'peak', rank: 6000, minZ: 2.2 });
     }
@@ -1199,7 +1223,7 @@
     $('#x-pol').onclick = () => { explore.layers = 'political'; explore.sel = null; renderExplore(); };
     $('#x-phy').onclick = () => { explore.layers = 'physical'; explore.sel = null; renderExplore(); };
     if ($('#x-his')) $('#x-his').onclick = () => { explore.sel = null; HistWorld.explore(); };
-    const kinds = physical ? ['peak', 'river', 'lake', 'sea', 'range', 'desert', 'plain', 'peninsula', 'island'] : ['city', 'state', 'named-island', 'country', 'sea'];
+    const kinds = physical ? ['peak', 'spot', 'river', 'lake', 'sea', 'range', 'desert', 'plain', 'peninsula', 'island'] : ['city', 'state', 'named-island', 'country', 'sea', 'region', 'road'];
     map.onTap = (mx, my) => {
       // States, provinces and cities can be tapped only once you've zoomed in far enough to see state names; before that a tap picks the country.
       const z = map.k / Math.min(map.vw / map.W, map.vh / map.H);
