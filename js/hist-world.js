@@ -516,7 +516,7 @@
     map.svg.querySelectorAll('g.layer-hist').forEach(g => { g.style.display = 'none'; });
     map.setLayerMode(['country', 'state', 'city'].includes(it.kind) ? 'political' : 'physical');
     map.setFocus(it.kind);
-    map.setCities(it.kind === 'city' ? near.map(o => ({ id: o.id, pt: o.geo.pt, cap: o.cap })) : []);
+    map.setCities(it.kind === 'city' ? near.map(o => ({ id: o.id, pt: o.geo.pt, cap: o.capRank })) : []);
     C.show(`${bar()}<p class="eyebrow">${C.esc(q.when || yr(q.y))}</p><p class="prompt" id="hq-ask">${C.esc(q.findQ)}</p><p class="hint">${it.kind === 'city' ? 'Tap its dot on today’s map.' : 'Tap it on today’s map.'} Pinch to zoom.</p>`);
     map.fit(boxAround(it), 30);
     map.onTap = (mx, my) => {

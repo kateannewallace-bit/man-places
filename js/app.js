@@ -28,6 +28,9 @@
       if (!c) { console.warn('No city point for', id, p.at); continue; }
       p.geo = { k: 'city', pt: c.pt, r: 1.2, c: c.pt, b: [c.pt[0] - 1.5, c.pt[1] - 1.5, c.pt[0] + 1.5, c.pt[1] + 1.5], a: 0 };
       p.pop = c.pop; p.region = c.region;
+      // A city's cap is its rank as a capital (2 national, 1 state), not a capital's name: kept apart so a capital
+      // city is never mistaken for a country with a capital (that froze rounds on Mexico City, Ottawa, Lima…).
+      if (typeof p.cap !== 'string') { p.capRank = p.cap || 0; delete p.cap; }
     } else {
       [p.region, p.geo] = geoOf(id);
       if (!p.geo) { console.warn('No shape for', id); continue; }
@@ -631,7 +634,7 @@
     const k = it.kind;
     map.setLayerMode(POLITICAL.has(k) ? 'political' : 'physical');
     map.setFocus(k);
-    if (k === 'city') map.setCities(cityPeers(it).map(c => ({ id: c.id, pt: c.geo.pt, cap: c.cap })));
+    if (k === 'city') map.setCities(cityPeers(it).map(c => ({ id: c.id, pt: c.geo.pt, cap: c.capRank })));
     else map.setCities([]);
     if (framing === 'scope') map.fit(scopeBox(it), 30);
     else map.fit(contextBox(it), 30);
@@ -1205,7 +1208,7 @@
     // The biggest n, plus the home towns, which always get a dot.
     // The biggest n always have a dot; the rest (state capitals, smaller towns) appear as you zoom in, with their names.
     const all = Object.values(ITEMS).filter(o => o.kind === 'city' && here(o)).sort((a, b) => (b.pop || 0) - (a.pop || 0));
-    return all.map((c, i) => ({ id: c.id, pt: c.geo.pt, cap: c.cap, minZ: i < n || c.home ? 0 : c.pop > 1.5e6 ? 2.2 : 3.5 }));
+    return all.map((c, i) => ({ id: c.id, pt: c.geo.pt, cap: c.capRank, minZ: i < n || c.home ? 0 : c.pop > 1.5e6 ? 2.2 : 3.5 }));
   }
   function renderExplore() {
     screen = 'explore';
