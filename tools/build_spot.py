@@ -35,7 +35,7 @@ G['R'] = 500 * 11
 pts = [G['proj'](*p) for p in CONF['box']]
 G['X0'] = min(p[0] for p in pts); G['Y0'] = min(p[1] for p in pts)
 G['W'] = max(p[0] for p in pts) - G['X0']; G['H'] = max(p[1] for p in pts) - G['Y0']
-G['M'] = 80
+G['M'] = 600   # neighbors drawn well past the frame, so a zoomed-out view never shows an empty edge
 G['keep_tiny'] = True
 exec(compile(dissolve_src, 'build_geo.py', 'exec'), G)
 P, poly_rings, path_poly, path_lines, bbox, area, label_point, lines_of, dp, rings_of, dissolve = (
@@ -103,6 +103,7 @@ for f in gj('usa-adm2-simplified'):
     g = f['geometry']; r = max((poly[0] for poly in rings_of(g)), key=len)
     mid = [sum(p[0] for p in r) / len(r), sum(p[1] for p in r) / len(r)]
     if any(inside_ll(mid, hr) for hr in home_rings): counties[f['properties']['shapeName']] = g
+    elif any(inside_ll(mid, poly[0]) for poly in rings_of(states['US-OR'])): counties['OR:' + f['properties']['shapeName']] = g   # (the 1941 State of Jefferson)
 
 # ---------- water ----------
 river_src = {}
@@ -115,6 +116,12 @@ for name in ('ne_10m_lakes', 'ne_10m_lakes_north_america'):
     for f in gj(name):
         n = f['properties'].get('name')
         if n and f['geometry']: lake_src.setdefault(n, []).append(f['geometry'])
+roads = {}
+for f in gj('ne_10m_roads'):
+    q = f['properties']
+    if f['geometry'] and q.get('level') in ('Interstate', 'Federal', 'State') and q.get('name'):
+        roads.setdefault((q['level'], q['name']), []).append(f['geometry'])
+ROAD_LEVEL = {'I': 'Interstate', 'US': 'Federal', 'SR': 'State'}
 lakes_all = []
 for gs in lake_src.values():
     for g in gs:
@@ -148,6 +155,21 @@ for tid, tname, places in S.TOPICS:
                 gs = [g for g in lake_src.get(n, []) if poly_rings(g, TOL, 0.02)]
                 if not gs: problems.append(f'{pid}: no lake "{n}"'); continue
                 F[pid] = poly_feat('lake', {'type': 'MultiPolygon', 'coordinates': [p for g in gs for p in rings_of(g)]}, TOL, 0.02)
+        elif shape.startswith('road:'):
+            lv, num = shape[5:].split('-')
+            ls = []
+            for g in roads.get((ROAD_LEVEL[lv], num), []):
+                for l in lines_of(g):
+                    if not l: continue
+                    # A state route number repeats from state to state (Oregon has a Route 99): keep this state's only.
+                    # Only the stretch in this state (the articles are "Interstate 5 in California"); this also keeps
+                    # state route numbers that repeat elsewhere (Oregon has a Route 99) off the map.
+                    if not any(inside_ll(l[len(l) // 2], hr) for hr in home_rings): continue
+                    ls.append(dp([P(x, y) for x, y in l], 0.3))
+            ls = [l for l in ls if any(in_frame(*q) for q in l)]
+            if not ls: problems.append(f'{pid}: no road {shape}'); continue
+            ps = [q for l in ls for q in l]; mid = max(ls, key=len); c = mid[len(mid) // 2]
+            F[pid] = {'k': 'road', 'd': path_lines(ls), 'c': [r1(c[0]), r1(c[1])], 'b': bbox(ps), 'a': 0}
         elif shape.startswith('epa:'):
             gs = [json.load(open(os.path.join(SRC, f'epa-l3-{c}.geojson')))['features'][0]['geometry'] for c in shape[4:].split(',')]
             g = dissolve(gs) if len(gs) > 1 else gs[0]

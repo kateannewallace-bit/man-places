@@ -648,7 +648,9 @@
     const m = Math.min(Math.max(w, h) * 1.6, Math.max(map.W, map.H) * 0.35) + 30;
     const cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2;
     // On a Spotlight map a point (Trinidad Head) still shows a good stretch of the state around it.
-    const s = Math.max(Math.max(w, h) + m, inSpot() ? Math.max(map.W, map.H) * 0.3 : 0);
+    let s = Math.max(Math.max(w, h) + m, inSpot() ? Math.max(map.W, map.H) * 0.3 : 0);
+    // A Spotlight map has nothing drawn past its frame: long places (Interstate 5) never zoom out beyond it.
+    if (inSpot() && s > Math.max(map.W, map.H)) return padBox(b, 0.06, 40);
     return [cx - s / 2, cy - s / 2, cx + s / 2, cy + s / 2];
   }
   const unionBox = bs => [Math.min(...bs.map(b => b[0])), Math.min(...bs.map(b => b[1])), Math.max(...bs.map(b => b[2])), Math.max(...bs.map(b => b[3]))];
