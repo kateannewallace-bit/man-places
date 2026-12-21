@@ -56,9 +56,15 @@ svg[data-focus="road"] .k-road { stroke-width: 2px; stroke-opacity: .9; }
 svg[data-layers="physical"] .k-road { stroke-opacity: .25; }
 .k-region { fill: transparent; stroke: none; }
 svg[data-focus="region"] .k-region { fill: rgba(168, 68, 42, .05); stroke: rgba(120, 80, 60, .45); stroke-width: 1px; stroke-dasharray: 3 2; }
-svg[data-layers="physical"] .k-spot, svg[data-focus="spot"] .k-spot { fill: #a8442a; stroke: var(--paper); stroke-width: .3px; }
+svg[data-layers="physical"] .k-spot, svg[data-focus="spot"] .k-spot, svg[data-focus="region"] .k-spot, svg[data-focus="sea"] .k-spot, svg[data-focus="route"] .k-spot { fill: #a8442a; stroke: var(--paper); stroke-width: .3px; }
 .hl-copy.k-road { stroke: #1fd65a; stroke-width: 5px !important; stroke-opacity: 1 !important; fill: none !important; filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff); }
 .hl-copy.k-road.mark-ok { stroke: var(--ok) !important; } .hl-copy.k-road.mark-wrong { stroke: var(--wrong) !important; }
+.k-route { fill: none; stroke: #4b86c5; stroke-width: 1.3px; stroke-opacity: .7; stroke-dasharray: 4 3; stroke-linecap: round; }
+svg[data-focus="route"] .k-route { stroke-width: 2px; stroke-opacity: .95; }
+.hl-copy.k-route { stroke: #1fd65a; stroke-width: 4px !important; stroke-opacity: 1 !important; stroke-dasharray: 7 4; fill: none !important; filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff); }
+.hl-copy.k-route.mark-ok { stroke: var(--ok) !important; } .hl-copy.k-route.mark-wrong { stroke: var(--wrong) !important; }
+svg[data-focus="battle"] .k-battle.pt { fill: #e0573a; stroke: #fff; stroke-width: .5px; }
+.founder-line { fill: none; stroke: #f2b632; stroke-width: 1.6px; stroke-dasharray: 5 3; vector-effect: non-scaling-stroke; pointer-events: none; }
 svg.map .hl-copy.k-region { fill: rgba(168, 68, 42, .3); stroke: var(--accent); stroke-width: 3px; stroke-linejoin: round; }
 .k-range, .k-desert, .k-plain, .k-peninsula, .k-island { fill: transparent; stroke: none; }
 .pt { fill: transparent; }

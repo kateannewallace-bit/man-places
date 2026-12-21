@@ -18,17 +18,17 @@
       document.head.appendChild(s);
     }));
   }
-  const REG_NAME = { na: 'North America', sa: 'South America', eu: 'Europe', af: 'Africa', as: 'Asia', oc: 'Oceania' };
+  const REG_NAME = { na: 'North America', sa: 'South America', eu: 'Europe', af: 'Africa', as: 'Asia', oc: 'Oceania', grc: 'Ancient Greece' };
   const erasOf = reg => (ERAS()[reg] || []).filter(e => (e.units || []).length);
   const has = reg => erasOf(reg).length > 0;
   const eraById = id => { for (const r in ERAS()) for (const e of ERAS()[r]) if (e.id === id) return Object.assign(e, { reg: r }); return null; };
   const label = e => e.y < 0 ? `${(-e.y).toLocaleString('en-US')} BCE` : e.y < 1000 ? `${e.y} CE` : String(e.y);
   const eraName = e => `${label(e)}: ${e.title}`;
-  const theOf = n => /^The /.test(n) ? '' : /(Empire|Kingdom|Republic|Union|Commonwealth|States|Caliphate|Sultanate|Khanate|Confederacy|Confederation|Shogunate|Horde|Order|Raj|dynasty|Khaganate|Territory|Colony)$|^(Kingdom|Grand|Duchy|Principality|Republic|Holy|Empire|Viceroyalty|Union|Province|Colony)\b/.test(n) && !/^(Japan|Korea)$/.test(n) ? 'the ' : '';
+  const theOf = n => /^The /.test(n) ? '' : /(Empire|Kingdom|Republic|Union|Commonwealth|States|Caliphate|Sultanate|Khanate|Confederacy|Confederation|Shogunate|Horde|Order|Raj|dynasty|Khaganate|Territory|Colony|League|city-states|Etruscans)$|^(Kingdom|Grand|Duchy|Principality|Republic|Holy|Empire|Viceroyalty|Union|Province|Colony)\b/.test(n) && !/^(Japan|Korea)$/.test(n) ? 'the ' : '';
   // The word in "Which ___ is this?"
   const kindOf = (u, e) => /Empire$|Khaganate$/.test(u.n) ? 'empire' : /^Kingdom|Kingdom$/.test(u.n) ? 'kingdom' : /Caliphate$/.test(u.n) ? 'caliphate'
     : /Khanate$|Horde$/.test(u.n) ? 'khanate' : /Sultanate$/.test(u.n) ? 'sultanate' : /dynasty$/.test(u.n) ? 'Chinese dynasty' : /^Viceroyalty/.test(u.n) ? 'viceroyalty'
-    : e.y >= 1800 ? 'country or colony' : 'state';
+    : /League$/.test(u.n) ? 'alliance' : e.y >= 1800 ? 'country or colony' : 'state';
 
   // ---------- progress ----------
   const skillsOf = () => C.kid() ? ['where'] : ['where', 'name'];
@@ -122,7 +122,8 @@
   const eraBox = e => { const bs = e.units.filter(u => u._s.length).map(u => clipBox(boxOf(u))); return [Math.min(...bs.map(b => b[0])), Math.min(...bs.map(b => b[1])), Math.max(...bs.map(b => b[2])), Math.max(...bs.map(b => b[3]))]; };
   function fitAround(u) {
     const b = clipBox(boxOf(u)), E = eraBox(cur);
-    const w = Math.max(b[2] - b[0], (E[2] - E[0]) * 0.45), h = Math.max(b[3] - b[1], (E[3] - E[1]) * 0.45);
+    const f = cur.reg === 'grc' ? 0.2 : 0.45;   // Greece's leagues are small beside Persia
+    const w = Math.max(b[2] - b[0], (E[2] - E[0]) * f), h = Math.max(b[3] - b[1], (E[3] - E[1]) * f);
     const cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2;
     map.fit([cx - w * 0.75, cy - h * 0.75, cx + w * 0.75, cy + h * 0.75], 30);
   }
@@ -169,7 +170,7 @@
   function cardHTML(u, e) {
     const c = histCard(u, e);
     const src = [...new Set([...(c ? c.src : []), ...u.src])];
-    const facts = c ? (c.facts || []).filter(f => f[0] !== 'where' || !C.kid()).slice(0, C.kid() ? 1 : 3).map(f => `<p>${C.esc(f[1])}</p>`).join('') : '';
+    const facts = (u.facts || (c && c.facts) || []).filter(f => f[0] !== 'where' || !C.kid()).slice(0, C.kid() ? 1 : 3).map(f => `<p>${C.esc(f[1])}</p>`).join('');
     return `<article class="card"><h2 class="place">${C.esc(u.n)}</h2><p class="sub">${c && c.sub ? C.esc(c.sub) + ' · ' : ''}Map of ${C.esc(label(e))}</p>${facts}${sources(src)}</article>`;
   }
 

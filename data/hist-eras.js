@@ -4710,5 +4710,511 @@ window.HIST_ERAS = {
 }
 ]
 }
+],
+"grc": [
+{
+"id": "grc-bc1300",
+"snap": "bc1300",
+"y": -1300,
+"title": "Mycenaean Greece",
+"units": [
+{
+"id": "grc-bc1300-mycenaean-greece",
+"n": "Mycenaean Greece",
+"m": [
+"Greek city-states"
+],
+"src": [
+"Mycenaean Greece"
+],
+"facts": [
+[
+"fact",
+"The last phase of the Bronze Age in Greece, about 1750 to 1050 BC: the first Greek civilization, with palaces, cities and writing."
+],
+[
+"fact",
+"Its palaces stood at Mycenae, Tiryns, Pylos, Thebes, Orchomenos, Iolcos and Knossos."
+]
+]
+},
+{
+"id": "grc-bc1300-hittite-empire",
+"n": "Hittite Empire",
+"m": [
+"Hittites"
+],
+"src": [
+"Hittites"
+],
+"facts": [
+[
+"fact",
+"An Anatolian people with one of the first great civilizations of the Bronze Age. Their capital was Hattusa."
+]
+]
+},
+{
+"id": "grc-bc1300-egypt",
+"n": "Egypt",
+"m": [
+"Egypt"
+],
+"src": [
+"New Kingdom of Egypt"
+],
+"facts": [
+[
+"fact",
+"The New Kingdom, also called the Egyptian Empire, from the 16th to the 11th century BC."
+]
+]
+}
+]
+},
+{
+"id": "grc-bc500",
+"snap": "bc500",
+"y": -500,
+"title": "Before the Persian Wars",
+"units": [
+{
+"id": "grc-bc500-greek-city-states",
+"n": "Greek city-states",
+"m": [
+"Greek city-states"
+],
+"src": [
+"Archaic Greece"
+],
+"facts": [
+[
+"fact",
+"By 500 BC the Greeks had settled across the Mediterranean and the Black Sea, in a trade network that spanned the whole Mediterranean."
+]
+]
+},
+{
+"id": "grc-bc500-persian-empire",
+"n": "Persian Empire",
+"m": [
+"Achaemenid Empire"
+],
+"src": [
+"Achaemenid Empire"
+],
+"facts": [
+[
+"fact",
+"Founded by Cyrus the Great in 550 BC. The largest empire of its time, from the Balkans and Cyrenaica to the Indus Valley."
+]
+]
+},
+{
+"id": "grc-bc500-carthage",
+"n": "Carthage",
+"m": [
+"Carthaginian Empire"
+],
+"src": [
+"Ancient Carthage"
+],
+"facts": [
+[
+"fact",
+"Settled around 814 BC by merchants from Tyre, in today’s Tunisia. It came to rule the western Mediterranean."
+]
+]
+},
+{
+"id": "grc-bc500-etruscans",
+"n": "Etruscans",
+"m": [
+"Etrurians"
+],
+"src": [
+"Etruscan civilization"
+],
+"facts": [
+[
+"fact",
+"A federation of city-states in Etruria, roughly today’s Tuscany, with their own language and culture."
+]
+]
+}
+]
+},
+{
+"id": "grc-bc480",
+"snap": "bc480",
+"y": -480,
+"title": "The Persian Wars",
+"units": [
+{
+"id": "grc-bc480-hellenic-league",
+"n": "Hellenic League",
+"m": [
+"Hellenic League"
+],
+"src": [
+"Battle of Plataea"
+],
+"facts": [
+[
+"fact",
+"The alliance led by Sparta, with Athens, Corinth, Tegea, Megara and other city-states, that beat the Persians in 480 and 479 BC."
+],
+[
+"map",
+"Drawn as circles around the members its sources name."
+]
+]
+},
+{
+"id": "grc-bc480-persian-empire",
+"n": "Persian Empire",
+"m": [
+"Achaemenid Empire"
+],
+"src": [
+"Greco-Persian Wars"
+],
+"facts": [
+[
+"fact",
+"Persia ruled Ionia from 547 BC. Xerxes invaded Greece in 480 BC with one of the largest armies of the ancient world."
+]
+]
+},
+{
+"id": "grc-bc480-carthage",
+"n": "Carthage",
+"m": [
+"Carthaginian Empire"
+],
+"src": [
+"Battle of Himera (480 BC)"
+],
+"facts": [
+[
+"fact",
+"In 480 BC the Greeks of Sicily, led by Gelon of Syracuse, beat Carthage at Himera."
+]
+]
+}
+]
+},
+{
+"id": "grc-bc431",
+"snap": "bc431",
+"y": -431,
+"title": "The Peloponnesian War",
+"units": [
+{
+"id": "grc-bc431-delian-league",
+"n": "Delian League",
+"m": [
+"Delian League"
+],
+"src": [
+"Delian League"
+],
+"facts": [
+[
+"fact",
+"An alliance of 150 to 330 Greek city-states led by Athens, founded in 478 BC. It became an Athenian empire across the Aegean."
+],
+[
+"map",
+"Drawn as circles around the members its article names."
+]
+]
+},
+{
+"id": "grc-bc431-peloponnesian-league",
+"n": "Peloponnesian League",
+"m": [
+"Peloponnesian League"
+],
+"src": [
+"Peloponnesian League"
+],
+"facts": [
+[
+"fact",
+"The alliance led by Sparta, centered on the Peloponnese, from about 550 to 366 BC. Athens’ rival in the Peloponnesian War."
+],
+[
+"map",
+"Drawn as circles around the members its article names."
+]
+]
+},
+{
+"id": "grc-bc431-persian-empire",
+"n": "Persian Empire",
+"m": [
+"Achaemenid Empire"
+],
+"src": [
+"Achaemenid Empire"
+],
+"facts": [
+[
+"fact",
+"Still the largest empire of its time, from the Balkans to the Indus Valley."
+]
+]
+}
+]
+},
+{
+"id": "grc-bc323",
+"snap": "bc323",
+"y": -323,
+"title": "Alexander’s empire",
+"units": [
+{
+"id": "grc-bc323-empire-of-alexander",
+"n": "Empire of Alexander",
+"m": [
+"Empire of Alexander"
+],
+"src": [
+"Wars of Alexander the Great"
+],
+"facts": [
+[
+"fact",
+"From 336 to 323 BC Alexander conquered the Persian Empire and marched as far as the Indus Valley."
+]
+]
+},
+{
+"id": "grc-bc323-carthage",
+"n": "Carthage",
+"m": [
+"Carthaginian Empire"
+],
+"src": [
+"Ancient Carthage"
+],
+"facts": [
+[
+"fact",
+"Still the great power of the western Mediterranean."
+]
+]
+},
+{
+"id": "grc-bc323-rome",
+"n": "Rome",
+"m": [
+"Rome"
+],
+"src": [
+"Roman Republic"
+],
+"facts": [
+[
+"fact",
+"The Roman Republic, still mostly in Italy. It would later rule the whole Mediterranean."
+]
+]
+},
+{
+"id": "grc-bc323-bosporan-kingdom",
+"n": "Bosporan Kingdom",
+"m": [
+"Bosporan Kingdom"
+],
+"src": [
+"Bosporan Kingdom"
+],
+"facts": [
+[
+"fact",
+"A Greek and Scythian kingdom on the Strait of Kerch, in the Crimea. It grew rich selling wheat and fish."
+]
+]
+}
+]
+},
+{
+"id": "grc-bc301",
+"snap": "bc301",
+"y": -301,
+"title": "Alexander’s successors",
+"units": [
+{
+"id": "grc-bc301-kingdom-of-cassander",
+"n": "Kingdom of Cassander",
+"m": [
+"Kingdom of Kassander"
+],
+"src": [
+"Cassander"
+],
+"facts": [
+[
+"fact",
+"Cassander, one of the generals who fought over Alexander’s empire, ruled Macedonia and southern Greece."
+]
+]
+},
+{
+"id": "grc-bc301-kingdom-of-lysimachus",
+"n": "Kingdom of Lysimachus",
+"m": [
+"Kingdom of Lysimachus"
+],
+"src": [
+"Lysimachus"
+],
+"facts": [
+[
+"fact",
+"Lysimachus, one of Alexander’s bodyguards, became king of Thrace in 306 BC and of western Asia Minor in 301 BC."
+]
+]
+},
+{
+"id": "grc-bc301-ptolemaic-kingdom",
+"n": "Ptolemaic Kingdom",
+"m": [
+"Ptolemaic Kingdom"
+],
+"src": [
+"Ptolemaic Kingdom"
+],
+"facts": [
+[
+"fact",
+"A Greek kingdom in Egypt, founded in 305 BC by Ptolemy I. Its capital was Alexandria. It lasted until Cleopatra VII."
+]
+]
+},
+{
+"id": "grc-bc301-seleucid-empire",
+"n": "Seleucid Empire",
+"m": [
+"Seleucid Kingdom"
+],
+"src": [
+"Seleucid Empire"
+],
+"facts": [
+[
+"fact",
+"A Greek state in West Asia founded by Seleucus I in 312 BC. It was ruled from Seleucia and later Antioch."
+]
+]
+}
+]
+},
+{
+"id": "grc-bc200",
+"snap": "bc200",
+"y": -200,
+"title": "The Hellenistic kingdoms",
+"units": [
+{
+"id": "grc-bc200-macedon",
+"n": "Macedon",
+"m": [
+"Macedon and Hellenic League"
+],
+"src": [
+"Antigonid dynasty"
+],
+"facts": [
+[
+"fact",
+"Ruled by the Antigonid kings, who held much of Hellenistic Greece."
+]
+]
+},
+{
+"id": "grc-bc200-ptolemaic-kingdom",
+"n": "Ptolemaic Kingdom",
+"m": [
+"Ptolemaic Kingdom"
+],
+"src": [
+"Ptolemaic Kingdom"
+],
+"facts": [
+[
+"fact",
+"The Greek kingdom of Egypt, ruled from Alexandria, a great center of Greek culture."
+]
+]
+},
+{
+"id": "grc-bc200-seleucid-empire",
+"n": "Seleucid Empire",
+"m": [
+"Seleucid Kingdom"
+],
+"src": [
+"Seleucid Empire"
+],
+"facts": [
+[
+"fact",
+"The Greek state in West Asia, ruled from Antioch."
+]
+]
+},
+{
+"id": "grc-bc200-kingdom-of-pergamon",
+"n": "Kingdom of Pergamon",
+"m": [
+"Pergamon"
+],
+"src": [
+"Kingdom of Pergamon"
+],
+"facts": [
+[
+"fact",
+"A Greek kingdom ruling much of western Asia Minor from its capital, Pergamon."
+]
+]
+},
+{
+"id": "grc-bc200-rome",
+"n": "Rome",
+"m": [
+"Rome"
+],
+"src": [
+"Roman Republic"
+],
+"facts": [
+[
+"fact",
+"The Roman Republic was spreading its power across the Mediterranean."
+]
+]
+},
+{
+"id": "grc-bc200-carthage",
+"n": "Carthage",
+"m": [
+"Carthage"
+],
+"src": [
+"Ancient Carthage"
+],
+"facts": [
+[
+"fact",
+"Carthage, in today’s Tunisia, had just lost the Second Punic War (218–201 BC) to Rome."
+]
+]
+}
+]
+}
 ]
 };

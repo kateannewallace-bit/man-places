@@ -11,7 +11,8 @@
   const GEOS = window.GEOS || { na: GEO };
   const REGIONS = [{ id: 'na', name: 'North America' }, { id: 'sa', name: 'South America' }, { id: 'eu', name: 'Europe' }, { id: 'af', name: 'Africa' }, { id: 'as', name: 'Asia' }, { id: 'oc', name: 'Oceania' }, { id: 'an', name: 'Antarctica' }].filter(r => GEOS[r.id]);
   // Spotlights: small, detailed maps learned like a continent (their own Topics, rounds and stars), opened from the Spotlight tile.
-  const SPOTS = [{ id: 'cal', name: 'California', sub: 'Coast, rivers, mountains, cities, regions and highways' }].filter(r => GEOS[r.id]);
+  const SPOTS = [{ id: 'cal', name: 'California', sub: 'Coast, rivers, mountains, cities, regions and highways' },
+    { id: 'grc', name: 'Ancient Greece', sub: 'Cities, colonies, regions, islands, battles, sea routes and eras' }].filter(r => GEOS[r.id]);
   const cityIndex = {};
   for (const r in GEOS) for (const c of GEOS[r].cities) {
     const k = c.n + '|' + c.a3;
@@ -76,6 +77,7 @@
   const skillsFor = it => {
     const s = ['where', 'name'];
     if (it.cap) s.push('capital');
+    if (foundersOf(it).length && !kid()) s.push('founder');   // a Greek colony: which city founded it
     return s;
   };
   const cardId = (id, skill) => id + '|' + skill;
@@ -509,6 +511,7 @@
       ev.push({ pos: i * 3, s: { t: 'intro', id } });
       ev.push({ pos: i * 3 + 2.5, s: { t: 'q', card: cardId(id, 'where'), first: true } });
       ev.push({ pos: i * 3 + 6.5, s: { t: 'q', card: cardId(id, 'name'), first: true } });
+      if (skillsFor(ITEMS[id]).includes('founder')) ev.push({ pos: i * 3 + 8.5, s: { t: 'q', card: cardId(id, 'founder'), first: true } });
     });
     const span = Math.max(fresh.length * 3 + 7, picks.length);
     shuffle(picks).forEach((k, j) => ev.push({ pos: (j + 0.5) * span / Math.max(1, picks.length) + 0.01, s: { t: 'q', card: k } }));
@@ -687,7 +690,7 @@
   }
   const KIND_WORD = { country: 'place', state: 'state or province', sea: 'body of water', lake: 'lake', river: 'river', range: 'mountain range',
     desert: 'region', plain: 'region', peninsula: 'peninsula', island: 'island or island group', peak: 'mountain', city: 'city',
-    spot: 'place', region: 'region', road: 'highway' };
+    spot: 'place', region: 'region', road: 'highway', battle: 'battle site', route: 'sea route' };
 
   function ask(id, skill, s) {
     const it = ITEMS[id];
@@ -706,6 +709,25 @@
         if (!hitId && !inside) return; // tapped somewhere that isn't a candidate: ignore, no penalty
         map.onTap = null;
         answer(it, skill, hitId === id || inside, inside ? id : hitId);
+      };
+      return;
+    }
+    if (skill === 'founder') {
+      // "Which city founded Massalia?": tap it among the cities that founded colonies.
+      const Fs = foundersOf(it);
+      stage(it, 'context');
+      map.setLayerMode('political'); map.setFocus('city');
+      const ids = founderIds();
+      map.setCities(ids.filter(x => ITEMS[x].kind === 'city').map(x => ({ id: x, pt: ITEMS[x].geo.pt })));
+      map.fit(padBox(unionBox(ids.map(x => ITEMS[x].geo.b).concat([it.geo.b])), 0.05, 40), 30);
+      map.mark(id, 'mark-dim');
+      map.setLabels([{ x: it.geo.c[0], y: it.geo.c[1], text: it.name, size: 15, cls: 'answer city', always: true, rank: -1, dot: true }]);
+      show(`${progressBar()}<p class="prompt">Which city founded <b>${esc(it.name)}</b>?</p><p class="hint">Tap it on the map. Pinch to zoom.</p>`);
+      map.onTap = (mx, my) => {
+        const h = map.hit(mx, my, ids);
+        if (!h) return;
+        map.onTap = null;
+        answer(it, skill, Fs.some(f => f.id === h), h);
       };
       return;
     }
@@ -794,12 +816,14 @@
     // A miss comes back once near the end of the round.
     if (!ok && !s.retry) round.steps.splice(Math.min(round.steps.length, round.i + 5), 0, { t: 'q', card: key, retry: true });
     map.clearMarks();
+    if (skill === 'founder') return answerFounder(it, ok, tappedId);
     if (tappedId && !ok) map.mark(tappedId, 'mark-wrong');
     map.mark(it.id, ok ? 'mark-ok' : 'mark');
     const tapped = tappedId && !ok ? ITEMS[tappedId] : null;
     // A wrong tap: show both places, the one tapped in purple with its name, so the mix-up can be seen.
     if (skill === 'where' && !ok) map.fit(tapped && tapped.geo ? unionBox([contextBox(it), padBox(tapped.geo.b, 0.3, 20)]) : contextBox(it), 30);
     labelAfter(it, tapped);
+    founderLine(it);
     const head = ok
       ? `<p class="verdict ok">${pickLine(kid() ? ['Yes!', 'That’s it!', 'Right!', 'Well found!'] : ['Right.', 'Correct.', 'Yes.'])}${m && !m.exact ? ` <span class="fine">(spelled ${esc(skill === 'capital' ? it.cap : it.name)})</span>` : ''}</p>`
       : `<p class="verdict no">${tapped ? `That’s ${esc(tapped.name)}. ` : given ? `Not ${esc(given)}. ` : ''}This is <b>${esc(skill === 'capital' ? it.cap : it.name)}</b>${skill === 'capital' ? `, the capital of ${esc(it.name)}` : ''}.</p>`;
@@ -837,6 +861,43 @@
       };
     }
   }
+  // ---------- Greek colonies and their founding cities ----------
+  // A colony's founding cities (two for a few, Cumae's Chalcis and Eretria): either answer counts.
+  const foundersOf = it => [].concat(it.founder || []).map(f => ITEMS[f]).filter(Boolean);
+  const founderIds = () => [...new Set(Object.values(ITEMS).flatMap(o => foundersOf(o).map(f => f.id)))];
+  // A thin curved line across the sea from a colony back to the city that founded it (or, for a founding city,
+  // out to all its colonies).
+  function founderLine(it) {
+    const pairs = [];
+    for (const f of foundersOf(it)) pairs.push([it, f]);
+    for (const o of Object.values(ITEMS)) if (foundersOf(o).includes(it)) pairs.push([o, it]);
+    for (const [a, b] of pairs) {
+      const [x1, y1] = a.geo.c, [x2, y2] = b.geo.c, mx = (x1 + x2) / 2, my = (y1 + y2) / 2, d = Math.hypot(x2 - x1, y2 - y1);
+      const cx = mx - (y2 - y1) * 0.18, cy = my + (x2 - x1) * 0.18;
+      const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      p.setAttribute('d', `M${x1},${y1}Q${cx},${cy} ${x2},${y2}`); p.setAttribute('class', 'founder-line');
+      if (d > 0) map.layers.hl.appendChild(p);
+    }
+    return pairs.length;
+  }
+  function answerFounder(it, ok, tappedId) {
+    const Fs = foundersOf(it), tapped = !ok && tappedId ? ITEMS[tappedId] : null;
+    const both = Fs.map(f => f.name).join(' and ');
+    if (tapped) map.mark(tapped.id, 'mark-wrong');
+    for (const f of Fs) map.mark(f.id, ok ? 'mark-ok' : 'mark');
+    map.mark(it.id, 'mark-dim');
+    map.fit(padBox(unionBox([it.geo.b, ...Fs.map(f => f.geo.b)].concat(tapped ? [tapped.geo.b] : [])), 0.2, 60), 30);
+    const L = [...Fs.map(f => ({ x: f.geo.c[0], y: f.geo.c[1], text: f.name, size: 16, cls: 'answer city', always: true, rank: -1, dot: true })),
+      { x: it.geo.c[0], y: it.geo.c[1], text: it.name, size: 14, cls: 'city', always: true, rank: 0, dot: true }];
+    if (tapped) L.push({ x: tapped.geo.c[0], y: tapped.geo.c[1], text: tapped.name, size: 14, cls: 'tapped city', always: true, rank: -0.5, dot: true });
+    map.setLabels(L);
+    founderLine(it);
+    const head = ok ? `<p class="verdict ok">${pickLine(['Right.', 'Correct.', 'Yes.'])} ${esc(both)} founded ${esc(it.name)}.</p>`
+      : `<p class="verdict no">${tapped ? `That’s ${esc(tapped.name)}. ` : ''}${esc(it.name)} was founded by <b>${esc(both)}</b>.</p>`;
+    show(`${progressBar()}${head}${factCard(it, { brief: !ok })}<button class="btn primary big" id="next">Next</button>`);
+    $('#next').onclick = () => { round.i++; step(); };
+  }
+
   // Mapotaur speaks up during a round only for a good streak.
   const STREAK = { 3: 'Three in a row. The map is starting to trust you.', 5: 'Five! I have not seen footwork like that since the labyrinth.',
     8: 'Eight in a row. You walk this map like it is your own house.', 12: 'Twelve. I am going to write this down.', 20: 'Twenty in a row. I have run out of things to say. That almost never happens.' };
@@ -881,6 +942,7 @@
     stage(it, 'context');
     map.mark(id, 'mark');
     labelAfter(it);
+    founderLine(it);
     show(`${progressBar()}<p class="eyebrow">${kid() ? 'A new place to meet' : 'New'}</p>${factCard(it, { intro: true })}<button class="btn primary big" id="next">Got it</button>`);
     $('#next').onclick = () => { round.i++; step(); };
   }
@@ -960,6 +1022,9 @@
     if (map === 'MOJ') parts.push('<a href="https://www.epa.gov/eco-research/ecoregions" target="_blank" rel="noopener">U.S. EPA</a> outline (Mojave Basin and Range ecoregion)');
     // Spotlight: California (tools/build_spot.py).
     if (map === 'CAL') parts.splice(parts.length - 1, 1, 'map from <a href="https://www.census.gov/" target="_blank" rel="noopener">U.S. Census Bureau</a> outlines via <a href="https://www.geoboundaries.org/" target="_blank" rel="noopener">geoBoundaries</a>, <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> rivers, lakes and roads, <a href="https://www.epa.gov/eco-research/ecoregions" target="_blank" rel="noopener">U.S. EPA</a> ecoregions and Wikipedia’s coordinates');
+    // Spotlight: Ancient Greece (tools/build_spot_grc.py). Sea routes are drawn by hand along the coasts their articles name.
+    if (map === 'GRC') parts.splice(parts.length - 1, 1, '<a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> coasts and seas, Wikipedia’s coordinates');
+    if (map === 'GRC-R') parts.splice(parts.length - 1, 1, 'route drawn approximately along the coasts and straits named here, on <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> coasts');
     if (map === 'CA') parts.push('<a href="https://www.statcan.gc.ca/" target="_blank" rel="noopener">Statistics Canada</a> outlines when zoomed in (Statistics Canada Open Licence), via <a href="https://www.geoboundaries.org/" target="_blank" rel="noopener">geoBoundaries</a>');
     return parts.length ? `<p class="fine src">Source${parts.length > 1 ? 's' : ''}: ${parts.join(' · ')}</p>` : '';
   }
@@ -968,7 +1033,8 @@
   // ---------- fact card ----------
   const TAG = { where: 'Where it is', name: 'Name', native: 'In its own language', lang: 'Language', family: 'Language family', gov: 'Government',
     trade: 'Trade', next: 'Neighbors', water: 'Rivers & borders', people: 'People', history: 'History', nature: 'Nature',
-    belongs: 'Belongs to', size: 'Size', fact: 'Did you know?', cap: 'Capital', geo: 'Geology', map: 'On this map' };
+    belongs: 'Belongs to', size: 'Size', fact: 'Did you know?', cap: 'Capital', geo: 'Geology', map: 'On this map',
+    founded: 'Founded by', battle: 'The battle', today: 'Today' };
   function factCard(it, opt = {}) {
     let facts = (it.facts || []).slice();
     // Countries show the core five first, then a rotating extra; others show all they have.
@@ -995,7 +1061,7 @@
       ${it.cap && !opt.brief ? `<p class="capline"><span class="tag">Capital</span> ${esc(it.cap)}</p>` : ''}
       <dl class="facts">${facts.map(([t, x]) => `<div><dt>${esc(TAG[t] || t)}</dt><dd>${esc(x)}</dd></div>`).join('')}</dl>
       ${animals}
-      ${it.region === 'cal' ? sourcesHTML(placeSrc(it.id), 'CAL') : sourcesHTML(placeSrc(it.id), facts.some(f => f[0] === 'where') && ((/^s-(US|CA)-/.exec(it.id) || [])[1] || (it.id === 'c-USA' ? 'US' : it.id === 'c-CAN' ? 'CA' : it.id === 'g-mojave-desert' ? 'MOJ' : true)))}
+      ${it.region === 'cal' ? sourcesHTML(placeSrc(it.id), 'CAL') : it.region === 'grc' ? sourcesHTML(placeSrc(it.id), it.kind === 'route' && !it.geo.pt ? 'GRC-R' : 'GRC') : sourcesHTML(placeSrc(it.id), facts.some(f => f[0] === 'where') && ((/^s-(US|CA)-/.exec(it.id) || [])[1] || (it.id === 'c-USA' ? 'US' : it.id === 'c-CAN' ? 'CA' : it.id === 'g-mojave-desert' ? 'MOJ' : true)))}
     </article>`;
   }
 
@@ -1032,14 +1098,14 @@
       return `<li><button class="topic" data-reghist="${r}"><span class="tname">History: ${esc(regionName(r))}</span><span class="tmeta">${s.star ? '<span class="star">★</span>' : ''}<span class="bar"><span style="width:${pct}%"></span></span><span class="count">${s.done}/${s.total}</span></span></button></li>`; };
     // History maps: each continent's eras, learned like ordinary geography (js/hist-eras.js).
     const mapsRow = r => { const s = HistEras.status(player, 'he-' + r); const pct = Math.round(100 * s.done / Math.max(1, s.total));
-      return `<li><button class="topic" data-histmaps="${r}"><span class="tname">History maps: ${esc(regionName(r))}</span><span class="tmeta">${s.star ? '<span class="star">★</span>' : ''}<span class="bar"><span style="width:${pct}%"></span></span><span class="count">${s.done}/${s.total}</span></span></button></li>`; };
+      return `<li><button class="topic" data-histmaps="${r}"><span class="tname">History maps: ${esc(HistEras.regName(r) || regionName(r))}</span><span class="tmeta">${s.star ? '<span class="star">★</span>' : ''}<span class="bar"><span style="width:${pct}%"></span></span><span class="count">${s.done}/${s.total}</span></span></button></li>`; };
     const histRow = () => { const s = History.status(player); const pct = Math.round(100 * s.done / Math.max(1, s.total));
       return `<li><button class="topic" data-hist><span class="tname">History: the United States, 1607–1959</span><span class="tmeta">${s.star ? '<span class="star">★</span>' : ''}<span class="bar"><span style="width:${pct}%"></span></span><span class="count">${s.done}/${s.total}</span></span></button></li>`; };
     show(`
       <div class="crumbs"><button class="link" id="t-up">${parent ? '‹ ' + esc(parent.parent ? parent.parent.name : 'All topics') : '‹ Home'}</button></div>
       <h1 class="screen-title">${parent ? esc(parent.name) : 'Topics' + (REGIONS.length > 1 ? ': ' + esc(regionName(homeRegion()).replace(/^Spotlight: /, '')) : '')}</h1>
       ${parent ? `<div class="row"><button class="btn primary" id="t-practice">Practice this</button>${leavesUnder(parent).length === 1 || itemsUnder(parent).length <= 60 ? `<button class="btn" id="t-speed">Speed run</button>` : ''}</div>` : '<p class="fine">A gold star means every place in it was answered right on 3 different days. Keep it up, or after 3 months it fades.</p>'}
-      ${parent && parent.items ? `<ul class="itemlist">${parent.items.map(id => `<li class="${itemMastered(id, now) ? 'm' : player.seen[id] ? 's' : ''}">${esc(ITEMS[id].name)}</li>`).join('')}</ul>` : `<ul class="topics">${list.map(row).join('')}${parent || homeRegion() !== 'na' ? '' : histRow()}${parent || inSpot() ? '' : [homeRegion(), ...REGIONS.map(x => x.id).filter(r => r !== homeRegion())].filter(r => HistEras.has(r)).map(mapsRow).join('')}${parent || inSpot() ? '' : [homeRegion(), ...REGIONS.map(x => x.id).filter(r => r !== homeRegion())].filter(r => HistWorld.hasReg(r)).map(regRow).join('')}</ul>${parent ? '' : '<p class="fine"><button class="link" id="t-choose">Choose what’s in Today’s round</button></p>'}`}
+      ${parent && parent.items ? `<ul class="itemlist">${parent.items.map(id => `<li class="${itemMastered(id, now) ? 'm' : player.seen[id] ? 's' : ''}">${esc(ITEMS[id].name)}</li>`).join('')}</ul>` : `<ul class="topics">${list.map(row).join('')}${parent || homeRegion() !== 'na' ? '' : histRow()}${parent ? '' : (inSpot() ? [homeRegion()] : [homeRegion(), ...REGIONS.map(x => x.id).filter(r => r !== homeRegion())]).filter(r => HistEras.has(r)).map(mapsRow).join('')}${parent || inSpot() ? '' : [homeRegion(), ...REGIONS.map(x => x.id).filter(r => r !== homeRegion())].filter(r => HistWorld.hasReg(r)).map(regRow).join('')}</ul>${parent ? '' : '<p class="fine"><button class="link" id="t-choose">Choose what’s in Today’s round</button></p>'}`}
       ${parent ? `<label class="incl"><input type="checkbox" id="t-incl" ${topicOff(parent) ? '' : 'checked'} ${parent.parent && topicOff(parent.parent) ? 'disabled' : ''}> Include in Today’s round</label>` : ''}`);
     $('#t-up').onclick = () => parent ? renderTopics(parent.parent ? parent.parent.id : null) : renderHome();
     panel.querySelectorAll('.topic[data-id]').forEach(b => b.onclick = () => renderTopics(b.dataset.id));
@@ -1219,7 +1285,7 @@
     map.setCities(physical ? [] : cityDots(40));
     map.setLabels(physical ? physicalLabels() : politicalLabels());
     const sel = explore.sel && ITEMS[explore.sel];
-    if (sel) map.mark(sel.id, 'mark');
+    if (sel) { map.mark(sel.id, 'mark'); founderLine(sel); }
     show(`
       <div class="crumbs"><button class="link" id="x-home">‹ Home</button></div>
       <div class="seg"><button class="${!physical ? 'on' : ''}" id="x-pol">Political</button><button class="${physical ? 'on' : ''}" id="x-phy">Physical</button>${map.region === 'na' || HistWorld.has(map.region) ? '<button id="x-his">History</button>' : ''}</div>
@@ -1228,7 +1294,7 @@
     $('#x-pol').onclick = () => { explore.layers = 'political'; explore.sel = null; renderExplore(); };
     $('#x-phy').onclick = () => { explore.layers = 'physical'; explore.sel = null; renderExplore(); };
     if ($('#x-his')) $('#x-his').onclick = () => { explore.sel = null; HistWorld.explore(); };
-    const kinds = physical ? ['peak', 'spot', 'river', 'lake', 'sea', 'range', 'desert', 'plain', 'peninsula', 'island'] : ['city', 'state', 'named-island', 'country', 'sea', 'region', 'road'];
+    const kinds = physical ? ['peak', 'spot', 'river', 'lake', 'sea', 'range', 'desert', 'plain', 'peninsula', 'island', 'route'] : ['city', 'state', 'named-island', 'country', 'sea', 'region', 'road', 'battle', 'route'];
     map.onTap = (mx, my) => {
       // States, provinces and cities can be tapped only once you've zoomed in far enough to see state names; before that a tap picks the country.
       const z = map.k / Math.min(map.vw / map.W, map.vh / map.H);
