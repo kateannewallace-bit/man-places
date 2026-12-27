@@ -396,7 +396,7 @@
   // ---------- cities ----------
   c('city-london', 'London', ['London', 'GBR'], 'Capital of the United Kingdom', [['where', 'On the Thames in southeast England.'], ['fact', 'Its Underground, opened in 1863, was the world’s first subway.']], { rank: 1 });
   c('city-paris', 'Paris', ['Paris', 'FRA'], 'Capital of France', [['where', 'On the Seine in northern France.'], ['fact', 'The Eiffel Tower was built for a world’s fair in 1889 and was meant to come down after 20 years.']], { rank: 1 });
-  c('city-moscow', 'Moscow', ['Moscow', 'RUS'], 'Capital of Russia', [['where', 'In western Russia, far inland.'], ['people', 'The biggest city in Europe, about 13 million people.'], ['fact', 'The Kremlin, a walled fortress, is its old heart.']], { rank: 1 });
+  c('city-moscow', 'Moscow', ['Moscow', 'RUS'], 'Capital of Russia', [['where', 'In western Russia, far inland.'], ['people', 'The biggest city that is entirely in Europe.'], ['fact', 'The Kremlin, a walled fortress, is its old heart.']], { rank: 1 });
   c('city-madrid', 'Madrid', ['Madrid', 'ESP'], 'Capital of Spain', [['where', 'In the very middle of Spain.']], { rank: 1 });
   c('city-berlin', 'Berlin', ['Berlin', 'DEU'], 'Capital of Germany', [['where', 'In northeastern Germany, closer to Poland than to any other border.']], { rank: 1 });
   c('city-rome', 'Rome', ['Rome', 'ITA'], 'Capital of Italy', [['where', 'Halfway down the west side of Italy’s boot.'], ['history', 'Nicknamed the Eternal City. Vatican City sits inside it.']], { rank: 1 });

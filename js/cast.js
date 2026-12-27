@@ -2,7 +2,7 @@
 // Their lines live in voices.md, which Katie edits. " / " starts a new speech bubble; " >> " starts Mapotaur's reply.
 (function () {
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const V = { duke: ['Look at you.'], doug: ['Oh / Hi'], guillaume: [] };
+  const V = { duke: ['Well now. That is a thing done properly.'], doug: ['Oh / Hi'], guillaume: [] };
   let ready = null;
   function load() {
     if (ready) return ready;

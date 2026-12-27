@@ -178,6 +178,7 @@
 
   // ---------- who's playing ----------
   function renderWho() {
+    map.setSkin('');
     screen = 'who';
     const db = SRS.db();
     document.body.dataset.look = 'adult';
@@ -528,6 +529,7 @@
 
   // ---------- home ----------
   function renderHome() {
+    map.setSkin('');
     screen = 'home'; round = null; speed = null;
     brand();
     useRegion(homeRegion());
@@ -627,9 +629,22 @@
     map.clearMarks();
     map.setLabels([]);
     useRegion(ITEMS[s.t === 'intro' ? s.id : s.card.split('|')[0]].region);
+    map.setSkin(skinFor(s));
     if (s.t === 'intro') return showIntro(s.id);
     const [id, skill] = s.card.split('|');
     ask(id, skill, s);
+    if (map.host.dataset.skin) { const p = $('.prompt', panel); if (p) p.insertAdjacentHTML('afterend', '<p class="fine otherlook">A different-looking map this time.</p>'); }
+  }
+
+  // ---------- other-looking maps ----------
+  // So that places are learned, and not just this map, about half the questions on well-learned places come on a map
+  // in another style (styles.css, "Map looks"). New and shaky places always get the usual one.
+  const SKINS = ['antique', 'school', 'outline', 'blueprint'];
+  let lastSkin = '';
+  const wellLearned = c => !!c && (c.days || []).length >= 3 && c.s >= 10 && c.ok === c.last;
+  function skinFor(s) {
+    if (s.t === 'intro' || s.retry || !wellLearned(player.cards[s.card]) || Math.random() < 0.5) return '';
+    return (lastSkin = shuffle(SKINS.filter(x => x !== lastSkin))[0]);
   }
 
   // Map set-up for a question: which layers show, which cities are dots, where we look.
@@ -705,7 +720,7 @@
         const hitId = map.hit(mx, my, ids);
         // A smaller place can sit inside the one asked for (the Libyan Desert in the Sahara): a tap inside it still counts.
         // A tap near a thin or small place counts too (the Blue Ridge inside the Appalachians): about two fingertips' margin.
-        const inside = hitId !== id && it.kind !== 'city' && map.hit(mx, my, [id], 40) === id;
+        const inside = hitId !== id && it.kind !== 'city' && map.hit(mx, my, [id], it.region === 'grc' && it.kind === 'region' ? 7 : 40) === id; // Greek regions touch, so only a hair's margin
         if (!hitId && !inside) return; // tapped somewhere that isn't a candidate: ignore, no penalty
         map.onTap = null;
         answer(it, skill, hitId === id || inside, inside ? id : hitId);
@@ -716,13 +731,16 @@
       // "Which city founded Massalia?": tap it among the cities that founded colonies.
       const Fs = foundersOf(it);
       stage(it, 'context');
-      map.setLayerMode('political'); map.setFocus('city');
+      map.setLayerMode('political'); map.setFocus('founder');
       const ids = founderIds();
-      map.setCities(ids.filter(x => ITEMS[x].kind === 'city').map(x => ({ id: x, pt: ITEMS[x].geo.pt })));
+      map.setCities([...new Set(ids.concat(id))].filter(x => ITEMS[x].kind === 'city').map(x => ({ id: x, pt: ITEMS[x].geo.pt })));
       map.fit(padBox(unionBox(ids.map(x => ITEMS[x].geo.b).concat([it.geo.b])), 0.05, 40), 30);
       map.mark(id, 'mark-dim');
+      // At first the dotted line leads to the founding city, with no name on it. Once that is well learned, the line goes away.
+      const lined = !founderLearned(card);
+      if (lined) founderLine(it, true);
       map.setLabels([{ x: it.geo.c[0], y: it.geo.c[1], text: it.name, size: 15, cls: 'answer city', always: true, rank: -1, dot: true }]);
-      show(`${progressBar()}<p class="prompt">Which city founded <b>${esc(it.name)}</b>?</p><p class="hint">Tap it on the map. Pinch to zoom.</p>`);
+      show(`${progressBar()}<p class="prompt">Which city founded <b>${esc(it.name)}</b>?</p><p class="hint">${lined ? `Follow the dotted line${Fs.length > 1 ? 's' : ''} and tap where ${Fs.length > 1 ? 'one' : 'it'} ends.` : 'Tap it on the map. Pinch to zoom.'}</p>`);
       map.onTap = (mx, my) => {
         const h = map.hit(mx, my, ids);
         if (!h) return;
@@ -864,13 +882,16 @@
   // ---------- Greek colonies and their founding cities ----------
   // A colony's founding cities (two for a few, Cumae's Chalcis and Eretria): either answer counts.
   const foundersOf = it => [].concat(it.founder || []).map(f => ITEMS[f]).filter(Boolean);
+  // Well learned: right on three separate days, remembered for a week or more, and not missed last time.
+  const founderLearned = c => !!c && (c.days || []).length >= 3 && c.s >= 7 && c.ok === c.last;
   const founderIds = () => [...new Set(Object.values(ITEMS).flatMap(o => foundersOf(o).map(f => f.id)))];
   // A thin curved line across the sea from a colony back to the city that founded it (or, for a founding city,
   // out to all its colonies).
-  function founderLine(it) {
+  // ownOnly: just this colony's line, not the lines out to colonies it founded itself (Corcyra, Sinope).
+  function founderLine(it, ownOnly) {
     const pairs = [];
     for (const f of foundersOf(it)) pairs.push([it, f]);
-    for (const o of Object.values(ITEMS)) if (foundersOf(o).includes(it)) pairs.push([o, it]);
+    if (!ownOnly) for (const o of Object.values(ITEMS)) if (foundersOf(o).includes(it)) pairs.push([o, it]);
     for (const [a, b] of pairs) {
       const [x1, y1] = a.geo.c, [x2, y2] = b.geo.c, mx = (x1 + x2) / 2, my = (y1 + y2) / 2, d = Math.hypot(x2 - x1, y2 - y1);
       const cx = mx - (y2 - y1) * 0.18, cy = my + (x2 - x1) * 0.18;
@@ -954,6 +975,7 @@
     return kid() ? `<p class="star-won">${what}</p>` : Cast.dukeHTML(what);
   }
   function endRound() {
+    map.setSkin('');
     const r = round;
     const stars = checkStars();
     SRS.touch(player);
@@ -1021,22 +1043,29 @@
     if (map === 'US') parts.push('<a href="https://www.census.gov/" target="_blank" rel="noopener">U.S. Census Bureau</a> outlines when zoomed in, via <a href="https://www.geoboundaries.org/" target="_blank" rel="noopener">geoBoundaries</a>');
     if (map === 'MOJ') parts.push('<a href="https://www.epa.gov/eco-research/ecoregions" target="_blank" rel="noopener">U.S. EPA</a> outline (Mojave Basin and Range ecoregion)');
     // Spotlight: California (tools/build_spot.py).
-    if (map === 'CAL') parts.splice(parts.length - 1, 1, 'map from <a href="https://www.census.gov/" target="_blank" rel="noopener">U.S. Census Bureau</a> outlines via <a href="https://www.geoboundaries.org/" target="_blank" rel="noopener">geoBoundaries</a>, <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> rivers, lakes and roads, <a href="https://www.epa.gov/eco-research/ecoregions" target="_blank" rel="noopener">U.S. EPA</a> ecoregions and Wikipedia’s coordinates');
+    if (map === 'CAL') parts.splice(parts.length - 1, 1, 'map from <a href="https://www.census.gov/" target="_blank" rel="noopener">U.S. Census Bureau</a> outlines via <a href="https://www.geoboundaries.org/" target="_blank" rel="noopener">geoBoundaries</a>, <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> rivers, lakes and roads, <a href="https://www.epa.gov/eco-research/ecoregions" target="_blank" rel="noopener">U.S. EPA</a> ecoregions and Wikipedia’s coordinates; valleys, bays, parks and coasts drawn by hand, approximate');
     // Spotlight: Ancient Greece (tools/build_spot_grc.py). Sea routes are drawn by hand along the coasts their articles name.
     if (map === 'GRC') parts.splice(parts.length - 1, 1, '<a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> coasts and seas, Wikipedia’s coordinates');
+    if (map === 'GRC-A') parts.splice(parts.length - 1, 1, 'rough outline drawn from the borders these articles describe, on <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> coasts');
+    if (map === 'GRC-M') parts.splice(parts.length - 1, 1, 'drawn by hand from these articles, approximate, on <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> coasts');
     if (map === 'GRC-R') parts.splice(parts.length - 1, 1, 'route drawn approximately along the coasts and straits named here, on <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> coasts');
     if (map === 'CA') parts.push('<a href="https://www.statcan.gc.ca/" target="_blank" rel="noopener">Statistics Canada</a> outlines when zoomed in (Statistics Canada Open Licence), via <a href="https://www.geoboundaries.org/" target="_blank" rel="noopener">geoBoundaries</a>');
     return parts.length ? `<p class="fine src">Source${parts.length > 1 ? 's' : ''}: ${parts.join(' · ')}</p>` : '';
   }
-  const placeSrc = id => (window.PLACE_SRC || {})[id] || (ITEMS[id] && ITEMS[id].src) || [];
+  const placeSrc = id => ((window.PLACE_SRC || {})[id] || (ITEMS[id] && ITEMS[id].src) || []).concat(((window.CITY_POP || {})[id] || [])[1] || []);
 
   // ---------- fact card ----------
   const TAG = { where: 'Where it is', name: 'Name', native: 'In its own language', lang: 'Language', family: 'Language family', gov: 'Government',
     trade: 'Trade', next: 'Neighbors', water: 'Rivers & borders', people: 'People', history: 'History', nature: 'Nature',
     belongs: 'Belongs to', size: 'Size', fact: 'Did you know?', cap: 'Capital', geo: 'Geology', map: 'On this map',
-    founded: 'Founded by', battle: 'The battle', today: 'Today' };
+    founded: 'Founded by', battle: 'The battle', today: 'Today', pop: 'Population' };
+  // Greek rivers missing from Natural Earth, drawn from their articles (RIVERS in grc_spec.py).
+  const HAND_RIVERS = new Set(['eurotas', 'alpheus', 'peneus', 'achelous', 'axius', 'hermus'].map(x => 'gr-v-' + x));
   function factCard(it, opt = {}) {
     let facts = (it.facts || []).slice();
+    // A city's population and its rank on its continent (data/city-pop.js): third on the card for adults, last for kids.
+    const pop = (window.CITY_POP || {})[it.id];
+    if (pop) facts.splice(kid() ? facts.length : Math.min(2, facts.length), 0, ['pop', pop[0]]);
     // Countries show the core five first, then a rotating extra; others show all they have.
     const limit = opt.brief ? (kid() ? 1 : 2) : kid() ? (age() < 8 ? 2 : 3) : 6;
     if (facts.length > limit) {
@@ -1061,12 +1090,13 @@
       ${it.cap && !opt.brief ? `<p class="capline"><span class="tag">Capital</span> ${esc(it.cap)}</p>` : ''}
       <dl class="facts">${facts.map(([t, x]) => `<div><dt>${esc(TAG[t] || t)}</dt><dd>${esc(x)}</dd></div>`).join('')}</dl>
       ${animals}
-      ${it.region === 'cal' ? sourcesHTML(placeSrc(it.id), 'CAL') : it.region === 'grc' ? sourcesHTML(placeSrc(it.id), it.kind === 'route' && !it.geo.pt ? 'GRC-R' : 'GRC') : sourcesHTML(placeSrc(it.id), facts.some(f => f[0] === 'where') && ((/^s-(US|CA)-/.exec(it.id) || [])[1] || (it.id === 'c-USA' ? 'US' : it.id === 'c-CAN' ? 'CA' : it.id === 'g-mojave-desert' ? 'MOJ' : true)))}
+      ${it.region === 'cal' ? sourcesHTML(placeSrc(it.id), 'CAL') : it.region === 'grc' ? sourcesHTML(placeSrc(it.id), it.kind === 'route' && !it.geo.pt ? 'GRC-R' : it.kind === 'region' ? 'GRC-A' : it.kind === 'range' || HAND_RIVERS.has(it.id) ? 'GRC-M' : 'GRC') : sourcesHTML(placeSrc(it.id), facts.some(f => f[0] === 'where') && ((/^s-(US|CA)-/.exec(it.id) || [])[1] || (it.id === 'c-USA' ? 'US' : it.id === 'c-CAN' ? 'CA' : it.id === 'g-mojave-desert' ? 'MOJ' : true)))}
     </article>`;
   }
 
   // ---------- topics ----------
   function renderTopics(parentId) {
+    map.setSkin('');
     screen = 'topics';
     const parent = parentId ? TOPIC[parentId] : null;
     const list = parent ? parent.children : TOPICS.filter(t => t.region === homeRegion());
@@ -1264,7 +1294,7 @@
       if (!here(it)) continue;
       if (['range', 'desert', 'plain', 'peninsula', 'island'].includes(it.kind)) L.push({ x: g.c[0], y: g.c[1], text: it.name, size: 12.5, cls: 'phys ' + it.kind, rank: -g.a, minZ: g.a > 2000 ? 0 : g.a > 300 ? 1.6 : 2.8 });
       else if (it.kind === 'sea' || it.kind === 'lake') L.push({ x: g.c[0], y: g.c[1], text: it.name, size: 13, cls: 'water', rank: -g.a, minZ: g.a > 3000 ? 0 : g.a > 200 ? 1.5 : 2.6 });
-      else if (it.kind === 'spot') L.push({ x: g.pt[0], y: g.pt[1], text: it.name, size: 10.5, cls: 'peak', rank: 6500, minZ: 2.2 });
+      else if (it.kind === 'spot') L.push({ x: g.c[0], y: g.c[1], text: it.name, size: 10.5, cls: 'peak', rank: 6500, minZ: 2.2 });
       else if (it.kind === 'river') L.push({ x: g.c[0], y: g.c[1], text: it.name, size: 11.5, cls: 'water river', rank: 5000, minZ: 1.5 });
       else if (it.kind === 'peak') L.push({ x: g.pt[0], y: g.pt[1], text: '▲ ' + it.name, size: 11, cls: 'peak', rank: 6000, minZ: 2.2 });
     }

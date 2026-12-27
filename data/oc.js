@@ -233,7 +233,7 @@
   p('m-mount-wilhelm', 'Mount Wilhelm', 'Mountain', [['where', 'In the highlands of Papua New Guinea.'], ['size', 'The highest mountain in Papua New Guinea, 4,509 m (14,793 feet).']]);
 
   // ---------- cities ----------
-  c('city-sydney', 'Sydney', ['Sydney', 'AUS'], 'City · New South Wales, Australia', [['where', 'On Australia’s southeast coast.'], ['people', 'Australia’s biggest city, about 5 million people.'], ['fact', 'The Sydney Opera House, with its roofs like sails, is on its harbor.']], { rank: 1 });
+  c('city-sydney', 'Sydney', ['Sydney', 'AUS'], 'City · New South Wales, Australia', [['where', 'On Australia’s southeast coast.'], ['history', 'Founded in 1788 as a British prison colony, the first European settlement in Australia. The Eora, Darug and Dharawal peoples already lived here.'], ['fact', 'The Sydney Opera House, with its roofs like sails, is on its harbor.']], { rank: 1 });
   c('city-melbourne', 'Melbourne', ['Melbourne', 'AUS'], 'City · Victoria, Australia', [['where', 'On a bay on Australia’s south coast, across from Tasmania.'], ['history', 'Australia’s capital from 1901 to 1927, while Canberra was being built.']], { rank: 2 });
   c('city-brisbane', 'Brisbane', ['Brisbane', 'AUS'], 'City · Queensland, Australia', [['where', 'On the east coast, north of Sydney.']], { rank: 3 });
   c('city-perth', 'Perth', ['Perth', 'AUS'], 'City · Western Australia, Australia', [['where', 'Alone on the far west coast of Australia.'], ['fact', 'One of the most isolated big cities on Earth: Adelaide is over 2,000 km (1,300 miles) away.']], { rank: 4 });

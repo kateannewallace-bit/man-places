@@ -51,6 +51,10 @@
       el('line', { x1: 0, y1: 0, x2: 0, y2: 6, class: 'pat-range-line' }, hatch);
       const dots = el('pattern', { id: 'pat-desert', width: 5, height: 5, patternUnits: 'userSpaceOnUse' }, defs);
       el('circle', { cx: 1.5, cy: 1.5, r: 0.55, class: 'pat-desert-dot' }, dots);
+      // Engraved water lines, for the old-atlas look.
+      const waves = el('pattern', { id: 'pat-wave', width: 14, height: 5, patternUnits: 'userSpaceOnUse' }, defs);
+      el('rect', { width: 14, height: 5, class: 'pat-wave-bg' }, waves);
+      el('path', { d: 'M0,2.5Q3.5,1.3 7,2.5T14,2.5', class: 'pat-wave-line' }, waves);
 
       this.world = el('g', { class: 'world' }, this.svg);
       this.labelLayer = el('g', { class: 'labels' }, this.svg);
@@ -72,7 +76,7 @@
       this.W = G.w; this.H = G.h;
       el('rect', { x: -400, y: -400, width: G.w + 800, height: G.h + 800, class: 'ocean' }, this.world);
       this.layers = {};
-      for (const name of ['sea', 'ctx', 'land', 'state', 'lake', 'phys', 'river', 'hl', 'point', 'hit'])
+      for (const name of ['sea', 'ctx', 'land', 'state', 'lake', 'phys', 'river', 'hl', 'flow', 'point', 'hit'])
         this.layers[name] = el('g', { class: 'layer-' + name }, this.world);
       this.fine = []; this.parts = {};
       this.G = G; this.hdOn = false; this._hdData = null; clearTimeout(this._hdT);
@@ -99,6 +103,7 @@
         else n = el('circle', { cx: f.pt[0], cy: f.pt[1], r: f.r, class: 'f k-' + f.k + ' pt', 'data-id': id }, layer);
         this.nodes[id] = n;
       }
+      this._flow(G);
       // Country outlines drawn again on top of the state lines, so national borders stay crisp.
       this.borders = el('g', { class: 'layer-borders' }, this.world);
       for (const id in G.f) if (G.f[id].k === 'country') this.split(G.f[id].d, { class: 'border' }, this.borders);
@@ -106,6 +111,20 @@
       this.cityNodes = {}; this._cityF = {};
       this.labels = []; if (this.labelLayer) this.labelLayer.innerHTML = '';
       this._lastFit = null;
+    }
+    // Small arrows that show which way the rivers run (data/river-arrows.js); more of them come in as you zoom.
+    _flow(G) {
+      const reg = Object.keys(window.GEOS || {}).find(k => GEOS[k] === G);
+      this.svg.dataset.region = reg || '';
+      const steps = {};
+      for (const [e, x, y, a] of (window.RIVER_ARROWS || {})[reg] || []) {
+        const g = steps[e] || (steps[e] = el('g', {}, this.layers.flow));
+        el('path', { d: 'M-2.6,-2.3L3,0L-2.6,2.3L-1.3,0Z', class: 'flow' }, el('g', { transform: `translate(${x},${y}) rotate(${a})` }, g));
+      }
+      for (const e in steps) {
+        const minK = +e ? Math.pow(2, +e) : 0;
+        this.fine.push({ g: steps[e], minK }); steps[e].style.visibility = this.k >= minK ? '' : 'hidden';
+      }
     }
     setGeo(G) { this.load(G); this.fitAll(false); }
     // Draws a shape's big pieces in one path and its tiny pieces (islets, slivers) in groups
@@ -397,6 +416,8 @@
           if ((f.a || 0) < ((GEO.f[best] || {}).a || Infinity)) best = id;
         }
       }
+      // Regions share borders: a tap right inside one is that one, however small its neighbor is.
+      if (best && bestD === 0 && (GEO.f[best] || {}).k === 'region') return best;
       return tinyBest || best;
     }
     _strokeDist(id, pt, slop) {
@@ -453,6 +474,8 @@
     }
     // Shows only one kind of layer clearly (quiz on seas: land is calm, seas are tappable).
     setFocus(kind) { this.svg.dataset.focus = kind || ''; }
+    // Another look for the same map (see "Map looks" in styles.css): '' is the usual one.
+    setSkin(name) { this.host.dataset.skin = name || ''; }
     setLayerMode(m) { this.svg.dataset.layers = m; } // 'political' | 'physical'
 
     // ---------- labels ----------

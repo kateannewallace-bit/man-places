@@ -7,6 +7,9 @@ Sources, all in <source dir>:
   historical-basemaps by André Ourednik (GPL-3.0): world_bc1500 … world_bc200.geojson. Approximate borders.
   Points: each place's Wikipedia coordinates (coords.json, made by man-places-factcheck/scripts/fetchcoords.py).
   Sea routes: waypoints in the spec, drawn approximately along the coasts and straits their cards name.
+  Regions (Attica, Laconia): rough outlines from the spec's shared border lines, softened and cut to the coast.
+  Rivers: ne_10m_rivers_lake_centerlines, or a course drawn in the spec along the towns its article names.
+  Mountain ranges: bands along the ridge lines in the spec, approximate.
   Alliances (the Hellenic, Delian and Peloponnesian leagues) are drawn as circles around their members' cities,
   as their Wikipedia articles list them; the spec gives the members.
 The spec (man-places-factcheck/spot/grc_spec.py) lists the places: (id, name, kind, Wikipedia title, shape source).
@@ -14,6 +17,8 @@ The spec (man-places-factcheck/spot/grc_spec.py) lists the places: (id, name, ki
 import json, math, os, re, sys, zlib, importlib.util
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from spot_shapes import inside_ll, soften, signed, cut, band
 SRC, SPEC, COORDS = sys.argv[1:4]
 code = open(os.path.join(HERE, 'build_geo.py'), encoding='utf-8').read()
 head = code[:code.index('\nF = {}')]
@@ -48,12 +53,6 @@ def poly_feat(kind, g, tol=TOL, min_a=0.05):
     ps = [p for poly in polys for p in poly[0]]
     return {'k': kind, 'd': path_poly(polys), 'c': [r1(v) for v in label_point(polys)], 'b': bbox(ps), 'a': r1(sum(area(poly[0]) for poly in polys))}
 def in_frame(x, y): return -G['M'] < x < W + G['M'] and -G['M'] < y < H + G['M']
-def inside_ll(pt, ring):
-    x, y, c = pt[0], pt[1], False
-    for i in range(len(ring)):
-        (x1, y1), (x2, y2) = ring[i - 1], ring[i]
-        if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1) + x1: c = not c
-    return c
 
 # ---------- land: one piece, no modern borders ----------
 land_polys = []
@@ -79,6 +78,54 @@ def point(pid, kind, lonlat):
     pt = [r1(x), r1(y)]
     F[pid] = {'k': kind, 'pt': pt, 'r': 2, 'c': pt, 'b': [r1(x - 2), r1(y - 2), r1(x + 2), r1(y + 2)], 'a': 0}
 
+# ---------- regions: rough outlines, cut to the coast ----------
+def region_ring(pid):
+    ring = []
+    for name in S.REGION_SHAPES[pid].split():
+        back = name.startswith('-'); name = name.lstrip('-')
+        line = [tuple(p) for p in S.REGION_LINES[name]]
+        if not name.startswith('sea'): line = soften(line)
+        if back: line = line[::-1]
+        if ring and ring[-1] != line[0]: sys.exit(f'{pid}: {name} does not start where the line before it ends')
+        ring += line if not ring else line[1:]
+    if ring[0] != ring[-1]: sys.exit(f'{pid}: its lines do not close')
+    return ring[:-1]
+def region_feat(pid):
+    ring, polys = region_ring(pid), []
+    x0, x1 = min(p[0] for p in ring), max(p[0] for p in ring); y0, y1 = min(p[1] for p in ring), max(p[1] for p in ring)
+    for poly in land_polys:
+        land = [tuple(p[:2]) for p in poly[0]]
+        if land[0] == land[-1]: land = land[:-1]
+        if max(p[0] for p in land) < x0 or min(p[0] for p in land) > x1 or max(p[1] for p in land) < y0 or min(p[1] for p in land) > y1: continue
+        if abs(signed(land)) > 5: polys += [[r + r[:1]] for r in cut(ring, land) if abs(signed(r)) > 0.002]   # the mainland, without slivers
+        elif all(inside_ll(p, ring) for p in land): polys.append([land + land[:1]])   # an island: all of it or none
+    return poly_feat('region', {'type': 'MultiPolygon', 'coordinates': polys}, 0.1, 0.02)
+
+# ---------- mountains and rivers ----------
+def ridge_feat(pid, scale=1):
+    line, w = S.RIDGES[pid]; seed = sum(map(ord, pid)) + scale * 10
+    return poly_feat('range', {'type': 'Polygon', 'coordinates': [(lambda r: r + r[:1])(band(line, w, scale, seed))]}, 0.1, 0.01)
+rkey = lambda n: re.sub('[^A-Za-z ]', '', n)   # some names lost their accents in the data
+rivers = {}
+for f in json.load(open(os.path.join(SRC, '..', 'ne_10m_rivers_lake_centerlines.geojson'), encoding='utf-8'))['features']:   # shared with California's
+    n = f['properties'].get('name')
+    if n and f['geometry']: rivers.setdefault(rkey(n), []).append(f['geometry'])
+def river_feat(pid, names):
+    """Natural Earth's line(s) by name, or, with no name, the course in the spec."""
+    if names: ls = [[tuple(p[:2]) for p in l] for n in names.split(',') for g in rivers.get(rkey(n), []) for l in lines_of(g)]
+    else: ls = [soften([tuple(p) for p in S.RIVERS[pid]], 2)]
+    out = []
+    for l in ls:   # only the part on this map
+        run = []
+        for p in l + [None]:
+            if p and in_frame(*P(*p)): run.append(P(*p))
+            else:
+                if len(run) > 1: out.append(dp(run, 0.12))
+                run = []
+    if not out: problems.append(f'{pid}: no river "{names}"'); return None
+    ps = [q for l in out for q in l]; mid = max(out, key=len); c = mid[len(mid) // 2]
+    return {'k': 'river', 'd': path_lines(out), 'c': [r1(c[0]), r1(c[1])], 'b': bbox(ps), 'a': 0}
+
 # ---------- the places ----------
 for tid, tname, places in S.TOPICS:
     for pid, name, kind, title, shape in places:
@@ -99,15 +146,27 @@ for tid, tname, places in S.TOPICS:
                     f = poly_feat('island', {'type': 'Polygon', 'coordinates': hit[0]}, 0.1, 0.0005)
                     if f: F[pid] = f; continue
                 point(pid, 'island', ll); continue
-            point(pid, 'battle' if kind == 'battle' else 'spot', ll)
+            point(pid, kind if kind in ('battle', 'peak') else 'spot', ll)
         elif shape.startswith('ne:'):
             gs = seas.get(shape[3:])
             if not gs: problems.append(f'{pid}: no sea "{shape[3:]}"'); continue
             F[pid] = poly_feat('sea', {'type': 'MultiPolygon', 'coordinates': [p for g in gs for p in rings_of(g)]}, TOL, 0.02)
+        elif shape.startswith('ridge:'):
+            F[pid] = ridge_feat(pid)
+        elif shape.startswith('river:'):
+            F[pid] = river_feat(pid, shape[6:])
+        elif shape == 'region:':
+            F[pid] = region_feat(pid)
         elif shape.startswith('route:'):
             l = [P(x, y) for x, y in S.ROUTES[pid]]
             ps = l; c = l[len(l) // 2]
             F[pid] = {'k': 'route', 'd': path_lines([[(x, y) for x, y in l]]), 'c': [r1(c[0]), r1(c[1])], 'b': bbox(ps), 'a': 0}
+
+# Mountains nobody is asked about, so the lie of the land shows around the cities.
+for pid in S.RIDGES:
+    if pid not in F: F[pid] = ridge_feat(pid)
+    for n, s in ((2, .62), (3, .3)): F[f'x{n}-{pid}'] = ridge_feat(pid, s)   # the higher ground inside, shaded darker
+for pid, names in S.MORE_RIVERS.items(): F[pid] = river_feat(pid, names)
 
 # ---------- eras: data/hist/grc-<snap>.js ----------
 N_COLORS = 12

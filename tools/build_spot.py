@@ -18,6 +18,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SPOT, SRC, SPEC, COORDS = sys.argv[1:5]
 code = open(os.path.join(HERE, 'build_geo.py'), encoding='utf-8').read()
 head = code[:code.index('\nF = {}')]
+sys.path.insert(0, HERE)
+from spot_shapes import inside_ll, signed, cut, band, blob
 import re
 dissolve_src = re.search(r'\ndef dissolve\(geoms\):.*?\n    return \{[^\n]*\n', code, re.S).group(0)
 sys.argv = [sys.argv[0], SRC, 'na']
@@ -92,12 +94,6 @@ F['sc-land'] = poly_feat('country', states[home], TOL, 0.05)   # drawn as the la
 
 # Counties of the home state: those whose middle lies inside it.
 home_rings = [poly[0] for poly in rings_of(states[home])]
-def inside_ll(pt, ring):
-    x, y, c = pt[0], pt[1], False
-    for i in range(len(ring)):
-        (x1, y1), (x2, y2) = ring[i - 1], ring[i]
-        if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1) + x1: c = not c
-    return c
 counties = {}
 for f in gj('usa-adm2-simplified'):
     g = f['geometry']; r = max((poly[0] for poly in rings_of(g)), key=len)
@@ -176,6 +172,18 @@ for tid, tname, places in S.TOPICS:
             # The Colorado Desert is the Sonoran Desert's California part: west of the Colorado River, north of Mexico.
             if pid == 'sc-colorado-desert': g = clip_ll(g, [((-114.6, 40), (-114.6, 30)), ((-117.12, 32.534), (-114.72, 32.718))])
             F[pid] = poly_feat(KIND.get(kind, 'range'), g, TOL, 0.3)
+        elif shape in ('band:', 'blob:', 'land:', 'water:', 'islands:'):
+            # Drawn by hand in the spec (SHAPES): a band along a valley, a rounded outline, one cut to the shore
+            # (land: the part ashore; water: the part at sea), or the islands inside a box.
+            v = S.SHAPES[pid]
+            if shape == 'islands:': rings = [r for r in home_rings if len(r) < 1500 and all(v[0] < p[0] < v[2] and v[1] < p[1] < v[3] for p in r)]
+            else:
+                ring = band(*v) if shape == 'band:' else blob(v); rings = [ring]
+                if shape in ('land:', 'water:'):
+                    main = [tuple(p[:2]) for p in max(home_rings, key=len)]
+                    rings = [r for r in cut(ring, main[:-1] if main[0] == main[-1] else main, shape == 'water:') if abs(signed(r)) > 0.0004]
+            k = KIND[kind] if kind in ('valley', 'region') else 'area'   # 'area': a shape taught among the points (bays, parks, coasts)
+            F[pid] = poly_feat(k, {'type': 'MultiPolygon', 'coordinates': [[list(r) + [r[0]]] for r in rings]}, 0.15, 0.02)
         elif shape.startswith('counties:'):
             names = [n.strip() for n in shape[9:].split(',')]
             miss = [n for n in names if n not in counties]

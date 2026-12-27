@@ -1,7 +1,7 @@
 // The cast, in simple ink line art. Drafts for Katie's approval.
 // Mapotaur keeps his original medallion drawing (js/mapotaur.js).
 // CAT: Doug, a cat flattened by geography; he lies on the Who's-playing screen.
-// DUKE: the Duke of Tuskington, a walrus in an enormous fur coat who throws you a party for mastering a topic.
+// DUKE: the Duke of Tuskington, a sly, avuncular walrus who has been everywhere, in spectacles and a battered traveler's hat of about 1890.
 window.CAST = {};
 const INK = 'stroke="#1d1a16" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2.2"';
 const DOT = (x, y, r = 1.8) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#1d1a16" stroke="none"/>`;
@@ -27,20 +27,39 @@ CAST.cat = `
 </svg>`;
 
 CAST.duke = `
-<svg viewBox="0 0 150 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Duke of Tuskington, a walrus in a huge fur coat and tiny glasses, raising a glass">
+<svg viewBox="0 0 150 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Duke of Tuskington, an old walrus in round spectacles and a battered traveler's hat, with a walking stick and a carpetbag">
   <g ${INK}>
-    <path d="M14 160 C10 130 20 108 38 100 C30 90 38 80 46 84 C46 74 58 72 62 78 C66 70 82 70 86 78 C90 72 102 74 102 84 C110 80 118 90 110 100 C128 108 138 130 134 160" fill="#fff"/>
-    <path d="M60 104 C62 124 64 142 66 160 M88 104 C86 124 84 142 82 160"/>
-    <path d="M44 62 C42 40 56 26 74 26 C92 26 106 40 104 62 C103 78 92 88 74 88 C56 88 45 78 44 62 Z" fill="#fff"/>
-    <circle cx="66" cy="50" r="3.2" stroke-width="1.6"/><circle cx="82" cy="50" r="3.2" stroke-width="1.6"/>
-    <path d="M69.2 50 H78.8" stroke-width="1.4"/>
-    ${DOT(66, 50.4, 1.2)}${DOT(82, 50.4, 1.2)}
-    <path d="M74 60 C64 58 54 62 54 68 C54 74 66 75 74 69 C82 75 94 74 94 68 C94 62 84 58 74 60 Z" fill="#fff"/>
-    <path d="M65 74 C64 82 65 90 68 95 C69.5 90 69.6 82 69.4 75" fill="#fff"/>
-    <path d="M83 74 C84 82 83 90 80 95 C78.5 90 78.4 82 78.6 75" fill="#fff"/>
-    <path d="M108 104 C118 94 120 82 118 70"/>
-    <path d="M110 52 C110 60 114 63 118 63 C122 63 126 60 126 52 Z" fill="#fff"/>
-    <path d="M118 63 V69 M113.6 69.4 H122.4"/>
+    <path d="M24 158 C18 128 26 104 46 92 L100 92 C120 104 128 128 122 158 Z" fill="#fff"/>
+    <path d="M58 98 L73 130 L88 98" fill="#fff"/>
+    <path d="M58 98 L48 112 L62 118 L73 158 L84 118 L98 112 L88 98"/>
+    ${DOT(79, 132, 1.5)}${DOT(79, 144, 1.5)}
+    <path d="M36 122 L42 158 M110 122 L105 158" stroke-width="1.6"/>
+    <path d="M79 133 C84 141 92 141 97 135 M92 134 H103" stroke-width="1.5"/>
+    <path d="M43 60 C42 40 54 30 73 30 C92 30 104 40 103 60 C106 74 108 86 106 98 C96 106 50 106 40 98 C38 86 40 74 43 60 Z" fill="#fff"/>
+    <path d="M62 83 C59 97 60 112 65 124 C69 112 70.5 97 70.5 83 Z" fill="#fff"/>
+    <path d="M84 83 C87 97 86 112 81 124 C77 112 75.5 97 75.5 83 Z" fill="#fff"/>
+    <path d="M73 63 C62 57 43 62 42 75 C42 88 64 90 73 81 C82 90 104 88 104 75 C103 62 84 57 73 63 Z" fill="#fff"/>
+    <path d="M69 69 C67.5 67.5 67.5 65.5 69 64.5 M77 69 C78.5 67.5 78.5 65.5 77 64.5" stroke-width="2.6"/>
+    <path d="M50 77 C44 80 39 85 37 92 M53 80 C48 84 45 90 44 97 M57 82 C53 87 51 93 51 100 M61 83 C59 88 58 93 58 98 M96 77 C102 80 107 85 109 92 M93 80 C98 84 101 90 102 97 M89 82 C93 87 95 93 95 100 M85 83 C87 88 88 93 88 98" stroke-width="1.5"/>
+    ${DOT(57, 73, 1)}${DOT(62, 77, 1)}${DOT(55, 79, 1)}${DOT(89, 73, 1)}${DOT(84, 77, 1)}${DOT(91, 79, 1)}
+    <circle cx="60" cy="53" r="8" fill="#fff" stroke-width="1.8"/><circle cx="86" cy="53" r="8" fill="#fff" stroke-width="1.8"/>
+    <path d="M68 52 C71 49.5 75 49.5 78 52 M52 52 L44 49 M94 52 L102 49" stroke-width="1.6"/>
+    ${DOT(62, 54, 2)}${DOT(88, 54, 2)}
+    <path d="M52.6 51 H67.4 M78.4 50 C83 48.4 89 48.4 93.6 50" stroke-width="1.8"/>
+    <path d="M80 41 C84 37.5 90 37.5 94 41" stroke-width="2"/>
+    <g transform="rotate(-6 73 32)">
+      <path d="M50 32 C49 20 51 10 58 7 C64 5 68 11 74 10 C80 9 84 3 91 7 C97 11 97 22 96 32 Z" fill="#fff"/>
+      <path d="M49.5 26 C62 30 84 30 96.5 26" stroke-width="1.6"/>
+      <path d="M26 33 C34 26 42 31 50 31 C64 34 82 34 96 31 C104 30 112 24 121 31 C116 40 104 38 98 41 L94 37 L91 42 C76 45 58 44 48 41 C40 40 32 42 26 33 Z" fill="#fff"/>
+      <path d="M72 10 C71 14 73 17 71 21" stroke-width="1.4"/>
+      <path d="M82 14 L90 13 L91 21 L83 22 Z M84.5 12 V15.5 M88 11.5 V15 M89.5 16 H93 M81 18 H84.5" stroke-width="1.1"/>
+    </g>
+    <path d="M118 104 L136 158" stroke-width="3"/><path d="M118 104 C114 95 124 90 128 97" stroke-width="3"/>
+    <path d="M106 108 C114 104 124 106 127 112 C128 119 118 122 110 120" fill="#fff"/>
+    <path d="M4 134 C4 130 8 128 12 128 H34 C38 128 42 130 42 134 V154 C42 157 40 158 37 158 H9 C6 158 4 157 4 154 Z" fill="#fff"/>
+    <path d="M15 128 C15 118 31 118 31 128 M4 137 H42 M20 135 H26 V141 H20 Z" stroke-width="1.7"/>
+    <path d="M9 145 L16 143 L17.5 150 L10.5 152 Z" stroke-width="1.2"/><circle cx="32" cy="148" r="4" stroke-width="1.2"/>
+    <path d="M40 108 C32 110 24 116 22 121 C24 126 32 124 38 120" fill="#fff"/>
   </g>
 </svg>`;
 

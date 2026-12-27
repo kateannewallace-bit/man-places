@@ -64,6 +64,8 @@ svg[data-focus="route"] .k-route { stroke-width: 2px; stroke-opacity: .95; }
 .hl-copy.k-route { stroke: #1fd65a; stroke-width: 4px !important; stroke-opacity: 1 !important; stroke-dasharray: 7 4; fill: none !important; filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff); }
 .hl-copy.k-route.mark-ok { stroke: var(--ok) !important; } .hl-copy.k-route.mark-wrong { stroke: var(--wrong) !important; }
 svg[data-focus="battle"] .k-battle.pt { fill: #e0573a; stroke: #fff; stroke-width: .5px; }
+/* The colony question has its own dotted line, so the sea routes step back. */
+svg[data-focus="founder"] .k-route { stroke: none; }
 .founder-line { fill: none; stroke: #f2b632; stroke-width: 1.6px; stroke-dasharray: 5 3; vector-effect: non-scaling-stroke; pointer-events: none; }
 svg.map .hl-copy.k-region { fill: rgba(168, 68, 42, .3); stroke: var(--accent); stroke-width: 3px; stroke-linejoin: round; }
 .k-range, .k-desert, .k-plain, .k-peninsula, .k-island { fill: transparent; stroke: none; }
@@ -81,12 +83,51 @@ svg[data-layers="physical"] .k-peak { fill: #7a5a3a; stroke: var(--paper); strok
 svg[data-layers="political"] .k-river { stroke-opacity: .55; }
 .pat-range-line { stroke: rgba(120, 88, 58, .38); stroke-width: 1.1; }
 .pat-desert-dot { fill: rgba(176, 128, 56, .55); }
+/* Which way a river runs: a small arrowhead, the same size at every zoom. */
+.flow { fill: #3f78a3; stroke: var(--paper); stroke-width: .5px; stroke-opacity: .8; transform: scale(calc(1.15 / var(--k, 1))); }
+svg[data-layers="political"] .layer-flow { opacity: .7; }
+[data-theme="night"] .flow { fill: #8fc0e4; }
+/* Bays, parks and coasts drawn as rough shapes on the California map, asked together with the points. */
+.k-area { fill: transparent; stroke: none; }
+svg[data-layers="physical"] .k-area, svg[data-focus="spot"] .k-area { fill: rgba(168, 68, 42, .09); stroke: rgba(120, 80, 60, .5); stroke-width: 1px; stroke-dasharray: 3 2; }
+svg.map .hl-copy.k-area { fill: rgba(168, 68, 42, .34); stroke: var(--accent); stroke-width: 3px; stroke-dasharray: none; stroke-linejoin: round; }
 /* During a quiz on one kind of feature, only that kind is drawn so the others don't distract. */
 svg[data-focus="range"] .k-desert, svg[data-focus="range"] .k-plain,
 svg[data-focus="desert"] .k-range, svg[data-focus="plain"] .k-range,
 svg[data-focus="peninsula"] .k-range, svg[data-focus="peninsula"] .k-desert, svg[data-focus="peninsula"] .k-plain,
 svg[data-focus="island"] .k-range, svg[data-focus="island"] .k-desert, svg[data-focus="island"] .k-plain { fill: transparent; }
 svg[data-focus="peak"] .k-peak, svg[data-focus="explore-physical"] .k-peak { fill: #7a5a3a; }
+/* Ancient Greece always shows its mountains and rivers, so you can see why a city sits where it does. */
+svg.map[data-region="grc"] .layer-phys .k-range { fill: rgba(140, 104, 66, .2); }
+svg.map[data-region="grc"] .layer-river .k-river { stroke-opacity: .9; }
+/* Its peaks and points stay a small size however far you zoom in. */
+svg.map[data-region="grc"] .layer-point .f.pt { r: calc(3px / var(--k, 1)); }
+/* California's valleys show a little more than plains elsewhere: they are asked by shape. */
+svg.map[data-region="cal"][data-layers="physical"] .layer-phys .k-plain { fill: rgba(112, 136, 78, .2); stroke: rgba(96, 116, 66, .5); stroke-width: .8px; }
+
+/* ---------- Map looks ----------
+   The same map in other styles, for questions on well-learned places (skinFor in js/app.js).
+   They look the same by day and at night, so a place can be known on any map. */
+#map[data-skin="antique"] { --land: #ecdcb4; --land-ctx: #e2cfa3; --water: #cfd3bb; --water-ink: #4d5f57; --border: #6b4a2b; --state: #a98a5f; --ink: #38271a; --ink-2: #5e4630; --paper: #f3e6c6; --accent: #a8321f; --accent-soft: rgba(168, 50, 31, .3); --ok: #2f6b3a; --ok-soft: rgba(47, 107, 58, .32); --wrong: #5a4796; --halo: rgba(243, 230, 198, .92); --river: #5f7f86; --relief: rgba(107, 74, 43, .5); --edge: #8a6a43; }
+#map[data-skin="school"] { --land: #ffe58a; --land-ctx: #dcdccb; --water: #6cbdea; --water-ink: #0d3f6b; --border: #4a4a4a; --state: #8f8450; --ink: #1c1c1c; --ink-2: #3c3c3c; --paper: #fff; --accent: #d11f1f; --accent-soft: rgba(209, 31, 31, .42); --ok: #0f6b2c; --ok-soft: rgba(15, 107, 44, .45); --wrong: #5b2fb0; --halo: rgba(255, 255, 255, .92); --river: #1c6fc4; --relief: rgba(120, 72, 20, .55); --edge: #7c7c6c; }
+#map[data-skin="outline"] { --land: #fff; --land-ctx: #fff; --water: #e9ecee; --water-ink: #46555f; --border: #222; --state: #9a9a9a; --ink: #111; --ink-2: #444; --paper: #fff; --accent: #c2410c; --accent-soft: rgba(194, 65, 12, .26); --ok: #1c6b34; --ok-soft: rgba(28, 107, 52, .28); --wrong: #6b5aa8; --halo: rgba(255, 255, 255, .94); --river: #7a8c99; --relief: rgba(60, 60, 60, .42); --edge: #333; }
+#map[data-skin="blueprint"] { --land: #24579b; --land-ctx: #1d4a86; --water: #12315f; --water-ink: #a9cbf5; --border: #dbe9ff; --state: #7fa6da; --ink: #fff; --ink-2: #dbe9ff; --paper: #12315f; --accent: #ff9d5c; --accent-soft: rgba(255, 157, 92, .42); --ok: #7be495; --ok-soft: rgba(123, 228, 149, .38); --wrong: #d9b8ff; --halo: rgba(18, 49, 95, .92); --river: #8fc0ff; --relief: rgba(219, 233, 255, .5); --edge: #b9d2f5; }
+#map[data-skin="antique"] .ocean { fill: url(#pat-wave); }
+.pat-wave-bg { fill: #cfd3bb; } .pat-wave-line { fill: none; stroke: #9fa78f; stroke-width: .35; }
+#map[data-skin="antique"] svg[data-layers="political"] .k-country.t1 { --tint: #dfe0b0; } #map[data-skin="antique"] svg[data-layers="political"] .k-country.t2 { --tint: #ecc9a4; } #map[data-skin="antique"] svg[data-layers="political"] .k-country.t3 { --tint: #e3c8b6; } #map[data-skin="antique"] svg[data-layers="political"] .k-country.t4 { --tint: #f0dc9c; } #map[data-skin="antique"] svg[data-layers="political"] .k-country.t5 { --tint: #d3d3b4; }
+#map[data-skin="school"] svg[data-layers="political"] .k-country.t1 { --tint: #a8dc92; } #map[data-skin="school"] svg[data-layers="political"] .k-country.t2 { --tint: #fbb98a; } #map[data-skin="school"] svg[data-layers="political"] .k-country.t3 { --tint: #d2b5ec; } #map[data-skin="school"] svg[data-layers="political"] .k-country.t4 { --tint: #f8a9b8; } #map[data-skin="school"] svg[data-layers="political"] .k-country.t5 { --tint: #9be0cf; }
+#map[data-skin="outline"] .k-country, #map[data-skin="blueprint"] .k-country { --tint: var(--land); }
+#map:not([data-skin=""])[data-skin] .ctx { stroke: var(--edge); }
+#map:not([data-skin=""])[data-skin] .lake-all, #map:not([data-skin=""])[data-skin] .layer-lake .k-lake { stroke: var(--river); }
+#map:not([data-skin=""])[data-skin] .layer-river .k-river { stroke: var(--river); }
+#map:not([data-skin=""])[data-skin] .flow { fill: var(--river); }
+#map:not([data-skin=""])[data-skin] .pat-range-line { stroke: var(--relief); }
+#map:not([data-skin=""])[data-skin] .pat-desert-dot { fill: var(--relief); }
+#map:not([data-skin=""])[data-skin] .lbl { stroke: var(--halo); }
+#map:not([data-skin=""])[data-skin] .lbl.phys, #map:not([data-skin=""])[data-skin] .lbl.peak { fill: var(--ink-2); }
+#map[data-skin="blueprint"] svg.map[data-region="grc"] .layer-phys .k-range { fill: rgba(219, 233, 255, .16); }
+#map[data-skin="outline"] svg.map[data-region="grc"] .layer-phys .k-range { fill: rgba(60, 60, 60, .13); }
+.otherlook { margin: 2px 0 8px; }
 
 /* Highlights */
 .k-lake.hd-open { fill: none; stroke: none; }
