@@ -96,6 +96,8 @@ All their lines are in `voices.md`. Edit that file and publish to change them. I
 ## Map looks
 So that places are learned and not just this one map, about half the questions on well-learned places (`wellLearned` in `js/app.js`) come on a map in another style: antique, school, outline or blueprint. New and shaky places always get the usual map. The styles are CSS only ("Map looks" in `styles.css`), set with `map.setSkin(name)`.
 
+The fifth look is a picture from space (`img/sat/<region>.jpg`): the whole region, no borders or names, and no zooming. It is only used for places big enough to see that way, and only once the picture has loaded. The pictures come from NASA's Blue Marble (public domain, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Land_shallow_topo_2048.jpg)) and are lined up with each map by `tools/build_sat.py`; run it again if a map's frame or projection changes.
+
 ## River arrows
 Small arrows point downstream on every map. `tools/river_flow.py` works out each river's direction and `tools/river_arrows.py` writes `data/river-arrows.js`; run it again after rebuilding any map.
 

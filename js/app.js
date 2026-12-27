@@ -611,6 +611,8 @@
     round = buildRound(focus);
     if (!round) { show(`<p>Nothing to practice here yet.</p><button class="btn" id="back">Back</button>`); $('#back').onclick = renderHome; return; }
     screen = 'quiz';
+    // Fetch the pictures from space only when this round could use one.
+    for (const s of round.steps) if (s.card && wellLearned(player.cards[s.card])) loadSat(ITEMS[s.card.split('|')[0]].region);
     if (kid()) {
       map.clearMarks(); map.setLabels([]);
       show(`${mapotaurSays(openLine(round))}<button class="btn primary big" id="begin">Begin</button>`);
@@ -633,7 +635,9 @@
     if (s.t === 'intro') return showIntro(s.id);
     const [id, skill] = s.card.split('|');
     ask(id, skill, s);
-    if (map.host.dataset.skin) { const p = $('.prompt', panel); if (p) p.insertAdjacentHTML('afterend', '<p class="fine otherlook">A different-looking map this time.</p>'); }
+    const skin = map.host.dataset.skin, p = $('.prompt', panel), hint = $('.hint', panel);
+    if (skin && p) p.insertAdjacentHTML('afterend', `<p class="fine otherlook">${skin === 'satellite' ? 'From space: no borders, no names, no zooming. (Picture: NASA)' : 'A different-looking map this time.'}</p>`);
+    if (skin === 'satellite' && hint) hint.textContent = 'Tap it on the picture.';
   }
 
   // ---------- other-looking maps ----------
@@ -644,7 +648,22 @@
   const wellLearned = c => !!c && (c.days || []).length >= 3 && c.s >= 10 && c.ok === c.last;
   function skinFor(s) {
     if (s.t === 'intro' || s.retry || !wellLearned(player.cards[s.card]) || Math.random() < 0.5) return '';
+    if (satReady(s) && Math.random() < 0.3) return (lastSkin = 'satellite');
     return (lastSkin = shuffle(SKINS.filter(x => x !== lastSkin))[0]);
+  }
+  // Pictures from space can't be zoomed, so they are only for places big enough to see on the whole map,
+  // and only once the picture has loaded (offline, the other looks take over).
+  const SAT_KINDS = new Set(['country', 'sea', 'lake', 'river', 'range', 'desert', 'plain', 'peninsula', 'island']), sat = {};
+  function satReady(s) {
+    const [id, skill] = s.card.split('|'), it = ITEMS[id];
+    if (!SAT_KINDS.has(it.kind) || (skill !== 'where' && skill !== 'name') || !it.geo) return false;
+    const b = it.geo.b, G = GEO;
+    if (Math.max(b[2] - b[0], b[3] - b[1]) < 0.06 * Math.max(G.w, G.h)) return false;
+    return !!loadSat(it.region).ok;
+  }
+  function loadSat(reg) {
+    if (!sat[reg]) { const im = new Image(), r = sat[reg] = { im }; im.onload = () => { r.ok = true; }; im.onerror = () => { delete sat[reg]; }; im.src = `img/sat/${reg}.jpg`; }
+    return sat[reg];
   }
 
   // Map set-up for a question: which layers show, which cities are dots, where we look.

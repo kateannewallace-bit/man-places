@@ -233,6 +233,7 @@
     // Room the bottom or side panel takes; fit() keeps places out from under it.
     setInsets(ins) { this.insets = ins; }
     fit(box, pad = 40, animate = true) {
+      if (this.fixed) { box = [0, 0, this.W, this.H]; pad = 10; animate = false; }
       this._lastFit = { box, pad };
       const ins = Object.assign({ top: 0, right: 0, bottom: 0, left: 0 }, this.insets || {});
       const aw = Math.max(80, this.vw - ins.left - ins.right - pad * 2);
@@ -249,7 +250,7 @@
     maxK() { return Math.min(this.vw / this.W, this.vh / this.H) * 60; }
     animateTo(k, tx, ty, ms) {
       cancelAnimationFrame(this._anim);
-      if (!ms || document.hidden) { this.k = k; this.tx = tx; this.ty = ty; return this.apply(); }
+      if (!ms || document.hidden) { this._animating = this._live = false; this.k = k; this.tx = tx; this.ty = ty; return this.apply(); }
       const k0 = this.k, x0 = this.tx, y0 = this.ty, t0 = performance.now();
       this._animating = true; this._goLive();
       // Zoom in log space so it feels even.
@@ -303,6 +304,7 @@
     toMap(sx, sy) { return [(sx - this.tx) / this.k, (sy - this.ty) / this.k]; }
     toScreen(mx, my) { return [mx * this.k + this.tx, my * this.k + this.ty]; }
     zoomAt(sx, sy, factor) {
+      if (this.fixed) return;
       const k = Math.max(this.minK(), Math.min(this.maxK(), this.k * factor));
       const [mx, my] = this.toMap(sx, sy);
       this.k = k; this.tx = sx - mx * k; this.ty = sy - my * k;
@@ -329,6 +331,7 @@
         const old = this._pointers.get(e.pointerId);
         this._pointers.set(e.pointerId, p);
         if (this._tap && Math.hypot(p[0] - this._tap.p[0], p[1] - this._tap.p[1]) > 8) this._tap.moved = true;
+        if (this.fixed) return;
         if (this._pointers.size === 1) {
           if (this._tap && !this._tap.moved) return;
           this._goLive();
@@ -475,7 +478,16 @@
     // Shows only one kind of layer clearly (quiz on seas: land is calm, seas are tappable).
     setFocus(kind) { this.svg.dataset.focus = kind || ''; }
     // Another look for the same map (see "Map looks" in styles.css): '' is the usual one.
-    setSkin(name) { this.host.dataset.skin = name || ''; }
+    // 'satellite' is a picture from space (img/sat, made by tools/build_sat.py) that shows the whole region and cannot be zoomed or moved.
+    setSkin(name) {
+      this.host.dataset.skin = name || '';
+      this.fixed = name === 'satellite';
+      if (this._sat) { this._sat.remove(); this._sat = null; }
+      if (!this.fixed) return;
+      this._sat = el('image', { href: `img/sat/${this.svg.dataset.region}.jpg`, x: -400, y: -400, width: this.W + 800, height: this.H + 800, preserveAspectRatio: 'none' });
+      this.world.insertBefore(this._sat, this.layers.sea);
+      this.fitAll(false);
+    }
     setLayerMode(m) { this.svg.dataset.layers = m; } // 'political' | 'physical'
 
     // ---------- labels ----------

@@ -127,6 +127,14 @@ svg.map[data-region="cal"][data-layers="physical"] .layer-phys .k-plain { fill: 
 #map:not([data-skin=""])[data-skin] .lbl.phys, #map:not([data-skin=""])[data-skin] .lbl.peak { fill: var(--ink-2); }
 #map[data-skin="blueprint"] svg.map[data-region="grc"] .layer-phys .k-range { fill: rgba(219, 233, 255, .16); }
 #map[data-skin="outline"] svg.map[data-region="grc"] .layer-phys .k-range { fill: rgba(60, 60, 60, .13); }
+/* From space: only the picture and the place being asked about. */
+#map[data-skin="satellite"] { --water: #0b0a32; --ink: #fff; --ink-2: #e4ecf5; --paper: #0c1a30; --water-ink: #cfe6ff; --accent: #ffb52e; --accent-soft: rgba(255, 181, 46, .42); --ok: #7be495; --ok-soft: rgba(123, 228, 149, .45); --wrong: #e2c6ff; --halo: rgba(8, 20, 40, .9); --river: #8fc0ff; --edge: transparent; }
+#map[data-skin="satellite"] :is(.ctx, .border, .lake-all, .k-state, .k-river:not(.hl-copy), .k-road, .k-route) { fill: none; stroke: none; }
+#map[data-skin="satellite"] .layer-land .k-country:not(.mark):not(.mark-ok):not(.mark-wrong), #map[data-skin="satellite"] svg.map :is(.layer-lake, .layer-phys, .layer-point) .f, #map[data-skin="satellite"] .hd-under { fill: transparent; stroke: none; }
+#map[data-skin="satellite"] .layer-flow { display: none; }
+/* River lines appear only when the question is about a river. */
+#map[data-skin="satellite"] svg.map:not([data-focus="river"]) .layer-river .k-river { stroke: none !important; }
+#map[data-skin="satellite"] svg.map[data-focus="river"] .layer-river .k-river { stroke: rgba(170, 212, 255, .6); stroke-width: 1.2px; }
 .otherlook { margin: 2px 0 8px; }
 
 /* Highlights */
