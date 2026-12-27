@@ -659,6 +659,8 @@
     if (!SAT_KINDS.has(it.kind) || (skill !== 'where' && skill !== 'name') || !it.geo) return false;
     const b = it.geo.b, G = GEO;
     if (Math.max(b[2] - b[0], b[3] - b[1]) < 0.06 * Math.max(G.w, G.h)) return false;
+    // Scattered little islands (Seychelles, Kiribati) cover a wide area but are only specks from space.
+    if (it.kind !== 'river' && it.geo.a && Math.sqrt(it.geo.a) < 0.013 * Math.max(G.w, G.h)) return false;
     return !!loadSat(it.region).ok;
   }
   function loadSat(reg) {
