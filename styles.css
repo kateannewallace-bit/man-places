@@ -232,6 +232,7 @@ fieldset.look label { display: block; font-weight: 400; margin: 6px 0; }
 .progress.time > div { background: var(--gold); transition: width .2s linear; }
 .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
 .choice { background: var(--card); border: 1.5px solid var(--line); border-radius: 12px; padding: 14px 12px; font-size: 1.05rem; font-family: var(--serif); cursor: pointer; min-height: 56px; }
+.choice small { display: block; margin-top: 3px; font-size: .82rem; opacity: .7; }
 .choice.ok { border-color: var(--ok); background: #e7f1e7; }
 .choice.no { border-color: var(--wrong); background: #ecebf6; }
 form.typed { display: flex; gap: 8px; margin: 12px 0 6px; }

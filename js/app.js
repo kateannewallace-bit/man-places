@@ -718,9 +718,11 @@
     const near = pool.sort((a, b) => d(a) - d(b)).slice(0, 7);
     return shuffle(near).slice(0, n);
   }
+  // A numbered highway goes by its nickname too ("Interstate 80, the Donner road") until it is well learned.
+  const nickFor = (it, card) => it.nick && !founderLearned(card) ? it.nick : '';
   function questionText(it, skill, mode) {
     const what = it.kind === 'city' ? 'city' : it.qword || KIND_WORD[it.kind] || 'place';
-    if (skill === 'where') return `Find <b>${esc(it.name)}</b>`;
+    if (skill === 'where') { const nick = nickFor(it, player.cards[cardId(it.id, skill)]); return `Find <b>${esc(it.name)}</b>${nick ? `, ${esc(nick)}` : ''}`; }
     if (skill === 'capital') return `What is the capital of <b>${esc(it.name)}</b>?`;
     return mode === 'type' ? `Name this ${what}` : `Which ${what} is this?`;
   }
@@ -775,9 +777,9 @@
     map.onTap = null;
     const target = skill === 'capital' ? it.cap : it.name;
     if (mode === 'pick') {
-      const opts = shuffle([it, ...distractors(it, skill)]).map(o => skill === 'capital' ? o.cap : o.name);
+      const opts = shuffle([it, ...distractors(it, skill)]).map(o => [skill === 'capital' ? o.cap : o.name, nickFor(o, card)]);
       show(`${progressBar()}<p class="prompt">${questionText(it, skill, mode)}</p>
-        <div class="choices">${opts.map(o => `<button class="choice" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`);
+        <div class="choices">${opts.map(([o, nick]) => `<button class="choice" data-v="${esc(o)}">${esc(o)}${nick ? `<small>${esc(nick)}</small>` : ''}</button>`).join('')}</div>`);
       panel.querySelectorAll('.choice').forEach(b => b.onclick = () => {
         panel.querySelectorAll('.choice').forEach(x => x.disabled = true);
         const ok = b.dataset.v === target;
@@ -1079,11 +1081,14 @@
   const TAG = { where: 'Where it is', name: 'Name', native: 'In its own language', lang: 'Language', family: 'Language family', gov: 'Government',
     trade: 'Trade', next: 'Neighbors', water: 'Rivers & borders', people: 'People', history: 'History', nature: 'Nature',
     belongs: 'Belongs to', size: 'Size', fact: 'Did you know?', cap: 'Capital', geo: 'Geology', map: 'On this map',
-    founded: 'Founded by', battle: 'The battle', today: 'Today', pop: 'Population' };
+    used: 'When you hear the name', story: 'Remember it as', number: 'The number', founded: 'Founded by', battle: 'The battle', today: 'Today', pop: 'Population' };
   // Greek rivers missing from Natural Earth, drawn from their articles (RIVERS in grc_spec.py).
   const HAND_RIVERS = new Set(['eurotas', 'alpheus', 'peneus', 'achelous', 'axius', 'hermus'].map(x => 'gr-v-' + x));
   function factCard(it, opt = {}) {
     let facts = (it.facts || []).slice();
+    // Kids see only two or three facts, so the added name and river lines (data/names.js) wait behind the fun ones.
+    const late = kid() && (window.LATE_FACTS || {})[it.id];
+    if (late) facts = facts.filter(f => !late.includes(f[1])).concat(facts.filter(f => late.includes(f[1])));
     // A city's population and its rank on its continent (data/city-pop.js): third on the card for adults, last for kids.
     const pop = (window.CITY_POP || {})[it.id];
     if (pop) facts.splice(kid() ? facts.length : Math.min(2, facts.length), 0, ['pop', pop[0]]);
