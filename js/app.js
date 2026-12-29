@@ -128,6 +128,7 @@
   // How a question is asked depends on the level (or age) and on how well the card is known.
   function askMode(skill, card) {
     if (skill === 'where') return 'find';
+    if (skill === 'founder') return 'type';
     if (level() === 'easy') return 'pick';
     if (level() === 'hard') return 'type';
     const a = level() === 'normal' ? 30 : age();
@@ -156,7 +157,7 @@
     document.body.classList.toggle('wide', wide);
     const r = panel.getBoundingClientRect();
     const top = $('#top').getBoundingClientRect().bottom;
-    if (panel.hidden) return { top };
+    if (panel.hidden || (r.top < 1 && r.width >= window.innerWidth)) return { top }; // the tablet home screen covers the map
     return wide ? { top, right: window.innerWidth - r.left } : { top, bottom: window.innerHeight - r.top };
   }
   function relayout() { map.setInsets(panelInsets()); }
@@ -482,20 +483,22 @@
   }
   function buildRound(focus) {
     const now = Date.now();
-    const size = roundSize();
     const scope = focus ? new Set(itemsUnder(TOPIC[focus])) : null;
     const inScope = id => scope ? scope.has(id) : !itemOff(id) && ITEMS[id].region === homeRegion();
-    const cards = Object.entries(player.cards).filter(([k]) => ITEMS[k.split('|')[0]] && inScope(k.split('|')[0]));
+    const cards = Object.entries(player.cards).filter(([k]) => ITEMS[k.split('|')[0]] && inScope(k.split('|')[0]) && !isDrill(k));
+    // First, up to three places missed last time; then mix-ups, drills and everything else.
+    const warm = lastMisses(inScope), mixes = mixesFor(inScope), drills = pickDrills(inScope, now);
+    const size = Math.max(5, roundSize() - warm.length - mixes.length * 2 - drills.length);
     const due = cards.filter(([, c]) => c.due <= now).sort((a, b) => SRS.R(a[1], now) - SRS.R(b[1], now));
     // Mastered items that are about to lapse come back for a check.
     const atRisk = cards.filter(([k, c]) => c.ok && now - c.ok > AT_RISK && c.due > now);
     const today = SRS.dayKey(now);
     const introducedToday = Object.values(player.seen).filter(d => d === today).length;
-    let picks = [...new Set([...due, ...atRisk].map(([k]) => k))];
+    let picks = [...new Set([...due, ...atRisk].map(([k]) => k))].filter(k => !warm.includes(k));
     // Extra practice only for cards still being learned: fewer than 3 right answers, and not already
     // answered right today. A card with 3 right answers waits until spaced repetition says it's due.
     const rightCount = c => c.right != null ? c.right : Math.max(0, (c.n || 0) - (c.lapses || 0));
-    const shaky = cards.filter(([k, c]) => !picks.includes(k) && rightCount(c) < 3 && !(c.ok && SRS.dayKey(c.ok) === today))
+    const shaky = cards.filter(([k, c]) => !picks.includes(k) && !warm.includes(k) && rightCount(c) < 3 && !(c.ok && SRS.dayKey(c.ok) === today))
       .sort((a, b) => SRS.R(a[1], now) - SRS.R(b[1], now)).map(([k]) => k);
     let newSlots = Math.max(0, newPerDay() - introducedToday);
     if (due.length > size * 0.8) newSlots = Math.min(newSlots, 2);
@@ -516,20 +519,23 @@
     });
     const span = Math.max(fresh.length * 3 + 7, picks.length);
     shuffle(picks).forEach((k, j) => ev.push({ pos: (j + 0.5) * span / Math.max(1, picks.length) + 0.01, s: { t: 'q', card: k } }));
+    drills.forEach((card, j) => ev.push({ pos: (j + 0.7) * span / drills.length + 0.02, s: { t: 'q', card } }));
     const steps = ev.sort((a, b) => a.pos - b.pos).map(e => e.s);
-    if (!steps.length) return null;
     // Space out any two questions about the same place.
     for (let i = 1; i < steps.length; i++) {
       const a = steps[i - 1], b = steps[i];
       const ia = a.t === 'intro' ? a.id : a.card.split('|')[0], ib = b.t === 'intro' ? b.id : b.card.split('|')[0];
       if (ia === ib && !(a.t === 'intro') && i + 1 < steps.length) [steps[i], steps[i + 1]] = [steps[i + 1], steps[i]];
     }
+    mixes.forEach((k, j) => steps.splice(Math.min(steps.length, 2 + Math.round((j + 0.4) * steps.length / mixes.length)), 0, ...mixSteps(k)));
+    steps.unshift(...warm.map(card => ({ t: 'q', card, why: 'warm' })));
+    if (!steps.length) return null;
     return { steps, i: 0, right: 0, wrong: 0, asked: 0, focus, misses: [], newIds: fresh, startedAt: now };
   }
 
   // ---------- home ----------
   function renderHome() {
-    map.setSkin('');
+    map.setSkin(''); map.onTrace = null; blank('');
     screen = 'home'; round = null; speed = null;
     brand();
     useRegion(homeRegion());
@@ -552,14 +558,15 @@
       return `<button class="chip${on ? ' on' : ''}${spot ? ' spot' : ''}" data-r="${r.id}" aria-pressed="${on}"><span>${esc(r.name)}${d ? ` <span class="badge">${d}</span>` : ''}</span><i class="lead" aria-hidden="true"></i><small>${spot ? '<span class="sp">Spotlight · </span>' : ''}${daysIn(r.id) ? `${daysIn(r.id)} day${daysIn(r.id) === 1 ? '' : 's'}` : 'new'}</small></button>`; };
     show(`
       ${kid() ? mapotaurSays(homeLine(due, known)) : ''}
-      ${kid() ? `<h1 class="screen-title">Hello, ${esc(player.name)}</h1>` : mastHTML()}
+      ${kid() ? `<h1 class="screen-title">Hello, ${esc(player.name)}</h1>` : `<div class="spread"><div class="cover">${mastHTML()}</div><div class="toc"><h2 class="homeh"><span>Contents</span></h2>`}
       <div class="places">
         <div class="chips">${REGIONS.map(r => chip(r, 0)).join('')}<p class="spothead" aria-hidden="true">Spotlight</p>${SPOTS.map(r => chip(r, 1)).join('')}</div>
       </div>
+      ${kid() ? '' : '</div><div class="acts">'}
       <h2 class="homeh"><span>Practice</span></h2>
       ${nDays ? `<p class="daysline">You have practiced ${esc(placeName)} on <b>${nDays} day${nDays === 1 ? '' : 's'}</b>${player.days[homeRegion()].includes(today) ? ', today included' : ''}.</p>` : ''}
       <button class="btn primary big" id="go-daily">${doneToday ? 'Another round' : 'Today’s round'}<span class="sub">${esc(placeName)} · ${roundSize()} questions${due ? ` · ${due} due for review` : ''}${player.off && Object.values(player.off).some(Boolean) ? ' · some topics off' : ''}</span></button>
-      <div class="grid2"><button class="btn tile wide" id="go-topics"><b>Topics</b><span>Practice one thing, like rivers or capitals</span></button></div>
+      <div class="grid2"><button class="btn tile wide" id="go-topics"><b>Topics</b><span>Practice one thing, like rivers or capitals</span></button>${coldReady() ? `<button class="btn tile wide" id="go-cold"><b>Cold check</b><span>${coldReady()} places you haven’t seen in weeks: what stuck?</span></button>` : ''}</div>
       <h2 class="homeh"><span>Explore</span></h2>
       <div class="grid2">
         <button class="btn tile${hasHist ? '' : ' wide'}" id="go-explore"><b>Map</b><span>Tap any place</span></button>
@@ -570,12 +577,13 @@
         ${!kid() && window.Artifacts && Artifacts.total() ? `<button class="btn tile wide" id="go-arts"><b>Artifacts</b><span>${Artifacts.count(player)} of ${Artifacts.total()} collected</span></button>` : ''}
         ${kid() ? `<button class="btn tile wide" id="go-zoo"><b>Animal cards</b><span>${allAnimals().filter(k => zoo()[k]).length} of ${allAnimals().length} collected</span></button>` : ''}
       </div>
-      <p class="stat">${esc(placeName)}: ${known} places met · ${Object.values(ITEMS).filter(it => it.region === homeRegion() && itemMastered(it.id, now)).length} mastered${stars.length ? ` · ${stars.length} ★` : ''}</p>
-      <p class="fine"><button class="link" id="go-settings">${grownTitle()}</button> · <button class="link" id="go-who">Switch player</button></p>`);
+      <p class="stat">${esc(placeName)}: ${known} place${known === 1 ? '' : 's'} met · ${Object.values(ITEMS).filter(it => it.region === homeRegion() && itemMastered(it.id, now)).length} mastered${stars.length ? ` · ${stars.length} ★` : ''}</p>
+      <p class="fine"><button class="link" id="go-settings">${grownTitle()}</button> · <button class="link" id="go-who">Switch player</button></p>${kid() ? '' : '</div></div>'}`);
     map.fitAll(true);
     panel.querySelectorAll('.places [data-r]').forEach(b => b.onclick = () => { player.region = b.dataset.r; SRS.touch(player); renderHome(); });
     $('#go-daily').onclick = () => startRound(null);
     $('#go-topics').onclick = () => renderTopics(null);
+    if ($('#go-cold')) $('#go-cold').onclick = startCold;
     $('#go-explore').onclick = renderExplore;
     if ($('#go-plate')) { $('#go-plate').onclick = renderExplore; paintPlate(); inkGrain(); }
     if ($('#go-hist')) $('#go-hist').onclick = () => HistWorld.explore();
@@ -706,7 +714,7 @@
   function mastHTML() {
     const d = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
     return `<header class="mast"><div class="mast-line"><span>${esc(d)}</span><span>For ${esc(player.name)}</span></div>
-      <h1><span>Man,</span> <span>Places</span></h1>${GLOBE}${sunHTML()}<p>An Illustrated Atlas</p></header>${plateHTML()}<h2 class="homeh"><span>Contents</span></h2>`;
+      <h1><span>Man,</span> <span>Places</span></h1>${GLOBE}${sunHTML()}<p>An Illustrated Atlas</p></header>${plateHTML()}`;
   }
 
   // Days practiced in each region (player.days, kept by SRS.practiced). Before 2026-12-28 they weren't counted, so earlier
@@ -745,7 +753,7 @@
     if (!round) { show(`<p>Nothing to practice here yet.</p><button class="btn" id="back">Back</button>`); $('#back').onclick = renderHome; return; }
     screen = 'quiz';
     // Fetch the pictures from space only when this round could use one.
-    for (const s of round.steps) if (s.card && wellLearned(player.cards[s.card])) { const r = ITEMS[s.card.split('|')[0]].region; loadSat(r); if (OLD[r]) loadOld(r); }
+    for (const s of round.steps) if (s.card && !isDrill(s.card) && wellLearned(player.cards[s.card])) { const r = ITEMS[s.card.split('|')[0]].region; loadSat(r); if (OLD[r]) loadOld(r); }
     if (kid()) {
       map.clearMarks(); map.setLabels([]);
       show(`${mapotaurSays(openLine(round))}<button class="btn primary big" id="begin">Begin</button>`);
@@ -761,13 +769,16 @@
   function step() {
     if (round.i >= round.steps.length) return endRound();
     const s = round.steps[round.i];
-    map.clearMarks();
+    map.clearMarks(); map.onTrace = null; blank('');
     map.setLabels([]);
     useRegion(ITEMS[s.t === 'intro' ? s.id : s.card.split('|')[0]].region);
     map.setSkin(skinFor(s));
     if (s.t === 'intro') return showIntro(s.id);
+    if (s.t === 'mix') return askMix(s);
     const [id, skill] = s.card.split('|');
+    if (DRILLS.has(skill)) return askDrill(ITEMS[id], skill, s);
     ask(id, skill, s);
+    if (s.why) $('.prompt', panel).insertAdjacentHTML('beforebegin', `<p class="eyebrow">${WHY[s.why]}</p>`);
     const skin = map.host.dataset.skin, p = $('.prompt', panel), hint = $('.hint', panel);
     if (skin && p) p.insertAdjacentHTML('afterend', `<p class="fine otherlook">${skin === 'satellite' ? 'From space: no borders, no names, no zooming. (Picture: NASA)' : skin === 'oldmap' ? OLD[map.region] : 'A different-looking map this time.'}</p>`);
     if (skin === 'satellite' && hint) hint.textContent = 'Tap it on the picture.';
@@ -781,7 +792,7 @@
   let lastSkin = '';
   const wellLearned = c => !!c && (c.days || []).length >= 3 && c.s >= 10 && c.ok === c.last;
   function skinFor(s) {
-    if (s.t === 'intro' || s.retry || !wellLearned(player.cards[s.card]) || Math.random() < 0.5) return '';
+    if (s.t !== 'q' || s.retry || s.why || isDrill(s.card) || !wellLearned(player.cards[s.card]) || Math.random() < 0.5) return '';
     if (oldReady(s) && Math.random() < 0.3) return (lastSkin = 'oldmap');
     if (satReady(s) && Math.random() < 0.3) return (lastSkin = 'satellite');
     return (lastSkin = shuffle(SKINS.filter(x => x !== lastSkin))[0]);
@@ -900,21 +911,16 @@
       const Fs = foundersOf(it);
       stage(it, 'context');
       map.setLayerMode('political'); map.setFocus('founder');
-      const ids = founderIds();
-      map.setCities([...new Set(ids.concat(id))].filter(x => ITEMS[x].kind === 'city').map(x => ({ id: x, pt: ITEMS[x].geo.pt })));
-      map.fit(padBox(unionBox(ids.map(x => ITEMS[x].geo.b).concat([it.geo.b])), 0.05, 40), 30);
-      map.mark(id, 'mark-dim');
-      // At first the dotted line leads to the founding city, with no name on it. Once that is well learned, the line goes away.
+      map.setCities([...new Set(founderIds().concat(id))].filter(x => ITEMS[x].kind === 'city').map(x => ({ id: x, pt: ITEMS[x].geo.pt })));
+      map.mark(id, 'mark-dim'); map.onTap = null;
+      // At first the dotted line leads to the founding city, with no name on it. Once that is well learned, the line goes away. The name is always typed.
       const lined = !founderLearned(card);
       if (lined) founderLine(it, true);
+      // With the line: close enough to follow it. Without: every founding city in view.
+      map.fit(lined ? padBox(unionBox([it.geo.b, ...Fs.map(f => f.geo.b)]), 0.45, 50) : padBox(unionBox(founderIds().map(x => ITEMS[x].geo.b).concat([it.geo.b])), 0.05, 40), 30);
       map.setLabels([{ x: it.geo.c[0], y: it.geo.c[1], text: it.name, size: 15, cls: 'answer city', always: true, rank: -1, dot: true }]);
-      show(`${progressBar()}<p class="prompt">Which city founded <b>${esc(it.name)}</b>?</p><p class="hint">${lined ? `Follow the dotted line${Fs.length > 1 ? 's' : ''} and tap where ${Fs.length > 1 ? 'one' : 'it'} ends.` : 'Tap it on the map. Pinch to zoom.'}</p>`);
-      map.onTap = (mx, my) => {
-        const h = map.hit(mx, my, ids);
-        if (!h) return;
-        map.onTap = null;
-        answer(it, skill, Fs.some(f => f.id === h), h);
-      };
+      typeIt(it, skill, s, `<p class="prompt">Which city founded <b>${esc(it.name)}</b>?</p><p class="hint">${lined ? `The dotted line${Fs.length > 1 ? 's lead' : ' leads'} there. ` : ''}Type its name${Fs.length > 1 ? '; either one counts' : ''}.</p>`,
+        v => Fs.map(f => matchAnswer(v, f, 'where')).find(x => x.ok) || { ok: false });
       return;
     }
     stage(it, 'context');
@@ -933,25 +939,29 @@
         setTimeout(() => answer(it, skill, ok, null, b.dataset.v), ok ? 350 : 900);
       });
     } else {
-      show(`${progressBar()}<p class="prompt">${questionText(it, skill, mode)}</p>
+      typeIt(it, skill, s, `<p class="prompt">${questionText(it, skill, mode)}</p>`, v => matchAnswer(v, it, skill));
+    }
+  }
+  // A question answered by typing a name.
+  function typeIt(it, skill, s, question, check) {
+    show(`${progressBar()}${question}
         <form class="typed" autocomplete="off"><input id="ans" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Type the name">
         <button class="btn primary">Check</button></form>
         <p class="fine"><button class="link" id="idk">I don’t know</button></p>`);
-      const inp = $('#ans');
-      setTimeout(() => inp.focus(), 50);
-      $('form.typed', panel).onsubmit = e => {
-        e.preventDefault();
-        const v = inp.value.trim();
-        if (!v) return;
-        const m = matchAnswer(v, it, skill);
-        answer(it, skill, m.ok, null, v, m);
-      };
-      $('#idk').onclick = () => {
-        // "I don't know" is counted per place in this sitting (not saved); from the third time on, the answer is typed three times.
-        const k = player.name + '|' + it.id; idkCount[k] = (idkCount[k] || 0) + 1;
-        s.idk = idkCount[k] > 2 ? 3 : 1; answer(it, skill, false, null, '');
-      };
-    }
+    const inp = $('#ans');
+    setTimeout(() => inp.focus(), 50);
+    $('form.typed', panel).onsubmit = e => {
+      e.preventDefault();
+      const v = inp.value.trim();
+      if (!v) return;
+      const m = check(v);
+      answer(it, skill, m.ok, null, v, m);
+    };
+    $('#idk').onclick = () => {
+      // "I don't know" is counted per place in this sitting (not saved); from the third time on, the answer is typed three times.
+      const k = player.name + '|' + it.id; idkCount[k] = (idkCount[k] || 0) + 1;
+      s.idk = idkCount[k] > 2 ? 3 : 1; answer(it, skill, false, null, '');
+    };
   }
 
   // ---------- typed answers: forgiving about accents, case, "St." and small typos ----------
@@ -987,23 +997,43 @@
     return { ok: false };
   }
 
-  function answer(it, skill, ok, tappedId, given, m) {
-    const s = round.steps[round.i];
+  // Every answer is counted here: its card, the round's score, the day, the history.
+  // grade 0: counted in the round but not on the place's own card (the side-by-side half of a mix-up is a coin toss).
+  function tally(it, skill, ok, grade, s) {
     const key = cardId(it.id, skill);
-    const secs = (Date.now() - s.t0) / 1000;
-    const grade = !ok ? 1 : (m && !m.exact) ? 2 : (s.mode === 'pick' || secs > 12) ? 3 : 4;
-    player.cards[key] = SRS.review(player.cards[key] || {}, s.first && grade === 4 ? 3 : grade);
+    if (grade) player.cards[key] = SRS.review(player.cards[key] || {}, grade);
     round.asked++; ok ? round.right++ : round.wrong++;
     round.streak = ok ? (round.streak || 0) + 1 : 0;
-    const got = ok ? earnAnimal(it) : null;
+    const got = ok && grade ? earnAnimal(it) : null;
     if (!ok) round.misses.push(it.id);
     SRS.practiced(player, it.region);
-    player.history = (player.history || []).concat({ day: SRS.dayKey(), id: key, ok }).slice(-400);
+    if (grade) player.history = (player.history || []).concat({ day: SRS.dayKey(), id: key, ok, r: round.startedAt }).slice(-400);
     SRS.touch(player);
+    return got;
+  }
+  // The copy line after a miss: type the right name once, or three times when it keeps slipping away.
+  function copyHTML(s, name) {
+    return s.idk ? `<form class="typed copy" autocomplete="off"><label for="copy">${s.idk > 1 ? `This one keeps slipping away. Type it ${s.idk} times to remember it:` : 'Type it to remember it:'}</label>
+        <input id="copy" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="${esc(name)}">
+        <button class="btn primary">Check</button><p class="fine copy-hint" hidden></p></form>` : '';
+  }
+  function answer(it, skill, ok, tappedId, given, m) {
+    const s = round.steps[round.i];
+    const secs = (Date.now() - s.t0) / 1000;
+    const grade = !ok ? 1 : (m && !m.exact) ? 2 : (s.mode === 'pick' || secs > 12) ? 3 : 4;
+    const got = tally(it, skill, ok, s.first && grade === 4 ? 3 : grade, s);
+    if (s.pair) mixAnswered(s, ok);
+    // The place it was taken for: tapped, picked or typed.
+    const took = !ok && skill !== 'founder' && (tappedId || (given && (peers(it).find(o => o !== it && (skill === 'capital' ? [o.cap, ...(o.capAlt || [])] : [o.name, ...(o.alt || [])]).some(a => a && norm(a) === norm(given))) || {}).id));
+    if (took) noteMix(it.id, took);
     // A miss comes back once near the end of the round.
-    if (!ok && !s.retry) round.steps.splice(Math.min(round.steps.length, round.i + 5), 0, { t: 'q', card: key, retry: true });
+    // After a mix-up, the other place is asked right after it.
+    if (!ok && !s.retry && !s.cold) {
+      const other = took && player.cards[cardId(took, 'where')] ? [{ t: 'q', card: cardId(took, 'where'), why: 'pair', retry: true }] : [];
+      round.steps.splice(Math.min(round.steps.length, round.i + 5), 0, { t: 'q', card: cardId(it.id, skill), retry: true }, ...other);
+    }
     map.clearMarks();
-    if (skill === 'founder') return answerFounder(it, ok, tappedId);
+    if (skill === 'founder') return answerFounder(it, ok, given, m, s);
     if (tappedId && !ok) map.mark(tappedId, 'mark-wrong');
     map.mark(it.id, ok ? 'mark-ok' : 'mark');
     const tapped = tappedId && !ok ? ITEMS[tappedId] : null;
@@ -1017,17 +1047,17 @@
     const cheer = kid() && ok && STREAK[round.streak] ? mapotaurSays(STREAK[round.streak]) : '';
     const card = got ? `<div class="newcard"><p class="eyebrow">New animal card!</p>${animalTile(got, { big: true })}</div>` : '';
     // After "I don't know", the player types the answer once before moving on, to fix it and its spelling in mind.
-    const copy = s.idk ? `<form class="typed copy" autocomplete="off"><label for="copy">${s.idk > 1 ? `This one keeps slipping away. Type it ${s.idk} times to remember it:` : 'Type it to remember it:'}</label>
-        <input id="copy" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="${esc(skill === 'capital' ? it.cap : it.name)}">
-        <button class="btn primary">Check</button><p class="fine copy-hint" hidden></p></form>` : '';
+    const copy = copyHTML(s, skill === 'capital' ? it.cap : it.name);
     show(`${progressBar()}${head}${cheer}${card}${copy}${factCard(it, { brief: !ok })}<button class="btn primary big" id="next"${s.idk ? ' hidden' : ''}>Next</button>`);
     if (kid() && ok) confetti();
     $('#next').onclick = () => { round.i++; step(); };
+    wireCopy(s, skill === 'capital' ? [it.cap, ...(it.capAlt || [])] : [it.name, ...(it.alt || [])]);
+  }
+  function wireCopy(s, want) {
     if (s.idk) {
       const need = s.idk; let typed = 0;
       s.idk = false;
       const inp = $('#copy'), f = $('form.copy', panel), hint = $('.copy-hint', panel);
-      const want = skill === 'capital' ? [it.cap, ...(it.capAlt || [])] : [it.name, ...(it.alt || [])];
       setTimeout(() => inp.focus(), 50);
       f.onsubmit = e => {
         e.preventDefault();
@@ -1070,8 +1100,10 @@
     }
     return pairs.length;
   }
-  function answerFounder(it, ok, tappedId) {
-    const Fs = foundersOf(it), tapped = !ok && tappedId ? ITEMS[tappedId] : null;
+  function answerFounder(it, ok, given, m, s) {
+    const Fs = foundersOf(it);
+    // A wrong name that is a real city on this map is shown too.
+    const tapped = !ok && given ? Object.values(ITEMS).find(o => o.region === it.region && o.kind === 'city' && o !== it && [o.name, ...(o.alt || [])].some(a => norm(a) === norm(given))) : null;
     const both = Fs.map(f => f.name).join(' and ');
     if (tapped) map.mark(tapped.id, 'mark-wrong');
     for (const f of Fs) map.mark(f.id, ok ? 'mark-ok' : 'mark');
@@ -1082,10 +1114,274 @@
     if (tapped) L.push({ x: tapped.geo.c[0], y: tapped.geo.c[1], text: tapped.name, size: 14, cls: 'tapped city', always: true, rank: -0.5, dot: true });
     map.setLabels(L);
     founderLine(it);
-    const head = ok ? `<p class="verdict ok">${pickLine(['Right.', 'Correct.', 'Yes.'])} ${esc(both)} founded ${esc(it.name)}.</p>`
-      : `<p class="verdict no">${tapped ? `That’s ${esc(tapped.name)}. ` : ''}${esc(it.name)} was founded by <b>${esc(both)}</b>.</p>`;
-    show(`${progressBar()}${head}${factCard(it, { brief: !ok })}<button class="btn primary big" id="next">Next</button>`);
+    const head = ok ? `<p class="verdict ok">${pickLine(['Right.', 'Correct.', 'Yes.'])} ${esc(both)} founded ${esc(it.name)}.${m && !m.exact ? ' <span class="fine">(check the spelling)</span>' : ''}</p>`
+      : `<p class="verdict no">${given ? `Not ${esc(tapped ? tapped.name : given)}. ` : ''}${esc(it.name)} was founded by <b>${esc(both)}</b>.</p>`;
+    show(`${progressBar()}${head}${copyHTML(s, Fs[0].name)}${factCard(it, { brief: !ok })}<button class="btn primary big" id="next"${s.idk ? ' hidden' : ''}>Next</button>`);
     $('#next').onclick = () => { round.i++; step(); };
+    wireCopy(s, Fs.flatMap(f => [f.name, ...(f.alt || [])]));
+  }
+
+  // ---------- drills: blank map, neighbors, tracing, mix-ups, the cold check ----------
+  // Each is kept as a card of its own ("ci-lagos|place"), scheduled by spaced repetition like the rest, but it never counts toward mastery or gold stars.
+  const DRILLS = new Set(['place', 'touch', 'trace']);
+  const isDrill = card => DRILLS.has(card.split('|')[1]);
+  const NB = () => window.NEIGHBORS || { touch: {}, maybe: {}, also: {} };
+  const neighborsOf = id => (NB().touch[id] || []).filter(x => ITEMS[x]);
+  // A drill waits until the place itself is known: right last time, and remembered for about four days.
+  const knows = id => ['where', 'name'].some(k => { const c = player.cards[cardId(id, k)]; return c && c.s >= 3.5 && c.ok && c.ok === c.last; });
+  function drillsFor(id) {
+    const it = ITEMS[id], b = it.geo && it.geo.b, G = GEOS[it.region], out = [];
+    if (!b) return out;
+    if (it.kind === 'city' && it.geo.pt && !kid() && level() !== 'easy') out.push('place');
+    if (neighborsOf(id).length >= (kid() ? 1 : 2) && !(kid() && it.kind !== 'country')) out.push('touch');
+    if (['river', 'route', 'road'].includes(it.kind) && it.geo.d && Math.hypot(b[2] - b[0], b[3] - b[1]) > 0.06 * Math.max(G.w, G.h)) out.push('trace');
+    return out;
+  }
+  // At most three drills a round: the ones due, then up to two new ones.
+  function pickDrills(inScope, now) {
+    const due = Object.entries(player.cards).filter(([k, c]) => isDrill(k) && inScope(k.split('|')[0]) && c.due <= now && drillsFor(k.split('|')[0]).includes(k.split('|')[1]))
+      .sort((a, b) => a[1].due - b[1].due).slice(0, 3).map(([k]) => k);
+    const pool = {};
+    for (const k in player.cards) {
+      const id = k.split('|')[0];
+      if (isDrill(k) || !ITEMS[id] || !inScope(id) || !knows(id)) continue;
+      for (const d of drillsFor(id)) if (!player.cards[cardId(id, d)]) (pool[d] = pool[d] || new Set()).add(id);
+    }
+    const fresh = shuffle(Object.keys(pool)).slice(0, Math.min(2, 3 - due.length)).map(d => cardId(shuffle([...pool[d]])[0], d));
+    return due.concat(fresh);
+  }
+
+  // Mix-ups: which two places were taken for each other (player.mix, "a~b"). They come back side by side on later days,
+  // until both are right together on two separate days.
+  const mixKey = (a, b) => [a, b].sort().join('~');
+  function noteMix(a, b) {
+    if (!a || !b || a === b || !ITEMS[a] || !ITEMS[b] || ITEMS[a].region !== ITEMS[b].region) return;
+    const m = (player.mix = player.mix || {}), k = mixKey(a, b), old = m[k] || {};
+    m[k] = { n: (old.n || 0) + 1, day: SRS.dayKey(), ok: [], at: Date.now() };
+    SRS.touch(player);
+  }
+  function mixesFor(inScope) {
+    const today = SRS.dayKey();
+    return Object.entries(player.mix || {}).filter(([k, m]) => m.ok.length < 2 && m.day !== today && k.split('~').every(id => ITEMS[id] && inScope(id)))
+      .sort((a, b) => b[1].n - a[1].n || a[1].at - b[1].at).slice(0, 2).map(([k]) => k);
+  }
+  const mixSteps = (k, retry) => { const [a, b] = shuffle(k.split('~')); return [{ t: 'mix', card: cardId(a, 'where'), other: b, pair: k, retry }, { t: 'q', card: cardId(b, 'where'), pair: k, why: 'pair', retry }]; };
+  function askMix(s) {
+    const a = ITEMS[s.card.split('|')[0]], b = ITEMS[s.other], [x, y] = [a, b].sort((p, q) => p.name < q.name ? -1 : 1);
+    s.t0 = Date.now();
+    stage(a, 'context');
+    if (a.kind === 'city') map.setCities([a, b].map(c => ({ id: c.id, pt: c.geo.pt })));
+    map.fit(padBox(unionBox([a.geo.b, b.geo.b]), 0.35, 40), 30);
+    map.mark(a.id, 'mark'); map.mark(b.id, 'mark');
+    show(`${progressBar()}<p class="eyebrow">A mix-up</p><p class="prompt">${esc(x.name)} or ${esc(y.name)}: which one is <b>${esc(a.name)}</b>?</p><p class="hint">You took one for the other before. Tap the right one.</p>`);
+    map.onTap = (mx, my) => {
+      const h = map.hit(mx, my, [a.id, b.id]);
+      if (!h) return;
+      map.onTap = null;
+      const ok = h === a.id;
+      tally(a, 'where', ok, 0, s);
+      if (!ok) noteMix(a.id, b.id); else round.mixOk = s.pair;
+      if (!ok && !s.retry) round.steps.splice(Math.min(round.steps.length, round.i + 6), 0, ...mixSteps(s.pair, true));
+      map.clearMarks(); map.mark(a.id, ok ? 'mark-ok' : 'mark'); map.mark(b.id, ok ? 'mark-dim' : 'mark-wrong');
+      map.setLabels([a, b].map((o, i) => ({ x: o.geo.c[0], y: o.geo.c[1], text: o.name, size: i ? 15 : 17, cls: (i ? 'tapped ' : 'answer ') + o.kind, always: true, rank: -1, dot: !!o.geo.pt })));
+      const hint = o => { const w = (o.facts || []).find(f => f[0] === 'where'); return `<p><b>${esc(o.name)}</b>${w ? `: ${esc(w[1])}` : ''}</p>`; };
+      show(`${progressBar()}<p class="verdict ${ok ? 'ok' : 'no'}">${ok ? 'Right.' : 'The other one.'} Side by side:</p><div class="pairs">${hint(a)}${hint(b)}</div><button class="btn primary big" id="next">Next</button>`);
+      $('#next').onclick = () => { round.i++; step(); };
+    };
+  }
+  // Both halves right in one go counts as one good day for the pair.
+  function mixAnswered(s, ok) {
+    const m = (player.mix || {})[s.pair];
+    if (!m || s.retry) return;
+    m.day = SRS.dayKey(); m.at = Date.now();
+    if (ok && round.mixOk === s.pair) m.ok = [...new Set(m.ok.concat(m.day))]; else if (!ok) m.ok = [];
+    SRS.touch(player);
+  }
+
+  // What was missed in the last round opens the next one.
+  function lastMisses(inScope) {
+    const h = (player.history || []).filter(x => ITEMS[x.id.split('|')[0]] && inScope(x.id.split('|')[0])), last = h[h.length - 1];
+    if (!last) return [];
+    const same = x => last.r ? x.r === last.r : !x.r && x.day === last.day;
+    return [...new Set(h.filter(x => same(x) && !x.ok && player.cards[x.id] && !isDrill(x.id)).map(x => x.id))].slice(-3);
+  }
+
+  // The cold check: once a month, up to 20 places nobody has asked about for three weeks, from every area. No hints, no second tries.
+  const COLD = 21 * 86400000, COLD_EVERY = 30 * 86400000;
+  function coldPool(now = Date.now()) {
+    const last = {}, by = {};
+    for (const k in player.cards) {
+      const [id, sk] = k.split('|'), c = player.cards[k];
+      if (!ITEMS[id] || itemOff(id)) continue;
+      last[id] = Math.max(last[id] || 0, c.last || 0);
+      if ((sk === 'where' || sk === 'name') && c.ok) (by[id] = by[id] || []).push(k);
+    }
+    return Object.keys(by).filter(id => now - last[id] >= COLD).map(id => shuffle(by[id])[0]);
+  }
+  function coldReady() {
+    const past = (player.cold || []).slice(-1)[0], now = Date.now();
+    if (past && now - past.at < COLD_EVERY) return 0;
+    const n = Math.min(20, coldPool(now).length);
+    return n >= 10 ? n : 0;
+  }
+  function startCold() {
+    const cards = shuffle(coldPool()).slice(0, 20), reg = k => ITEMS[k.split('|')[0]].region;
+    const order = shuffle([...new Set(cards.map(reg))]);  // one area at a time, so the map isn't always jumping
+    cards.sort((a, b) => order.indexOf(reg(a)) - order.indexOf(reg(b)));
+    round = { steps: cards.map(card => ({ t: 'q', card, cold: true, why: 'cold' })), i: 0, right: 0, wrong: 0, asked: 0, focus: null, cold: true, misses: [], newIds: [], startedAt: Date.now() };
+    screen = 'quiz'; step();
+  }
+  function coldLine(r) {
+    const past = (player.cold || []).slice(-1)[0], of = r.right + r.wrong;
+    player.cold = (player.cold || []).concat({ at: Date.now(), day: SRS.dayKey(), right: r.right, of }).slice(-24);
+    return `<p>After three weeks or more, <b>${r.right} of ${of}</b> had stayed with you.${past ? ` Last time it was ${past.right} of ${past.of}.` : ''} The next cold check is in a month.</p>`;
+  }
+  const WHY = { warm: 'One that got away', pair: 'Now the other one', cold: 'Cold check' };
+
+  // ----- where on Earth a spot on the map is -----
+  // Each map's projection, as tools/build_geo.py, build_spot.py and build_spot_grc.py drew it: center, scale, corner. Oceania is a flat grid; the rest are equal-area.
+  const PROJ = { na: [-100, 46, 500, -490.307, -388.816], sa: [-60, -22, 500, -304.52, -321.542], eu: [15, 53, 500, -316.691, -202.728], af: [18, 1, 500, -381.362, -338.077],
+    as: [88, 27, 500, -421.114, -280.255], an: [0, -90, 500, -303.81, -283.819], oc: [-178, -14, 500, -590.825, -218.732], cal: [-119.4, 37.3, 5500, -472.267, -521.547], grc: [20, 38.5, 2000, -724.81, -394.558] };
+  function lonLat(mx, my, reg = map.region) {
+    const [lon0, lat0, R, X0, Y0] = PROJ[reg], rad = Math.PI / 180, x = (mx + X0) / R, y = -(my + Y0) / R;
+    if (reg === 'oc') return [lon0 + x / Math.cos(20 * rad) / rad, y / rad];
+    const p = Math.hypot(x, y); if (p < 1e-9) return [lon0, lat0];
+    const c = 2 * Math.asin(Math.min(1, p / 2)), s0 = Math.sin(lat0 * rad), c0 = Math.cos(lat0 * rad);
+    return [lon0 + Math.atan2(x * Math.sin(c), p * c0 * Math.cos(c) - y * s0 * Math.sin(c)) / rad, Math.asin(Math.max(-1, Math.min(1, Math.cos(c) * s0 + y * Math.sin(c) * c0 / p))) / rad];
+  }
+  function milesApart(a, b) {
+    const [o1, l1] = lonLat(...a), [o2, l2] = lonLat(...b), r = Math.PI / 180;
+    const h = Math.sin((l2 - l1) * r / 2) ** 2 + Math.cos(l1 * r) * Math.cos(l2 * r) * Math.sin((o2 - o1) * r / 2) ** 2;
+    return 2 * 3958.8 * Math.asin(Math.sqrt(h));
+  }
+  const miles = m => { const f = n => (n >= 100 ? Math.round(n / 10) * 10 : n >= 10 ? Math.round(n) : Math.max(1, Math.round(n))).toLocaleString('en-US'); return `${f(m)} mile${f(m) === '1' ? '' : 's'} (${f(m * 1.609)} km)`; };
+  const drawHL = (tag, attrs) => { const n = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const k in attrs) n.setAttribute(k, attrs[k]); map.layers.hl.appendChild(n); return n; };
+  const blank = v => { if (v) map.svg.dataset.blank = v; else delete map.svg.dataset.blank; };
+
+  function askDrill(it, skill, s) {
+    s.t0 = Date.now();
+    if (skill === 'place') askPlace(it, s); else if (skill === 'touch') askTouch(it, s); else askTrace(it, s);
+  }
+  function drillDone(it, skill, grade, head, s) {
+    tally(it, skill, grade > 1, grade, s);
+    if (grade < 2 && !s.retry) round.steps.splice(Math.min(round.steps.length, round.i + 6), 0, { t: 'q', card: s.card, retry: true });
+    show(`${progressBar()}${head}${factCard(it, { brief: true })}<button class="btn primary big" id="next">Next</button>`);
+    if (kid() && grade > 1) confetti();
+    $('#next').onclick = () => { round.i++; step(); };
+  }
+
+  // Blank map: put a city where it belongs, and see how far off it was.
+  function askPlace(it, s) {
+    stage(it, 'context'); map.setCities([]); blank('all'); map.fitAll(true);
+    const G = GEOS[it.region], best = (player.cards[s.card] || {}).off;
+    let at = null;
+    show(`${progressBar()}<p class="eyebrow">Blank map</p><p class="prompt">Where is <b>${esc(it.name)}</b>?</p><p class="hint">No dots, no borders. Tap the spot; tap again to move it. Pinch to zoom.${best ? ` Your best so far: ${miles(best)} off.` : ''}</p><button class="btn primary big" id="there" disabled>That’s the spot</button>`);
+    map.onTap = (mx, my) => { at = [mx, my]; map.layers.hl.innerHTML = ''; drawHL('circle', { cx: mx, cy: my, r: 1, class: 'pin' }); $('#there').disabled = false; };
+    $('#there').onclick = () => {
+      if (!at) return;
+      map.onTap = null; blank('');
+      const pt = it.geo.pt, share = Math.hypot(at[0] - pt[0], at[1] - pt[1]) / Math.max(G.w, G.h), off = milesApart(at, pt);
+      const grade = share <= 0.012 ? 4 : share <= 0.03 ? 3 : share <= 0.055 ? 2 : 1;
+      map.clearMarks(); map.setCities([{ id: it.id, pt, cap: it.capRank }]); map.mark(it.id, grade > 1 ? 'mark-ok' : 'mark');
+      drawHL('path', { d: `M${at}L${pt}`, class: 'miss-line' }); drawHL('circle', { cx: at[0], cy: at[1], r: 1, class: 'pin' });
+      map.setLabels([{ x: pt[0], y: pt[1], text: it.name, size: 17, cls: 'answer city', always: true, rank: -1, dot: true }]);
+      map.fit(padBox(unionBox([contextBox(it), [at[0], at[1], at[0], at[1]]]), 0.05, 10), 30);
+      const beat = best && off < best;
+      drillDone(it, 'place', grade, `<p class="verdict ${grade > 1 ? 'ok' : 'no'}">${grade === 4 ? 'Right on it.' : grade === 3 ? 'Very close.' : grade === 2 ? 'Close.' : 'Not there.'} You were ${miles(off)} off.${beat ? ' Your best yet.' : ''}</p>`, s);
+      const c = player.cards[s.card]; c.off = Math.max(1, Math.round(Math.min(off, best || Infinity))); SRS.touch(player);
+    };
+  }
+
+  // Neighbors: name every place that touches this one, or every country a river runs through. Kids pick one from four.
+  function askTouch(it, s) {
+    const river = it.kind === 'river', want = neighborsOf(it.id), all = want.length, state = it.kind === 'state';
+    stage(it, 'context'); map.setCities([]); map.setLayerMode('political'); map.setFocus(state ? 'state' : 'country'); map.mark(it.id, 'mark');
+    const kindWord = state ? 'states and provinces' : 'countries';
+    const q = river ? `Which countries does the <b>${esc(it.name)}</b> run through, or along?` : `Which ${kindWord} touch <b>${esc(it.name)}</b>?`;
+    const also = NB().also[it.id] ? `<p class="fine">${river ? 'It also runs through' : 'It also touches'} ${esc(NB().also[it.id])}, on another map.</p>` : '';
+    const label = (o, cls) => ({ x: o.geo.c[0], y: o.geo.c[1], text: o.name, size: 15, cls: cls + ' ' + o.kind, always: true, rank: -0.5 });
+    const self = river ? [] : [{ x: it.geo.c[0], y: it.geo.c[1], text: it.name, size: 16, cls: 'answer ' + it.kind, always: true, rank: -1 }];
+    map.setLabels(self);
+    if (kid()) {
+      const no = new Set([it.id, ...want, ...(NB().maybe[it.id] || [])]), d = o => Math.hypot(o.geo.c[0] - it.geo.c[0], o.geo.c[1] - it.geo.c[1]);
+      const right = ITEMS[shuffle(want)[0]];
+      const wrong = shuffle(Object.values(ITEMS).filter(o => o.kind === right.kind && o.region === it.region && o.geo && !no.has(o.id)).sort((a, b) => d(a) - d(b)).slice(0, 8)).slice(0, 3);
+      show(`${progressBar()}<p class="prompt">Which one touches <b>${esc(it.name)}</b>?</p><div class="choices">${shuffle([right, ...wrong]).map(o => `<button class="choice" data-v="${o.id}">${esc(o.name)}</button>`).join('')}</div>`);
+      panel.querySelectorAll('.choice').forEach(b => b.onclick = () => {
+        const ok = b.dataset.v === right.id;
+        if (!ok) map.mark(b.dataset.v, 'mark-wrong');
+        map.mark(right.id, 'mark-ok');
+        map.setLabels(self.concat(label(right, 'answer'), ok ? [] : label(ITEMS[b.dataset.v], 'tapped')));
+        drillDone(it, 'touch', ok ? 3 : 1, `<p class="verdict ${ok ? 'ok' : 'no'}">${ok ? 'Yes!' : ''} ${esc(right.name)} touches ${esc(it.name)}.</p>`, s);
+      });
+      return;
+    }
+    const found = [], wrong = new Set();
+    show(`${progressBar()}<p class="eyebrow">${river ? 'Along the river' : 'Neighbors'}</p><p class="prompt">${q}</p><p class="hint">Type them one at a time. There ${all === 1 ? 'is 1' : `are ${all}`}${NB().also[it.id] ? ' on this map' : ''}.</p>
+      <p class="found" hidden></p><form class="typed" autocomplete="off"><input id="ans" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Type a name"><button class="btn primary">Add</button></form>
+      <p class="fine said" aria-live="polite"></p><p class="fine"><button class="link" id="idk">That’s all I know</button></p>`);
+    const inp = $('#ans'), said = $('.said', panel), box = $('.found', panel);
+    setTimeout(() => inp.focus(), 50);
+    const finish = () => {
+      const missed = want.filter(x => !found.includes(x)).map(x => ITEMS[x]);
+      missed.forEach(o => map.mark(o.id, 'mark-wrong'));
+      map.setLabels(self.concat(found.map(x => label(ITEMS[x], 'answer')), missed.map(o => label(o, 'tapped'))));
+      const n = found.length, ok = n === all || (all >= 4 && n === all - 1), names = missed.map(o => `<b>${esc(o.name)}</b>`);
+      const list = names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names[0];
+      drillDone(it, 'touch', n === all ? (wrong.size ? 3 : 4) : ok ? 2 : 1, `<p class="verdict ${ok ? 'ok' : 'no'}">${n === all ? `All ${all}.` : `${n} of ${all}. You left out ${list}.`}</p>${also}`, s);
+    };
+    $('form.typed', panel).onsubmit = e => {
+      e.preventDefault();
+      const v = inp.value.trim(); if (!v) return;
+      const hit = want.find(x => matchAnswer(v, ITEMS[x], 'where').ok);
+      if (hit && !found.includes(hit)) {
+        found.push(hit); map.mark(hit, 'mark-ok'); map.setLabels(self.concat(found.map(x => label(ITEMS[x], 'answer'))));
+        box.hidden = false; box.innerHTML = found.map(x => `<span>${esc(ITEMS[x].name)}</span>`).join(''); said.textContent = `${found.length} of ${all}`;
+        if (found.length === all) return finish();
+      } else if (hit) said.textContent = `You already have ${ITEMS[hit].name}.`;
+      else {
+        const near = (NB().maybe[it.id] || []).filter(x => ITEMS[x]).find(x => matchAnswer(v, ITEMS[x], 'where').ok);
+        const kindOf = river ? 'country' : it.kind, other = Object.values(ITEMS).find(o => o.kind === kindOf && [o.name, ...(o.alt || [])].some(a => norm(a) === norm(v)));
+        if (near) said.textContent = river ? `${ITEMS[near].name} has headwaters or feeders of it, but the main river isn’t counted there.` : `${ITEMS[near].name} meets it only at a corner or across water, so it isn’t counted.`;
+        else if (other) { wrong.add(other.id); said.textContent = NB().also[it.id] && NB().also[it.id].includes(other.name) ? `True! But ${other.name} is on another map.` : river ? `Not ${other.name}.` : `${other.name} doesn’t touch it.`; }
+        else said.textContent = 'I don’t know that name. Check the spelling.';
+      }
+      inp.value = ''; inp.focus();
+    };
+    $('#idk').onclick = finish;
+  }
+
+  // Tracing: draw a river, sea route or highway from memory, then see the real one on top.
+  function askTrace(it, s) {
+    stage(it, 'context'); map.setLayerMode('political'); map.setFocus('');
+    map.setCities(it.kind === 'river' ? [] : cityDots(25)); blank('lines');
+    map.fit(padBox(it.geo.b, 0.3, 30), 30);
+    let strokes = [], cur = null, line = null;
+    show(`${progressBar()}<p class="eyebrow">From memory</p><p class="prompt">Draw the <b>${esc(it.name.replace(/^The /, ''))}</b> with your finger.</p><p class="hint">Trace the whole course, either way. Two fingers move the map.</p><div class="grid2"><button class="btn" id="again" disabled>Start over</button><button class="btn primary" id="there" disabled>Compare</button></div>`);
+    const d = p => 'M' + p.map(q => q.map(n => n.toFixed(1)).join(',')).join('L');
+    map.onTrace = (what, mx, my) => {
+      if (what === 'start') { cur = [[mx, my]]; line = drawHL('path', { class: 'traced', d: d(cur) }); }
+      else if (what === 'drop') { if (line) line.remove(); cur = line = null; }
+      else if (cur && what === 'move') { cur.push([mx, my]); line.setAttribute('d', d(cur)); }
+      else if (cur && what === 'end') { if (cur.length > 2) strokes.push(cur); else line.remove(); cur = line = null; $('#there').disabled = $('#again').disabled = !strokes.length; }
+    };
+    $('#again').onclick = () => { strokes = []; map.layers.hl.innerHTML = ''; $('#there').disabled = $('#again').disabled = true; };
+    $('#there').onclick = () => {
+      map.onTrace = null; blank('');
+      const n = map.nodes[it.id], len = n.getTotalLength(), real = [], drawn = [], b = it.geo.b, size = Math.hypot(b[2] - b[0], b[3] - b[1]);
+      for (let i = 0; i <= 160; i++) { const p = n.getPointAtLength(len * i / 160); real.push([p.x, p.y]); }
+      for (const q of strokes) for (let i = 1; i < q.length; i++) { const k = Math.max(1, Math.ceil(Math.hypot(q[i][0] - q[i - 1][0], q[i][1] - q[i - 1][1]) / (size / 80))); for (let j = 0; j < k; j++) drawn.push([q[i - 1][0] + (q[i][0] - q[i - 1][0]) * j / k, q[i - 1][1] + (q[i][1] - q[i - 1][1]) * j / k]); }
+      const close = (p, L) => L.reduce((m, q) => { const e = Math.hypot(p[0] - q[0], p[1] - q[1]); return e < m[0] ? [e, q] : m; }, [Infinity, null]);
+      const tol = Math.max(size * (kid() ? 0.13 : 0.075), 9 / map.k), near = real.map(p => close(p, drawn));
+      const far = drawn.map(p => close(p, real)[0]), within = t => Math.min(near.filter(m => m[0] <= t).length / real.length, far.filter(e => e <= t).length / far.length), score = within(tol);
+      const off = real.reduce((t, p, i) => t + milesApart(p, near[i][1]), 0) / real.length;
+      const grade = within(tol * 0.45) >= 0.85 ? 4 : score >= 0.8 ? 3 : score >= 0.55 ? 2 : 1;
+      map.clearMarks(); map.setFocus(it.kind); map.mark(it.id, 'mark');
+      strokes.forEach(q => drawHL('path', { class: 'traced', d: d(q) }));
+      labelAfter(it);
+      map.fit(padBox(unionBox([b, ...strokes.map(q => [Math.min(...q.map(p => p[0])), Math.min(...q.map(p => p[1])), Math.max(...q.map(p => p[0])), Math.max(...q.map(p => p[1]))])]), 0.15, 20), 30);
+      drillDone(it, 'trace', grade, `<p class="verdict ${grade > 1 ? 'ok' : 'no'}">${grade === 4 ? 'You know it by heart.' : grade === 3 ? 'Very close.' : grade === 2 ? 'You have the idea of it.' : 'It runs another way.'} On average your line was ${miles(off)} from the real one.</p>`, s);
+    };
   }
 
   // Mapotaur speaks up during a round only for a good streak.
@@ -1146,7 +1442,7 @@
   function endRound() {
     map.setSkin('');
     const r = round;
-    const stars = checkStars();
+    const stars = checkStars(), cold = r.cold ? coldLine(r) : '';
     SRS.touch(player);
     map.clearMarks(); map.setLabels(politicalLabels()); map.setCities(cityDots(40)); map.setLayerMode('political'); map.setFocus('');
     map.fitAll(true);
@@ -1154,8 +1450,9 @@
     const missed = [...new Set(r.misses)].map(id => ITEMS[id].name);
     show(`
       ${kid() ? mapotaurSays(closeLine(r)) : ''}
-      <h1 class="screen-title">${kid() ? 'Round done' : 'Done'}</h1>
-      <p class="score"><b>${r.right}</b> of ${total} right${r.newIds.length ? ` · ${r.newIds.length} new place${r.newIds.length > 1 ? 's' : ''}` : ''}</p>
+      <h1 class="screen-title">${r.cold ? 'Cold check' : kid() ? 'Round done' : 'Done'}</h1>
+      ${r.cold ? '' : `<p class="score"><b>${r.right}</b> of ${total} right${r.newIds.length ? ` · ${r.newIds.length} new place${r.newIds.length > 1 ? 's' : ''}` : ''}</p>`}
+      ${cold}
       ${celebrate(stars, checkStars.kept || [])}
       ${kid() && Cast.hasLetters() && player.letterDay !== SRS.dayKey() && Math.random() < 0.5 ? (player.letterDay = SRS.dayKey(), Cast.letter()) : ''}
       ${missed.length ? `<p class="fine">Coming back soon: ${missed.map(esc).join(', ')}</p>` : ''}

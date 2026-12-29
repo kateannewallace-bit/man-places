@@ -62,6 +62,7 @@
       this.k = 1; this.tx = 0; this.ty = 0;
       this.mode = 'explore';
       this.onTap = null;
+      this.onTrace = null; // (what, mx, my) while one finger draws a line: 'start', 'move', 'end', or 'drop' when a second finger lands
       if (document.fonts) document.fonts.ready.then(() => { this._tw = {}; if (this.labels.length) this.drawLabels(); });
       this.labels = [];
       this._pointers = new Map();
@@ -323,6 +324,7 @@
         if (this._pointers.size === 1) this._tap = { p: pos(e), t: Date.now(), moved: false };
         else this._tap = null;
         cancelAnimationFrame(this._anim); this._animating = false;
+        if (this.onTrace) { if (this._pointers.size === 1) { this._tracing = true; this.onTrace('start', ...this.toMap(...pos(e))); } else if (this._tracing) { this._tracing = false; this.onTrace('drop'); } }
       });
       s.addEventListener('pointermove', e => {
         if (!this._pointers.has(e.pointerId)) return;
@@ -332,6 +334,7 @@
         this._pointers.set(e.pointerId, p);
         if (this._tap && Math.hypot(p[0] - this._tap.p[0], p[1] - this._tap.p[1]) > 8) this._tap.moved = true;
         if (this.fixed) return;
+        if (this.onTrace && this._pointers.size === 1) { if (this._tracing) this.onTrace('move', ...this.toMap(...p)); return; }
         if (this._pointers.size === 1) {
           if (this._tap && !this._tap.moved) return;
           this._goLive();
@@ -350,6 +353,7 @@
       const end = e => {
         if (!this._pointers.has(e.pointerId)) return;
         this._pointers.delete(e.pointerId);
+        if (this._tracing) { this._tracing = false; if (this.onTrace) this.onTrace('end'); }
         if (this._tap && !this._tap.moved && Date.now() - this._tap.t < 600 && this.onTap) {
           const [mx, my] = this.toMap(...this._tap.p);
           this.onTap(mx, my, this._tap.p);
@@ -358,7 +362,7 @@
         if (!this._pointers.size && this._live) this._endLive();
       };
       s.addEventListener('pointerup', end);
-      s.addEventListener('pointercancel', e => { this._pointers.delete(e.pointerId); this._tap = null; if (!this._pointers.size && this._live) this._endLive(); });
+      s.addEventListener('pointercancel', e => { this._pointers.delete(e.pointerId); if (this._tracing) { this._tracing = false; if (this.onTrace) this.onTrace('drop'); } this._tap = null; if (!this._pointers.size && this._live) this._endLive(); });
       s.addEventListener('wheel', e => {
         e.preventDefault();
         const [sx, sy] = pos(e);

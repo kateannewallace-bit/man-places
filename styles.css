@@ -66,7 +66,7 @@ svg[data-focus="route"] .k-route { stroke-width: 2px; stroke-opacity: .95; }
 svg[data-focus="battle"] .k-battle.pt { fill: #e0573a; stroke: #fff; stroke-width: .5px; }
 /* The colony question has its own dotted line, so the sea routes step back. */
 svg[data-focus="founder"] .k-route { stroke: none; }
-.founder-line { fill: none; stroke: #f2b632; stroke-width: 1.6px; stroke-dasharray: 5 3; vector-effect: non-scaling-stroke; pointer-events: none; }
+.founder-line { fill: none; stroke: #b9560d; stroke-width: 2.4px; stroke-dasharray: 6 4; vector-effect: non-scaling-stroke; pointer-events: none; }
 svg.map .hl-copy.k-region { fill: rgba(168, 68, 42, .3); stroke: var(--accent); stroke-width: 3px; stroke-linejoin: round; }
 .k-range, .k-desert, .k-plain, .k-peninsula, .k-island { fill: transparent; stroke: none; }
 .pt { fill: transparent; }
@@ -163,6 +163,18 @@ svg.map .hl-copy.k-range, svg.map .hl-copy.k-desert, svg.map .hl-copy.k-plain, s
 .hl-copy.k-river.mark-ok { stroke: var(--ok) !important; fill: none !important; }
 .hl-copy.k-river.mark-wrong { stroke: var(--wrong) !important; fill: none !important; }
 .hl-copy.pt { fill: var(--accent); }
+/* Drills. Blank map: only land, lakes and sea. Tracing: rivers, roads and routes hidden. */
+svg.map[data-blank="all"] :is(.border, .k-state, .layer-river, .layer-flow, .layer-phys, .layer-point), svg.map[data-blank="lines"] :is(.layer-river, .layer-flow, .k-state) { display: none; }
+svg.map[data-blank="all"] .k-country { --tint: var(--land) !important; }
+.btn:disabled { opacity: .4; cursor: default; }
+[data-theme="night"] .founder-line { stroke: #f0a04b; }
+.pin { fill: var(--accent); stroke: var(--paper); stroke-width: 2px; vector-effect: non-scaling-stroke; r: calc(8px / var(--k, 1)); }
+.miss-line { fill: none; stroke: var(--accent); stroke-width: 2px; stroke-dasharray: 5 4; vector-effect: non-scaling-stroke; }
+.traced { fill: none; stroke: var(--accent); stroke-width: 4px; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; pointer-events: none; }
+.found { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
+.found[hidden] { display: none; }
+.found span { border: 1px solid var(--ok); color: var(--ok); padding: 3px 9px; font-family: var(--serif); }
+.pairs p { margin: 0 0 12px; line-height: 1.45; }
 .k-country.mark-dim ~ .x, .k-sea.mark-dim { fill: rgba(168, 68, 42, .10); }
 /* Rings around small places: 14px on screen at any zoom. */
 .ring { fill: none; stroke: var(--accent); stroke-width: 2.5px; vector-effect: non-scaling-stroke; r: calc(16px / var(--k, 1)); }
@@ -463,7 +475,20 @@ body:not([data-look="kid"]) .homeh ~ .daysline { font-family: var(--serif); text
 .plate { display: block; width: calc(100% - 12px); margin: 0 6px 20px; padding: 6px 6px 8px; border: 1px solid var(--ink); outline: 3px double var(--ink); outline-offset: 3px; background: #f3e6c4; color: var(--ink); cursor: pointer; }
 .plate canvas { display: block; width: 100%; aspect-ratio: 4 / 3; border: 1px solid var(--ink); }
 .plate span { display: block; margin-top: 7px; font-family: var(--serif); font-variant-caps: all-small-caps; letter-spacing: .1em; font-size: 1.05rem; line-height: 1; }
-body:not(.wide) #panel:has(.mast) { max-height: 74vh; }
+@media (max-width: 699px) { body:not(.wide) #panel:has(.mast) { max-height: 74vh; } }
+/* Tablets and computers: the home screen fills the page like an open magazine. Upright: the cover and map on the left, the whole menu
+   on the right. Sideways: the cover and map, the contents, then the rest, side by side, so nothing hides below the fold. */
+@media (min-width: 700px) {
+  #panel:has(.spread), body.wide #panel:has(.spread) { top: 0; left: 0; right: 0; width: auto; max-height: none; border: 0; background-color: var(--paper); padding-top: calc(env(safe-area-inset-top) + 26px); }
+  .spread { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 26px; align-items: start; max-width: 940px; margin: 0 auto; }
+  .spread .cover { grid-row: 1 / 3; }
+  html:not([data-theme="night"]) .spread .mast h1 { font-size: clamp(1.4rem, 2.9vw, 1.95rem); }
+  html:not([data-theme="night"]) body:not(.wide) .spread .mast h1 { font-size: clamp(1.4rem, 4.2vw, 1.95rem); }
+  .spread .toc, .spread .acts { grid-column: 2; }
+  body.wide .spread { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1240px; }
+  body.wide .spread .acts { grid-column: 3; }
+  .spread .toc > .homeh:first-child, body.wide .spread .acts > .homeh:first-of-type { margin-top: 4px; }
+}
 .sun, .spothead { display: none; }
 /* After dark the cover follows Imperial Airways' timetables of 1938 and 1939: two inks on dark paper, a Bodoni italic title fattened sideways only (thin hairlines, thick stems), Gill Sans capitals for the rest, ruled shading, solid offset shadows. */
 [data-theme="night"] body:not([data-look="kid"]) #panel:has(.mast) { --gill: "Gill Sans", "Gill Sans MT", "Gill Sans Nova", Cabin, Avenir, sans-serif; --fat: "Bodoni 72", "Bodoni MT", "Bodoni Moda", Didot, "Playfair Display", Georgia, serif; --ink-spread: .018em 0, .036em 0, .054em 0, .07em 0; font-synthesis: none; --sun: #e8812b; --sky: #a9c1dd; --cream: #f0e4c6; --inkk: #0a0f1a; --paper2: #14233d;
@@ -670,3 +695,34 @@ path.claim { stroke: #5b4f3e; stroke-width: 2.2px; stroke-dasharray: 6 4; }
 [data-theme="night"] .zc .q { border-color: #5a5040; color: #8a7d60; background: #26251f; }
 [data-theme="night"] .newcard, [data-theme="night"] .zc.have .back { background: #3a3320; }
 [data-theme="night"] .zc.have .back .home-of { color: #e3b456; }
+
+/* ---------- one look throughout (grown-ups) ----------
+   The cover's inks and lettering carried into the rest of the app: titles, small headings, labels and buttons only.
+   Questions, answers, facts and typed names keep the plain reading type. Kids' screens are untouched. */
+/* Day: the cover's cream, its serif capitals and double rules. */
+html:not([data-theme="night"]) body:not([data-look="kid"]) { --paper: #f6eed8; --panel: rgba(251, 246, 233, .98); --card: #fffdf6; --line: #d8caa8; --accent: #9c3a22; --gold: #b8860b; }
+body:not([data-look="kid"]) .brand { font-weight: 700; font-size: 18px; letter-spacing: .1em; text-transform: uppercase; padding: 9px 16px 8px; }
+body:not([data-look="kid"]) .brand i { font-style: normal; }
+body:not([data-look="kid"]) :is(.btn, #who-chip, .seg button, .leave, .gp-tabs button) { font-family: var(--serif); }
+body:not([data-look="kid"]) .btn.primary { letter-spacing: .03em; }
+body:not([data-look="kid"]) .screen-title { font-weight: 700; font-size: 1.35rem; letter-spacing: .09em; text-transform: uppercase; line-height: 1.2; border-bottom: 3px double currentColor; padding-bottom: 8px; margin-bottom: .7em; }
+body:not([data-look="kid"]) :is(.eyebrow, .facts dt, .card .tag) { font-family: var(--serif); font-size: .84rem; letter-spacing: .1em; font-weight: 700; }
+/* Night: the timetable's navy, orange and cream; Gill Sans capitals for the lettering. */
+[data-theme="night"] body:not([data-look="kid"]) { --gill: "Gill Sans", "Gill Sans MT", "Gill Sans Nova", Cabin, Avenir, sans-serif; --fat: "Bodoni 72", "Bodoni MT", "Bodoni Moda", Didot, "Playfair Display", Georgia, serif;
+  --paper: #14233d; --panel: rgba(20, 35, 61, .98); --card: #1c2f50; --line: #3b5377; --ink: #f0e4c6; --ink-2: #bccadd; --accent: #f0944a; --accent-soft: rgba(232, 129, 43, .4); --gold: #e8b04a;
+  --water: #14233d; --water-ink: #a9c1dd; --land: #34373a; --land-ctx: #26303f; --border: #a3967c; --state: #5c5a50; color: var(--ink); }
+[data-theme="night"] body:not([data-look="kid"]) .brand { background: #e8812b; border-color: #0a0f1a; color: #0a0f1a; font: italic 400 25px/1 var(--fat); text-shadow: .018em 0, .036em 0, .054em 0; letter-spacing: .03em; text-transform: none; padding: 8px 16px 10px; box-shadow: 4px 4px 0 #0a0f1a; }
+[data-theme="night"] body:not([data-look="kid"]) .brand i { font-style: italic; }
+[data-theme="night"] body:not([data-look="kid"]) #who-chip { background: #a9c1dd; border-color: #0a0f1a; color: #0a0f1a; font: 700 .92rem/1.2 var(--gill); letter-spacing: .08em; text-transform: uppercase; box-shadow: 4px 4px 0 #0a0f1a; }
+[data-theme="night"] body:not([data-look="kid"]) .screen-title { font: 700 1.3rem/1.2 var(--gill); letter-spacing: .1em; border-bottom: 1.5px dashed #6d8cb4; }
+[data-theme="night"] body:not([data-look="kid"]) :is(.eyebrow, .facts dt, .card .tag) { font: 700 .8rem/1.3 var(--gill); letter-spacing: .1em; text-transform: uppercase; }
+[data-theme="night"] body:not([data-look="kid"]) :is(.btn, .seg button, .leave, .gp-tabs button) { font-family: var(--gill); }
+[data-theme="night"] body:not([data-look="kid"]) :is(.btn.primary, .seg button.on, .gp-tabs button.on) { background: #e8812b; border-color: #0a0f1a; color: #0a0f1a; }
+[data-theme="night"] body:not([data-look="kid"]) .btn.primary { font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+[data-theme="night"] body:not([data-look="kid"]) .btn.primary.big { box-shadow: 5px 5px 0 #0a0f1a; width: calc(100% - 5px); }
+[data-theme="night"] body:not([data-look="kid"]) .facts div { border-bottom-color: #2c4266; }
+[data-theme="night"] body:not([data-look="kid"]) .choice.ok { background: #1f4238; }
+[data-theme="night"] body:not([data-look="kid"]) .choice.no { background: #2f2f5c; }
+[data-theme="night"] body:not([data-look="kid"]) .lbl { stroke: rgba(16, 24, 38, .92); }
+[data-theme="night"] body:not([data-look="kid"]) .homeh ~ .btn.primary.big { box-shadow: none; }
+html:not([data-theme="night"]) body:not([data-look="kid"]) #panel.full { background: #fbf6e9; }
