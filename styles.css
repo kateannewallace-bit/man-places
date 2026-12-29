@@ -211,7 +211,7 @@ svg.map[data-blank="all"] .k-country { --tint: var(--land) !important; }
 body[data-look="kid"] .brand { font-variant: small-caps; letter-spacing: .06em; }
 .chip { background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; font-weight: 600; cursor: pointer; }
 
-#panel { position: absolute; left: 0; right: 0; bottom: 0; max-height: 52vh; overflow-y: auto; -webkit-overflow-scrolling: touch;
+#panel { position: absolute; left: 0; right: 0; bottom: 0; max-height: 52vh; max-height: 52dvh; overflow-y: auto; -webkit-overflow-scrolling: touch;
   background: var(--panel); border-top: 1px solid var(--line); border-radius: 18px 18px 0 0; box-shadow: 0 -4px 24px rgba(60, 50, 30, .12);
   padding: 18px 22px calc(env(safe-area-inset-bottom) + 18px); }
 body.wide #panel { left: auto; top: 0; bottom: 0; right: 0; width: 400px; max-height: none; border-radius: 0; border-top: 0; border-left: 1px solid var(--line);

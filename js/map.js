@@ -237,6 +237,7 @@
       if (this.fixed) { box = [0, 0, this.W, this.H]; pad = 10; animate = false; }
       this._lastFit = { box, pad };
       const ins = Object.assign({ top: 0, right: 0, bottom: 0, left: 0 }, this.insets || {});
+      pad = Math.min(pad, Math.max(8, Math.min(this.vw - ins.left - ins.right, this.vh - ins.top - ins.bottom) * 0.08)); // thin margins when a phone leaves little room
       const aw = Math.max(80, this.vw - ins.left - ins.right - pad * 2);
       const ah = Math.max(80, this.vh - ins.top - ins.bottom - pad * 2);
       const bw = Math.max(box[2] - box[0], 1), bh = Math.max(box[3] - box[1], 1);
@@ -270,11 +271,13 @@
       this._anim = requestAnimationFrame(step);
     }
     apply() {
-      // Locked to the continent: the middle of the screen never leaves this map's frame, so you can't drag off into the stretched edges.
-      const cx = (this.vw / 2 - this.tx) / this.k, cy = (this.vh / 2 - this.ty) / this.k;
+      // Locked to the continent: the middle of the part you can see (not what's under the panel) never leaves this map's frame, so you can't drag off into the stretched edges.
+      const ins = this.insets || {};
+      const mx = ((ins.left || 0) + this.vw - (ins.right || 0)) / 2, my = ((ins.top || 0) + this.vh - (ins.bottom || 0)) / 2;
+      const cx = (mx - this.tx) / this.k, cy = (my - this.ty) / this.k;
       const qx = Math.max(0, Math.min(this.W, cx)), qy = Math.max(0, Math.min(this.H, cy));
-      if (qx !== cx) this.tx = this.vw / 2 - qx * this.k;
-      if (qy !== cy) this.ty = this.vh / 2 - qy * this.k;
+      if (qx !== cx) this.tx = mx - qx * this.k;
+      if (qy !== cy) this.ty = my - qy * this.k;
       // While a finger, wheel or animation is moving the map, the picture already drawn is slid and scaled
       // (the graphics chip does that almost for free); the map is redrawn sharp once it pauses or ends,
       // or sooner if the view has moved far from the last sharp picture.
