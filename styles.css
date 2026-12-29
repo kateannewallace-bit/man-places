@@ -133,17 +133,24 @@ svg.map[data-region="cal"][data-layers="physical"] .layer-phys .k-plain { fill: 
 #map[data-skin="satellite"] .layer-land .k-country:not(.mark):not(.mark-ok):not(.mark-wrong), #map[data-skin="satellite"] svg.map :is(.layer-lake, .layer-phys, .layer-point) .f, #map[data-skin="satellite"] .hd-under { fill: transparent; stroke: none; }
 #map[data-skin="satellite"] .layer-flow { display: none; }
 /* An old printed map (img/old), its lettering removed; the coast, lakes and rivers are redrawn in dark ink. */
-#map[data-skin="oldmap"] { --water: #9ccbe0; --ink: #2a1d12; --ink-2: #4b3a28; --paper: #efe2c4; --water-ink: #1f4a5f; --accent: #b3122a; --accent-soft: rgba(179, 18, 42, .45); --ok: #14532d; --ok-soft: rgba(20, 83, 45, .5); --wrong: #4b2a8c; --halo: rgba(250, 242, 220, .92); --river: #1d3f5a; --edge: #3b2c1c; }
+#map[data-skin="oldmap"] { --water: #efe2c4; --ink: #2a1d12; --ink-2: #4b3a28; --paper: #efe2c4; --water-ink: #1f4a5f; --accent: #b3122a; --accent-soft: rgba(179, 18, 42, .45); --ok: #14532d; --ok-soft: rgba(20, 83, 45, .5); --wrong: #4b2a8c; --halo: rgba(250, 242, 220, .92); --river: #1d3f5a; --edge: #3b2c1c; }
 #map[data-skin="oldmap"] :is(.border, .k-state, .k-road, .k-route) { fill: none; stroke: none; }
 #map[data-skin="oldmap"] .layer-land .k-country:not(.mark):not(.mark-ok):not(.mark-wrong), #map[data-skin="oldmap"] svg.map :is(.layer-lake, .layer-phys, .layer-point) .f:not(.mark):not(.mark-ok):not(.mark-wrong), #map[data-skin="oldmap"]:not([data-skin=""]) :is(.hd-under, .ctx) { fill: transparent; stroke: none; }
 #map[data-skin="oldmap"] .layer-flow { display: none; }
 #map[data-skin="oldmap"] .layer-river .k-river:is(.mark, .hl-copy) { stroke: var(--accent) !important; }
-#map[data-skin="oldmap"] .lake-all { fill: none; stroke: #2a4b60; stroke-width: .8px; }
+#map[data-skin="oldmap"] .lake-all { fill: none; }
+#map[data-skin="oldmap"]:not([data-skin=""]) :is(.lake-all, .layer-lake .k-lake:not(.mark):not(.mark-ok):not(.mark-wrong)) { stroke: rgba(42, 75, 96, .6); stroke-width: .5px; }
 #map[data-skin="oldmap"] svg.map .layer-river .k-river:not(.mark):not(.mark-ok):not(.mark-wrong):not(.hl-copy) { stroke: #24414f; stroke-width: 1.1px; }
 /* River lines appear only when the question is about a river. */
 #map[data-skin="satellite"] svg.map:not([data-focus="river"]) .layer-river .k-river { stroke: none !important; }
 #map[data-skin="satellite"] svg.map[data-focus="river"] .layer-river .k-river { stroke: rgba(170, 212, 255, .6); stroke-width: 1.2px; }
 .otherlook { margin: 2px 0 8px; }
+.oldby { opacity: .8; font-size: .85em; }
+.oldby a { color: inherit; }
+/* On a very tall or wide screen an old map ends inside the view: paper around it and a printed rule. */
+.oldframe { pointer-events: none; }
+.oldframe .paper { fill: #efe2c4; }
+.oldframe .rule { fill: none; stroke: #3b2c1c; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
 
 /* Highlights */
 .k-lake.hd-open { fill: none; stroke: none; }
@@ -624,7 +631,7 @@ path.claim { stroke: #5b4f3e; stroke-width: 2.2px; stroke-dasharray: 6 4; }
 [data-theme="night"] svg[data-layers="political"] .k-country.t5 { --tint: #2c3635; }
 [data-theme="night"] .ctx, [data-theme="night"] .f[data-id="g-easter-island"] { stroke: #4a4740; }
 [data-theme="night"] .lake-all, [data-theme="night"] .k-lake { stroke: #2f4b5f; }
-[data-theme="night"] .k-river { stroke: #4f86ae; }
+[data-theme="night"] .k-river:not(.hl-copy) { stroke: #4f86ae; }
 [data-theme="night"] svg[data-layers="physical"] .k-state { stroke: rgba(87, 81, 63, .6); }
 [data-theme="night"] svg[data-layers="physical"] .k-plain { fill: rgba(150, 170, 110, .10); }
 [data-theme="night"] svg[data-layers="physical"] .k-peak,

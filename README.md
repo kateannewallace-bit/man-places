@@ -109,6 +109,8 @@ California's and Ancient Greece's valleys, bays, parks and regions are rough han
 
 ## Kids: animal cards
 Kids see big animal photos on fact cards, win an animal card for a place when they get it right, and collect them in "Animal cards" on the home screen. Mapotaur cheers streaks of 3, 5, 8, 12 and 20. Tap a collected card to flip it and read two facts about the animal; the facts are in `data/animal-facts.js`.
+Old printed maps (`img/old/`, one or two an area, listed in `OLD` in `js/app.js`) take turns, one a round. Their sources and license are in `img/old/CREDITS.md`; the tool that fits them is kept outside the repo in `man-places-factcheck/oldmaps/`.
+
 Photos come from Wikimedia Commons under Creative Commons or public-domain licenses, credited under each place ("Photo credits") and on each card. `python3 -I tools/fetch_animals.py` fetches any new animals added to the content; animals without a free photo just show as words.
 
 ## South America

@@ -483,14 +483,22 @@
     setFocus(kind) { this.svg.dataset.focus = kind || ''; }
     // Another look for the same map (see "Map looks" in styles.css): '' is the usual one.
     // 'satellite' is a picture from space (img/sat, made by tools/build_sat.py) that shows the whole region and cannot be zoomed or moved.
-    // 'oldmap' is a printed map from about 1900 with its lettering taken off (img/old, made by man-places-factcheck/oldmaps/old.c); it works the same way.
-    setSkin(name) {
+    // 'oldmap' is a printed map from about 1900 with its lettering taken off (img/old, made by man-places-factcheck/oldmaps/tool); it works the same way.
+    // pic says which one: f, its file, and m, how far it runs past the map on every side.
+    setSkin(name, pic) {
       this.host.dataset.skin = name || '';
       this.fixed = name === 'satellite' || name === 'oldmap';
       if (this._sat) { this._sat.remove(); this._sat = null; }
+      if (this._frame) { this._frame.remove(); this._frame = null; }
       if (!this.fixed) return;
-      this._sat = el('image', { href: `img/${name === 'oldmap' ? 'old' : 'sat'}/${this.svg.dataset.region}.jpg`, x: -400, y: -400, width: this.W + 800, height: this.H + 800, preserveAspectRatio: 'none' });
+      const m = pic ? pic.m : 400;
+      this._sat = el('image', { href: pic ? `img/old/${pic.f}.jpg` : `img/sat/${this.svg.dataset.region}.jpg`, x: -m, y: -m, width: this.W + 2 * m, height: this.H + 2 * m, preserveAspectRatio: 'none' });
       this.world.insertBefore(this._sat, this.layers.sea);
+      if (pic) { // paper past the picture's edge, with a printed rule around it, over anything drawn out there
+        const g = this._frame = el('g', { class: 'oldframe' }, this.world), w = this.W + 2 * m, h = this.H + 2 * m, far = 9000;
+        el('path', { class: 'paper', 'fill-rule': 'evenodd', d: `M${-far},${-far}h${2 * far}v${2 * far}h${-2 * far}zM${-m},${-m}h${w}v${h}h${-w}z` }, g);
+        el('rect', { x: -m, y: -m, width: w, height: h, class: 'rule' }, g);
+      }
       this.fitAll(false);
     }
     setLayerMode(m) { this.svg.dataset.layers = m; } // 'political' | 'physical'

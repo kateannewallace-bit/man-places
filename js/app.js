@@ -753,7 +753,8 @@
     if (!round) { show(`<p>Nothing to practice here yet.</p><button class="btn" id="back">Back</button>`); $('#back').onclick = renderHome; return; }
     screen = 'quiz';
     // Fetch the pictures from space only when this round could use one.
-    for (const s of round.steps) if (s.card && !isDrill(s.card) && wellLearned(player.cards[s.card])) { const r = ITEMS[s.card.split('|')[0]].region; loadSat(r); if (OLD[r]) loadOld(r); }
+    const areas = new Set(round.steps.filter(s => s.card && !isDrill(s.card) && wellLearned(player.cards[s.card])).map(s => ITEMS[s.card.split('|')[0]].region));
+    for (const r of areas) { loadSat(r); nextOld(r); }
     if (kid()) {
       map.clearMarks(); map.setLabels([]);
       show(`${mapotaurSays(openLine(round))}<button class="btn primary big" id="begin">Begin</button>`);
@@ -772,7 +773,7 @@
     map.clearMarks(); map.onTrace = null; blank('');
     map.setLabels([]);
     useRegion(ITEMS[s.t === 'intro' ? s.id : s.card.split('|')[0]].region);
-    map.setSkin(skinFor(s));
+    { const look = skinFor(s); map.setSkin(look, look === 'oldmap' ? oldNow(ITEMS[s.card.split('|')[0]].region) : null); }
     if (s.t === 'intro') return showIntro(s.id);
     if (s.t === 'mix') return askMix(s);
     const [id, skill] = s.card.split('|');
@@ -780,7 +781,7 @@
     ask(id, skill, s);
     if (s.why) $('.prompt', panel).insertAdjacentHTML('beforebegin', `<p class="eyebrow">${WHY[s.why]}</p>`);
     const skin = map.host.dataset.skin, p = $('.prompt', panel), hint = $('.hint', panel);
-    if (skin && p) p.insertAdjacentHTML('afterend', `<p class="fine otherlook">${skin === 'satellite' ? 'From space: no borders, no names, no zooming. (Picture: NASA)' : skin === 'oldmap' ? OLD[map.region] : 'A different-looking map this time.'}</p>`);
+    if (skin && p) p.insertAdjacentHTML('afterend', `<p class="fine otherlook">${skin === 'satellite' ? 'From space: no borders, no names, no zooming. (Picture: NASA)' : skin === 'oldmap' ? oldNow(map.region).t : 'A different-looking map this time.'}</p>`);
     if (skin === 'satellite' && hint) hint.textContent = 'Tap it on the picture.';
     if (skin === 'oldmap' && hint) hint.textContent = 'Tap it on the old map.';
   }
@@ -809,15 +810,34 @@
     if (it.kind !== 'river' && it.geo.a && Math.sqrt(it.geo.a) < 0.013 * Math.max(G.w, G.h)) return false;
     return !!loadSat(it.region).ok;
   }
-  // Old printed maps, for natural features only: their countries have changed since.
-  const OLD = { af: 'A printed map from about 1900, with its names taken off. Green, red and yellow show how high the land is. (Map: Brockhaus and Efron encyclopedia)' }, old = {};
+  // Old printed maps, for natural features only: their countries have changed since. An area with several takes turns, one map a round.
+  // m: how far the picture runs past the game's own map, in map units (must match man-places-factcheck/oldmaps/tool/size.py).
+  const HIGH = 'Green is low land and brown is high.', SCAN = 'Scan: <a href="https://www.davidrumsey.com/" target="_blank" rel="noopener">David Rumsey Map Collection</a>, Stanford, <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/" target="_blank" rel="noopener">CC BY-NC-SA 3.0</a>, reshaped to fit';
+  const oldNote = (year, high, by) => `A printed map from ${year}, with its names taken off. ${high} <span class="oldby">(${by}. ${SCAN}.)</span>`;
+  const WAGNER = oldNote(1902, HIGH, 'Sydow-Wagner school atlas, Gotha'), DIERCKE = oldNote(1883, 'Gray-green is low land, cream is hills, and orange is high.', 'Diercke school atlas, Braunschweig');
+  const OLD = {
+    af: [{ f: 'af', m: 400, t: 'A printed map from about 1900, with its names taken off. Green, red and yellow show how high the land is. <span class="oldby">(Map: Brockhaus and Efron encyclopedia.)</span>' }, { f: 'af-2', m: 260, t: DIERCKE }],
+    eu: [{ f: 'eu', m: 260, t: WAGNER }],
+    as: [{ f: 'as', m: 260, t: WAGNER }, { f: 'as-2', m: 260, t: DIERCKE }],
+    na: [{ f: 'na', m: 52, t: WAGNER }, { f: 'na-2', m: 52, t: DIERCKE }],
+    sa: [{ f: 'sa', m: 260, t: WAGNER }],
+    oc: [{ f: 'oc', m: 420, t: WAGNER }],
+    an: [{ f: 'an', m: 260, t: oldNote(1904, 'Much of this coast was still unknown then, so today’s coast is drawn on it.', 'Edward Stanford, London') }],
+    cal: [{ f: 'cal', m: 340, t: oldNote(1922, HIGH, 'The Times Atlas, John Bartholomew, Edinburgh') }],
+    grc: [{ f: 'grc', m: 396, t: WAGNER }],
+  }, old = {}, oldTurn = {};
+  const oldNow = reg => OLD[reg] && OLD[reg][oldTurn[reg] || 0];
   function oldReady(s) {
     const it = ITEMS[s.card.split('|')[0]];
     return !!OLD[it.region] && it.kind !== 'country' && satReady(s) && !!loadOld(it.region).ok;
   }
+  function nextOld(reg) {
+    if (OLD[reg]) { oldTurn[reg] = oldTurn[reg] == null ? Math.floor(Math.random() * OLD[reg].length) : (oldTurn[reg] + 1) % OLD[reg].length; loadOld(reg); }
+  }
   function loadOld(reg) {
-    if (!old[reg]) { const im = new Image(), r = old[reg] = { im }; im.onload = () => { r.ok = true; }; im.onerror = () => { delete old[reg]; }; im.src = `img/old/${reg}.jpg`; }
-    return old[reg];
+    const f = oldNow(reg).f;
+    if (!old[f]) { const im = new Image(), r = old[f] = { im }; im.onload = () => { r.ok = true; }; im.onerror = () => { delete old[f]; }; im.src = `img/old/${f}.jpg`; }
+    return old[f];
   }
   function loadSat(reg) {
     if (!sat[reg]) { const im = new Image(), r = sat[reg] = { im }; im.onload = () => { r.ok = true; }; im.onerror = () => { delete sat[reg]; }; im.src = `img/sat/${reg}.jpg`; }
