@@ -168,10 +168,10 @@
     return c;
   }
   function cardHTML(u, e) {
-    const c = histCard(u, e);
+    const c = histCard(u, e), used = new Set(), title = C.sayText(u.n, e.reg, used);
     const src = [...new Set([...(c ? c.src : []), ...u.src])];
-    const facts = (u.facts || (c && c.facts) || []).filter(f => f[0] !== 'where' || !C.kid()).slice(0, C.kid() ? 1 : 3).map(f => `<p>${C.esc(f[1])}</p>`).join('');
-    return `<article class="card"><h2 class="place">${C.esc(u.n)}</h2><p class="sub">${c && c.sub ? C.esc(c.sub) + ' · ' : ''}Map of ${C.esc(label(e))}</p>${facts}${sources(src)}</article>`;
+    const facts = (u.facts || (c && c.facts) || []).filter(f => f[0] !== 'where' || !C.kid()).slice(0, C.kid() ? 1 : 3).map(f => `<p>${C.sayText(f[1], e.reg, used)}</p>`).join('');
+    return `<article class="card"><h2 class="place">${title}</h2><p class="sub">${c && c.sub ? C.esc(c.sub) + ' · ' : ''}Map of ${C.esc(label(e))}</p>${facts}${sources(src)}</article>`;
   }
 
   // ---------- topic screens ----------

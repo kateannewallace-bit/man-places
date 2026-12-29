@@ -165,3 +165,5 @@ Home → Settings (called "For grown-ups" for kid players) opens a full-screen p
 - **Hard topics** on or off.
 - **Today's round:** map region and which topics are in it.
 - **Progress** per region and topic, **Sync between iPads**, **Start over** (reset progress, with a second tap to confirm), **Remove this player**, **Switch player**.
+
+**How to say it.** `data/say.js` holds the Greek spelling and a plain pronunciation for Ancient Greece, and pronunciations for names in China. It is made by `man-places-factcheck/greek/gensay.py` from `grc_say.txt` and `cn_say.txt`; edit those, not the .js. Spellings were checked against Wikipedia, Wiktionary and Strabo's text. `sayText` in `js/app.js` adds a name's pronunciation the first time it comes up on a card.

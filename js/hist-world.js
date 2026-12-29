@@ -480,7 +480,7 @@
       state.sel = null;
       body = '<div id="h-info"></div>';
     } else if (q.kind === 'reg') {
-      body = `<article class="card"><p class="sub">${C.esc(q.when || yr(q.y))}</p><p>${C.esc(q.note)}</p>${sources(q.src || [])}</article>`;
+      body = `<article class="card"><p class="sub">${C.esc(q.when || yr(q.y))}</p><p>${C.sayText(q.note, q.reg, new Set())}</p>${sources(q.src || [])}</article>`;
     } else {
       const src = (window.HIST_RULERS.find(r => r.names === q.names) || {}).src || [];
       body = `<article class="card"><h2 class="place">${C.esc(q.name)}</h2><p class="sub">Map of ${C.esc(SN()[i].label)}</p>${ruler(q.names[0], q.y) || ruler(q.name, q.y)}${sources(src)}</article>`;
@@ -531,7 +531,7 @@
       map.mark(it.id, ok ? 'mark-ok' : 'mark');
       if (!ok) map.mark(hitId, 'mark-wrong');
       const nameIt = o => `${theOf(o.name)}${o.name}`;
-      C.show(`${bar()}${verdict(ok, `That’s ${C.esc(nameIt(places()[hitId]))}. The answer, ${C.esc(it.name)}, is marked.`)}<article class="card"><h2 class="place">${C.esc(it.name)}</h2><p class="sub">${C.esc(q.when || yr(q.y))}</p><p>${C.esc(q.note)}</p>${sources(q.src || [])}</article><button class="btn primary big" id="next">Next</button>`);
+      C.show(`${bar()}${verdict(ok, `That’s ${C.esc(nameIt(places()[hitId]))}. The answer, ${C.esc(it.name)}, is marked.`)}<article class="card"><h2 class="place">${C.esc(it.name)}</h2><p class="sub">${C.esc(q.when || yr(q.y))}</p><p>${C.sayText(q.note, q.reg, new Set())}</p>${sources(q.src || [])}</article><button class="btn primary big" id="next">Next</button>`);
       document.getElementById('next').onclick = () => { round.i++; step(); };
     };
   }

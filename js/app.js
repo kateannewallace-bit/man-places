@@ -896,10 +896,37 @@
   }
   // A numbered highway goes by its nickname too ("Interstate 80, the Donner road") until it is well learned.
   const nickFor = (it, card) => it.nick && !founderLearned(card) ? it.nick : '';
+  // How to say it (data/say.js): Greek names get their Greek spelling and a pronunciation, names in China a pronunciation.
+  const SAYS = window.SAY || { place: {}, grc: [], cn: [] };
+  const sayTag = (g, s) => ` <span class="say">${g ? `<span lang="grc">${g}</span> ` : ''}<small>(${esc(s)})</small></span>`;
+  const sayRx = {};
+  const sayList = region => region === 'grc' ? 'grc' : region === 'as' ? 'cn' : '';
+  // Text with each known name followed by how to say it, the first time only: `used` remembers across the lines of one card.
+  function sayText(text, region, used) {
+    const k = sayList(region), t = esc(text);
+    if (!k || !SAYS[k].length) return t;
+    if (!sayRx[k]) sayRx[k] = { rx: new RegExp(`(^|[^\\p{L}])(${SAYS[k].map(w => w[0]).join('|')})(’s|’(?!\\p{L}))?(?!\\p{L})`, 'gu'), by: Object.fromEntries(SAYS[k].map(w => [w[0], w])) };
+    return t.replace(sayRx[k].rx, (all, pre, name, own) => {
+      const w = sayRx[k].by[name], key = w[1] || w[2];
+      if (used.has(key)) return all;
+      used.add(key);
+      return pre + name + (own || '') + sayTag(w[1], w[2]);
+    });
+  }
+  // The tag for a place's own name, or for its capital.
+  function sayName(it, used) {
+    const p = SAYS.place[it.id];
+    if (p) { if (used) used.add(p[0]); return sayTag(p[0], p[1]); }
+    return it.region === 'as' ? sayWord(it.name, 'as', used) : '';
+  }
+  function sayWord(name, region, used) {
+    const m = /<span class="say">.*<\/span>/.exec(sayText(name, region, used || new Set()));
+    return m ? ' ' + m[0] : '';
+  }
   function questionText(it, skill, mode) {
     const what = it.kind === 'city' ? 'city' : it.qword || KIND_WORD[it.kind] || 'place';
-    if (skill === 'where') { const nick = nickFor(it, player.cards[cardId(it.id, skill)]); return `Find <b>${esc(it.name)}</b>${nick ? `, ${esc(nick)}` : ''}`; }
-    if (skill === 'capital') return `What is the capital of <b>${esc(it.name)}</b>?`;
+    if (skill === 'where') { const nick = nickFor(it, player.cards[cardId(it.id, skill)]); return `Find <b>${esc(it.name)}</b>${sayName(it)}${nick ? `, ${esc(nick)}` : ''}`; }
+    if (skill === 'capital') return `What is the capital of <b>${esc(it.name)}</b>${sayName(it)}?`;
     return mode === 'type' ? `Name this ${what}` : `Which ${what} is this?`;
   }
   const KIND_WORD = { country: 'place', state: 'state or province', sea: 'body of water', lake: 'lake', river: 'river', range: 'mountain range',
@@ -939,7 +966,7 @@
       // With the line: close enough to follow it. Without: every founding city in view.
       map.fit(lined ? padBox(unionBox([it.geo.b, ...Fs.map(f => f.geo.b)]), 0.45, 50) : padBox(unionBox(founderIds().map(x => ITEMS[x].geo.b).concat([it.geo.b])), 0.05, 40), 30);
       map.setLabels([{ x: it.geo.c[0], y: it.geo.c[1], text: it.name, size: 15, cls: 'answer city', always: true, rank: -1, dot: true }]);
-      typeIt(it, skill, s, `<p class="prompt">Which city founded <b>${esc(it.name)}</b>?</p><p class="hint">${lined ? `The dotted line${Fs.length > 1 ? 's lead' : ' leads'} there. ` : ''}Type its name${Fs.length > 1 ? '; either one counts' : ''}.</p>`,
+      typeIt(it, skill, s, `<p class="prompt">Which city founded <b>${esc(it.name)}</b>${sayName(it)}?</p><p class="hint">${lined ? `The dotted line${Fs.length > 1 ? 's lead' : ' leads'} there. ` : ''}Type its name${Fs.length > 1 ? '; either one counts' : ''}.</p>`,
         v => Fs.map(f => matchAnswer(v, f, 'where')).find(x => x.ok) || { ok: false });
       return;
     }
@@ -1063,7 +1090,7 @@
     founderLine(it);
     const head = ok
       ? `<p class="verdict ok">${pickLine(kid() ? ['Yes!', 'That’s it!', 'Right!', 'Well found!'] : ['Right.', 'Correct.', 'Yes.'])}${m && !m.exact ? ` <span class="fine">(spelled ${esc(skill === 'capital' ? it.cap : it.name)})</span>` : ''}</p>`
-      : `<p class="verdict no">${tapped ? `That’s ${esc(tapped.name)}. ` : given ? `Not ${esc(given)}. ` : ''}This is <b>${esc(skill === 'capital' ? it.cap : it.name)}</b>${skill === 'capital' ? `, the capital of ${esc(it.name)}` : ''}.</p>`;
+      : `<p class="verdict no">${tapped ? `That’s ${esc(tapped.name)}. ` : given ? `Not ${esc(given)}. ` : ''}This is <b>${esc(skill === 'capital' ? it.cap : it.name)}</b>${skill === 'capital' ? `${sayWord(it.cap, it.region)}, the capital of ${esc(it.name)}` : ''}.</p>`;
     const cheer = kid() && ok && STREAK[round.streak] ? mapotaurSays(STREAK[round.streak]) : '';
     const card = got ? `<div class="newcard"><p class="eyebrow">New animal card!</p>${animalTile(got, { big: true })}</div>` : '';
     // After "I don't know", the player types the answer once before moving on, to fix it and its spelling in mind.
@@ -1295,7 +1322,7 @@
     stage(it, 'context'); map.setCities([]); blank('all'); map.fitAll(true);
     const G = GEOS[it.region], best = (player.cards[s.card] || {}).off;
     let at = null;
-    show(`${progressBar()}<p class="eyebrow">Blank map</p><p class="prompt">Where is <b>${esc(it.name)}</b>?</p><p class="hint">No dots, no borders. Tap the spot; tap again to move it. Pinch to zoom.${best ? ` Your best so far: ${miles(best)} off.` : ''}</p><button class="btn primary big" id="there" disabled>That’s the spot</button>`);
+    show(`${progressBar()}<p class="eyebrow">Blank map</p><p class="prompt">Where is <b>${esc(it.name)}</b>${sayName(it)}?</p><p class="hint">No dots, no borders. Tap the spot; tap again to move it. Pinch to zoom.${best ? ` Your best so far: ${miles(best)} off.` : ''}</p><button class="btn primary big" id="there" disabled>That’s the spot</button>`);
     map.onTap = (mx, my) => { at = [mx, my]; map.layers.hl.innerHTML = ''; drawHL('circle', { cx: mx, cy: my, r: 1, class: 'pin' }); $('#there').disabled = false; };
     $('#there').onclick = () => {
       if (!at) return;
@@ -1565,7 +1592,7 @@
       if (rest.length && limit > core.length) core.push(rest[turn % rest.length]);
       facts = core;
     }
-    const sub = it.sub || '';
+    const sub = it.sub || '', used = new Set(), named = sayName(it, used), capped = it.cap && !opt.brief ? sayWord(it.cap, it.region, used) : '';
     // Kids: a big animal picture leads, then the animals of the place as pictures.
     const pics = kid() && it.animals ? it.animals.filter(photo) : [];
     const hero = pics.length && !opt.brief ? animalTile(pics[(player.seen['f:' + it.id] || 0) % pics.length], { big: true, full: true }) : '';
@@ -1575,10 +1602,10 @@
       : (it.animals && !kid() ? '' : '');
     return `<article class="card">
       ${hero}
-      <h2 class="place">${esc(it.name)}</h2>
+      <h2 class="place">${esc(it.name)}${named}</h2>
       ${sub ? `<p class="sub">${esc(sub)}</p>` : ''}
-      ${it.cap && !opt.brief ? `<p class="capline"><span class="tag">Capital</span> ${esc(it.cap)}</p>` : ''}
-      <dl class="facts">${facts.map(([t, x]) => `<div><dt>${esc(TAG[t] || t)}</dt><dd>${esc(x)}</dd></div>`).join('')}</dl>
+      ${it.cap && !opt.brief ? `<p class="capline"><span class="tag">Capital</span> ${esc(it.cap)}${capped}</p>` : ''}
+      <dl class="facts">${facts.map(([t, x]) => `<div><dt>${esc(TAG[t] || t)}</dt><dd>${sayText(x, it.region, used)}</dd></div>`).join('')}</dl>
       ${animals}
       ${it.region === 'cal' ? sourcesHTML(placeSrc(it.id), 'CAL') : it.region === 'grc' ? sourcesHTML(placeSrc(it.id), it.kind === 'route' && !it.geo.pt ? 'GRC-R' : it.kind === 'region' ? 'GRC-A' : it.kind === 'range' || HAND_RIVERS.has(it.id) ? 'GRC-M' : 'GRC') : sourcesHTML(placeSrc(it.id), facts.some(f => f[0] === 'where') && ((/^s-(US|CA)-/.exec(it.id) || [])[1] || (it.id === 'c-USA' ? 'US' : it.id === 'c-CAN' ? 'CA' : it.id === 'g-mojave-desert' ? 'MOJ' : true)))}
     </article>`;
@@ -1625,7 +1652,7 @@
       <div class="crumbs"><button class="link" id="t-up">${parent ? '‹ ' + esc(parent.parent ? parent.parent.name : 'All topics') : '‹ Home'}</button></div>
       <h1 class="screen-title">${parent ? esc(parent.name) : 'Topics' + (REGIONS.length > 1 ? ': ' + esc(regionName(homeRegion()).replace(/^Spotlight: /, '')) : '')}</h1>
       ${parent ? `<div class="row"><button class="btn primary" id="t-practice">Practice this</button>${leavesUnder(parent).length === 1 || itemsUnder(parent).length <= 60 ? `<button class="btn" id="t-speed">Speed run</button>` : ''}</div>` : '<p class="fine">A gold star means every place in it was answered right on 3 different days. Keep it up, or after 3 months it fades.</p>'}
-      ${parent && parent.items ? `<ul class="itemlist">${parent.items.map(id => `<li class="${itemMastered(id, now) ? 'm' : player.seen[id] ? 's' : ''}">${esc(ITEMS[id].name)}</li>`).join('')}</ul>` : `<ul class="topics">${list.map(row).join('')}${parent || homeRegion() !== 'na' ? '' : histRow()}${parent ? '' : (inSpot() ? [homeRegion()] : [homeRegion(), ...REGIONS.map(x => x.id).filter(r => r !== homeRegion())]).filter(r => HistEras.has(r)).map(mapsRow).join('')}${parent || inSpot() ? '' : [homeRegion(), ...REGIONS.map(x => x.id).filter(r => r !== homeRegion())].filter(r => HistWorld.hasReg(r)).map(regRow).join('')}</ul>${parent ? '' : '<p class="fine"><button class="link" id="t-choose">Choose what’s in Today’s round</button></p>'}`}
+      ${parent && parent.items ? `<ul class="itemlist">${parent.items.map(id => `<li class="${itemMastered(id, now) ? 'm' : player.seen[id] ? 's' : ''}">${esc(ITEMS[id].name)}${sayName(ITEMS[id])}</li>`).join('')}</ul>` : `<ul class="topics">${list.map(row).join('')}${parent || homeRegion() !== 'na' ? '' : histRow()}${parent ? '' : (inSpot() ? [homeRegion()] : [homeRegion(), ...REGIONS.map(x => x.id).filter(r => r !== homeRegion())]).filter(r => HistEras.has(r)).map(mapsRow).join('')}${parent || inSpot() ? '' : [homeRegion(), ...REGIONS.map(x => x.id).filter(r => r !== homeRegion())].filter(r => HistWorld.hasReg(r)).map(regRow).join('')}</ul>${parent ? '' : '<p class="fine"><button class="link" id="t-choose">Choose what’s in Today’s round</button></p>'}`}
       ${parent ? `<label class="incl"><input type="checkbox" id="t-incl" ${topicOff(parent) ? '' : 'checked'} ${parent.parent && topicOff(parent.parent) ? 'disabled' : ''}> Include in Today’s round</label>` : ''}`);
     $('#t-up').onclick = () => parent ? renderTopics(parent.parent ? parent.parent.id : null) : renderHome();
     panel.querySelectorAll('.topic[data-id]').forEach(b => b.onclick = () => renderTopics(b.dataset.id));
@@ -1843,14 +1870,14 @@
   });
 
   HistWorld.init({
-    map, show, esc, home: renderHome, shuffle, pickLine, mapotaurSays, kid, age, panel: () => panel,
+    map, show, esc, sayText, home: renderHome, shuffle, pickLine, mapotaurSays, kid, age, panel: () => panel,
     player: () => player, topics: () => renderTopics(null), starHTML: names => celebrate(names), setScreen: s => { screen = s; }, tagName: t => TAG[t] || t, usHistory: () => History.explore(),
     countryNamed: n => Object.values(ITEMS).find(it => it.kind === 'country' && (it.name === n || it.short === n || (it.alt || []).includes(n))) || null,
     exploreLayer: l => { explore.layers = l; explore.sel = null; renderExplore(); },
   });
 
   HistEras.init({
-    map, show, esc, useRegion, home: renderHome, shuffle, pickLine, mapotaurSays, kid, age, panel: () => panel,
+    map, show, esc, sayText, sayWord, useRegion, home: renderHome, shuffle, pickLine, mapotaurSays, kid, age, panel: () => panel,
     player: () => player, topics: () => renderTopics(null), starHTML: names => celebrate(names), setScreen: s => { screen = s; },
   });
 

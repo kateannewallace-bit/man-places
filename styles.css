@@ -276,6 +276,11 @@ form.typed input { flex: 1; font: inherit; font-family: var(--serif); font-size:
 .card .place { font-family: var(--serif); font-size: 1.55rem; margin: 0; font-weight: 600; }
 .card .sub { color: var(--ink-2); margin: 2px 0 8px; font-style: italic; font-family: var(--serif); }
 .capline { margin: 4px 0 8px; }
+/* How to say it: the Greek spelling, then a small pronunciation in parentheses. */
+.say { font-weight: 400; font-style: normal; color: var(--ink-2); letter-spacing: 0; }
+.say [lang="grc"] { font-family: "Palatino", "Palatino Linotype", "Times New Roman", serif; }
+.say small { font-family: var(--sans, inherit); font-size: .72em; white-space: nowrap; }
+.card .place .say, .prompt .say { font-size: .78em; }
 .tag, .facts dt { text-transform: uppercase; letter-spacing: .1em; font-size: .68rem; font-weight: 700; color: var(--accent); }
 .facts { margin: 0; }
 .facts div { padding: 7px 0; border-bottom: 1px solid #eee6d7; }
