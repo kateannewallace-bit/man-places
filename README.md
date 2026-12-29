@@ -44,6 +44,8 @@ A family geography game for the iPad. Grown-ups see **Man, *Places***; kids see 
 This app uses the Chalkboard's Supabase functions (`chalkboard_get` / `chalkboard_save`). Each row's key is a hash of `man-places:<family code>:roster` or `…:<player id>`, so these rows are separate from the other apps. When two iPads have both played, their progress is merged card by card.
 
 ## Changing things
+The grown-ups' home screen's cover and panels are pictures in `img/press`, printed by `~/Claude code/man-places-press` (run its `to_game.sh`). Area names and headings are in the pictures, so a renamed or added area needs a reprint. If the pictures don't load, the older look shows.
+
 After every change, run `tools/bump.sh`. It bumps the `?v=` numbers and the service worker version, so iPads load the new files.
 
 A git pre-push hook (`tools/pre-push`, installed with `tools/install_hooks.sh`) runs `tools/check_publish.py` on every push to main. It stops the push if the version wasn't bumped, if `sw.js` or `index.html` names a file that isn't in the commit, if `index.html` loads something `sw.js` doesn't save for offline use, or if a changed `.js` file doesn't parse. Run it by hand with `python3 -I tools/check_publish.py`.

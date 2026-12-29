@@ -558,14 +558,14 @@
       return `<button class="chip${on ? ' on' : ''}${spot ? ' spot' : ''}" data-r="${r.id}" aria-pressed="${on}"><span>${esc(r.name)}${d ? ` <span class="badge">${d}</span>` : ''}</span><i class="lead" aria-hidden="true"></i><small>${spot ? '<span class="sp">Spotlight · </span>' : ''}${daysIn(r.id) ? `${daysIn(r.id)} day${daysIn(r.id) === 1 ? '' : 's'}` : 'new'}</small></button>`; };
     show(`
       ${kid() ? mapotaurSays(homeLine(due, known)) : ''}
-      ${kid() ? `<h1 class="screen-title">Hello, ${esc(player.name)}</h1>` : `<div class="spread"><div class="cover">${mastHTML()}</div><div class="toc"><h2 class="homeh"><span>Contents</span></h2>`}
+      ${kid() ? `<h1 class="screen-title">Hello, ${esc(player.name)}</h1>` : `<div class="spread"><div class="cover">${mastHTML()}${pressHTML()}</div><div class="toc"><h2 class="homeh"><span>Contents</span></h2>`}
       <div class="places">
         <div class="chips">${REGIONS.map(r => chip(r, 0)).join('')}<p class="spothead" aria-hidden="true">Spotlight</p>${SPOTS.map(r => chip(r, 1)).join('')}</div>
       </div>
       ${kid() ? '' : '</div><div class="acts">'}
       <h2 class="homeh"><span>Practice</span></h2>
       ${nDays ? `<p class="daysline">You have practiced ${esc(placeName)} on <b>${nDays} day${nDays === 1 ? '' : 's'}</b>${player.days[homeRegion()].includes(today) ? ', today included' : ''}.</p>` : ''}
-      <button class="btn primary big" id="go-daily">${doneToday ? 'Another round' : 'Today’s round'}<span class="sub">${esc(placeName)} · ${roundSize()} questions${due ? ` · ${due} due for review` : ''}${player.off && Object.values(player.off).some(Boolean) ? ' · some topics off' : ''}</span></button>
+      <button class="btn primary big" id="go-daily">${doneToday ? 'Another round' : 'Today’s round'}<span class="sub">${esc(placeName)} · ${roundSize()} questions${due ? ` · ${due} due for review` : ''}${player.off && Object.values(player.off).some(Boolean) ? ' · some topics off' : ''}</span></button>
       <div class="grid2"><button class="btn tile wide" id="go-topics"><b>Topics</b><span>Practice one thing, like rivers or capitals</span></button>${coldReady() ? `<button class="btn tile wide" id="go-cold"><b>Cold check</b><span>${coldReady()} places you haven’t seen in weeks: what stuck?</span></button>` : ''}</div>
       <h2 class="homeh"><span>Explore</span></h2>
       <div class="grid2">
@@ -578,13 +578,16 @@
         ${kid() ? `<button class="btn tile wide" id="go-zoo"><b>Animal cards</b><span>${allAnimals().filter(k => zoo()[k]).length} of ${allAnimals().length} collected</span></button>` : ''}
       </div>
       <p class="stat">${esc(placeName)}: ${known} place${known === 1 ? '' : 's'} met · ${Object.values(ITEMS).filter(it => it.region === homeRegion() && itemMastered(it.id, now)).length} mastered${stars.length ? ` · ${stars.length} ★` : ''}</p>
+      ${kid() ? '' : `<p class="fine dateline">${esc(longDate())} · For ${esc(player.name)}</p>`}
       <p class="fine"><button class="link" id="go-settings">${grownTitle()}</button> · <button class="link" id="go-who">Switch player</button></p>${kid() ? '' : '</div></div>'}`);
+    if (!kid()) pressOn(doneToday > 0);
     map.fitAll(true);
     panel.querySelectorAll('.places [data-r]').forEach(b => b.onclick = () => { player.region = b.dataset.r; SRS.touch(player); renderHome(); });
     $('#go-daily').onclick = () => startRound(null);
     $('#go-topics').onclick = () => renderTopics(null);
     if ($('#go-cold')) $('#go-cold').onclick = startCold;
     $('#go-explore').onclick = renderExplore;
+    if ($('#go-cover')) $('#go-cover').onclick = renderExplore;
     if ($('#go-plate')) { $('#go-plate').onclick = renderExplore; paintPlate(); inkGrain(); }
     if ($('#go-hist')) $('#go-hist').onclick = () => HistWorld.explore();
     if ($('#go-zoo')) $('#go-zoo').onclick = renderZoo;
@@ -710,11 +713,40 @@
     cv.width = cv.height = N; c.putImageData(im, 0, 0);
     cv.toBlob(b => { if (b) document.documentElement.style.setProperty('--grain', `url(${URL.createObjectURL(b)})`); });
   }
-  new MutationObserver(() => { paintPlate(); if (panel.querySelector('.mast')) inkGrain(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  new MutationObserver(() => { paintPlate(); if (panel.querySelector('.mast')) { inkGrain(); pressOn(); } }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   function mastHTML() {
-    const d = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    const d = longDate();
     return `<header class="mast"><div class="mast-line"><span>${esc(d)}</span><span>For ${esc(player.name)}</span></div>
       <h1><span>Man,</span> <span>Places</span></h1>${GLOBE}${sunHTML()}<p>An Illustrated Atlas</p></header>${plateHTML()}`;
+  }
+
+  const longDate = () => new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+
+  // The home screen as printed matter: a cover and panels for every area, in inks sampled from Imperial Airways timetables of 1930-39,
+  // drawn outside the game (~/Claude code/man-places-press, to_game.sh) and kept in img/press. Names and headings are in the pictures; counts, days and dates are live text on top of them.
+  // The printed look goes on (class "printed") only once all of an area's pictures are here, so without them the older look shows.
+  const PRESS = ['cover', 'contents', 'round', 'again', 'topics', 'cold', 'map', 'mapwide', 'history', 'artifacts'], pressed = {};
+  const pressFile = (area, piece) => `img/press/${area}-${piece}.jpg`;
+  function pressHTML() {
+    const r = REGIONS.concat(SPOTS).find(x => x.id === homeRegion());
+    return r ? `<button class="pcover" id="go-cover" aria-label="Man, Places: ${esc(r.name)}. Open the map"></button>` : '';
+  }
+  function pressLoad(area) {
+    return pressed[area] || (pressed[area] = Promise.all(PRESS.map(n => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = pressFile(area, n); })))
+      .then(all => { pressed[area].ready = all; }, () => { delete pressed[area]; throw 0; }));
+  }
+  let pressAgain = false;
+  function pressOn(again = pressAgain) {
+    pressAgain = again;
+    const el = panel.querySelector('.spread'), area = homeRegion();
+    if (!el) return;
+    const on = () => {
+      PRESS.forEach(n => el.style.setProperty(`--p-${n}`, `url("${new URL(pressFile(area, n), location.href)}")`));
+      if (again) el.style.setProperty('--p-round', el.style.getPropertyValue('--p-again'));
+      el.classList.add('printed');
+    };
+    if (pressed[area] && pressed[area].ready) return on();
+    pressLoad(area).then(() => { if (el.isConnected) on(); REGIONS.concat(SPOTS).reduce((p, r) => p.then(() => pressLoad(r.id)), Promise.resolve()).catch(() => {}); }, () => {});
   }
 
   // Days practiced in each region (player.days, kept by SRS.practiced). Before 2026-12-28 they weren't counted, so earlier
