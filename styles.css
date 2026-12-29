@@ -487,7 +487,8 @@ body:not([data-look="kid"]) .homeh ~ .daysline { font-family: var(--serif); text
 .plate { display: block; width: calc(100% - 12px); margin: 0 6px 20px; padding: 6px 6px 8px; border: 1px solid var(--ink); outline: 3px double var(--ink); outline-offset: 3px; background: #f3e6c4; color: var(--ink); cursor: pointer; }
 .plate canvas { display: block; width: 100%; aspect-ratio: 4 / 3; border: 1px solid var(--ink); }
 .plate span { display: block; margin-top: 7px; font-family: var(--serif); font-variant-caps: all-small-caps; letter-spacing: .1em; font-size: 1.05rem; line-height: 1; }
-@media (max-width: 699px) { body:not(.wide) #panel:has(.mast) { max-height: 74vh; } }
+/* dvh, not vh: Safari on iPhone counts vh with its bars hidden, so 74vh slid over the two buttons at the top. */
+@media (max-width: 699px) { body:not(.wide) #panel:has(.mast) { max-height: 74vh; max-height: min(74dvh, calc(100dvh - env(safe-area-inset-top) - 72px)); } }
 /* Tablets and computers: the home screen fills the page like an open magazine. Upright: the cover and map on the left, the whole menu
    on the right. Sideways: the cover and map, the contents, then the rest, side by side, so nothing hides below the fold. */
 @media (min-width: 700px) {
