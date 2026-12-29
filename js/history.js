@@ -459,6 +459,7 @@
     const p = C.player(), s = round.steps[round.i], key = cardKey(Object.keys(ITEMS).find(k => ITEMS[k] === it), sk);
     const secs = (Date.now() - s.t0) / 1000;
     const grade = !ok ? 1 : secs < 6 && !s.first ? 4 : 3;
+    SRS.practiced(p, 'na');
     p.cards[key] = SRS.review(p.cards[key] || {}, grade);
     ok ? round.right++ : round.wrong++;
     if (!ok) { round.misses.push(it.name); if (!s.retry) round.steps.splice(Math.min(round.steps.length, round.i + 5), 0, { t: 'q', card: key, retry: true }); }

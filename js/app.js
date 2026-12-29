@@ -377,7 +377,7 @@
     if ($('#g-wipe')) $('#g-wipe').onclick = () => { gConfirm = 'wipe'; renderGrownups(); };
     if ($('#g-rm')) $('#g-rm').onclick = () => { gConfirm = 'remove'; renderGrownups(); };
     if ($('#g-wipe-yes')) $('#g-wipe-yes').onclick = () => {
-      Object.assign(player, { cards: {}, stars: {}, speed: {}, seen: {}, arts: {}, daily: null, history: [] });
+      Object.assign(player, { cards: {}, stars: {}, speed: {}, seen: {}, arts: {}, daily: null, history: [], days: {} });
       gConfirm = null; redo();
     };
     if ($('#g-rm-yes')) $('#g-rm-yes').onclick = () => { player.removed = true; SRS.touchRoster(); gConfirm = null; player = null; renderWho(); };
@@ -544,44 +544,177 @@
     const doneToday = (player.history || []).filter(h => h.day === today).length;
     const stars = Object.values(TOPIC).filter(t => t.region === homeRegion() && topicStatus(t, now).star);
     const known = Object.keys(player.seen).filter(id => ITEMS[id] && ITEMS[id].region === homeRegion()).length;
+    gatherDays();
+    const daysIn = r => ((player.days || {})[r] || []).length, nDays = daysIn(homeRegion());
+    const placeName = (REGIONS.concat(SPOTS).find(x => x.id === homeRegion()) || {}).name || '';
+    const hasHist = homeRegion() === 'na' || HistWorld.has(homeRegion());
+    const chip = (r, spot) => { const on = r.id === homeRegion(), d = on ? 0 : dueIn(r.id);
+      return `<button class="chip${on ? ' on' : ''}${spot ? ' spot' : ''}" data-r="${r.id}" aria-pressed="${on}"><span>${esc(r.name)}${d ? ` <span class="badge">${d}</span>` : ''}</span><i class="lead" aria-hidden="true"></i><small>${spot ? '<span class="sp">Spotlight · </span>' : ''}${daysIn(r.id) ? `${daysIn(r.id)} day${daysIn(r.id) === 1 ? '' : 's'}` : 'new'}</small></button>`; };
     show(`
       ${kid() ? mapotaurSays(homeLine(due, known)) : ''}
-      <h1 class="screen-title">${kid() ? 'Hello, ' + esc(player.name) : esc(player.name)}</h1>
-      ${SPOTS.some(x => x.id === homeRegion()) ? `<p class="eyebrow">${esc(regionName(homeRegion()))}</p>` : ''}
-      ${REGIONS.length > 1 ? `<div class="seg regions">${REGIONS.map(r => { const d = r.id === homeRegion() ? 0 : dueIn(r.id); return `<button class="${r.id === homeRegion() ? 'on' : ''}" data-r="${r.id}">${esc(r.name)}${d ? ` <span class="badge">${d}</span>` : ''}</button>`; }).join('')}</div>` : ''}
-      <button class="btn primary big" id="go-daily">${doneToday ? 'Another round' : 'Today’s round'}<span class="sub">${roundSize()} questions${due ? ` · ${due} due for review` : ''}${player.off && Object.values(player.off).some(Boolean) ? ' · some topics off' : ''}</span></button>
+      ${kid() ? `<h1 class="screen-title">Hello, ${esc(player.name)}</h1>` : mastHTML()}
+      <div class="places">
+        <div class="chips">${REGIONS.map(r => chip(r, 0)).join('')}<p class="spothead" aria-hidden="true">Spotlight</p>${SPOTS.map(r => chip(r, 1)).join('')}</div>
+      </div>
+      <h2 class="homeh"><span>Practice</span></h2>
+      ${nDays ? `<p class="daysline">You have practiced ${esc(placeName)} on <b>${nDays} day${nDays === 1 ? '' : 's'}</b>${player.days[homeRegion()].includes(today) ? ', today included' : ''}.</p>` : ''}
+      <button class="btn primary big" id="go-daily">${doneToday ? 'Another round' : 'Today’s round'}<span class="sub">${esc(placeName)} · ${roundSize()} questions${due ? ` · ${due} due for review` : ''}${player.off && Object.values(player.off).some(Boolean) ? ' · some topics off' : ''}</span></button>
+      <div class="grid2"><button class="btn tile wide" id="go-topics"><b>Topics</b><span>Practice one thing, like rivers or capitals</span></button></div>
+      <h2 class="homeh"><span>Explore</span></h2>
       <div class="grid2">
-        <button class="btn tile" id="go-topics"><b>Topics</b><span>${stars.length ? `${stars.length} ★` : 'Pick a region'}</span></button>
-        <button class="btn tile" id="go-explore"><b>Explore</b><span>Tap any place</span></button>
-        ${SPOTS.length ? `<button class="btn tile wide" id="go-spot"><b>Spotlight</b><span>${SPOTS.map(x => esc(x.name)).join(' · ')}</span></button>` : ''}
+        <button class="btn tile${hasHist ? '' : ' wide'}" id="go-explore"><b>Map</b><span>Tap any place</span></button>
+        ${hasHist ? '<button class="btn tile" id="go-hist"><b>History</b><span>The map through time</span></button>' : ''}
+      </div>
+      <h2 class="homeh"><span>My collection</span></h2>
+      <div class="grid2">
         ${!kid() && window.Artifacts && Artifacts.total() ? `<button class="btn tile wide" id="go-arts"><b>Artifacts</b><span>${Artifacts.count(player)} of ${Artifacts.total()} collected</span></button>` : ''}
         ${kid() ? `<button class="btn tile wide" id="go-zoo"><b>Animal cards</b><span>${allAnimals().filter(k => zoo()[k]).length} of ${allAnimals().length} collected</span></button>` : ''}
       </div>
-      <p class="stat">${known} places met · ${Object.values(ITEMS).filter(it => it.region === homeRegion() && itemMastered(it.id, now)).length} mastered</p>
+      <p class="stat">${esc(placeName)}: ${known} places met · ${Object.values(ITEMS).filter(it => it.region === homeRegion() && itemMastered(it.id, now)).length} mastered${stars.length ? ` · ${stars.length} ★` : ''}</p>
       <p class="fine"><button class="link" id="go-settings">${grownTitle()}</button> · <button class="link" id="go-who">Switch player</button></p>`);
     map.fitAll(true);
-    panel.querySelectorAll('.regions [data-r]').forEach(b => b.onclick = () => { player.region = b.dataset.r; SRS.touch(player); renderHome(); });
+    panel.querySelectorAll('.places [data-r]').forEach(b => b.onclick = () => { player.region = b.dataset.r; SRS.touch(player); renderHome(); });
     $('#go-daily').onclick = () => startRound(null);
     $('#go-topics').onclick = () => renderTopics(null);
     $('#go-explore').onclick = renderExplore;
-    if ($('#go-spot')) $('#go-spot').onclick = renderSpotlights;
+    if ($('#go-plate')) { $('#go-plate').onclick = renderExplore; paintPlate(); inkGrain(); }
+    if ($('#go-hist')) $('#go-hist').onclick = () => HistWorld.explore();
     if ($('#go-zoo')) $('#go-zoo').onclick = renderZoo;
     if ($('#go-arts')) $('#go-arts').onclick = Artifacts.render;
     $('#go-settings').onclick = renderSettings;
     $('#go-who').onclick = renderWho;
   }
 
-  // ---------- Spotlights ----------
-  function renderSpotlights() {
-    screen = 'spot';
-    const now = Date.now();
-    show(`<div class="crumbs"><button class="link" id="sp-up">‹ Home</button></div>
-      <h1 class="screen-title">Spotlight</h1>
-      <p class="fine">Smaller places, in much more detail. Each one is learned like a continent: its own Topics, rounds and stars.</p>
-      <ul class="topics">${SPOTS.map(r => { const all = Object.values(ITEMS).filter(it => it.region === r.id), done = all.filter(it => itemMastered(it.id, now)).length;
-        return `<li><button class="topic" data-spot="${r.id}"><span class="tname">${esc(r.name)}<br><span class="fine">${esc(r.sub)}</span></span><span class="tmeta"><span class="bar"><span style="width:${Math.round(100 * done / Math.max(1, all.length))}%"></span></span><span class="count">${done}/${all.length}</span></span></button></li>`; }).join('')}</ul>`);
-    $('#sp-up').onclick = renderHome;
-    panel.querySelectorAll('[data-spot]').forEach(b => b.onclick = () => { player.region = b.dataset.spot; SRS.touch(player); renderHome(); });
+  // The top of the grown-ups' home screen, set like the cover of an illustrated magazine of about 1905: rules, capitals, an engraved globe.
+  // After dark the cover follows Imperial Airways' printed timetables of 1938 and 1939 (studied at timetableimages.com): two inks, a disc
+  // shaded with ruled lines against a dashed sky, a fat Bodoni italic title, solid offset shadows. In place of their bird, a desk globe of the
+  // time: tilted 23.5 degrees, black land, a meridian arm on a stepped foot, turned to face the chosen area. Coasts: data/land.js.
+  const FACING = { na: [-95, 28], sa: [-62, -12], eu: [16, 36], af: [18, 4], as: [92, 22], oc: [146, -16], an: [0, -44], cal: [-119, 18], grc: [23, 28] }; // tipped only a little, so the poles stay near the pins
+  function sunHTML() {
+    const cx = 180, cy = 89, R = 74, rad = Math.PI / 180, [lon0, lat0] = FACING[homeRegion()] || [18, 8];
+    const s0 = Math.sin(lat0 * rad), c0 = Math.cos(lat0 * rad), f1 = n => n.toFixed(1);
+    // A place as seen on the near side; places round the back are slid out to the rim, so coasts that cross it close along the edge.
+    const at = (lon, lat) => {
+      const l = (lon - lon0) * rad, p = lat * rad, cp = Math.cos(p);
+      let x = cp * Math.sin(l), y = c0 * Math.sin(p) - s0 * cp * Math.cos(l);
+      const z = s0 * Math.sin(p) + c0 * cp * Math.cos(l);
+      if (z < 0) { const d = Math.hypot(x, y) || 1; x /= d; y /= d; }
+      return [cx + R * x, cy - R * y, z];
+    };
+    const land = (window.LAND || []).map(r => {
+      let d = '', seen = false;
+      for (let i = 0; i < r.length; i += 2) {
+        const j = (i + 2) % r.length, n = Math.max(1, Math.ceil(Math.hypot(r[j] - r[i], r[j + 1] - r[i + 1]) / 40)); // a point at least every 4 degrees
+        for (let k = 0; k < n; k++) { const q = at((r[i] + (r[j] - r[i]) * k / n) / 10, (r[i + 1] + (r[j + 1] - r[i + 1]) * k / n) / 10); if (q[2] > 0) seen = true; d += (d ? 'L' : 'M') + f1(q[0]) + ' ' + f1(q[1]); }
+      }
+      return seen ? d + 'z' : '';
+    }).join('');
+    const arc = (from, to, step, pt) => { let d = '', pen = false; for (let v = from; v <= to; v += step) { const q = at(...pt(v)); if (q[2] < 0) pen = false; else { d += (pen ? 'L' : 'M') + f1(q[0]) + ' ' + f1(q[1]); pen = true; } } return d; };
+    let grid = '';
+    for (let lon = -180; lon < 180; lon += 20) grid += arc(-80, 80, 4, v => [lon, v]);
+    for (let lat = -80; lat <= 80; lat += 20) grid += arc(-180, 180, 4, v => [v, lat]);
+    let sky = '', hatch = '';
+    for (let n = 0; n < 22; n++) sky += `M${-(n * 37 % 23)} ${8 + n * 9}H360`;
+    for (let y = cy - R; y <= cy + R; y += 3.6) hatch += `M170 ${f1(y)}H260`;
+    const T = 23.5 * rad, r2 = R + 9, nx = cx + r2 * Math.sin(T), ny = cy - r2 * Math.cos(T), sx = 2 * cx - nx, sy = 2 * cy - ny;
+    return `<svg class="sun" viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
+      <filter id="rough" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".32" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter>
+      <clipPath id="sun-c"><path d="M${cx + 22} ${cy - R}Q${cx + 58} ${cy} ${cx + 22} ${cy + R}H${cx + R + 2}V${cy - R}z"/></clipPath><clipPath id="sun-d"><circle cx="${cx}" cy="${cy}" r="${R}"/></clipPath><clipPath id="sun-l"><path d="${land}"/></clipPath></defs>
+      <path class="sky" d="${sky}"/><g filter="url(#rough)"><circle class="disc" cx="${cx}" cy="${cy}" r="${R}"/>
+      <g clip-path="url(#sun-d)"><path class="hatch" clip-path="url(#sun-c)" d="${hatch}"/><g transform="rotate(23.5 ${cx} ${cy})"><path class="grid" d="${grid}"/><path class="land" d="${land}"/><path class="grid over" clip-path="url(#sun-l)" d="${grid}"/></g></g>
+      <circle class="rim" cx="${cx}" cy="${cy}" r="${R}"/>
+      <path class="arm" d="M${f1(nx)} ${f1(ny)}A${r2} ${r2} 0 0 1 ${f1(sx)} ${f1(sy)}M${f1(cx + R * Math.sin(T))} ${f1(cy - R * Math.cos(T))}L${f1(nx + 4 * Math.sin(T))} ${f1(ny - 4 * Math.cos(T))}M${f1(cx - R * Math.sin(T))} ${f1(cy + R * Math.cos(T))}L${f1(sx - 4 * Math.sin(T))} ${f1(sy + 4 * Math.cos(T))}"/>
+      <path class="foot" d="M173 172h14v9h21v7h16v12h-88v-12h16v-7h21z"/></g></svg>`;
+  }
+  const GLOBE = `<svg class="orn" viewBox="0 0 120 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width=".9"><circle cx="60" cy="20" r="15"/><ellipse cx="60" cy="20" rx="6" ry="15"/><ellipse cx="60" cy="20" rx="11.5" ry="15"/><path d="M60 5v30M45 20h30M47.4 12h25.2M47.4 28h25.2"/><circle cx="60" cy="20" r="17.4" stroke-width=".6"/><path d="M4 20h33M83 20h33" /><path d="M10 17.6h24M86 17.6h24M10 22.4h24M86 22.4h24" stroke-width=".5"/></g></svg>`;
+  // A framed map of the chosen area, painted from the game's own map like an engraved atlas plate: ripple lines off the coast, tinted countries.
+  function plateHTML() {
+    const all = REGIONS.concat(SPOTS), i = all.findIndex(r => r.id === homeRegion());
+    if (i < 0) return '';
+    const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'][i];
+    return `<button class="plate" id="go-plate" aria-label="Open the map of ${esc(all[i].name)}"><canvas></canvas><span><i>Plate ${roman}.</i> ${esc(all[i].name)}</span></button>`;
+  }
+  function paintPlate() {
+    const cv = panel.querySelector('.plate canvas'), G = map.G;
+    if (!cv || !G) return;
+    const px = Math.min(3, window.devicePixelRatio || 1), W = cv.width = Math.round(cv.clientWidth * px), H = cv.height = Math.round(cv.clientHeight * px);
+    if (!W) return;
+    const c = cv.getContext('2d'), k = Math.min(W / G.w, H / G.h), u = px / k;  // u: one screen pixel, in map units
+    if (document.documentElement.dataset.theme === 'night') return routePlate(c, G, W, H, k, u);
+    const sea = '#dde3d6', rip = '#9db0ad', ink = '#5d4a36', far = '#ebe1c9', farInk = '#a99a80', riv = '#6d8ea0';
+    const tints = ['#f0dfb4', '#cfd8ac', '#edc4a6', '#d9c3cb', '#ecd58d', '#bfd2c8'];
+    c.fillStyle = sea; c.fillRect(0, 0, W, H);
+    c.setTransform(k, 0, 0, k, (W - G.w * k) / 2, (H - G.h * k) / 2);
+    c.lineJoin = c.lineCap = 'round';
+    const of = kind => Object.entries(G.f).filter(([, f]) => f.k === kind && f.d).map(([id, f]) => [id, new Path2D(f.d)]);
+    const line = (p, color, w) => { c.strokeStyle = color; c.lineWidth = w * u; c.stroke(p); };
+    const lands = of('country'), ctx = new Path2D(G.context || ''), lakes = new Path2D(G.lakes || '');
+    for (const [w, color] of [[13, rip], [12, sea], [8.4, rip], [7.2, sea], [4.4, rip], [3, sea]]) { line(ctx, color, w); lands.forEach(l => line(l[1], color, w)); }
+    c.fillStyle = far; c.fill(ctx); line(ctx, farInk, .7);
+    for (const [id, p] of lands) {
+      const t = /\bt(\d)\b/.exec((map.nodes[id] && map.nodes[id].getAttribute('class')) || '');
+      c.fillStyle = tints[t ? +t[1] : 0]; c.fill(p); line(p, ink, .7);
+    }
+    c.fillStyle = sea; c.fill(lakes); line(lakes, ink, .4);
+    of('river').forEach(r => line(r[1], riv, .8));
+  }
+  // The night version, after the same timetables: flat land against a ruled sea, a solid shadow under every coast, straight black air routes.
+  function routePlate(c, G, W, H, k, u) {
+    const sea = '#1d3a63', dash = '#5f82b0', land = '#f0e4c6', far = '#8297ad', ink = '#0a0f1a', sun = '#e8812b';
+    c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = sea; c.fillRect(0, 0, W, H);
+    const px = u * k; c.strokeStyle = dash; c.lineWidth = px; c.setLineDash([11 * px, 5 * px]);
+    for (let y = 5 * px, n = 0; y < H; y += 7 * px, n++) { c.lineDashOffset = (n * 37 % 23) * px; c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
+    c.setLineDash([]);
+    c.setTransform(k, 0, 0, k, (W - G.w * k) / 2, (H - G.h * k) / 2);
+    c.lineJoin = c.lineCap = 'round';
+    const line = (p, color, w) => { c.strokeStyle = color; c.lineWidth = w * u; c.stroke(p); };
+    const ctx = new Path2D(G.context || ''), lands = Object.values(G.f).filter(f => f.k === 'country' && f.d).map(f => new Path2D(f.d));
+    c.fillStyle = far; c.fill(ctx);
+    c.save(); c.translate(3.5 * u, 3.5 * u); c.fillStyle = ink; lands.forEach(p => c.fill(p)); c.restore();
+    lands.forEach(p => { c.fillStyle = land; c.fill(p); line(p, '#a8946c', .5); });
+    c.fillStyle = sea; c.fill(new Path2D(G.lakes || ''));
+    // Stops: the biggest cities that aren't crowded together; the first is the hub.
+    const stops = [];
+    for (const q of cityDots(40).filter(o => !o.minZ).map(o => o.pt)) { if (stops.length < 9 && stops.every(o => Math.hypot(o[0] - q[0], o[1] - q[1]) > 26 * u)) stops.push(q); }
+    stops.slice(1).forEach(q => { const p = new Path2D(); p.moveTo(stops[0][0], stops[0][1]); p.lineTo(q[0], q[1]); line(p, ink, 1.3); });
+    stops.forEach((q, i) => { const p = new Path2D(); p.arc(q[0], q[1], (i ? 3 : 5) * u, 0, 7); c.fillStyle = sun; c.fill(p); line(p, ink, 1.3); });
+  }
+  // Old ink on old paper: one tile of pale flecks and cloudy, uneven inking, made once and laid over the night cover by the styles (--grain).
+  let grained = false;
+  function inkGrain() {
+    if (grained || document.documentElement.dataset.theme !== 'night') return;
+    grained = true;
+    const N = 512, cv = document.createElement('canvas'), c = cv.getContext('2d'), im = c.createImageData(N, N), d = im.data;
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;  // the same every time
+    const noise = cells => { // smooth noise that joins up at the tile's edges
+      const g = Float32Array.from({ length: cells * cells }, rnd), q = cells / N, e = t => t * t * (3 - 2 * t);
+      return (x, y) => { const u = x * q, v = y * q, i = u | 0, j = v | 0, a = e(u - i), b = e(v - j), i2 = (i + 1) % cells, j2 = ((j + 1) % cells) * cells, j1 = j * cells;
+        return (g[j1 + i] * (1 - a) + g[j1 + i2] * a) * (1 - b) + (g[j2 + i] * (1 - a) + g[j2 + i2] * a) * b; };
+    };
+    const cloud = noise(6), patch = noise(23), fleck = noise(300), fiber = noise(150);
+    for (let y = 0, o = 0; y < N; y++) for (let x = 0; x < N; x++, o += 4) {
+      const m = cloud(x, y) * .6 + patch(x, y) * .4, f = fleck(x, y) * .75 + fiber(x, y) * .25;
+      const bare = Math.max(0, f - (.9 - m * .24)) * 5;           // paper showing through, thicker where the ink ran thin
+      let a = Math.min(.5, bare), pale = a > 0;
+      if (!pale) { const w = (m - .5) * .22 + (rnd() - .5) * .13; pale = w > 0; a = Math.abs(w); }
+      d[o] = pale ? 250 : 12; d[o + 1] = pale ? 232 : 14; d[o + 2] = pale ? 196 : 24; d[o + 3] = a * 255;
+    }
+    cv.width = cv.height = N; c.putImageData(im, 0, 0);
+    cv.toBlob(b => { if (b) document.documentElement.style.setProperty('--grain', `url(${URL.createObjectURL(b)})`); });
+  }
+  new MutationObserver(() => { paintPlate(); if (panel.querySelector('.mast')) inkGrain(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  function mastHTML() {
+    const d = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    return `<header class="mast"><div class="mast-line"><span>${esc(d)}</span><span>For ${esc(player.name)}</span></div>
+      <h1><span>Man,</span> <span>Places</span></h1>${GLOBE}${sunHTML()}<p>An Illustrated Atlas</p></header>${plateHTML()}<h2 class="homeh"><span>Contents</span></h2>`;
+  }
+
+  // Days practiced in each region (player.days, kept by SRS.practiced). Before 2026-12-28 they weren't counted, so earlier
+  // days are gathered from what was saved: the last 400 answers, and each card's last five right days.
+  function gatherDays() {
+    const add = (key, days) => { const it = ITEMS[key.split('|')[0]]; if (it) days.forEach(d => SRS.practiced(player, it.region, d)); };
+    for (const k in player.cards) add(k, player.cards[k].days || []);
+    (player.history || []).forEach(h => add(h.id, [h.day]));
   }
 
   // ---------- Mapotaur ----------
@@ -612,7 +745,7 @@
     if (!round) { show(`<p>Nothing to practice here yet.</p><button class="btn" id="back">Back</button>`); $('#back').onclick = renderHome; return; }
     screen = 'quiz';
     // Fetch the pictures from space only when this round could use one.
-    for (const s of round.steps) if (s.card && wellLearned(player.cards[s.card])) loadSat(ITEMS[s.card.split('|')[0]].region);
+    for (const s of round.steps) if (s.card && wellLearned(player.cards[s.card])) { const r = ITEMS[s.card.split('|')[0]].region; loadSat(r); if (OLD[r]) loadOld(r); }
     if (kid()) {
       map.clearMarks(); map.setLabels([]);
       show(`${mapotaurSays(openLine(round))}<button class="btn primary big" id="begin">Begin</button>`);
@@ -636,8 +769,9 @@
     const [id, skill] = s.card.split('|');
     ask(id, skill, s);
     const skin = map.host.dataset.skin, p = $('.prompt', panel), hint = $('.hint', panel);
-    if (skin && p) p.insertAdjacentHTML('afterend', `<p class="fine otherlook">${skin === 'satellite' ? 'From space: no borders, no names, no zooming. (Picture: NASA)' : 'A different-looking map this time.'}</p>`);
+    if (skin && p) p.insertAdjacentHTML('afterend', `<p class="fine otherlook">${skin === 'satellite' ? 'From space: no borders, no names, no zooming. (Picture: NASA)' : skin === 'oldmap' ? OLD[map.region] : 'A different-looking map this time.'}</p>`);
     if (skin === 'satellite' && hint) hint.textContent = 'Tap it on the picture.';
+    if (skin === 'oldmap' && hint) hint.textContent = 'Tap it on the old map.';
   }
 
   // ---------- other-looking maps ----------
@@ -648,6 +782,7 @@
   const wellLearned = c => !!c && (c.days || []).length >= 3 && c.s >= 10 && c.ok === c.last;
   function skinFor(s) {
     if (s.t === 'intro' || s.retry || !wellLearned(player.cards[s.card]) || Math.random() < 0.5) return '';
+    if (oldReady(s) && Math.random() < 0.3) return (lastSkin = 'oldmap');
     if (satReady(s) && Math.random() < 0.3) return (lastSkin = 'satellite');
     return (lastSkin = shuffle(SKINS.filter(x => x !== lastSkin))[0]);
   }
@@ -662,6 +797,16 @@
     // Scattered little islands (Seychelles, Kiribati) cover a wide area but are only specks from space.
     if (it.kind !== 'river' && it.geo.a && Math.sqrt(it.geo.a) < 0.013 * Math.max(G.w, G.h)) return false;
     return !!loadSat(it.region).ok;
+  }
+  // Old printed maps, for natural features only: their countries have changed since.
+  const OLD = { af: 'A printed map from about 1900, with its names taken off. Green, red and yellow show how high the land is. (Map: Brockhaus and Efron encyclopedia)' }, old = {};
+  function oldReady(s) {
+    const it = ITEMS[s.card.split('|')[0]];
+    return !!OLD[it.region] && it.kind !== 'country' && satReady(s) && !!loadOld(it.region).ok;
+  }
+  function loadOld(reg) {
+    if (!old[reg]) { const im = new Image(), r = old[reg] = { im }; im.onload = () => { r.ok = true; }; im.onerror = () => { delete old[reg]; }; im.src = `img/old/${reg}.jpg`; }
+    return old[reg];
   }
   function loadSat(reg) {
     if (!sat[reg]) { const im = new Image(), r = sat[reg] = { im }; im.onload = () => { r.ok = true; }; im.onerror = () => { delete sat[reg]; }; im.src = `img/sat/${reg}.jpg`; }
@@ -852,6 +997,7 @@
     round.streak = ok ? (round.streak || 0) + 1 : 0;
     const got = ok ? earnAnimal(it) : null;
     if (!ok) round.misses.push(it.id);
+    SRS.practiced(player, it.region);
     player.history = (player.history || []).concat({ day: SRS.dayKey(), id: key, ok }).slice(-400);
     SRS.touch(player);
     // A miss comes back once near the end of the round.
@@ -995,7 +1141,7 @@
   function celebrate(stars, kept = []) {
     if (!stars.length && !kept.length) return '';
     const what = [stars.length ? `★ Gold star: ${stars.map(esc).join(', ')}` : '', kept.length ? `★ Still gold after 3 months: ${kept.map(esc).join(', ')}` : ''].filter(Boolean).join('<br>');
-    return kid() ? `<p class="star-won">${what}</p>` : Cast.dukeHTML(what);
+    return kid() ? `<p class="star-won">${what}</p>` : Cast.dukeHTML(what, map.region);
   }
   function endRound() {
     map.setSkin('');
@@ -1060,7 +1206,8 @@
   const wikiUrl = t => 'https://en.wikipedia.org/wiki/' + encodeURIComponent(t.replace(/ /g, '_')).replace(/%2F/g, '/');
   function sourcesHTML(list, map) {
     const u = [...new Set((list || []).filter(Boolean))];
-    const parts = u.map(t => `<a href="${wikiUrl(t)}" target="_blank" rel="noopener">Wikipedia, “${esc(t)}”</a>`);
+    // “label::link” is a source outside Wikipedia (Wiktionary, or an ancient writer on Perseus).
+    const parts = u.map(t => { const [lab, url] = t.split('::'); return `<a href="${url || wikiUrl(t)}" target="_blank" rel="noopener">${url ? esc(lab) : `Wikipedia, “${esc(t)}”`}</a>`; });
     if (map) parts.push('<a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> map data (where it is)');
     // The zoomed-in outlines of U.S. states and Canadian provinces come from these (tools/build_hd_na.py).
     if (map === 'US') parts.push('<a href="https://www.census.gov/" target="_blank" rel="noopener">U.S. Census Bureau</a> outlines when zoomed in, via <a href="https://www.geoboundaries.org/" target="_blank" rel="noopener">geoBoundaries</a>');
@@ -1291,7 +1438,7 @@
     show(`${kid() ? mapotaurSays(won ? 'Swift as the wind. The map holds no secrets from you here.' : 'Time ran out, but the map will wait for you.') : ''}
       <h1 class="screen-title">${won ? 'Speed run complete' : 'Time’s up'}</h1>
       <p class="score">${won ? `All ${speed.found.length} in ${secs} seconds${speed.wrong ? `, ${speed.wrong} wrong tap${speed.wrong > 1 ? 's' : ''}` : ''}.` : `${speed.found.length} of ${speed.found.length + speed.queue.length} found.`}</p>
-      ${won ? (kid() ? '<p class="star-won">⚡ Speed mastery for ' + esc(t.name) + '. Good for 3 months.</p>' : Cast.dukeHTML('⚡ Speed mastery for ' + esc(t.name) + '. Good for 3 months.')) : ''}
+      ${won ? (kid() ? '<p class="star-won">⚡ Speed mastery for ' + esc(t.name) + '. Good for 3 months.</p>' : Cast.dukeHTML('⚡ Speed mastery for ' + esc(t.name) + '. Good for 3 months.', map.region)) : ''}
       <div class="row"><button class="btn primary" id="again">Try again</button><button class="btn" id="back">Back</button></div>`);
     const tid = speed.tid; speed = null;
     $('#again').onclick = () => startSpeed(tid);
@@ -1345,7 +1492,7 @@
     show(`
       <div class="crumbs"><button class="link" id="x-home">‹ Home</button></div>
       <div class="seg"><button class="${!physical ? 'on' : ''}" id="x-pol">Political</button><button class="${physical ? 'on' : ''}" id="x-phy">Physical</button>${map.region === 'na' || HistWorld.has(map.region) ? '<button id="x-his">History</button>' : ''}</div>
-      ${sel ? factCard(sel) : `<p class="hint">Tap any ${physical ? 'mountain range, river, lake, sea or desert' : 'country, state, province or city'} to learn about it.</p>`}`);
+      ${sel ? factCard(sel) : `<p class="hint">Tap any ${physical ? 'mountain range, river, lake, sea or desert' : SPOTS.some(r => r.id === map.region) ? 'town, region or sea' : 'country, state, province or city'} to learn about it.</p>`}`);
     $('#x-home').onclick = () => { explore.sel = null; renderHome(); };
     $('#x-pol').onclick = () => { explore.layers = 'political'; explore.sel = null; renderExplore(); };
     $('#x-phy').onclick = () => { explore.layers = 'physical'; explore.sel = null; renderExplore(); };
@@ -1354,9 +1501,10 @@
     map.onTap = (mx, my) => {
       // States, provinces and cities can be tapped only once you've zoomed in far enough to see state names; before that a tap picks the country.
       const z = map.k / Math.min(map.vw / map.W, map.vh / map.H);
+      const spotlight = SPOTS.some(r => r.id === map.region); // no countries to pick there, so its towns open at any zoom
       const inRange = physical && !!map.hit(mx, my, Object.values(ITEMS).filter(o => o.kind === 'range' && here(o)).map(o => o.id), 0);
       for (const k of kinds) {
-        if ((k === 'state' || k === 'city') && z < 1.6) continue; // cities too: zoom in to pick one
+        if ((k === 'state' || k === 'city') && z < 1.6 && !spotlight) continue; // cities too: zoom in to pick one
         // Named islands (the Azores, Easter Island) can be tapped in Political view too: their names are on that map.
         const ids = k === 'city' ? cityDots(40).map(c => c.id) : k === 'named-island' ? Object.values(ITEMS).filter(o => o.mapLabel && here(o)).map(o => o.id) : Object.values(ITEMS).filter(o => o.kind === k && here(o)).map(o => o.id);
         // Inside a range's shape, the range wins unless the tap is right on something else (a river line, a peak, Lake Tahoe).
@@ -1408,7 +1556,7 @@
   if (new URLSearchParams(location.search).get('preview') === 'cast') {
     Cast.load().then(() => {
       screen = 'preview';
-      show(`<p class="eyebrow">Preview: what grown-ups see for a gold star</p>${Cast.dukeHTML('★ Gold star: Western Europe')}
+      show(`<p class="eyebrow">Preview: what grown-ups see for a gold star</p>${Cast.dukeHTML('★ Gold star: Western Europe', 'eu')}
         <p class="eyebrow" style="margin-top:18px">Preview: what kids sometimes find after a round</p>${Cast.letter()}
         <button class="btn primary big" id="next">Done</button>`);
       $('#next').onclick = () => { history.replaceState(null, '', location.pathname); player ? renderHome() : renderWho(); };

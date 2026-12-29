@@ -479,12 +479,13 @@
     setFocus(kind) { this.svg.dataset.focus = kind || ''; }
     // Another look for the same map (see "Map looks" in styles.css): '' is the usual one.
     // 'satellite' is a picture from space (img/sat, made by tools/build_sat.py) that shows the whole region and cannot be zoomed or moved.
+    // 'oldmap' is a printed map from about 1900 with its lettering taken off (img/old, made by man-places-factcheck/oldmaps/old.c); it works the same way.
     setSkin(name) {
       this.host.dataset.skin = name || '';
-      this.fixed = name === 'satellite';
+      this.fixed = name === 'satellite' || name === 'oldmap';
       if (this._sat) { this._sat.remove(); this._sat = null; }
       if (!this.fixed) return;
-      this._sat = el('image', { href: `img/sat/${this.svg.dataset.region}.jpg`, x: -400, y: -400, width: this.W + 800, height: this.H + 800, preserveAspectRatio: 'none' });
+      this._sat = el('image', { href: `img/${name === 'oldmap' ? 'old' : 'sat'}/${this.svg.dataset.region}.jpg`, x: -400, y: -400, width: this.W + 800, height: this.H + 800, preserveAspectRatio: 'none' });
       this.world.insertBefore(this._sat, this.layers.sea);
       this.fitAll(false);
     }

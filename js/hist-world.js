@@ -464,6 +464,7 @@
   function grade(s, key, ok, label) {
     const p = C.player();
     const secs = (Date.now() - s.t0) / 1000;
+    SRS.practiced(p, map.region);
     p.cards[key] = SRS.review(p.cards[key] || {}, !ok ? 1 : secs < 8 ? 4 : 3);
     p.history = (p.history || []).concat({ day: SRS.dayKey(), id: key, ok }).slice(-400);
     SRS.touch(p);

@@ -62,12 +62,19 @@
   }
 
   // The Duke: arrives when a grown-up earns a gold star, a speed run, or keeps a star for 3 months.
-  function dukeHTML(what) {
-    return `<div class="cast duke"><div class="cast-art">${CAST.duke}</div><div><p class="star-won">${what}</p><div class="bubbles" id="duke-says"></div></div></div>`;
+  // He quotes a writer on the place just studied (data/quotes.js, generated from the books themselves). Each area's quotes
+  // are gone through in shuffled order, so none repeats until all have been heard.
+  function dukeHTML(what, region) {
+    return `<div class="cast duke" data-region="${esc(region || '')}"><div class="cast-art">${CAST.duke}</div><div><p class="star-won">${what}</p><div class="bubbles" id="duke-says"></div></div></div>`;
   }
   function startDuke(root) {
     const box = root.querySelector('#duke-says');
-    if (box) load().then(() => play(box, next('duke'), 'duke-b'));
+    if (!box) return;
+    const reg = box.closest('.duke').dataset.region, list = (window.QUOTES || {})[reg];
+    if (!list || !list.length) return load().then(() => play(box, next('duke'), 'duke-b'));
+    V['duke-' + reg] = list;
+    const [who, text, book, url, about] = next('duke-' + reg);
+    box.innerHTML = `<p class="bubble duke-b">As ${esc(who)} said: “${esc(text)}”</p><p class="fine duke-src">${about ? `On ${esc(about)}. ` : ''}From <a href="${esc(url)}" target="_blank" rel="noopener">${esc(book)}</a></p>`;
   }
 
   // Guillaume: now and then a letter waits at the end of a kid's round, with Mapotaur's reply if there is one.

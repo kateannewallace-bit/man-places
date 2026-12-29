@@ -3,26 +3,9 @@
 One line per bullet. Add, cut or rewrite anything. When you're done, tell me, and I'll wire them in: the Duke for grown-up gold stars, speed runs and kept-up stars, and Doug for taps on the "Who's playing?" screen.
 
 ## The Duke (walrus)
-- Well now. I have crossed four deserts and three mothers-in-law, and I never saw a country learned so thoroughly.
-- A gold star! I had one once. I lost it at cards to a bishop, and I have kept an eye on bishops ever since.
-- The first rule of travel, my friend, is to know where you are. The second is never to admit it when you don't. You will not be needing the second.
-- I asked a camel for directions once. He gave them, too, with great confidence, and we were both lost by supper. I should have asked you.
-- There are two kinds of traveler: the kind who reads the map, and the kind the other one goes back for. Glad to see which you are.
-- I wore out nine pairs of boots learning what you know sitting down. I do not say I am bitter. I say I notice.
-- This hat has been sat on by an elephant, a duchess and a customs inspector, and I take it off to you.
-- In my youth I knew everything about the world and had seen none of it. You have gone about it the sensible way round.
-- They told me in every port that nobody could learn the whole of it. They tell you that in ports. It keeps the guides in work.
-- Quick as a mongoose, and with better manners. I had a mongoose. He never once thanked me.
-- The Mississippi drains some thirty states and never hurries for any of them. You kept at it just the same way, and look where you've come out.
-- I once bought a map from an honest man. It was the worst map I ever owned. Learn the place itself, as you have, and nobody can sell it to you.
-- Now that is a thing done properly. Sit down, have some tea, and let the rest of the world catch its breath.
-- I have dined with sultans and I have dined with mules, and the conversation is about equal. Yours, however, is improving daily.
-- A mountain does not care whether you know its name. But I have found it looks at you differently afterward.
-- I would tell you I am surprised, but I bet the ship's cook a silver dollar on you some time ago, and he is a poor loser.
-- A man in Samarkand told me that a road is only a long question. I believe he was selling carpets. Still, you have answered this one.
-- Memory is like luggage: most people leave it on a train. Yours seems to have arrived with every strap done up.
-- I told the captain, "That one will go far." He asked how far. I said, "Give it a week, and they'll be able to tell you."
-- Well done, well done. Do not let it go to your head. I did, and you see what it has done to the hat.
+He quotes writers on the place just studied (data/quotes.js). This line is only used if a place has no quotes.
+
+- Well now. That is a thing done properly.
 
 ## Doug (cat)
 Each " / " starts a new speech bubble, shown one beat at a time.

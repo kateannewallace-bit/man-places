@@ -132,6 +132,14 @@ svg.map[data-region="cal"][data-layers="physical"] .layer-phys .k-plain { fill: 
 #map[data-skin="satellite"] :is(.ctx, .border, .lake-all, .k-state, .k-river:not(.hl-copy), .k-road, .k-route) { fill: none; stroke: none; }
 #map[data-skin="satellite"] .layer-land .k-country:not(.mark):not(.mark-ok):not(.mark-wrong), #map[data-skin="satellite"] svg.map :is(.layer-lake, .layer-phys, .layer-point) .f, #map[data-skin="satellite"] .hd-under { fill: transparent; stroke: none; }
 #map[data-skin="satellite"] .layer-flow { display: none; }
+/* An old printed map (img/old), its lettering removed; the coast, lakes and rivers are redrawn in dark ink. */
+#map[data-skin="oldmap"] { --water: #9ccbe0; --ink: #2a1d12; --ink-2: #4b3a28; --paper: #efe2c4; --water-ink: #1f4a5f; --accent: #b3122a; --accent-soft: rgba(179, 18, 42, .45); --ok: #14532d; --ok-soft: rgba(20, 83, 45, .5); --wrong: #4b2a8c; --halo: rgba(250, 242, 220, .92); --river: #1d3f5a; --edge: #3b2c1c; }
+#map[data-skin="oldmap"] :is(.border, .k-state, .k-road, .k-route) { fill: none; stroke: none; }
+#map[data-skin="oldmap"] .layer-land .k-country:not(.mark):not(.mark-ok):not(.mark-wrong), #map[data-skin="oldmap"] svg.map :is(.layer-lake, .layer-phys, .layer-point) .f:not(.mark):not(.mark-ok):not(.mark-wrong), #map[data-skin="oldmap"]:not([data-skin=""]) :is(.hd-under, .ctx) { fill: transparent; stroke: none; }
+#map[data-skin="oldmap"] .layer-flow { display: none; }
+#map[data-skin="oldmap"] .layer-river .k-river:is(.mark, .hl-copy) { stroke: var(--accent) !important; }
+#map[data-skin="oldmap"] .lake-all { fill: none; stroke: #2a4b60; stroke-width: .8px; }
+#map[data-skin="oldmap"] svg.map .layer-river .k-river:not(.mark):not(.mark-ok):not(.mark-wrong):not(.hl-copy) { stroke: #24414f; stroke-width: 1.1px; }
 /* River lines appear only when the question is about a river. */
 #map[data-skin="satellite"] svg.map:not([data-focus="river"]) .layer-river .k-river { stroke: none !important; }
 #map[data-skin="satellite"] svg.map[data-focus="river"] .layer-river .k-river { stroke: rgba(170, 212, 255, .6); stroke-width: 1.2px; }
@@ -368,6 +376,7 @@ path.anc-people { stroke: #c9c0b0; stroke-width: .5px; }
 .doug-b { font-family: var(--sans); }
 .duke-b { font-family: var(--serif); font-size: 1.02rem; }
 @keyframes pop { from { opacity: 0; transform: translateY(4px) scale(.97); } to { opacity: 1; transform: none; } }
+.duke-src { margin: 4px 0 0; }
 .duke .star-won { margin: 4px 0 4px; }
 .letter { display: flex; gap: 12px; align-items: flex-start; margin: 14px 0 6px; }
 .cast-art.small { width: 86px; cursor: default; }
@@ -420,8 +429,99 @@ body[data-look="kid"] .screen-title { color: #2b3a67; }
 .zc.have .back p { margin: 0 0 5px; }
 .zc.have .back .home-of { color: #a3741a; font-weight: 600; margin-top: 6px; }
 @media (prefers-reduced-motion: reduce) { .zc.have .flip { animation: none; } }
-.seg.regions { display: flex; margin: 2px 0 12px; }
-.seg.regions button { flex: 1; }
+/* Home: one column, a full-width row for each area, all the same height. The Spotlight areas are gold, so they don't read as continents. */
+.places { margin: 0 0 14px; }
+.chips { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.places .chip { width: 100%; display: flex; align-items: baseline; gap: 8px; text-align: left; height: 46px; line-height: 44px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--ink); padding: 0 14px; white-space: nowrap; }
+.places .chip small { font-size: .82rem; font-weight: 500; }
+.places .chip .lead { flex: 1; border-bottom: 1.5px dotted currentColor; opacity: .45; }
+.places .chip.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.places .chip.spot { background: #f3d98f; border-color: #a87a1c; color: #3d2c08; }
+.places .chip.spot.on { background: #7d5408; border-color: #7d5408; color: #fff; }
+[data-theme="night"] .places .chip.spot { background: #3b3019; border-color: #8a6a26; color: #f3e3ba; }
+[data-theme="night"] .places .chip.spot.on { background: #d9ac4a; border-color: #d9ac4a; color: #241a05; }
+.chip .badge { display: inline-block; min-width: 1.4em; padding: 0 5px; border-radius: 999px; background: var(--gold, #c9a227); color: #fff; font-size: .75em; line-height: 1.5; margin-left: 3px; text-align: center; }
+.daysline { margin: 0 0 9px; color: var(--ink-2); }
+.homeh { font-family: var(--serif); font-size: 1.15rem; margin: 18px 0 8px; }
+.homeh + .grid2:empty { display: none; }
+
+/* Grown-ups: printed-magazine look of about 1905. Square corners everywhere, thin rules, serif capitals. Kids keep their round buttons. */
+body:not([data-look="kid"]) :is(#panel, .brand, .chip, .btn:not(.round), .player, .field input, fieldset.look, .leave, .progress, .bar, .choice, form.typed input, .topic, .seg, .card, .bubble, .badge, .hard, .gp-tabs button, .art img, .places .chip) { border-radius: 0; }
+.mast { text-align: center; border: 1px solid var(--ink); outline: 3px double var(--ink); outline-offset: 3px; margin: 8px 6px 20px; padding: 7px 12px 11px; background: #f3e6c4; color: var(--ink); }
+.mast-line { display: flex; justify-content: space-between; gap: 10px; font-family: var(--serif); font-variant-caps: all-small-caps; letter-spacing: .06em; font-size: .92rem; line-height: 1.2; border-bottom: 1px solid currentColor; padding-bottom: 5px; }
+.mast h1 { font-family: var(--serif); font-weight: 700; text-transform: uppercase; letter-spacing: .07em; font-size: 1.95rem; line-height: 1.1; margin: 14px 0 8px; white-space: nowrap; }
+.mast .orn { display: block; width: 170px; max-width: 80%; margin: 0 auto 6px; }
+.mast p { font-family: var(--serif); font-variant-caps: all-small-caps; letter-spacing: .04em; white-space: nowrap; font-size: .98rem; line-height: 1.2; margin: 0; }
+body:not([data-look="kid"]) .homeh { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 1rem; text-transform: uppercase; letter-spacing: .16em; margin: 20px 0 10px; }
+body:not([data-look="kid"]) .homeh::before, body:not([data-look="kid"]) .homeh::after { content: ''; flex: 1; height: 4px; border: solid var(--ink-2); border-width: 1px 0; opacity: .7; }
+body:not([data-look="kid"]) .places .chip { font-family: var(--serif); font-size: 1.08rem; border-color: var(--ink-2); }
+body:not([data-look="kid"]) .places .chip small { font-family: var(--serif); font-style: italic; font-size: .92rem; }
+body:not([data-look="kid"]) .places .chip.spot { border-color: #a87a1c; }
+body:not([data-look="kid"]) .homeh ~ .btn, body:not([data-look="kid"]) .homeh ~ .grid2 .btn { font-family: var(--serif); border-color: var(--ink-2); }
+body:not([data-look="kid"]) .homeh ~ .daysline { font-family: var(--serif); text-align: center; }
+/* The framed map under the masthead */
+.plate { display: block; width: calc(100% - 12px); margin: 0 6px 20px; padding: 6px 6px 8px; border: 1px solid var(--ink); outline: 3px double var(--ink); outline-offset: 3px; background: #f3e6c4; color: var(--ink); cursor: pointer; }
+.plate canvas { display: block; width: 100%; aspect-ratio: 4 / 3; border: 1px solid var(--ink); }
+.plate span { display: block; margin-top: 7px; font-family: var(--serif); font-variant-caps: all-small-caps; letter-spacing: .1em; font-size: 1.05rem; line-height: 1; }
+body:not(.wide) #panel:has(.mast) { max-height: 74vh; }
+.sun, .spothead { display: none; }
+/* After dark the cover follows Imperial Airways' timetables of 1938 and 1939: two inks on dark paper, a Bodoni italic title fattened sideways only (thin hairlines, thick stems), Gill Sans capitals for the rest, ruled shading, solid offset shadows. */
+[data-theme="night"] body:not([data-look="kid"]) #panel:has(.mast) { --gill: "Gill Sans", "Gill Sans MT", "Gill Sans Nova", Cabin, Avenir, sans-serif; --fat: "Bodoni 72", "Bodoni MT", "Bodoni Moda", Didot, "Playfair Display", Georgia, serif; --ink-spread: .018em 0, .036em 0, .054em 0, .07em 0; font-synthesis: none; --sun: #e8812b; --sky: #a9c1dd; --cream: #f0e4c6; --inkk: #0a0f1a; --paper2: #14233d;
+  background: var(--paper2); color: var(--cream); border-color: #33496b; }
+[data-theme="night"] .mast { display: flex; flex-direction: column; background: none; color: var(--inkk); border: 0; outline: 0; margin: 0 6px 22px 0; padding: 0; text-align: left; }
+[data-theme="night"] .mast .orn { display: none; }
+[data-theme="night"] .mast h1 { order: 1; font: italic 400 clamp(2.4rem, 13.2vw, 3.1rem)/1 var(--fat); text-shadow: var(--ink-spread); text-transform: none; letter-spacing: .045em; text-align: center; white-space: nowrap; margin: 0; padding: 34px 10px 36px; border-bottom: 5px solid var(--inkk); }
+[data-theme="night"] .mast .sun { order: 2; display: block; width: 100%; height: 196px; background: var(--paper2); border-bottom: 5px solid var(--inkk); }
+.sun .sky { stroke: #6d8cb4; stroke-width: 1.2; stroke-dasharray: 13 6; }
+.sun .disc { fill: #f3a45c; }
+.sun .hatch { stroke: #0a0f1a; stroke-width: 1.3; }
+.sun .land { fill: #0a0f1a; }
+.sun .grid, .sun .rim { fill: none; stroke: #0a0f1a; stroke-width: .8; }
+.sun .grid.over { stroke: #f3a45c; }
+.sun .rim { stroke-width: 2; }
+.sun .arm { fill: none; stroke: #f0e4c6; stroke-width: 5; stroke-linecap: round; }
+.sun .foot { fill: #f0e4c6; }
+[data-theme="night"] .mast p { order: 3; font: 700 1rem/1.1 var(--gill); font-variant-caps: normal; letter-spacing: .09em; text-transform: uppercase; text-align: center; margin: 17px 10px 7px; }
+[data-theme="night"] .mast-line { order: 4; justify-content: center; gap: 1.4em; font: 600 .76rem/1.2 var(--gill); font-variant-caps: normal; letter-spacing: .08em; text-transform: uppercase; border: 0; padding: 0 10px 17px; }
+[data-theme="night"] .plate { background: none; color: var(--inkk); border: 0; outline: 0; width: calc(100% - 6px); margin: 0 6px 22px 0; padding: 8px 8px 11px; }
+[data-theme="night"] .plate canvas { border: 2px solid var(--inkk); }
+[data-theme="night"] .plate span { font: 700 clamp(.8rem, 4.4vw, 1.12rem)/1 var(--gill); font-variant-caps: normal; letter-spacing: .07em; white-space: nowrap; text-transform: uppercase; margin: 13px 0 3px; }
+[data-theme="night"] .plate i { font-style: normal; font-size: .78em; margin-right: .35em; }
+[data-theme="night"] body:not([data-look="kid"]) .homeh { font: 700 1.12rem/1 var(--gill); letter-spacing: .14em; text-transform: uppercase; color: var(--cream); margin: 26px 0 12px; }
+[data-theme="night"] body:not([data-look="kid"]) .homeh::before, [data-theme="night"] body:not([data-look="kid"]) .homeh::after { height: 9px; border: 0; opacity: 1; background: repeating-linear-gradient(90deg, #6d8cb4 0 13px, transparent 13px 19px) 0 0 / 100% 1.2px no-repeat, repeating-linear-gradient(90deg, transparent 0 6px, #6d8cb4 6px 19px) 0 100% / 100% 1.2px no-repeat; }
+[data-theme="night"] body:not([data-look="kid"]) .chips { gap: 0; margin-right: 6px; padding-top: 4px; }
+[data-theme="night"] body:not([data-look="kid"]) .places .chip { height: 44px; font: 600 1.02rem/44px var(--gill); letter-spacing: .05em; text-transform: uppercase; background: none; color: var(--inkk); border: 0; padding: 0 12px 0 0; margin-left: 70px; width: auto; }
+[data-theme="night"] body:not([data-look="kid"]) .places .chip small { font: 600 .76rem/1 var(--gill); letter-spacing: .03em; text-transform: uppercase; color: inherit; }
+[data-theme="night"] body:not([data-look="kid"]) .places .chip .lead { border: 0; }
+[data-theme="night"] body:not([data-look="kid"]) .places .chip .badge { background: var(--inkk); color: var(--sun); font: 700 .8rem/1.5 var(--gill);  letter-spacing: 0; text-shadow: none; vertical-align: 2px; }
+[data-theme="night"] body:not([data-look="kid"]) .places .chip.on { background: var(--inkk); color: var(--sun); padding-left: 8px; margin-left: 66px; }
+[data-theme="night"] body:not([data-look="kid"]) .places .chip.spot { background: none; color: var(--inkk); margin: 0; padding: 0 12px 0 16px; gap: 4px; }
+[data-theme="night"] body:not([data-look="kid"]) .spothead { display: block; margin: 9px 0 0; padding: 9px 16px 0; color: var(--inkk); font: 700 .8rem/1.2 var(--gill); letter-spacing: .1em; text-transform: uppercase; }
+[data-theme="night"] body:not([data-look="kid"]) .places .sp { display: none; }
+@media (max-width: 350px) { [data-theme="night"] body:not([data-look="kid"]) .places .chip { font-size: .84rem; letter-spacing: .02em; gap: 3px; } [data-theme="night"] body:not([data-look="kid"]) .places .chip small { font-size: .68rem; } }
+[data-theme="night"] body:not([data-look="kid"]) .places .chip.spot.on { background: var(--inkk); color: var(--sky); }
+[data-theme="night"] body:not([data-look="kid"]) .homeh ~ .daysline { font: 400 1.05rem/1.35 var(--gill); color: var(--cream); }
+[data-theme="night"] body:not([data-look="kid"]) :is(.homeh ~ .btn, .homeh ~ .grid2 .btn) { font-family: var(--gill); --block: var(--cream); background: none; color: var(--inkk); border: 0; margin-right: 0; }
+[data-theme="night"] body:not([data-look="kid"]) .homeh ~ .btn.big { width: calc(100% - 5px); }
+[data-theme="night"] body:not([data-look="kid"]) .homeh ~ .grid2 { padding-right: 5px; }
+[data-theme="night"] body:not([data-look="kid"]) .homeh ~ .grid2 .btn b { font-weight: 700; font-size: 1.05rem; letter-spacing: .09em; text-transform: uppercase; }
+[data-theme="night"] body:not([data-look="kid"]) .homeh ~ .grid2 .btn span { color: #2a3750; font-size: .98rem; }
+[data-theme="night"] body:not([data-look="kid"]) .homeh ~ .btn.primary { --block: var(--sun); background: none; color: var(--inkk); font: 700 1.3rem/1.1 var(--gill); text-transform: uppercase; letter-spacing: .1em; }
+[data-theme="night"] body:not([data-look="kid"]) .homeh ~ .btn.primary .sub { font: 400 1rem/1.2 var(--gill); text-transform: none;  letter-spacing: 0; text-shadow: none; opacity: 1; color: var(--inkk); margin-top: 5px; }
+[data-theme="night"] body:not([data-look="kid"]) .homeh ~ :is(.stat, .fine) { font-family: var(--gill); font-size: 1rem; color: var(--sky); }
+[data-theme="night"] body:not([data-look="kid"]) .homeh ~ .fine .link { color: var(--cream); }
+/* The printing: each block of ink is its own layer with a slightly rough edge, and the grain (made in app.js) lies over everything. */
+[data-theme="night"] body:not([data-look="kid"]) :is(.mast, .plate, .chips, .homeh ~ .btn, .homeh ~ .grid2 .btn) { position: relative; isolation: isolate; }
+[data-theme="night"] body:not([data-look="kid"]) :is(.mast, .plate, .chips, .homeh ~ .btn, .homeh ~ .grid2 .btn)::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--block, var(--sun)); box-shadow: 6px 6px 0 var(--inkk); filter: url(#rough); }
+[data-theme="night"] body:not([data-look="kid"]) .plate { --block: var(--sky); }
+[data-theme="night"] body:not([data-look="kid"]) .chips { --block: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Cpath fill='%230a0f1a' d='M0-10 1.500-3.600 7-7 3.600-1.500 10 0 3.600 1.500 7 7 1.500 3.600 0 10-1.500 3.600-7 7-3.600 1.500-10 0-3.600-1.500-7-7-1.500-3.600z'/%3E%3C/svg%3E") 11px 145px / 25px 25px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 300' preserveAspectRatio='none'%3E%3Cpath fill='%230a0f1a' d='M42 2C24 6 27 30 29 62 32 104 32 134 14 150 32 166 32 196 29 238 27 270 24 294 42 298 14 296 17 268 20 234 24 192 24 164 6 150 24 136 24 108 20 66 17 32 14 4 42 2z'/%3E%3C/svg%3E") 38px 8px / 30px 299px no-repeat, linear-gradient(var(--sun) 316px, var(--inkk) 316px 321px, var(--sky) 321px); }
+[data-theme="night"] body:not([data-look="kid"]) :is(.mast, .plate, .chips, .homeh ~ .btn, .homeh ~ .grid2 .btn)::after { content: ''; position: absolute; inset: 0 -6px -6px 0; background: var(--grain, none) 0 0 / 256px; pointer-events: none; }
+[data-theme="night"] body:not([data-look="kid"]) .chips::after { background-position: 90px 40px; opacity: .8; }
+[data-theme="night"] body:not([data-look="kid"]) :is(.homeh ~ .btn, .homeh ~ .grid2 .btn)::after { background-position: 30px 170px; opacity: .8; }
+[data-theme="night"] body:not([data-look="kid"]) .mast h1 { filter: url(#rough); }
+[data-theme="night"] body:not([data-look="kid"]) #panel:has(.mast) { background: linear-gradient(#14233dcc, #14233dcc) local, var(--grain, none) 0 0 / 256px local, var(--paper2); }
+.btn.big + .grid2 { margin-top: 10px; }
+.btn.tile.wide { grid-column: 1 / -1; }
 .seg .badge { display: inline-block; min-width: 1.4em; padding: 0 5px; border-radius: 999px; background: var(--gold, #c9a227); color: #fff; font-size: .75em; line-height: 1.5; margin-left: 4px; }
 /* Tiny pieces show when zoomed in, or whenever they are the marked answer. */
 g.fine > .mark, g.fine > .mark-ok, g.fine > .mark-wrong, g.fine > .mark-pick { visibility: visible; }

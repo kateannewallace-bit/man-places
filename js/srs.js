@@ -77,6 +77,13 @@
     const text = await res.text();
     return text ? JSON.parse(text) : null;
   }
+  // Which days each region was practiced on: player.days = { af: ['2026-12-28', …] }.
+  function practiced(p, region, day = dayKey()) {
+    if (!region) return;
+    const all = p.days = p.days || {}, list = all[region] = all[region] || [];
+    if (!list.includes(day)) { list.push(day); list.sort(); }
+  }
+
   // Two iPads can both have played: merge card by card, keeping whichever was answered last.
   function mergePlayer(a, b) {
     if (!a) return b; if (!b) return a;
@@ -89,6 +96,8 @@
       for (const k in b[key] || {}) if (!out[key][k] || (b[key][k].at || 0) > (out[key][k].at || 0)) out[key][k] = b[key][k];
     }
     out.zoo = Object.assign({}, b.zoo, a.zoo); // animal cards won on either device
+    out.days = {};
+    for (const d of [a.days, b.days]) for (const r in d || {}) out.days[r] = [...new Set([...(out.days[r] || []), ...d[r]])].sort();
     out.arts = Object.assign({}, b.arts, a.arts); // artifacts won on either device
     out.updatedAt = Math.max(a.updatedAt || 0, b.updatedAt || 0);
     return out;
@@ -182,5 +191,5 @@
     for (const p of db.players) pushRemote(p);
   }
 
-  window.SRS = { review, backup, readBackup, restoreBackup, R, dayKey, DAY, db: () => db, saveLocal, newPlayer, touch, touchRoster, sync, startSync, stopSync, pullRemote, makeCode };
+  window.SRS = { review, practiced, backup, readBackup, restoreBackup, R, dayKey, DAY, db: () => db, saveLocal, newPlayer, touch, touchRoster, sync, startSync, stopSync, pullRemote, makeCode };
 })();
