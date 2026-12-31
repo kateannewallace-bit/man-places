@@ -11,6 +11,7 @@ window.RIVER_WAYS = {
   "r-yukon-river": {"ends":[[350.6,219.7],[262.1,141.7]],"on":[["Dawson City",347.2,192.1],["Galena",302.4,146.9]],"not":["Whitehorse"]},
   "r-amazon-river": {"ends":[[186.1,173.2],[369.1,145.5]],"on":[["Iquitos",188,167],["Manaus",304.5,157.3],["Santarém",351.4,152.3]],"not":["Macapá","Belém"]},
   "r-orinoco-river": {"ends":[[273.9,110.7],[288.9,49.3]],"on":[["Puerto Ayacucho",236.4,83.6],["Ciudad Bolívar",272.3,62.1],["Ciudad Guayana",281.1,59.7]],"not":[]},
+  "r-parana-river": {"ends":[[382.9,297.9],[315.8,426.2]],"on":[["Guaíra",350.2,340.7],["Posadas",336.4,368.7],["Rosario",299.6,417]],"not":["Buenos Aires"]},
   "r-rhine-river": {"ends":[[283.3,255.2],[262.9,209.2]],"on":[["Basel",273.1,247.8],["Strasbourg",274.9,239.2],["Mainz",279,227.3],["Cologne",272.5,218.3]],"not":["Rotterdam","Frankfurt","Düsseldorf"]},
   "r-danube-river": {"ends":[[277,243.7],[400.8,262.6]],"on":[["Regensburg",300.2,237.1],["Vienna",324.6,244.5],["Budapest",340.8,250],["Belgrade",350.6,272.8]],"not":["Bratislava","Bucharest"]},
   "r-volga-river": {"ends":[[398.8,155.3],[512.5,216.8]],"on":[["Tver",414.7,154.4],["Nizhny Novgorod",452.5,145.3],["Kazan",476.9,139.1],["Volgograd",481.4,206],["Astrakhan",508.5,216.3]],"not":["Samara","Moscow"]},

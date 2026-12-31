@@ -7,7 +7,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from river_flow import load, pieces, length
 FLIP = {
  'na': {'r-red-river': ['Ardmore>Childress', 'Sherman>Ardmore'], 'r-st-lawrence-river': ['Cornwall>Brockville'], 'r-missouri-river': ['Minot>Williston']},
- 'sa': {'r-tocantins-river': ['Marabá>Gurupi', 'Tucuruí>Marabá', 'Cametá>Tucuruí'], 'r-xingu-river': ['Laranjal do Jari>Altamira'], 'r-amazon-river': ['Laranjal do Jari>Nauta']},
+ 'sa': {'r-parana-river': ['Ciudad del Este>Guaira'], 'r-tocantins-river': ['Marabá>Gurupi', 'Tucuruí>Marabá', 'Cametá>Tucuruí'], 'r-xingu-river': ['Laranjal do Jari>Altamira'], 'r-amazon-river': ['Laranjal do Jari>Nauta']},
  'eu': {'r-dnieper-river': ['Kherson>Zaporizhzhya', 'Zaporizhzhya>Dnipro', 'Cherkasy>Kyiv', 'Kremenchuk>Cherkasy', 'Dnipro>Kremenchuk', 'Kherson>Kherson'],
         'r-pechora-river': ['Archangel>Berezniki'], 'r-danube-river': ['Bratislava>Regensburg'], 'r-don-river': ['Volgograd>Voronezh', 'Voronezh>Tula', 'Volgodonsk>Volgograd']},
  'as': {'r-yangtze-river': ['Zhenjiang>Wuhan'], 'r-irtysh-river': ['Oskemen>Karamay'], 'r-helmand-river': ['Zabol>Lashkar Gah'], 'r-red-river-vietnam': ['Thái Bình>Dali'],
