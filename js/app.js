@@ -188,10 +188,8 @@
     map.setLabels([]); map.clearMarks(); map.setLayerMode('political'); map.setFocus('');
     map.fitAll(true);
     const ps = db.players.filter(p => !p.removed);
-    show(`
-      ${Cast.dougHTML()}
-      <h1 class="screen-title">Who’s playing?</h1>
-      <div class="players">
+    if (!ps.length) return renderEditPlayer(null); // someone new, or this device's first time
+    startPage('who', 'Who’s playing?', `<div class="startlist">
         ${ps.map(p => `<button class="player" data-id="${p.id}"><span class="pname">${esc(p.name)}</span><span class="pmeta">${p.look === 'kid' ? 'Mapotaur' : 'Man, <i>Places</i>'}</span></button>`).join('')}
         <button class="player add" data-add>+ Add a player</button>
       </div>
@@ -199,6 +197,19 @@
     panel.querySelectorAll('.player[data-id]').forEach(b => b.onclick = () => { selectPlayer(b.dataset.id); });
     $('[data-add]', panel).onclick = () => renderEditPlayer(null);
     $('[data-sync]', panel).onclick = renderSync;
+  }
+  // The start screen as printed matter: the whole-world cover beside a card with a printed heading (img/press/world-*.jpg, from
+  // man-places-press/start.py). If the pictures can't load, the plain masthead and heading show instead.
+  function startPage(piece, title, body) {
+    show(`<div class="spread start printed"><div class="cover"><header class="mast"><h1><span>Man,</span> <span>Places</span></h1><p>An Illustrated Atlas</p></header>
+        <div class="pcover" role="img" aria-label="Man, Places: An Illustrated Atlas"></div></div>
+      <div class="toc"><section class="startcard"><h1 class="startname">${title}</h1>${body}</section></div></div>`);
+    const el = $('.spread', panel);
+    [['cover', 'world-cover'], ['card', 'world-' + piece]].forEach(([k, f]) => {
+      const im = new Image(), url = new URL(`img/press/${f}.jpg`, location.href).href;
+      im.onerror = () => el.classList.remove('printed'); im.src = url;
+      el.style.setProperty(`--p-${k}`, `url("${url}")`);
+    });
   }
   function selectPlayer(id) {
     const db = SRS.db();
@@ -385,8 +396,10 @@
     $('#g-who').onclick = () => { gConfirm = null; renderWho(); };
   }
   function renderEditPlayer(p) {
-    show(`
-      <h1 class="screen-title">${p ? 'Edit player' : 'New player'}</h1>
+    const first = !p && !SRS.db().players.some(x => !x.removed);
+    if (!p) screen = first ? 'who' : 'newplayer';
+    const form = `
+      ${first ? '<p class="startline">Learn the countries, cities, rivers and seas of the world, a few at a time.</p>' : ''}
       <label class="field">Name<input id="pn" value="${esc(p ? p.name : '')}" autocomplete="off" autocapitalize="words"></label>
       <label class="field">Age<input id="pa" type="number" inputmode="numeric" min="3" max="120" value="${p ? p.age : ''}"></label>
       <fieldset class="field look"><legend>Look</legend>
@@ -395,12 +408,13 @@
         <p class="fine">If you leave this, it is picked from the age.</p>
       </fieldset>
       <div class="row">
-        <button class="btn primary" id="psave">Save</button>
-        <button class="btn" id="pcancel">Cancel</button>
+        <button class="btn primary" id="psave">${first ? 'Start' : 'Save'}</button>
+        ${first ? '' : '<button class="btn" id="pcancel">Cancel</button>'}
         ${p ? '<button class="btn danger" id="pdel">Remove</button>' : ''}
-      </div>`);
-    $('#pn').focus();
-    $('#pcancel').onclick = () => p ? renderHome() : renderWho();
+      </div>${first ? '<p class="fine">Already play on another device? <button class="link" data-sync>Family sync</button></p>' : ''}`;
+    if (p) show(`<h1 class="screen-title">Edit player</h1>${form}`); else startPage(first ? 'new' : 'add', first ? 'Start here' : 'New player', form);
+    if (first) $('[data-sync]', panel).onclick = renderSync; else $('#pn').focus(); // no keyboard over a newcomer's first look
+    if (!first) $('#pcancel').onclick = () => p ? renderHome() : renderWho();
     $('#psave').onclick = () => {
       const name = $('#pn').value.trim(), a = parseInt($('#pa').value, 10);
       if (!name || !a) { $('#pn').focus(); return; }
@@ -738,7 +752,7 @@
   let pressAgain = false;
   function pressOn(again = pressAgain) {
     pressAgain = again;
-    const el = panel.querySelector('.spread'), area = homeRegion();
+    const el = panel.querySelector('.spread:not(.start)'), area = homeRegion();
     if (!el) return;
     const on = () => {
       PRESS.forEach(n => el.style.setProperty(`--p-${n}`, `url("${new URL(pressFile(area, n), location.href)}")`));
@@ -1203,6 +1217,7 @@
   // ---------- drills: blank map, neighbors, tracing, mix-ups, the cold check ----------
   // Each is kept as a card of its own ("ci-lagos|place"), scheduled by spaced repetition like the rest, but it never counts toward mastery or gold stars.
   const DRILLS = new Set(['place', 'touch', 'trace']);
+  const WAYS = window.RIVER_WAYS || {}; // the famous rivers, the only ones to draw
   const isDrill = card => DRILLS.has(card.split('|')[1]);
   const NB = () => window.NEIGHBORS || { touch: {}, maybe: {}, also: {} };
   const neighborsOf = id => (NB().touch[id] || []).filter(x => ITEMS[x]);
@@ -1213,7 +1228,7 @@
     if (!b) return out;
     if (it.kind === 'city' && it.geo.pt && !kid() && level() !== 'easy') out.push('place');
     if (neighborsOf(id).length >= (kid() ? 1 : 2) && !(kid() && it.kind !== 'country')) out.push('touch');
-    if (['river', 'route', 'road'].includes(it.kind) && it.geo.d && Math.hypot(b[2] - b[0], b[3] - b[1]) > 0.06 * Math.max(G.w, G.h)) out.push('trace');
+    if ((WAYS[id] || ['route', 'road'].includes(it.kind)) && it.geo.d && Math.hypot(b[2] - b[0], b[3] - b[1]) > 0.06 * Math.max(G.w, G.h)) out.push('trace');
     return out;
   }
   // At most three drills a round: the ones due, then up to two new ones.
@@ -1339,7 +1354,7 @@
 
   function askDrill(it, skill, s) {
     s.t0 = Date.now();
-    if (skill === 'place') askPlace(it, s); else if (skill === 'touch') askTouch(it, s); else askTrace(it, s);
+    if (skill === 'place') askPlace(it, s); else if (skill === 'touch') askTouch(it, s); else if (WAYS[it.id]) askRiver(it, s); else askTrace(it, s);
   }
   function drillDone(it, skill, grade, head, s) {
     tally(it, skill, grade > 1, grade, s);
@@ -1430,7 +1445,7 @@
     $('#idk').onclick = finish;
   }
 
-  // Tracing: draw a river, sea route or highway from memory, then see the real one on top.
+  // Tracing: draw a sea route or highway from memory, then see the real one on top. (Rivers: askRiver.)
   function askTrace(it, s) {
     stage(it, 'context'); map.setLayerMode('political'); map.setFocus('');
     map.setCities(it.kind === 'river' ? [] : cityDots(25)); blank('lines');
@@ -1460,6 +1475,120 @@
       labelAfter(it);
       map.fit(padBox(unionBox([b, ...strokes.map(q => [Math.min(...q.map(p => p[0])), Math.min(...q.map(p => p[1])), Math.max(...q.map(p => p[0])), Math.max(...q.map(p => p[1]))])]), 0.15, 20), 30);
       drillDone(it, 'trace', grade, `<p class="verdict ${grade > 1 ? 'ok' : 'no'}">${grade === 4 ? 'You know it by heart.' : grade === 3 ? 'Very close.' : grade === 2 ? 'You have the idea of it.' : 'It runs another way.'} On average your line was ${miles(off)} from the real one.</p>`, s);
+    };
+  }
+
+  // Drawing a famous river, in four steps kept on its card (c.lv). A step up after a good drawing, a step back after a miss.
+  // 1 the rough idea: named cities, a wide view, and the right part of the map is enough. 2 the route: named cities and rings at both ends; go past the right cities.
+  // 3 the cities are only dots. 4 no cities, rings or state lines. Kids stay on the first two.
+  const RIVER_STEPS = ['', 'The rough idea', 'City to city', 'Dots only', 'Blank map'];
+  // Up to six cities that are clearly not on the river, the biggest first, spread out over the view.
+  function wrongTurns(it, view, size) {
+    const w = WAYS[it.id], line = riverPoints(it), skip = new Set([...w.not, ...w.on.map(o => o[0])]), far = it.region === 'cal' ? 25 : 60, out = [];
+    { const s = Math.max(view[2] - view[0], view[3] - view[1]) / 2, x = (view[0] + view[2]) / 2, y = (view[1] + view[3]) / 2; view = [x - s, y - s, x + s, y + s]; } // the screen shows more than a tall, thin box
+    const pool = Object.values(ITEMS).filter(o => o.kind === 'city' && o.region === it.region && o.geo && o.geo.pt && !skip.has(o.name))
+      .filter(o => { const [x, y] = o.geo.pt; return x > view[0] && x < view[2] && y > view[1] && y < view[3]; }).sort((a, b) => (b.pop || 0) - (a.pop || 0));
+    for (const o of pool) {
+      const pt = o.geo.pt, [e, q] = nearestTo(pt, line);
+      if (e < size * 0.13 || milesApart(pt, q) < far) continue;
+      if ([...w.on.map(c => [c[1], c[2]]), ...out.map(c => c.pt)].some(c => Math.hypot(c[0] - pt[0], c[1] - pt[1]) < size * 0.13)) continue;
+      out.push({ id: 'wt-' + o.id, name: o.name, pt });
+      if (out.length === 6) break;
+    }
+    return out;
+  }
+  const nearestTo = (p, L) => L.reduce((m, q) => { const e = Math.hypot(p[0] - q[0], p[1] - q[1]); return e < m[0] ? [e, q] : m; }, [Infinity, null]);
+  function riverPoints(it) {
+    const n = map.nodes[it.id], len = n.getTotalLength(), out = [];
+    for (let i = 0; i <= 200; i++) { const p = n.getPointAtLength(len * i / 200); out.push([p.x, p.y]); }
+    return out;
+  }
+  // Which way b lies from a, in plain words.
+  function wayTo(a, b) {
+    const [o1, l1] = lonLat(...a), [o2, l2] = lonLat(...b), dy = l2 - l1, dx = (((o2 - o1 + 540) % 360) - 180) * Math.cos(l1 * Math.PI / 180);
+    const ns = dy > 0 ? 'north' : 'south', ew = dx > 0 ? 'east' : 'west', ax = Math.abs(dx), ay = Math.abs(dy);
+    return ay > 2.4 * ax ? ns : ax > 2.4 * ay ? ew : ns + ew;
+  }
+  // How a drawing compares with the river. strokes: lists of map points. step: 1 to 4.
+  function gradeRiver(it, strokes, step, wrong) {
+    const w = WAYS[it.id], b = it.geo.b, size = Math.hypot(b[2] - b[0], b[3] - b[1]), real = riverPoints(it), drawn = [], easy = kid() ? 1.4 : 1;
+    for (const q of strokes) for (let i = 1; i < q.length; i++) {
+      const [a, c] = [q[i - 1], q[i]], k = Math.max(1, Math.ceil(Math.hypot(c[0] - a[0], c[1] - a[1]) / (size / 80)));
+      for (let j = 0; j < k; j++) drawn.push([a[0] + (c[0] - a[0]) * j / k, a[1] + (c[1] - a[1]) * j / k]);
+    }
+    const dr = real.map(p => nearestTo(p, drawn)[0]), dd = drawn.map(p => nearestTo(p, real)[0]), share = (L, t) => L.filter(e => e <= t).length / L.length;
+    const band = t => Math.min(share(dr, t * size * easy), share(dd, t * size * easy));
+    if (step === 1) { // the right part of the map, even with a short or crooked line
+      const t = 0.22 * size * easy, on = share(dd, t), along = share(dr, t);
+      return { grade: on >= 0.9 && along >= 0.85 ? 4 : on >= 0.75 && along >= 0.6 ? 3 : on >= 0.55 && along >= 0.35 ? 2 : 1, hit: [], miss: [], astray: [] };
+    }
+    const reach = Math.max(size * (step === 4 ? 0.085 : 0.06) * easy, 12 / map.k);
+    const at = w.on.map(([name, x, y]) => ({ name, pt: [x, y], near: nearestTo([x, y], drawn) }));
+    const hit = at.filter(c => c.near[0] <= reach), miss = at.filter(c => c.near[0] > reach);
+    const astray = step === 4 ? [] : wrong.filter(c => nearestTo(c.pt, drawn)[0] <= Math.max(size * 0.035, 8 / map.k));
+    const order = strokes.length > 1 ? [] : hit.map(c => drawn.indexOf(c.near[1])), inOrder = order.every((v, i) => !i || v >= order[i - 1]) || order.every((v, i) => !i || v <= order[i - 1]);
+    const grade = !miss.length && !astray.length && inOrder && band(0.1) >= 0.8 ? 4 : miss.length <= (at.length > 2 ? 1 : 0) && !astray.length && inOrder && band(0.16) >= 0.7 ? 3
+      : hit.length >= at.length / 2 && band(0.2) >= 0.6 ? 2 : 1;
+    return { grade, hit, miss, astray, inOrder };
+  }
+  function askRiver(it, s) {
+    const w = WAYS[it.id], card = player.cards[s.card] || {}, step = Math.min(kid() ? 2 : 4, Math.max(1, card.lv || 1)), b = it.geo.b, size = Math.hypot(b[2] - b[0], b[3] - b[1]);
+    const name = esc(it.name.replace(/^The /, ''));
+    stage(it, 'context'); map.setLayerMode('political'); map.setFocus('state'); blank(step === 4 ? 'lines' : 'rivers');
+    // The first step looks wider and off to one side, so the view itself doesn't say where the river is. A Spotlight shows its whole map.
+    let view = padBox(b, 0.3, 30);
+    if (step === 1 && it.region === 'cal') view = [0, 0, map.W, map.H];
+    else if (step === 1) { const c = contextBox(it), d = (c[2] - c[0]) * 0.16, x = (Math.random() * 2 - 1) * d, y = (Math.random() * 2 - 1) * d; view = [c[0] + x, c[1] + y, c[2] + x, c[3] + y]; }
+    const on = w.on.map(([n, x, y], i) => ({ id: 'wy-' + i, name: n, pt: [x, y] })), wrong = wrongTurns(it, view, size), dots = on.concat(wrong);
+    const label = (c, cls = 'city') => ({ x: c.pt[0], y: c.pt[1], text: c.name, size: 14, cls, always: true, rank: -0.5, dot: true });
+    const showCities = names => { map.setCities(dots.map(c => ({ id: c.id, pt: c.pt }))); map.setLabels(names ? dots.map(c => label(c)) : []); };
+    const rings = () => w.ends.forEach(([cx, cy]) => drawHL('circle', { cx, cy, r: 1, class: 'river-end' }));
+    let hinted = !!s.retry, strokes = [], cur = null, line = null;
+    const ringsOn = () => step === 2 || step === 3 || hinted;
+    if (step < 4) showCities(step < 3 || hinted); else if (hinted) showCities(false);
+    if (ringsOn()) rings();
+    map.fit(view, 30);
+    const tell = () => step === 1 ? (hinted ? 'It runs between the two rings. A rough line is fine.' : 'A rough line is fine. Getting the right part of the map is enough.')
+      : step === 2 ? `Go from ring to ring, past the cities on the river.${wrong.length ? ' Some of these aren’t on it.' : ''}` : step === 3 ? 'Go from ring to ring, past the right dots.' : hinted ? `Go from ring to ring.${wrong.length ? ' Only some of the dots are on it.' : ''}` : 'Draw the whole course. The cities come back when you compare.';
+    const hintName = step === 1 ? 'Show me where it starts and ends' : step === 3 ? 'Show the city names' : step === 4 ? 'Show the ends and the cities' : '';
+    show(`${progressBar()}<p class="eyebrow">${kid() ? 'Draw a river' : `Step ${step} of 4: ${RIVER_STEPS[step]}`}</p><p class="prompt">${step === 1 ? `About where does the <b>${name}</b> run? Draw it with your finger.` : `Draw the <b>${name}</b> with your finger.`}</p>
+      <p class="hint">${tell()} Two fingers move the map.</p><div class="grid2"><button class="btn" id="again" disabled>Start over</button><button class="btn primary" id="there" disabled>Compare</button></div>
+      ${hintName && !hinted ? `<p class="fine"><button class="link" id="ends">${hintName}</button></p>` : ''}`);
+    const d = p => 'M' + p.map(q => q.map(n => n.toFixed(1)).join(',')).join('L');
+    map.onTrace = (what, mx, my) => {
+      if (what === 'start') { cur = [[mx, my]]; line = drawHL('path', { class: 'traced', d: d(cur) }); }
+      else if (what === 'drop') { if (line) line.remove(); cur = line = null; }
+      else if (cur && what === 'move') { cur.push([mx, my]); line.setAttribute('d', d(cur)); }
+      else if (cur && what === 'end') { if (cur.length > 2) strokes.push(cur); else line.remove(); cur = line = null; $('#there').disabled = $('#again').disabled = !strokes.length; }
+    };
+    $('#again').onclick = () => { strokes = []; map.layers.hl.innerHTML = ''; if (ringsOn()) rings(); $('#there').disabled = $('#again').disabled = true; };
+    if ($('#ends')) $('#ends').onclick = () => { hinted = true; if (step > 2) showCities(step === 3); if (step !== 3) rings(); $('.hint', panel).textContent = tell() + ' Two fingers move the map.'; $('#ends').parentNode.remove(); };
+    $('#there').onclick = () => {
+      map.onTrace = null;
+      const r = gradeRiver(it, strokes, step, wrong), grade = hinted ? Math.min(r.grade, 2) : r.grade, ok = grade > 1;
+      blank(''); map.clearMarks(); map.setFocus('river'); map.mark(it.id, 'mark');
+      strokes.forEach(q => drawHL('path', { class: 'traced', d: d(q) }));
+      const missed = new Set(r.miss.map(c => c.name)), went = new Set(r.astray.map(c => c.id)), shown = on.concat(wrong.filter(c => went.has(c.id)));
+      map.setCities(shown.map(c => ({ id: c.id, pt: c.pt })));
+      if (step > 1) shown.forEach(c => map.mark(c.id, went.has(c.id) || missed.has(c.name) ? 'mark-wrong' : 'mark-ok'));
+      map.setLabels([{ x: it.geo.c[0], y: it.geo.c[1], text: it.name, size: 17, cls: 'answer river', always: true, rank: -1 }, ...shown.map(c => label(c, went.has(c.id) || missed.has(c.name) ? 'tapped city' : 'city'))]);
+      const all = strokes.flat(), xs = all.map(p => p[0]), ys = all.map(p => p[1]);
+      map.fit(padBox(unionBox([b, [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]]), 0.15, 20), 30);
+      const list = L => { const n = L.map(c => `<b>${esc(c.name)}</b>`); return n.length > 1 ? n.slice(0, -1).join(', ') + ' and ' + n[n.length - 1] : n[0]; };
+      let say = '';
+      if (step === 1) say = ok ? (r.grade > 2 ? 'Yes, that’s where it runs.' : 'Right part of the map.') : 'It runs somewhere else.';
+      else {
+        say = grade === 4 ? (step === 4 ? 'You know it by heart.' : 'Past every city on the way.') : grade === 3 ? 'Very close.' : r.grade > 2 ? 'That’s it, with a little help.' : ok ? 'You have the idea of it.' : 'It runs another way.';
+        if (r.astray.length) {
+          const a = r.astray[0], to = r.miss.length ? r.miss.map(c => [Math.hypot(c.pt[0] - a.pt[0], c.pt[1] - a.pt[1]), c]).sort((x, y) => x[0] - y[0])[0][1] : null;
+          say += ` You went through <b>${esc(a.name)}</b>.` + (to ? ` The river goes past <b>${esc(to.name)}</b>, farther ${wayTo(a.pt, to.pt)}.` : ' The river doesn’t go there.');
+        } else if (r.miss.length) say += ` It also goes past ${list(r.miss)}.`;
+        else if (!r.inOrder) say += ' Right cities, but not in the order the river reaches them.';
+      }
+      const top = kid() ? 2 : 4, up = ok && !hinted && (step === 1 || grade > 2), lv = up ? Math.min(top, step + 1) : ok ? step : Math.max(1, step - 1);
+      const next = up && step < top && !kid() ? `<p class="fine">Next time: ${['', '', 'pass the right cities', 'the cities lose their names', 'a blank map'][step + 1]}.</p>` : '';
+      drillDone(it, 'trace', grade, `<p class="verdict ${ok ? 'ok' : 'no'}">${say}</p>${next}`, s);
+      player.cards[s.card].lv = lv; SRS.touch(player);
     };
   }
 
@@ -1925,7 +2054,7 @@
   SRS.pullRemote().then(() => {
     if (player) player = SRS.db().players.find(p => p.id === player.id) || player;
     if (screen === 'home') renderHome();
-    if (screen === 'who') renderWho();
+    if (screen === 'who' && !(($('#pn') || {}).value)) renderWho(); // never wipe a name being typed
   });
   // A look at the cast without earning it: ?preview=cast shows the Duke's party and one of Guillaume's letters.
   // It changes nothing in any player's progress.

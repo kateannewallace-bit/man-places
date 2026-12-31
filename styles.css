@@ -172,10 +172,12 @@ svg.map .hl-copy.k-range, svg.map .hl-copy.k-desert, svg.map .hl-copy.k-plain, s
 .hl-copy.pt { fill: var(--accent); }
 /* Drills. Blank map: only land, lakes and sea. Tracing: rivers, roads and routes hidden. */
 svg.map[data-blank="all"] :is(.border, .k-state, .layer-river, .layer-flow, .layer-phys, .layer-point), svg.map[data-blank="lines"] :is(.layer-river, .layer-flow, .k-state) { display: none; }
+svg.map[data-blank="rivers"] :is(.layer-river, .layer-flow) { display: none; }
 svg.map[data-blank="all"] .k-country { --tint: var(--land) !important; }
 .btn:disabled { opacity: .4; cursor: default; }
 [data-theme="night"] .founder-line { stroke: #f0a04b; }
 .pin { fill: var(--accent); stroke: var(--paper); stroke-width: 2px; vector-effect: non-scaling-stroke; r: calc(8px / var(--k, 1)); }
+.river-end { fill: none; stroke: var(--accent); stroke-width: 3px; vector-effect: non-scaling-stroke; r: calc(10px / var(--k, 1)); pointer-events: none; }
 .miss-line { fill: none; stroke: var(--accent); stroke-width: 2px; stroke-dasharray: 5 4; vector-effect: non-scaling-stroke; }
 .traced { fill: none; stroke: var(--accent); stroke-width: 4px; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; pointer-events: none; }
 .found { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
@@ -597,6 +599,27 @@ body:not([data-look="kid"]) .homeh ~ .daysline { font-family: var(--serif); text
 @media (min-width: 700px) { :is([data-theme="night"] body:not([data-look="kid"]), [data-theme="day"] body:not([data-look="kid"]):has(.spread.printed)) .spread .toc > .homeh:first-child, :is([data-theme="night"] body.wide:not([data-look="kid"]), [data-theme="day"] body.wide:not([data-look="kid"]):has(.spread.printed)) .spread .acts > .homeh:first-of-type { margin-top: 4px; } }
 /* By day: the same print on warm putty, with dark headings. */
 [data-theme="day"] body:not([data-look="kid"]):has(.spread.printed) #panel:has(.mast) { --cream: #38312e; --sky: #38312e; --inkk: #38312e; --paper2: #c4baa6; --dash: #38312e99; background: var(--paper2); color: #38312e; }
+/* The start screen (js/app.js, startPage): the whole-world cover, and a printed card for names or the sign-up. Same --u units as above. */
+.spread.start .toc { container-type: inline-size; }
+.spread.start .pcover { cursor: default !important; background-color: #ec9d74 !important; }
+.startcard { --u: calc((100cqw - 6px) / 356); --ink: #2a2220; --ink-2: #5b4d44; --line: #2a222055; --card: #fbf6e6; --paper: #fbf6e6; --accent: #8c3f24; color: var(--ink); color-scheme: light; background: #f2ebd5; margin: 0 6px 24px 0; padding: 18px calc(20 * var(--u)) 18px; box-shadow: 6px 6px 0 var(--inkk, #38312e); font-family: var(--gill, inherit); }
+.printed .startcard { background: var(--p-card) 0 0 / 100% auto no-repeat, #f2ebd5; padding-top: calc(66 * var(--u)); min-height: calc(300 * var(--u)); }
+.startname { font: italic 400 1.9rem/1.1 var(--fat, Georgia, serif); text-align: center; margin: 0 0 14px; }
+.printed .startname { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+.startline { font-size: 1.12rem; line-height: 1.35; margin: 6px 0 14px; }
+.startlist .player { width: 100%; min-height: 60px; flex-direction: row; align-items: center; gap: 12px; padding: 8px 4px; background: none; border: 0; border-bottom: 1.5px dashed #2a222077; color: var(--ink); }
+.startlist .pname { font: italic 400 1.75rem/1.15 var(--fat, Georgia, serif); letter-spacing: .03em; text-shadow: .018em 0, .036em 0; overflow-wrap: anywhere; }
+.startlist .pmeta { flex: none; color: var(--ink-2); font-size: .95rem; }
+.startlist .player.add { justify-content: flex-start; border-bottom: 0; font: 700 1.02rem/1.2 var(--gill, inherit); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
+.startlist .player:is(:hover, :focus-visible) { background: #2a222014; }
+.startcard .field, .startcard .field input, .startcard fieldset.look label { color: var(--ink); }
+.startcard .field input:not([type=radio]) { background: var(--card); border: 1.5px solid var(--ink); }
+.startcard .fine, .startcard .fine .link { color: var(--ink-2); font-size: .95rem; }
+.startcard .row .btn { background: var(--card); color: var(--ink); border: 1.5px solid var(--ink); font-family: var(--gill, inherit); }
+.startcard .row .btn.primary { background: var(--ink); color: #f3ecd7; flex: 1; }
+@media (min-width: 700px) { .spread.start, body.wide .spread.start { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 800px; } }
+/* On a phone the cover stops below its globe, so the card shows without scrolling. */
+@media (max-width: 699px) { .spread.start.printed .pcover { aspect-ratio: 356 / 499 !important; background-size: 100% auto !important; } }
 .btn.big + .grid2 { margin-top: 10px; }
 .btn.tile.wide { grid-column: 1 / -1; }
 .seg .badge { display: inline-block; min-width: 1.4em; padding: 0 5px; border-radius: 999px; background: var(--gold, #c9a227); color: #fff; font-size: .75em; line-height: 1.5; margin-left: 4px; }
