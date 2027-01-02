@@ -2,7 +2,7 @@
 // A full-screen page of its own, kept apart from the modern maps. Its data (data/shift-na.js, written by man-places-factcheck/colonial/togame.py)
 // loads the first time it is opened. Taught a few things a round with spaced repetition; progress is player.shift.
 (function () {
-  let C = null, Y, ART, CH, COL, D, S, root = null, yr = 1607, view = 0, k = 1, q = null, sel = null, ring = null, loading = null;
+  let C = null, Y, ART, CH, COL, D, S, root = null, yr = 1607, view = 0, k = 1, q = null, sel = null, ring = null, bad = null, cam = null, cam0 = null, aim = null, anim = 0, lit = '', loading = null;
   const V = (document.currentScript.src.match(/\?.*$/) || [''])[0], NS = 'http://www.w3.org/2000/svg', $ = i => document.getElementById('sna-' + i);
   const esc = s => C.esc(s);
   const load = () => window.SHIFT_NA ? Promise.resolve() : loading = loading || new Promise((ok, no) => {
@@ -13,9 +13,9 @@
     if (!Y) { Y = N.years; for (const y in Y) for (const z of Y[y].z) z.d = z.d.map(i => N.shapes[i]); ART = N.art; CH = N.ch; COL = N.col; }
     root = document.createElement('div'); root.id = 'shift';
     root.innerHTML = `<div id="sna-map"><svg id="sna-s" role="img" aria-label="Map of North America"><defs><g id="sna-pats"></g><clipPath id="sna-c"><path d="${land}"/></clipPath></defs>
-<path id="sna-l1" d="${g.context}${land}" fill="#f3eddf" stroke="#a89b84"/><path id="sna-l2" d="${g.context}${land}" fill="#f3eddf" stroke="#f3eddf"/><g id="sna-zones" clip-path="url(#sna-c)"></g><path id="sna-lk" d="${g.lakes}" fill="#c3d6e2" stroke="#8fa9b8" style="pointer-events:none"/><g id="sna-hl" clip-path="url(#sna-c)" style="pointer-events:none"></g><g id="sna-towns"></g><g id="sna-lab"></g></svg>
-<div class="views" id="sna-vw"></div></div><div id="sna-side" aria-live="polite"></div>`;
-    document.body.appendChild(root); S = $('s'); S.onclick = tap;
+<path id="sna-l1" d="${g.context}${land}" fill="#f3eddf" stroke="#a89b84"/><path id="sna-l2" d="${g.context}${land}" fill="#f3eddf" stroke="#f3eddf"/><g id="sna-zones" clip-path="url(#sna-c)"></g><path id="sna-lk" d="${g.lakes}" fill="#c3d6e2" stroke="#8fa9b8" style="pointer-events:none"/><g id="sna-hl" clip-path="url(#sna-c)" style="pointer-events:none"></g><g id="sna-fx" style="pointer-events:none"></g><g id="sna-towns"></g><g id="sna-lab"></g></svg>
+<div class="views" id="sna-vw"></div><div class="zoom"><button id="sna-in" aria-label="Zoom in">+</button><button id="sna-out" aria-label="Zoom out">−</button></div></div><div id="sna-side" aria-live="polite"></div>`;
+    document.body.appendChild(root); S = $('s'); S.onclick = tap; gestures();
     for(const p in COL)if(Array.isArray(COL[p])){const e=el('pattern',{id:'sna-p-'+p,width:4,height:4,patternUnits:'userSpaceOnUse'},$('pats'));COL[p].forEach((c,i,a)=>el('rect',{x:i*4/a.length,width:4/a.length,height:4,fill:c},e))}
   }
   // Opens on the map the player last looked at; shelf = true opens the objects instead.
@@ -26,27 +26,97 @@
       toShelf ? shelf() : home();
     }, () => alert('The history maps couldn’t load. Connect to the internet and try again.'));
   }
-  function close() { if (!root) return; window.removeEventListener('resize', draw); root.remove(); root = null; q = null; C.home(); }
+  function close() { if (!root) return; window.removeEventListener('resize', draw); cancelAnimationFrame(anim); root.remove(); root = null; q = null; cam = null; lit = ''; C.home(); }
 
-  const setY=y=>{yr=+y;D=Y[y];view=0;sel=null;ring=null};
+  const setY=y=>{yr=+y;D=Y[y];view=0;sel=null;ring=null;bad=null;aim=null};
   const Zs=()=>D.z.filter(z=>!z.x),by=n=>[...Zs(),...D.t].find(a=>a.n===n),el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const i in a)e.setAttribute(i,a[i]);p&&p.appendChild(e);return e};
   // Land claimed by more than one power has a list of colors, and is drawn in stripes.
   const fillOf=p=>Array.isArray(COL[p])?`url(#sna-p-${p})`:COL[p];
   const the=n=>/^(Haudenosaunee|Cherokee|Creek|Comanche|Choctaw|Lakota|Thirteen Colonies|Ohio Country|New Hampshire Grants|Indian Reserve|United States|Old Northwest|Natchez Strip|Louisiana Purchase|Pacific Northwest|First .*|Oregon Country|Seminole|Republic of Texas|Mexican Cession|Dominican Republic|Province of Canada|Unorganized Territory|.* Territory)$/.test(n)?'the ':'';
-  function draw(){const r=S.getBoundingClientRect(),v=D.v[view][1];S.setAttribute('viewBox',v.join(' '));k=Math.min(r.width/v[2],r.height/v[3])||1;
-   const ph=r.width<560;$('vw').innerHTML='';D.v.forEach((x,i)=>{const b=document.createElement('button');b.textContent=x[0];b.setAttribute('aria-pressed',view===i);b.onclick=()=>{view=i;draw()};$('vw').appendChild(b)});S.querySelectorAll('pattern').forEach(p=>p.setAttribute('patternTransform','rotate(45) scale('+3/k+')'));
+  // ---------- the camera ----------
+  // cam: what the map shows now. aim: a spot to close in on, or wherever the player has moved the map to; without one, the chosen view.
+  // cam0: where a glide is heading.
+  // fit: a box widened to the screen's shape, no wider than the whole map and never outside it.
+  const MAXZOOM = 12, still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function fit(b, whole) {
+    const r = S.getBoundingClientRect(), a = r.width / r.height || 1, w = Math.max(b[2], b[3] * a), f = (W, x = b[0] + b[2] / 2, y = b[1] + b[3] / 2) => [x - W / 2, y - W / a / 2, W, W / a];
+    if (whole) return f(w);
+    const o = fit(D.v[0][1], 1), c = f(Math.min(o[2], Math.max(o[2] / MAXZOOM, w)));
+    for (const i of [0, 1]) c[i] = Math.min(Math.max(c[i], o[i]), o[i] + o[i + 2] - c[i + 2]);
+    return c;
+  }
+  const look = b => { cam = b; S.setAttribute('viewBox', b.map(x => x.toFixed(2)).join(' ')); };
+  function glide(to) {
+    cancelAnimationFrame(anim); root.classList.remove('go');
+    if (!cam || still() || cam.every((x, i) => Math.abs(x - to[i]) < to[2] / 200)) return look(to);
+    const from = cam, t0 = performance.now(), mid = b => [b[0] + b[2] / 2, b[1] + b[3] / 2], A = mid(from), B = mid(to), g = Math.log(to[2] / from[2]);
+    root.classList.add('go'); // names fade out on the way and come back on arrival
+    const f = now => {
+      const t = Math.min(1, Math.max(0, (now - t0) / GLIDE)), e = t * t * (3 - 2 * t), w = from[2] * Math.exp(g * e), m = Math.abs(g) < .01 ? e : (w - from[2]) / (to[2] - from[2]);
+      if (!root) return;
+      look(t === 1 ? to : [A[0] + (B[0] - A[0]) * m - w / 2, A[1] + (B[1] - A[1]) * m - w * to[3] / to[2] / 2, w, w * to[3] / to[2]]);
+      t < 1 ? anim = requestAnimationFrame(f) : root.classList.remove('go');
+    };
+    anim = requestAnimationFrame(f);
+  }
+  const GLIDE = 800;
+  // Close in on places, but keep enough of the view around them to see where they are. A big land is shown whole.
+  function near(...names) {
+    const v = D.v[view][1], bs = names.map(n => near.box(typeof n === 'string' ? by(n) : { x: n[0], y: n[1] })), b = bs.reduce((o, b) => [Math.min(o[0], b[0]), Math.min(o[1], b[1]), Math.max(o[2], b[2]), Math.max(o[3], b[3])]);
+    const w = Math.max((b[2] - b[0]) * 1.7, v[2] * .55), h = Math.max((b[3] - b[1]) * 1.7, v[3] * .55);
+    return names.length < 2 && w >= v[2] && h >= v[3] ? null : [(b[0] + b[2] - w) / 2, (b[1] + b[3] - h) / 2, w, h];
+  }
+  // The corners of a place: for a land, its main parts without far islands.
+  near.box = a => {
+    if (!a.d) return [a.x, a.y, a.x, a.y];
+    const g = [...$('zones').children].filter((e, i) => D.z.flatMap(z => z.d.map(() => z))[i] === a).map(e => e.getBBox()).sort((x, y) => y.width * y.height - x.width * x.height), big = g[0].width * g[0].height;
+    return g.filter(b => b.width * b.height > big / 6).reduce((o, b) => [Math.min(o[0], b.x), Math.min(o[1], b.y), Math.max(o[2], b.x + b.width), Math.max(o[3], b.y + b.height)], [1e9, 1e9, -1e9, -1e9]);
+  };
+  // Zoom by f around a point of the map, or move by dx, dy.
+  function move(f, x, y, dx = 0, dy = 0) {
+    cancelAnimationFrame(anim); root.classList.remove('go');
+    const o = fit(D.v[0][1], 1)[2], w = Math.min(o, Math.max(o / MAXZOOM, cam[2] / f)), z = w / cam[2];
+    aim = fit([x - (x - cam[0]) * z - dx, y - (y - cam[1]) * z - dy, w, cam[3] * z]); cam0 = aim; look(aim);
+    clearTimeout(move.t); move.t = setTimeout(() => root && draw(), 90); // sizes of names and dots catch up when the hand rests
+  }
+  let dragged = false;
+  function gestures() {
+    const P = new Map(), at = e => new DOMPoint(e.clientX, e.clientY).matrixTransform(S.getScreenCTM().inverse());
+    const sum = () => { const p = [...P.values()], x = p.reduce((a, b) => a + b.x, 0) / p.length, y = p.reduce((a, b) => a + b.y, 0) / p.length; return { x, y, d: p.length > 1 ? Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y) : 0 }; };
+    S.addEventListener('pointerdown', e => { if (!P.size) dragged = false; P.set(e.pointerId, { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY }); if (P.size > 1) dragged = true; });
+    S.addEventListener('pointermove', e => {
+      const p = P.get(e.pointerId); if (!p) return;
+      if (!dragged && Math.hypot(e.clientX - p.x0, e.clientY - p.y0) < 8) return;
+      if (!dragged) { dragged = true; p.x = e.clientX; p.y = e.clientY; }
+      if (!S.hasPointerCapture(e.pointerId)) try { S.setPointerCapture(e.pointerId); } catch (x) {}
+      const a = sum(); p.x = e.clientX; p.y = e.clientY; const b = sum(), c = at({ clientX: a.x, clientY: a.y }), u = cam[2] / S.getBoundingClientRect().width;
+      move(a.d && b.d ? b.d / a.d : 1, c.x, c.y, (b.x - a.x) * u, (b.y - a.y) * u);
+    });
+    for (const t of ['pointerup', 'pointercancel']) S.addEventListener(t, e => P.delete(e.pointerId));
+    S.addEventListener('pointerleave', e => { if (!S.hasPointerCapture(e.pointerId)) P.delete(e.pointerId); });
+    S.addEventListener('wheel', e => { e.preventDefault(); const c = at(e); move(Math.exp(-Math.max(-60, Math.min(60, e.deltaY)) * (e.ctrlKey ? .012 : .004)), c.x, c.y); }, { passive: false });
+    const step = f => { const b = cam0, w = b[2] / f, h = b[3] / f; aim = fit([b[0] + (b[2] - w) / 2, b[1] + (b[3] - h) / 2, w, h]); draw(); };
+    $('in').onclick = () => step(1.7); $('out').onclick = () => step(1 / 1.7);
+  }
+
+  const shown=a=>a.v.some(i=>fit(D.v[i][1],1)[2]>=cam0[2]*.98);
+  function draw(){const r=S.getBoundingClientRect();cam0=fit(aim||D.v[view][1]);glide(cam0);k=r.width/cam0[2]||1;
+   const ph=r.width<560;$('vw').innerHTML='';D.v.forEach((x,i)=>{const b=document.createElement('button');b.textContent=x[0];b.setAttribute('aria-pressed',view===i&&!aim);b.onclick=()=>{view=i;aim=null;draw()};$('vw').appendChild(b)});S.querySelectorAll('pattern').forEach(p=>p.setAttribute('patternTransform','rotate(45) scale('+3/k+')'));
    $('l1').setAttribute('stroke-width',1.6/k);$('l2').setAttribute('stroke-width',.5/k);$('lk').setAttribute('stroke-width',.4/k);
-   for(const g of['zones','towns','lab','hl'])$(g).innerHTML='';
-   for(const z of D.z)for(const d of z.d)el('path',{d,fill:z.x&&!z.b?'#f3eddf':fillOf(z.p),stroke:z.x&&!z.b?'none':z.ns?COL[z.p]:'#7c6a55','stroke-width':1.1/k,'stroke-dasharray':z.p==='native'?4/k+' '+3/k:'none'},$('zones'));
-   const names=!q||(q.done&&q.t!=='yr')||q.t==='who',show=a=>a.v.includes(view);
-   if(sel){const a=by(sel),c=q&&!q.done&&q.t==='name'?'#8e3b26':'#3c6b3a';if(a.d)for(const d of a.d)el('path',{d,fill:c,'fill-opacity':.3,stroke:c,'stroke-width':4/k},$('hl'));}
-   for(const t of D.t){const on=sel===t.n;if(!show(t)&&!on)continue;const fill=on?'#8e3b26':t.e?'#1f5f7a':t.w?'#f2b632':'#2c2620';if(t.e){const R=(on?11:8)/k,pt=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?R*.45:R;pt.push((t.x+q*Math.cos(a)).toFixed(2)+','+(t.y+q*Math.sin(a)).toFixed(2))}el('polygon',{points:pt.join(' '),fill,stroke:'#faf5ea','stroke-width':1.3/k},$('towns'))}else el('circle',{cx:t.x,cy:t.y,r:(on?7:t.w?5.5:4.2)/k,fill,stroke:t.w&&!on?'#2c2620':'#faf5ea','stroke-width':1.5/k},$('towns'));
-    if(names){const e=el('text',{class:'tn',x:t.x+(t.left?-1:1)*(t.e?on?14:11:8)/k,y:t.y+(4+(t.dy||0))/k,'font-size':(ph?11:12.5)/k,'stroke-width':3/k,'text-anchor':t.left?'end':'start'},$('lab'));e.textContent=t.s||t.n}}
-   if(ring)el('circle',{cx:ring[0],cy:ring[1],r:13/k,fill:'none',stroke:'#8e3b26','stroke-width':4/k},$('lab'));
-   if(names)for(const z of Zs())if(show(z)||sel===z.n){const f=(z.s?ph?9.5:13:ph?13:18)/k,L=(z.s||z.n).split('|'),e=el('text',{class:'zn',x:z.l[0],y:z.l[1],'font-size':f,'stroke-width':3.5/k},$('lab'));L.forEach((t,i)=>{el('tspan',{x:z.l[0],dy:i?f:0},e).textContent=t})}
-   const kept=[],sn=sel&&(by(sel).s||sel).replace('|','');for(const e of [...$('lab').querySelectorAll('text')].sort((a,b)=>(b.textContent===sn)-(a.textContent===sn)||(b.classList.contains('zn')-a.classList.contains('zn')))){const b=e.getBBox(),p=1/k;if(kept.some(c=>b.x+p<c.x+c.width&&c.x+p<b.x+b.width&&b.y+p*2<c.y+c.height&&c.y+p*2<b.y+b.height))e.remove();else kept.push(b)}}
+   for(const g of['zones','towns','lab','hl','fx'])$(g).innerHTML='';
+   // One spot at a time: everything else fades, and a ring closes in on a town or star (a land's outline swells) the first time it is shown.
+   const focus=sel||ring,now=focus?[yr,sel,ring,bad].join():'',fresh=now&&now!==lit?' fresh':'',dim=n=>focus&&n!==sel&&n!==bad?.35:1;lit=now;
+   for(const z of D.z)for(const d of z.d)el('path',{d,fill:z.x&&!z.b?'#f3eddf':fillOf(z.p),stroke:z.x&&!z.b?'none':z.ns?COL[z.p]:'#7c6a55','stroke-width':1.1/k,'stroke-dasharray':z.p==='native'?4/k+' '+3/k:'none',opacity:focus&&z.n!==sel&&z.n!==bad?.4:1},$('zones'));
+   const names=!q||(q.done&&q.t!=='yr')||q.t==='who',show=shown;
+   const spot=(x,y,c,f)=>el('circle',{class:'spot'+f,cx:x,cy:y,r:17/k,fill:'none',stroke:c,'stroke-width':2.5/k},$('fx'));
+   for(const n of[bad,sel])if(n){const a=by(n),c=n===bad?'#6b3f86':q&&!q.done&&q.t==='name'?'#8e3b26':'#3c6b3a',f=n===sel?fresh:'';if(a.d)for(const d of a.d)el('path',{class:'edge'+f,d,fill:c,'fill-opacity':.12,stroke:c,style:`--w:${4/k}px`},$('hl'));else spot(a.x,a.y,n===bad?c:'#8e3b26',f)}
+   if(ring)spot(ring[0],ring[1],'#8e3b26',fresh);
+   for(const t of D.t){const on=sel===t.n||bad===t.n,opacity=dim(t.n);if(!show(t)&&!on)continue;const fill=on?t.n===bad?'#6b3f86':'#8e3b26':t.e?'#1f5f7a':t.w?'#f2b632':'#2c2620';if(t.e){const R=(on?11:8)/k,pt=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?R*.45:R;pt.push((t.x+q*Math.cos(a)).toFixed(2)+','+(t.y+q*Math.sin(a)).toFixed(2))}el('polygon',{points:pt.join(' '),fill,opacity,stroke:'#faf5ea','stroke-width':1.3/k},$('towns'))}else el('circle',{cx:t.x,cy:t.y,r:(on?7:t.w?5.5:4.2)/k,fill,opacity,stroke:t.w&&!on?'#2c2620':'#faf5ea','stroke-width':1.5/k},$('towns'));
+    if(names){const e=el('text',{class:'tn',x:t.x+(t.left?-1:1)*(on?22:t.e?11:8)/k,y:t.y+(4+(t.dy||0))/k,'font-size':(ph?11:12.5)/k,'stroke-width':3/k,'text-anchor':t.left?'end':'start',opacity},$('lab'));e.textContent=t.s||t.n}}
+   if(names)for(const z of Zs())if(show(z)||sel===z.n||bad===z.n){const f=(z.s?ph?9.5:13:ph?13:18)/k,L=(z.s||z.n).split('|'),e=el('text',{class:'zn',x:z.l[0],y:z.l[1],'font-size':f,'stroke-width':3.5/k,opacity:dim(z.n)},$('lab'));L.forEach((t,i)=>{el('tspan',{x:z.l[0],dy:i?f:0},e).textContent=t})}
+   const kept=[],lb=n=>n?(by(n).s||n).replace('|',''):0,top=e=>(e.textContent===lb(sel))*2+(e.textContent===lb(bad));for(const e of [...$('lab').querySelectorAll('text')].sort((a,b)=>top(b)-top(a)||(b.classList.contains('zn')-a.classList.contains('zn')))){const b=e.getBBox(),p=1/k;if(kept.some(c=>b.x+p<c.x+c.width&&c.x+p<b.x+b.width&&b.y+p*2<c.y+c.height&&c.y+p*2<b.y+b.height))e.remove();else kept.push(b)}}
   function hit(e,kind,ev){const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(S.getScreenCTM().inverse());let b=null,bd=22/k;
-   if(kind!=='zone')for(const t of D.t){if(!t.v.includes(view)||(kind==='town'&&!t.e!==!ev))continue;const d=Math.hypot(t.x-p.x,t.y-p.y);if(d<bd){bd=d;b=t}}if(b||kind==='town')return b;
+   if(kind!=='zone')for(const t of D.t){if(!shown(t)||(kind==='town'&&!t.e!==!ev))continue;const d=Math.hypot(t.x-p.x,t.y-p.y);if(d<bd){bd=d;b=t}}if(b||kind==='town')return b;
    const ps=[...$('zones').children];let i=0;const own=D.z.flatMap(z=>z.d.map(()=>z));for(i=ps.length-1;i>=0;i--)if(ps[i].isPointInFill(p))return own[i].b&&!q?own[i]:own[i].x?'land':own[i];
    if(!$('l1').isPointInFill(p))return 'sea';return 'land'}
   function card(n){const f=D.f[n];return`<h2>${esc(n)}</h2><p class="kind">${f.k}${(by(n)||{}).w?` · new since ${Object.keys(Y).filter(y=>y<yr).pop()}`:''}</p><p class="hook">${f.h}</p><ul>${f.x.map(x=>`<li>${x}</li>`).join('')}</ul><p class="src">Sources: ${f.s.map(s=>`<a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/${encodeURIComponent(s.replace(/ /g,'_'))}">Wikipedia, “${esc(s)}”</a>`).join(' · ')}</p>`}
@@ -145,6 +215,9 @@
   const about = d => d.i.replace('Tap a colored area, a town or a star to read about it. ', '');
   const chgHTML = c => `<h2>${esc(c.n)}</h2><p class="kind">${c.f} to ${c.t}</p><p class="hook">By ${c.t}: ${esc(c.a)}</p><p>${c.w}</p>`;
 
+  // Places are read off the map as it is drawn, so the year has to be on screen first.
+  const show1 = u => { view = last(by(u)); sel = null; draw(); sel = u; aim = near(u); };
+
   function ask() {
     if (R.i >= R.l.length) return done();
     const s = R.l[R.i], u = s.u;
@@ -152,8 +225,8 @@
     if (s.t === 'intro') {
       st().s[u] = st().s[u] || today(); C.player().shiftYear = s.y; save();
       if (u.startsWith('yr:')) { draw(); side(bar() + `<p class="eyebrow">New map</p><h1>${s.y}</h1><p class="hook">${D.w}</p><p>${about(D)}</p>` + next('Got it')); }
-      else if (u.startsWith('chg:')) { const c = chgOf(u); ring = c.p; view = c.v; draw(); side(bar() + '<p class="eyebrow">What changed</p>' + chgHTML(c) + next('Got it')); }
-      else { sel = u; view = last(by(u)); draw(); side(bar() + `<p class="eyebrow">New · ${s.y}</p>` + card(u) + next('Got it')); }
+      else if (u.startsWith('chg:')) { const c = chgOf(u); ring = c.p; view = c.v; aim = near(c.p); draw(); side(bar() + '<p class="eyebrow">What changed</p>' + chgHTML(c) + next('Got it')); }
+      else { show1(u); draw(); side(bar() + `<p class="eyebrow">New · ${s.y}</p>` + card(u) + next('Got it')); }
       return wire();
     }
     s.t0 = Date.now();
@@ -163,12 +236,12 @@
       return opts([s.y, ...sh(years().filter(y => y !== s.y)).slice(0, 3)].sort((a, b) => a - b), x => end(x === s.y, String(x)));
     }
     if (s.k === 'who') {
-      const c = chgOf(u); setY(c.f); q = { t: 'who', done: 0 }; ring = c.p; view = c.v; draw();
+      const c = chgOf(u); setY(c.f); q = { t: 'who', done: 0 }; ring = c.p; view = c.v; aim = near(c.p); draw();
       side(head + `<h1>This is ${esc(c.n)} in ${c.f}.</h1><p class="hook">Who had it in ${c.t}?</p><div class="ch"></div>` + next('', 1)); wire();
       return opts(c.o, x => end(x === c.a, x));
     }
     const a = by(u), when = `<p class="fine">The map shows ${yr}.</p>`;
-    q = { t: s.k, n: u, done: 0 }; view = last(a); sel = s.k === 'name' ? u : null; draw();
+    q = { t: s.k, n: u, done: 0 }; if (s.k === 'name') show1(u); else view = last(a); draw();
     if (s.k === 'find') { side(head + when + (a.e ? `<h1>Where did it happen?</h1><p class="hook">${D.f[u].q}</p><p>Tap the star.</p>` : `<h1>Find ${the(u)}${esc(u)}</h1><p>${a.d ? 'Tap it on the map.' : 'Tap its dot.'}</p>`) + next('', 1)); return wire(); }
     const title = a.d ? 'Who held this land?' : a.e ? 'What happened here?' : 'Which town is this?', like = (a.d ? Zs() : D.t.filter(x => !x.e === !a.e)).filter(x => x !== a);
     // Events are always picked from a list. Lands and towns are typed once they are known a little, as on the other maps.
@@ -197,10 +270,10 @@
     st().c[key] = SRS.review(st().c[key] || {}, grade); st().s[u] = st().s[u] || today();
     const won = ok ? prizes() : []; save();
     R.n++; if (ok) R.ok++; else { R.miss.push(nameOf(u)); if (!s.retry) R.l.splice(Math.min(R.l.length, R.i + 5), 0, { t: 'q', u, k: s.k, y: s.y, retry: true }); }
-    if (s.k === 'who') { const v = view, r = ring; setY(s.y); view = v; ring = r; }
-    q.done = 1; if (s.k === 'find' || s.k === 'name') sel = u; draw();
+    if (s.k === 'who') { const v = view, r = ring, a = aim; setY(s.y); view = v; ring = r; aim = a; }
+    q.done = 1; if (s.k === 'find') { sel = u; bad = ok ? null : got; aim = ok ? near(u) : near(u, got); } draw();
     const body = s.k === 'year' ? `<h2>${s.y}</h2><p>${D.w}</p>` : s.k === 'who' ? chgHTML(chgOf(u)) + `<p class="fine">The map now shows ${s.y}.</p>` : card(u);
-    const not = s.k === 'find' ? `That’s ${the(got)}${esc(got)}. The right place is marked.` : !got ? `This is ${the(u)}${esc(u)}.` : `Not ${the(got)}${esc(got)}.`;
+    const not = s.k === 'find' ? `That’s ${the(got)}${esc(got)}. ${by(u).d ? 'The right place is outlined in green.' : 'The right place has the red ring.'}` : !got ? `This is ${the(u)}${esc(u)}.` : `Not ${the(got)}${esc(got)}.`;
     // After "I don't know", the name is typed once before moving on.
     const copy = s.idk ? `<form class="typed"><label for="sna-ans">Type it to remember it:</label><input id="sna-ans" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="${esc(u)}"><button>Check</button></form>` : '';
     side(bar() + `<p class="${ok ? 'ok' : 'no'}">${ok ? 'Right.' + (m && !m.exact ? ` <span class="fine">(spelled ${esc(u)})</span>` : '') : not}</p>` + copy
@@ -230,14 +303,14 @@
   }
   const key = () => { const ks = [...new Set(Zs().map(z => z.p))], before = Object.keys(Y).filter(y => y < yr).pop();
     return `<p class="fine key">${ks.map(c => `<span><i style="background:${Array.isArray(COL[c]) ? `linear-gradient(135deg,${COL[c].map((x, i, a) => `${x} ${i * 100 / a.length}% ${(i + 1) * 100 / a.length}%`).join(',')})` : COL[c]}"></i>${c === 'england' && yr < 1707 ? 'England' : T[c]}</span>`).join('')}<span><i style="background:#f3eddf"></i>Other Native lands</span>${D.t.some(t => t.w) ? `<span><i style="background:#f2b632;border-radius:9px;width:12px"></i>New town since ${before}</span>` : ''}</p>`; };
-  function map(y, msg) {
-    clear(); setY(y); C.player().shiftYear = y; draw();
+  function map(y, msg, stay) {
+    const a = aim, v = view; clear(); setY(y); if (stay) { aim = a; view = v; } C.player().shiftYear = y; draw();
     side(`<button class="link" id="sna-bk">‹ All eleven maps</button><h1>${y}</h1><p class="fine">${yearDone(y)} of ${places(y).length} places learned</p>${msg ? `<p>${msg}</p>` : ''}
       <button class="p big" id="sna-go">${reached(y) ? 'Practice' : 'Start'} ${y}<small>${roundNote(y)}</small></button>
       <p>${D.i}</p>${key()}<p class="fine">${D.e}</p>`);
     $('bk').onclick = () => home(); $('go').onclick = () => start(y);
   }
-  function pick(n) { sel = n; draw(); side(card(n) + prog(n) + '<div class="row"><button id="sna-bk">Back</button></div>'); $('bk').onclick = () => map(yr); }
+  function pick(n) { sel = n; draw(); side(card(n) + prog(n) + '<div class="row"><button id="sna-bk">Back</button></div>'); $('bk').onclick = () => map(yr, '', 1); }
 
   // ---------- objects ----------
   // A place's object is won when the place is learned; a map's prize, when everything on it is.
@@ -264,10 +337,17 @@
     $('bk').onclick = () => home();
   }
 
+  // A land too small on the screen for a fingertip (Delaware on a phone) also counts when the tap lands just beside it; any other, within a hair of its edge.
+  const nearly = (a, e) => {
+    if (!a.d) return false;
+    const b = near.box(a), tiny = Math.min(b[2] - b[0], b[3] - b[1]) * k < 36;
+    return (tiny ? [3, 7, 11] : [3]).some(r => [0, 1, 2, 3, 4, 5, 6, 7].some(i => hit({ clientX: e.clientX + r * Math.cos(i * Math.PI / 4), clientY: e.clientY + r * Math.sin(i * Math.PI / 4) }, 'zone') === a));
+  };
   const tap = e => {
-    if (q) { if (q.done || q.t !== 'find') return; const a = by(q.n), h = hit(e, a.d ? 'zone' : 'town', a.e); if (!h || h === 'sea' || h === 'land') return; return end(h === a, h.n); }
+    if (dragged) { dragged = false; return; }
+    if (q) { if (q.done || q.t !== 'find') return; const a = by(q.n), h = nearly(a, e) ? a : hit(e, a.d ? 'zone' : 'town', a.e); if (!h || h === 'sea' || h === 'land') return; return end(h === a, h.n); }
     if (R) return; // reading a new card: the map waits
-    const h = hit(e), back = t => { sel = null; draw(); side(t + '<div class="row"><button id="sna-bk">Back</button></div>'); $('bk').onclick = () => map(yr); };
+    const h = hit(e), back = t => { sel = null; draw(); side(t + '<div class="row"><button id="sna-bk">Back</button></div>'); $('bk').onclick = () => map(yr, '', 1); };
     if (h === 'land') back(`<h2>Native land</h2><p>Native nations lived here, and no colony had settled it in ${yr}.</p>`);
     else if (h && h.b) back(`<h2>${esc(h.b)}</h2><p>${esc(h.t)}</p><p class="fine">You won’t be tested on this one.</p>`);
     else if (h && h !== 'sea') pick(h.n);

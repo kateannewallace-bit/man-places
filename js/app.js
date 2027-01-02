@@ -599,6 +599,7 @@
       ${roundupReady() || coldReady() ? `<div class="grid2">${roundupReady() ? `<button class="btn tile wide" id="go-roundup"><b>Daily roundup</b><span>${roundupReady()} missed or due places, from all your maps</span></button>` : ''}${coldReady() ? `<button class="btn tile wide" id="go-cold"><b>Cold check</b><span>${coldReady()} places you haven’t seen in weeks: what stuck?</span></button>` : ''}</div>` : ''}
       <div class="tabs3">${tabHTML('go-topics', 'tabmaps', 'Maps')}${hasHist ? tabHTML('go-hist', 'tabhist', 'History') : ''}${tabHTML('go-arts', 'tabcoll', 'Collection')}</div>
       ${spotsHTML()}
+      ${regionsHTML()}
       <p class="fine foot"><span>${esc(longDate())} · For ${esc(player.name)}</span><span><button class="link" id="go-settings">${grownTitle()}</button><button class="link" id="go-who">Switch player</button></span></p></div></div>`);
     if (!kid()) pressOn(doneToday > 0);
     map.fitAll(true);
@@ -624,6 +625,8 @@
   // A small number beside a Spotlight: how much is due for review there.
   const spotsHTML = () => `<div class="spots">${[['modern', 'Modern', ['cal']], ['historical', 'Historical', ['grc', 'shift']]].map(([piece, name, ids]) =>
     `<div role="group" aria-label="Spotlights: ${name}">${pressImg(piece, '')}${ids.map(id => { const n = id === 'shift' ? Shift.due(player) : dueOn(id); return `<button type="button" ${id === 'shift' ? 'data-shift' : `data-r="${id}"`} aria-label="${id === 'shift' ? 'Shifting North America' : esc(SPOTS.find(x => x.id === id).name)}${n ? `, ${n} due for review` : ''}">${n ? `<span class="due">${n}</span>` : ''}</button>`; }).join('')}</div>`).join('')}</div>`;
+  // The seven main maps, one tap each, with what is due on the others.
+  const regionsHTML = () => `<div class="regs" role="group" aria-label="Regions">${pressImg('regions', '')}${REGIONS.map(r => { const on = r.id === homeRegion(), n = on ? 0 : dueOn(r.id); return `<button type="button" data-r="${r.id}" aria-pressed="${on}" aria-label="${esc(r.name)}${n ? `, ${n} due for review` : ''}">${n ? `<span class="due">${n}</span>` : ''}</button>`; }).join('')}</div>`;
   function bindAreas() {
     panel.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { player.region = b.dataset.r; SRS.touch(player); renderHome(); });
     panel.querySelectorAll('[data-shift]').forEach(b => b.onclick = () => Shift.open());
@@ -772,11 +775,13 @@
   // The home screen as printed matter: a cover and panels for every area, in inks sampled from Imperial Airways timetables of 1930-39,
   // drawn outside the game (~/Claude code/man-places-press, to_game.sh) and kept in img/press. Names and headings are in the pictures; counts, days and dates are live text on top of them.
   // The printed look goes on (class "printed") only once all of an area's pictures are here, so without them the older look shows.
-  const PRESS = ['cover', 'contents', 'round', 'again', 'cold', 'roundup', 'tabmaps', 'tabhist', 'tabcoll', 'modern', 'historical', 'htopics', 'hchoose'], pressed = {};
+  const PRESS = ['cover', 'contents', 'round', 'again', 'cold', 'roundup', 'tabmaps', 'tabhist', 'tabcoll', 'modern', 'historical', 'regions', 'htopics', 'hchoose'], pressed = {};
   const pressFile = (area, piece) => `img/press/${area}-${piece}.jpg`;
+  // On a phone the cover stops just under its picture: how far down that is on each (of 735).
+  const CROP = { na: 497, sa: 583, eu: 574, af: 583, as: 497, oc: 534, an: 507, cal: 574, grc: 534 };
   function pressHTML() {
     const r = REGIONS.concat(SPOTS).find(x => x.id === homeRegion());
-    return r ? `<button class="pcover" id="go-cover" aria-label="Man, Places: ${esc(r.name)}. Change map"><img src="img/press/change.jpg" alt=""></button>` : '';
+    return r ? `<button class="pcover" id="go-cover" style="--crop:${CROP[r.id] || 497}" aria-label="Man, Places: ${esc(r.name)}. Change map"><img src="img/press/change.jpg" alt=""></button>` : '';
   }
   function pressLoad(area) {
     return pressed[area] || (pressed[area] = Promise.all(PRESS.map(n => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = pressFile(area, n); })))
