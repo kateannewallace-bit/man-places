@@ -65,7 +65,7 @@
   // He quotes a writer on the place just studied (data/quotes.js, generated from the books themselves). Each area's quotes
   // are gone through in shuffled order, so none repeats until all have been heard.
   function dukeHTML(what, region) {
-    return `<div class="cast duke" data-region="${esc(region || '')}"><div class="cast-art">${CAST.duke}</div><div><p class="star-won">${what}</p><div class="bubbles" id="duke-says"></div></div></div>`;
+    return `<div class="cast duke" data-region="${esc(region || '')}"><div class="cast-art">${CAST.dukeIn(region)}</div><div><p class="star-won">${what}</p><div class="bubbles" id="duke-says"></div></div></div>`;
   }
   function startDuke(root) {
     const box = root.querySelector('#duke-says');

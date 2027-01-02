@@ -90,7 +90,7 @@ A card with 3 right answers only comes back when spaced repetition says it's due
 
 ## The cast
 - **Doug** (a cat) lies on the "Who's playing?" screen and says something when tapped.
-- **The Duke of Tuskington** (a sly, avuncular old walrus in spectacles and a battered traveler's hat, c. 1890, who talks like a Mark Twain or Kipling yarn-spinner) celebrates grown-ups' gold stars and speed runs, and stars still kept after 3 months.
+- **The Duke of Tuskington** (a sly, avuncular old walrus in spectacles and a battered traveler's hat, c. 1890, who talks like a Mark Twain or Kipling yarn-spinner) dresses for each region and Spotlight (`js/wardrobe.js`; everyday clothes if there is no outfit) and celebrates grown-ups' gold stars and speed runs, and stars still kept after 3 months.
 - **Guillaume** (a puppy) sometimes leaves Mapotaur a letter at the end of a kid's round, at most once a day.
 
 All their lines are in `voices.md`. Edit that file and publish to change them. In a line, " / " starts a new speech bubble, and " >> " adds Mapotaur's reply to a letter. The drawings are in `js/characters.js`, and `art/sheet.html` shows them all together.

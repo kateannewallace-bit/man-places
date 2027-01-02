@@ -315,7 +315,7 @@ window.StoryMaps = function (K) {
     s.idk = !ok && s.k === 'name' && !listed(by(u)) && (!got || !C.kid());
     const copy = s.idk ? `<form class="typed"><label for="sna-ans">Type it to remember it:</label><input id="sna-ans" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="${esc(u)}"><button>Check</button></form>` : '';
     side(bar() + `<p class="${ok ? 'ok' : 'no'}">${ok ? 'Right.' + (m && !m.exact ? ` <span class="fine">(spelled ${esc(u)})</span>` : '') : not}</p>` + copy
-      + won.map(a => `<p class="ok">${a.place ? 'You won an object!' : 'You finished the whole map!'}</p>` + artCard(a)).join('') + body + (won.length || skills(u).length < 2 || q.t === 'story' ? '' : prog(u)) + next('Next', s.idk));
+      + (won.length ? duke() : '') + won.map(a => `<p class="ok">${a.place ? 'You won an object!' : 'You finished the whole map!'}</p>` + artCard(a)).join('') + body + (won.length || skills(u).length < 2 || q.t === 'story' ? '' : prog(u)) + next('Next', s.idk));
     wire();
     if (s.idk) { const f = $('side').querySelector('form'); f.onsubmit = e => { e.preventDefault(); const r = C.matchNames($('ans').value.trim(), names(u), []); if (r.ok) { f.innerHTML = `<p class="ok">${esc(u)} ✓</p>`; $('nx').hidden = false; $('nx').focus(); } else $('ans').select(); }; }
   }
@@ -328,9 +328,11 @@ window.StoryMaps = function (K) {
   // ---------- the list of maps, and one map ----------
   const clear = () => { q = null; sel = null; ring = null; R = null; };
   const roundNote = y => { const d = dueKeys(y).length, f = fresh(y, NEW_ROUND).some(([u]) => !u.startsWith('yr:')); return [d ? d + ' due for review' : '', f ? 'a few new things' : ''].filter(Boolean).join(' · ') || 'extra practice'; };
+  // The Duke, dressed for this Spotlight (js/wardrobe.js). Grown-ups only.
+  const duke = () => C.kid() ? '' : `<div class="duke-at">${CAST.dukeIn(K.key)}</div>`;
   function home(msg) {
     clear(); const on = years().filter(reached).pop() || years()[0]; setY(on); draw();
-    side(`<button class="link" id="sna-home">‹ Home</button><h1>${K.name}</h1><p>${msg || K.blurb}</p>
+    side(`<button class="link" id="sna-home">‹ Home</button>${duke()}<h1>${K.name}</h1><p>${msg || K.blurb}</p>
       <button class="p big" id="sna-go">${msg ? 'Another round' : 'Today’s round'}<small>${roundNote()}</small></button>
       <ul class="yl">${years().map(y => { const n = yearDone(y), t = places(y).length, d = dueKeys(y).length; return `<li><button data-y="${y}">${K.row ? K.row(Y[y]) : `<b>${y}</b>`}<span>${reached(y) ? d ? d + ' due' : '' : 'not started'}</span><i></i><em>${n === t ? '★ ' : ''}${n}/${t}</em></button></li>`; }).join('')}</ul>
       <p class="fine">The numbers show places learned. A place counts as learned when you’ve been right on it on ${NEED} different days.</p>
