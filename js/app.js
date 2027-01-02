@@ -899,7 +899,7 @@
     else map.setCities([]);
     // California's cities crowd together around Los Angeles and the Bay: start close enough to tell the dots apart.
     if (framing === 'scope' && k === 'city' && it.region === 'cal') {
-      const d = unionBox(cityPeers(it).map(c => c.geo.b)), cx = (d[0] + d[2]) / 2, cy = (d[1] + d[3]) / 2, r = Math.max(d[2] - d[0], d[3] - d[1], 200) * 0.6;
+      const d = unionBox(cityPeers(it).map(c => c.geo.b)), cx = (d[0] + d[2]) / 2, cy = (d[1] + d[3]) / 2, r = Math.max(d[2] - d[0], d[3] - d[1], cityPeers(it).length < 8 ? 60 : 200) * 0.6;
       map.fit([cx - r, cy - r, cx + r, cy + r], 30);
     } else if (framing === 'scope' && k === 'region' && it.region === 'cal' && Math.max(it.geo.b[2] - it.geo.b[0], it.geo.b[3] - it.geo.b[1]) < 90) {
       // The small regions (the South Bay, Orange County) are a speck on the whole state: start on the Bay Area or on
@@ -937,9 +937,11 @@
   }
   function cityPeers(it) {
     // The cities on the map during a city question: the big ones nearby plus the target.
-    const near = Object.values(ITEMS).filter(o => o.kind === 'city' && o.region === it.region)
+    const all = Object.values(ITEMS).filter(o => o.kind === 'city' && o.region === it.region)
       .map(o => [o, Math.hypot(o.geo.pt[0] - it.geo.pt[0], o.geo.pt[1] - it.geo.pt[1])])
-      .sort((a, b) => a[1] - b[1]).slice(0, 14).map(x => x[0]);
+      .sort((a, b) => a[1] - b[1]);
+    // Next-door towns in California (Oxnard and Port Hueneme, Grass Valley and Nevada City): fewer dots, so the map starts closer in.
+    const twin = it.region === 'cal' && all[1] && all[1][1] < 5.5, near = all.slice(0, twin ? 6 : 14).map(x => x[0]);
     return near.includes(it) ? near : near.concat(it);
   }
   function distractors(it, skill, n = 3) {
