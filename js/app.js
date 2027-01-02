@@ -620,8 +620,10 @@
   // Printed pieces of the front page (img/press): the name shows in plain type if a picture can't load.
   const pressImg = (piece, alt) => `<img src="img/press/${homeRegion()}-${piece}.jpg" alt="${esc(alt)}">`;
   const tabHTML = (id, piece, name) => `<button id="${id}" type="button">${pressImg(piece, name)}</button>`;
+  const dueOn = r => Object.entries(player.cards).filter(([k, c]) => ITEMS[k.split('|')[0]] && ITEMS[k.split('|')[0]].region === r && c.due <= Date.now()).length;
+  // A small number beside a Spotlight: how much is due for review there.
   const spotsHTML = () => `<div class="spots">${[['modern', 'Modern', ['cal']], ['historical', 'Historical', ['grc', 'shift']]].map(([piece, name, ids]) =>
-    `<div role="group" aria-label="Spotlights: ${name}">${pressImg(piece, '')}${ids.map(id => `<button type="button" ${id === 'shift' ? 'data-shift' : `data-r="${id}"`} aria-label="${id === 'shift' ? 'Shifting North America' : esc(SPOTS.find(x => x.id === id).name)}"></button>`).join('')}</div>`).join('')}</div>`;
+    `<div role="group" aria-label="Spotlights: ${name}">${pressImg(piece, '')}${ids.map(id => { const n = id === 'shift' ? Shift.due(player) : dueOn(id); return `<button type="button" ${id === 'shift' ? 'data-shift' : `data-r="${id}"`} aria-label="${id === 'shift' ? 'Shifting North America' : esc(SPOTS.find(x => x.id === id).name)}${n ? `, ${n} due for review` : ''}">${n ? `<span class="due">${n}</span>` : ''}</button>`; }).join('')}</div>`).join('')}</div>`;
   function bindAreas() {
     panel.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { player.region = b.dataset.r; SRS.touch(player); renderHome(); });
     panel.querySelectorAll('[data-shift]').forEach(b => b.onclick = () => Shift.open());
@@ -774,7 +776,7 @@
   const pressFile = (area, piece) => `img/press/${area}-${piece}.jpg`;
   function pressHTML() {
     const r = REGIONS.concat(SPOTS).find(x => x.id === homeRegion());
-    return r ? `<button class="pcover" id="go-cover" aria-label="Man, Places: ${esc(r.name)}. Change map"><small>Change map ›</small></button>` : '';
+    return r ? `<button class="pcover" id="go-cover" aria-label="Man, Places: ${esc(r.name)}. Change map"><img src="img/press/change.jpg" alt=""></button>` : '';
   }
   function pressLoad(area) {
     return pressed[area] || (pressed[area] = Promise.all(PRESS.map(n => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = pressFile(area, n); })))
@@ -1133,6 +1135,18 @@
   function matchRiver(v, it) {
     const g = shortRiver(v);
     return !!g && riverNames(it).includes(g) && !peers(it).some(o => o !== it && riverNames(o).includes(g));
+  }
+  // A typed name against its accepted names; others are names that may not be taken for it, however close.
+  function matchNames(v, answers, others) {
+    const g = norm(v), bare = x => x.replace(OPTIONAL, '').replace(/\s+/g, ' ').trim(), g2 = bare(g);
+    if (answers.some(a => norm(a) === g)) return { ok: true, exact: true };
+    if (!g || others.some(o => norm(o) === g)) return { ok: false };
+    for (const a of answers) {
+      const t = norm(a), t2 = bare(t), tol = t2.length <= 4 ? 0 : t2.length <= 7 ? 1 : t2.length <= 11 ? 2 : 3;
+      if (g2 && g2 === t2) return { ok: true, exact: true };
+      if (lev(g2 || g, t2 || t) <= tol || lev(g, t) <= tol) return { ok: true, exact: false };
+    }
+    return { ok: false };
   }
   function matchAnswer(v, it, skill) {
     const answers = skill === 'capital' ? [it.cap, ...(it.capAlt || [])] : [it.name, ...(it.alt || [])];
@@ -2145,7 +2159,7 @@
   // ---------- start ----------
   panel.addEventListener('click', e => { if (e.target.closest('[data-leave]')) $('#brand').onclick(); });
   panel.addEventListener('click', e => { if (e.target.closest('[data-artifacts]')) Artifacts.render(); });
-  Shift.init({ esc, kid, player: () => player, home: renderHome, setScreen: s => { screen = s; } });
+  Shift.init({ esc, kid, shuffle, roundSize, askMode, matchNames, player: () => player, home: renderHome, setScreen: s => { screen = s; } });
   if (window.Artifacts) Artifacts.init({ map, show, esc, kid, panel: () => panel, player: () => player, home: renderHome, setScreen: s => { screen = s; } });
   $('#who-chip').onclick = () => { if (screen === 'quiz' && round && !confirm('Leave this round?')) return; renderWho(); };
   $('#brand').onclick = () => { if (!player) return; if (screen === 'quiz' && round && round.i > 0 && !confirm('Leave this round?')) return; if (speed) clearInterval(speed.timer); speed = null; renderHome(); };

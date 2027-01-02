@@ -1,6 +1,6 @@
 // Spotlight: Shifting North America. Eleven maps, 1607 to 1867: who held what, towns as they appear, and stars for memorable events.
 // A full-screen page of its own, kept apart from the modern maps. Its data (data/shift-na.js, written by man-places-factcheck/colonial/togame.py)
-// loads the first time it is opened. Progress is player.shift; objects are won by finding and naming a place right on three different days.
+// loads the first time it is opened. Taught a few things a round with spaced repetition; progress is player.shift.
 (function () {
   let C = null, Y, ART, CH, COL, D, S, root = null, yr = 1607, view = 0, k = 1, q = null, sel = null, ring = null, loading = null;
   const V = (document.currentScript.src.match(/\?.*$/) || [''])[0], NS = 'http://www.w3.org/2000/svg', $ = i => document.getElementById('sna-' + i);
@@ -51,45 +51,229 @@
    if(!$('l1').isPointInFill(p))return 'sea';return 'land'}
   function card(n){const f=D.f[n];return`<h2>${esc(n)}</h2><p class="kind">${f.k}${(by(n)||{}).w?` · new since ${Object.keys(Y).filter(y=>y<yr).pop()}`:''}</p><p class="hook">${f.h}</p><ul>${f.x.map(x=>`<li>${x}</li>`).join('')}</ul><p class="src">Sources: ${f.s.map(s=>`<a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/${encodeURIComponent(s.replace(/ /g,'_'))}">Wikipedia, “${esc(s)}”</a>`).join(' · ')}</p>`}
   const T={spain:'Spain',france:'France',england:'Britain',netherlands:'Dutch Republic',sweden:'Sweden',native:'Native nations',disputed:'Claimed by France and Britain',claimfs:'Claimed by France and Spain',disputed2:'Claimed by two colonies',usa:'United States',usanew:'New U.S. states and land',oldnw:'U.S. land, not yet states',vermont:'Vermont, on its own',usspain:'Claimed by the United States and Spain',several:'Claimed by several countries',usuk:'Shared by the United States and Britain',russia:'Russia',haiti:'Haiti',mexico:'Mexico',centralam:'Central America',texas:'Republic of Texas',indianterr:'Indian Territory',domrep:'Dominican Republic',canada:'Canada'};
-  function home(m){q=null;sel=null;ring=null;draw();const ks=[...new Set(Zs().map(z=>z.p))];$('side').innerHTML=`<button class="link" id="sna-home">‹ Home</button><p class="kind">Shifting North America</p><h1>${yr}</h1><p class="fine">${yearDone(yr)} of ${places(yr).length} places learned</p><div class="row">${Object.keys(Y).map(y=>`<button data-y="${y}" aria-pressed="${+y===yr}">${y}</button>`).join('')}</div><p>${m||D.i}</p><div class="row"><button class="p" id="sna-go">Test me on ${yr}</button>${C.kid()?'':`<button id="sna-arts">Artifacts: ${ART.filter(a=>G.w[a.id]).length} of ${ART.length}</button><button id="sna-mixy">Mix all the years</button>`}${pair()&&!C.kid()?`<button id="sna-chg">${pair().join(' to ')}: what changed?</button>`:''}</div><p class="fine key">${ks.map(c=>`<span><i style="background:${Array.isArray(COL[c])?`linear-gradient(135deg,${COL[c].map((x,i,a)=>`${x} ${i*100/a.length}% ${(i+1)*100/a.length}%`).join(',')})`:COL[c]}"></i>${c==='england'&&yr<1707?'England':T[c]}</span>`).join('')}<span><i style="background:#f3eddf"></i>Other Native lands</span>${D.t.some(t=>t.w)?`<span><i style="background:#f2b632;border-radius:9px;width:12px"></i>New town since ${Object.keys(Y).filter(y=>y<yr).pop()}</span>`:''}</p><p class="fine">${D.e}</p>`;$('go').onclick=start;if($('chg'))$('chg').onclick=change;if($('mixy')){$('mixy').onclick=mixYears;$('arts').onclick=()=>shelf()}$('home').onclick=close;$('side').scrollTop=0;$('side').querySelectorAll('[data-y]').forEach(b=>b.onclick=()=>{setY(+b.dataset.y);C.player().shiftYear=yr;SRS.saveLocal();home()})}
-  function pick(n){sel=n;draw();$('side').innerHTML=card(n)+prog(n)+'<div class="row"><button class="p" id="sna-go">Test me</button><button id="sna-bk">Back</button></div>';$('go').onclick=start;$('bk').onclick=()=>home();$('side').scrollTop=0}
-  // Progress: which days each place was found and named right. Three days, with both kinds of question, wins it (and its object, if it has one).
-  // Kept with the player (player.shift), so it syncs and backs up: d = days right for each 'year|place', w = objects won.
-  const NEED=3,G={get d(){return mine().d},get w(){return mine().w}};
-  const mine=()=>{const p=C.player();p.shift=p.shift||{d:{},w:{}};return p.shift};
-  const save=()=>{SRS.practiced(C.player(),'shift');SRS.touch(C.player())},today=()=>SRS.dayKey();
-  const rec=(y,n)=>G.d[y+'|'+n]||{find:[],name:[]},daysOf=(y,n)=>new Set([...rec(y,n).find,...rec(y,n).name]).size;
-  const learned=(y,n)=>{const c=rec(y,n);return daysOf(y,n)>=NEED&&c.find.length>0&&c.name.length>0};
-  const places=y=>[...Y[y].z.filter(z=>!z.x),...Y[y].t].map(a=>a.n),yearDone=y=>places(y).filter(n=>learned(y,n)).length;
-  function credit(y,n,t){const c=G.d[y+'|'+n]=rec(y,n),d=today();if(!c[t].includes(d))c[t]=c[t].concat(d).slice(-5);const won=[];for(const a of ART)if(!C.kid()&&!G.w[a.id]&&(a.place?a.years.some(v=>learned(v,a.place[v])):yearDone(a.years[0])===places(a.years[0]).length)){G.w[a.id]=d;if((window.ARTIFACTS||[]).some(x=>x.id===a.id)){const p=C.player();p.arts=p.arts||{};p.arts[a.id]=p.arts[a.id]||{at:Date.now()}}won.push(a)}save();return won}
-  const artCard=a=>`<div class="art"><img src="${a.img}" alt="${esc(a.name)}" loading="lazy"><h2>${esc(a.name)}</h2><p class="kind">${esc(a.when)} · ${esc(a.where)}</p><p>${esc(a.note)}</p>${a.museum?`<p class="fine">${esc(a.museum)}</p>`:''}<p class="fine">Photo: ${esc(a.by)} · ${esc(a.lic)} · <a href="${a.file}" target="_blank" rel="noopener">Wikimedia Commons</a></p><p class="fine">Source: ${(a.src||[]).map(t=>`<a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/${encodeURIComponent(t.replace(/ /g,'_'))}">Wikipedia, “${esc(t)}”</a>`).join(' · ')}</p></div>`;
-  const artOf=(y,n)=>!C.kid()&&ART.find(a=>a.place&&a.place[y]===n);
-  function prog(n){const a=artOf(yr,n),d=daysOf(yr,n),c=rec(yr,n);if(a&&G.w[a.id])return'<p class="fine">You won this:</p>'+artCard(a);if(learned(yr,n))return'<p class="fine">Learned.</p>';const miss=d>=NEED?(c.find.length?' Now name it once.':' Now find it once.'):'';return`<p class="fine">${a?'<b>There is an object to win here.</b> ':''}Right on ${Math.min(d,NEED)} of ${NEED} days.${miss}</p>`}
-  function shelf(){q=null;sel=null;ring=null;draw();$('side').innerHTML=`<h1>Artifacts</h1><p>Find and name a place correctly on ${NEED} different days to win its object. Learn every place on a year’s map to win that year’s prize. What you win stays yours.</p>${ART.map(a=>G.w[a.id]?artCard(a):`<div class="slot"><b>?</b><span>${a.place?`${esc(a.place[a.years[0]])}, ${a.years[0]}<br>Right on ${Math.min(NEED,Math.max(...a.years.map(y=>daysOf(y,a.place[y]))))} of ${NEED} days`:`The whole ${a.years[0]} map<br>${yearDone(a.years[0])} of ${places(a.years[0]).length} places learned`}</span></div>`).join('')}<div class="row"><button id="sna-bk">Back</button></div>`;$('bk').onclick=()=>home();$('side').scrollTop=0}
-  const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-  let R;const last=a=>a.v[a.v.length-1];
-  // Least-learned places come first; places already right today wait.
-  const rank=(y,l)=>sh(l).sort((a,b)=>{const f=x=>{const c=rec(y,x.n),d=today();return daysOf(y,x.n)+(c.find.includes(d)||c.name.includes(d)?10:0)};return f(a)-f(b)});
-  const kindFor=(y,n)=>{const c=rec(y,n);return c.find.length===c.name.length?Math.random()<.5?'find':'name':c.find.length<c.name.length?'find':'name'};
-  function start(){const f=(l,n)=>rank(yr,l).slice(0,n).map(a=>[a.n,kindFor(yr,a.n)]);R={y:yr,i:0,ok:0,miss:[],l:sh([...f(Zs(),11),...f(D.t.filter(x=>!x.e),6),...f(D.t.filter(x=>x.e),4)])};ask()}
-  function mixYears(){const l=[],ys=Object.keys(Y).map(Number),per=Math.max(3,Math.ceil(18/ys.length));for(const y of ys){const d=Y[y],f=(a,t)=>a.map(x=>[x.n,t,y]),z=sh(d.z.filter(x=>!x.x)),t=sh(d.t.filter(x=>!x.e)),v=sh(d.t.filter(x=>x.e));l.push(...f(z.slice(0,1),'find'),...sh([...f(z.slice(1,2),'find'),...f(z.slice(2,3),'name'),...f(t.slice(0,1),'find'),...f(t.slice(1,2),'name'),...f(v.slice(0,1),'find')]).slice(0,per-1))}R={m:1,i:0,ok:0,miss:[],l:sh(l)};ask()}
-  // What changed since the map before this one (or, on a map with nothing before it, by the next one).
-  const pair=()=>{const c=CH.find(c=>c.t===yr)||CH.find(c=>c.f===yr);return c&&[c.f,c.t]};
-  function change(){const[f,t]=pair(),ys=sh(Object.keys(Y).map(Number).filter(y=>y!==yr));R={c:1,t,i:0,ok:0,miss:[],l:[...sh(CH.filter(c=>c.t===t)).map(c=>[c,'who']),...ys.slice(0,2).map(y=>[y,'yr'])]};ask()}
-  function opts(o,f){$('side').querySelector('.ch').innerHTML=o.map((x,i)=>`<button data-i="${i}">${esc(String(x))}</button>`).join('');$('side').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>f(o[b.dataset.i]))}
-  function askC(c,t){const top=`<p class="fine">Question ${R.i+1} of ${R.l.length}</p>`,stop=()=>{$('side').insertAdjacentHTML('beforeend','<div class="row"><button id="sna-bk">Stop</button></div>');$('bk').onclick=()=>home()};
-   const done=(ok,h,name)=>{q.done=1;ok?R.ok++:R.miss.push(name);draw();$('side').innerHTML=`<p class="${ok?'ok':'no'}">${ok?'Right.':'Not quite.'}</p>${h}<div class="row"><button class="p" id="sna-nx">Next</button></div>`;$('nx').onclick=()=>{R.i++;ask()}};
-   if(t==='who'){setY(c.f);q={t,done:0};ring=c.p;view=c.v;draw();$('side').innerHTML=top+`<h1>This is ${esc(c.n)} in ${c.f}.</h1><p class="hook">Who had it in ${c.t}?</p><div class="ch"></div>`;opts(c.o,x=>{const v=view;setY(c.t);ring=c.p;view=v;done(x===c.a,`<h2>${esc(c.n)}: ${c.a}</h2><p>${c.w}</p><p class="fine">The map now shows ${c.t}.</p>`,c.n)})}
-   else{setY(c);q={t,done:0};draw();$('side').innerHTML=top+'<h1>Which year is this map?</h1><div class="ch"></div>';opts((()=>{const a=Object.keys(Y).map(Number);return[c,...sh(a.filter(y=>y!==c)).slice(0,3)].sort((x,y)=>x-y)})(),x=>done(x===c,`<h2>${c}</h2><p>${D.w}</p>`,'the '+c+' map'))}
-   stop()}
-  function ask(){if(R.i>=R.l.length){const m=[...new Set(R.miss)];if(R.c)setY(R.t);return home(`<b>${R.ok} of ${R.l.length} right.</b>${m.length?' Read these again: '+m.join(', ')+'.':R.c?' You know what changed.':R.m?' You can keep all the years straight.':` You know ${yr}.`}`)}
-   const[n,t,y]=R.l[R.i];if(R.c)return askC(n,t);if(y)setY(y);const a=by(n);q={t,n,done:0};view=last(a);sel=t==='name'?n:null;draw();const top=`<p class="fine">Question ${R.i+1} of ${R.l.length}${R.m?` · The map shows ${yr}`:''}</p>`;
-   if(t==='find')$('side').innerHTML=top+(a.e?`<h1>Where did it happen?</h1><p class="hook">${D.f[n].q}</p><p>Tap the star.</p>`:`<h1>Find ${the(n)}${esc(n)}</h1><p>${a.d?'Tap it on the map.':'Tap its dot.'}</p>`);
-   else{const o=sh([a,...sh((a.d?Zs():D.t.filter(x=>!x.e===!a.e)).filter(x=>x!==a)).sort((x,y)=>(y.v[y.v.length-1]===a.v[a.v.length-1])-(x.v[x.v.length-1]===a.v[a.v.length-1])).slice(0,C.kid()?1:3)]);$('side').innerHTML=top+`<h1>${a.d?'Who held this land?':a.e?'What happened here?':'Which town is this?'}</h1><div class="ch">${o.map(x=>`<button data-n="${esc(x.n)}">${esc(x.n)}</button>`).join('')}</div>`;$('side').querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>end(b.dataset.n===n,b.dataset.n))}
-   $('side').insertAdjacentHTML('beforeend','<div class="row"><button id="sna-bk">Stop</button></div>');$('bk').onclick=()=>home()}
-  function end(ok,got){const won=ok?credit(yr,q.n,q.t):[];q.done=1;sel=q.n;ok?R.ok++:R.miss.push(q.n+(R.m?` (${yr})`:''));draw();$('side').innerHTML=`<p class="${ok?'ok':'no'}">${ok?'Right.':`${q.t==='find'?'That’s':'Not'} ${the(got)}${esc(got)}. ${q.t==='find'?'The right place is marked.':''}`}</p>${won.map(a=>`<p class="ok">${a.place?'You won an object!':'You finished the whole map!'}</p>`+artCard(a)).join('')}${card(q.n)}${won.length?'':prog(q.n)}<div class="row"><button class="p" id="sna-nx">Next</button></div>`;$('nx').onclick=()=>{R.i++;ask()};$('side').scrollTop=0}
-  const tap=e=>{if(q){if(q.done||q.t!=='find')return;const a=by(q.n),h=hit(e,a.d?'zone':'town',a.e);if(!h||h==='sea'||h==='land')return;return end(h===a,h.n)}
-   const h=hit(e);if(h==='land'){sel=null;draw();$('side').innerHTML=`<h2>Native land</h2><p>Native nations lived here, and no colony had settled it in ${yr}.</p><div class="row"><button id="sna-bk">Back</button></div>`;$('bk').onclick=()=>home()}else if(h&&h.b){sel=null;draw();$('side').innerHTML=`<h2>${esc(h.b)}</h2><p>${esc(h.t)}</p><p class="fine">You won’t be tested on this one.</p><div class="row"><button id="sna-bk">Back</button></div>`;$('bk').onclick=()=>home()}else if(h&&h!=='sea')pick(h.n)};
 
-  window.Shift = { init: c => { C = c; }, open, won: p => Object.keys((p.shift || {}).w || {}).length };
+  // ---------- what there is to learn ----------
+  // Taught like Ancient Greece: a few new things a round, then spaced repetition. Places are taught once, on the first map they appear on,
+  // and reviewed on any map the player has reached, so the same name comes back as the borders move.
+  // Kept with the player, so it syncs and backs up: player.shift = { c: a card for each 'thing|skill', s: the day each thing was met, w: objects won }.
+  // A thing is a place's name, 'yr:1650' (a whole map) or 'chg:1754-1763:Canada' (who held it before and after).
+  const NEED = 3, NEW_ROUND = 5, NEW_DAY = 10, ROUND = 20;
+  const today = () => SRS.dayKey();
+  function st() {
+    const p = C.player(), g = p.shift = p.shift || {};
+    g.w = g.w || {};
+    if (!g.c) {
+      // Version 194 kept only the days each place was right on: turn those into cards, so nothing learned is lost.
+      g.c = {}; g.s = g.s || {};
+      for (const k in g.d || {}) {
+        const [y, n] = k.split('|');
+        if (!(g.d[k].find || []).length && !(g.d[k].name || []).length) continue;
+        g.s['yr:' + y] = g.s['yr:' + y] || g.d[k].find.concat(g.d[k].name).sort()[0]; g.s[n] = g.s[n] || g.s['yr:' + y];
+        for (const t of ['find', 'name']) for (const d of g.d[k][t]) {
+          const at = new Date(d + 'T12:00:00').getTime(), c = g.c[n + '|' + t];
+          if (!c || at > c.last) g.c[n + '|' + t] = SRS.review(c || {}, 3, at);
+        }
+      }
+    }
+    g.s = g.s || {};
+    return g;
+  }
+  const save = () => { SRS.practiced(C.player(), 'shift'); SRS.touch(C.player()); };
+  const years = () => Object.keys(Y).map(Number);
+  const places = y => [...Y[y].z.filter(z => !z.x), ...Y[y].t].map(a => a.n);
+  const met = u => !!st().s[u], reached = y => met('yr:' + y);
+  const daysOf = n => new Set(['find', 'name'].flatMap(t => (st().c[n + '|' + t] || {}).days || [])).size;
+  const rightOnce = (n, t) => ((st().c[n + '|' + t] || {}).days || []).length > 0;
+  const learned = n => daysOf(n) >= NEED && rightOnce(n, 'find') && rightOnce(n, 'name');
+  const yearDone = y => places(y).filter(learned).length;
+  const chgId = c => `chg:${c.f}-${c.t}:${c.n}`, chgOf = u => CH.find(c => chgId(c) === u);
+  // One map's things in teaching order: the map itself, then big areas first, with towns, events and changes mixed in.
+  function path(y) {
+    const near = (a, b) => a.v[0] - b.v[0], z = Y[y].z.filter(a => !a.x).sort(near), t = Y[y].t.filter(a => !a.e).sort(near), e = Y[y].t.filter(a => a.e).sort(near), c = CH.filter(c => c.t === y);
+    const out = ['yr:' + y], take = [[z, 0], [t, .1], [e, .2], [c, .3]].map(([l, o]) => ({ l, at: i => (i + .5 + o) / l.length }));
+    take.flatMap(q => q.l.map((a, i) => [q.at(i), a])).sort((a, b) => a[0] - b[0]).forEach(([, a]) => out.push(a.f && a.o ? chgId(a) : a.n));
+    return out;
+  }
+  const skills = u => u.startsWith('yr:') ? ['year'] : u.startsWith('chg:') ? ['who'] : ['find', 'name'];
+  const unitOf = k => k.slice(0, k.lastIndexOf('|')), skillOf = k => k.slice(k.lastIndexOf('|') + 1);
+  // The map a question is asked on: the one being practiced, or any map reached that has the place.
+  function yearFor(u, focus) {
+    if (u.startsWith('yr:')) return +u.slice(3);
+    if (u.startsWith('chg:')) return chgOf(u).t;
+    const l = years().filter(y => places(y).includes(u)), r = l.filter(reached);
+    if (focus && l.includes(focus)) return focus;
+    return sh(r.length ? r : l)[0];
+  }
+  const inMap = (u, y) => u.startsWith('yr:') ? u === 'yr:' + y : u.startsWith('chg:') ? (chgOf(u) || {}).t === y : places(y).includes(u);
+  const known = u => u.startsWith('yr:') ? !!Y[u.slice(3)] : u.startsWith('chg:') ? !!chgOf(u) : years().some(y => places(y).includes(u));
+  const dueKeys = (y, now = Date.now()) => Object.keys(st().c).filter(k => st().c[k].due <= now && known(unitOf(k)) && (!y || inMap(unitOf(k), y)));
+  const fresh = (y, n) => { const out = []; for (const v of y ? [y] : years()) for (const u of path(v)) { if (out.filter(x => !x[0].startsWith('yr:')).length >= n) return out; if (!met(u) && !out.some(x => x[0] === u)) out.push([u, v]); } return out; };
+
+  // ---------- a round ----------
+  const sh = a => C.shuffle(a);
+  function buildRound(y) {
+    const now = Date.now(), c = st().c, size = Math.min(ROUND, C.roundSize()), byR = (a, b) => SRS.R(c[a], now) - SRS.R(c[b], now);
+    const due = dueKeys(y, now).sort(byR);
+    const shaky = Object.keys(c).filter(k => !due.includes(k) && known(unitOf(k)) && (!y || inMap(unitOf(k), y)) && (c[k].right || 0) < 3 && !(c[k].ok && SRS.dayKey(c[k].ok) === today())).sort(byR);
+    const newToday = Object.entries(st().s).filter(([u, d]) => d === today() && !u.startsWith('yr:')).length;
+    let slots = Math.min(NEW_ROUND, Math.max(0, NEW_DAY - newToday));
+    if (due.length > size * .8) slots = Math.min(slots, 2);
+    if (!due.length && !shaky.length) slots = NEW_ROUND; // nothing to review: the player may go on
+    const nu = fresh(y, slots), room = Math.max(0, size - nu.reduce((n, [u]) => n + skills(u).length, 0));
+    let picks = due.slice(0, room); picks = picks.concat(shaky.slice(0, room - picks.length));
+    if (!nu.length && !picks.length) picks = sh(Object.keys(c).filter(k => known(unitOf(k)) && (!y || inMap(unitOf(k), y)))).slice(0, 10);
+    // Meet a thing, find it a couple of steps later, name it later still; reviews go evenly in between.
+    const ev = [];
+    nu.forEach(([u, v], i) => {
+      ev.push([i * 3, { t: 'intro', u, y: v }]);
+      skills(u).forEach((k, j) => ev.push([i * 3 + (j ? 6.5 : u.startsWith('yr:') ? 9.5 : 2.5), { t: 'q', u, k, y: v, first: true }]));
+    });
+    const span = Math.max(nu.length * 3 + 7, picks.length);
+    sh(picks).forEach((k, j) => ev.push([(j + .5) * span / picks.length + .01, { t: 'q', u: unitOf(k), k: skillOf(k), y: yearFor(unitOf(k), y) }]));
+    const l = ev.sort((a, b) => a[0] - b[0]).map(e => e[1]);
+    for (let i = 1; i + 1 < l.length; i++) if (l[i - 1].u === l[i].u && l[i - 1].t === 'q') [l[i], l[i + 1]] = [l[i + 1], l[i]];
+    return { l, i: 0, ok: 0, n: 0, miss: [], nu: nu.filter(([u]) => !u.startsWith('yr:')).length, focus: y || 0 };
+  }
+  let R = null;
+  function start(y) { R = buildRound(y); R.l.length ? ask() : y ? map(y) : home(); }
+  const last = a => a.v[a.v.length - 1];
+  const bar = () => `<div class="bar"><i style="width:${(100 * R.i / R.l.length).toFixed(1)}%"></i></div>`;
+  const side = h => { $('side').innerHTML = h; $('side').scrollTop = 0; };
+  const next = (label, hide) => `<div class="row"><button class="p big" id="sna-nx"${hide ? ' hidden' : ''}>${label}</button><button id="sna-bk">Stop</button></div>`;
+  const wire = () => { if ($('nx')) $('nx').onclick = () => { R.i++; ask(); }; $('bk').onclick = () => R.focus ? map(R.focus) : home(); };
+  const nameOf = u => u.startsWith('yr:') ? 'the ' + u.slice(3) + ' map' : u.startsWith('chg:') ? `${chgOf(u).n} in ${chgOf(u).t}` : u;
+  const about = d => d.i.replace('Tap a colored area, a town or a star to read about it. ', '');
+  const chgHTML = c => `<h2>${esc(c.n)}</h2><p class="kind">${c.f} to ${c.t}</p><p class="hook">By ${c.t}: ${esc(c.a)}</p><p>${c.w}</p>`;
+
+  function ask() {
+    if (R.i >= R.l.length) return done();
+    const s = R.l[R.i], u = s.u;
+    setY(s.y); q = null;
+    if (s.t === 'intro') {
+      st().s[u] = st().s[u] || today(); C.player().shiftYear = s.y; save();
+      if (u.startsWith('yr:')) { draw(); side(bar() + `<p class="eyebrow">New map</p><h1>${s.y}</h1><p class="hook">${D.w}</p><p>${about(D)}</p>` + next('Got it')); }
+      else if (u.startsWith('chg:')) { const c = chgOf(u); ring = c.p; view = c.v; draw(); side(bar() + '<p class="eyebrow">What changed</p>' + chgHTML(c) + next('Got it')); }
+      else { sel = u; view = last(by(u)); draw(); side(bar() + `<p class="eyebrow">New · ${s.y}</p>` + card(u) + next('Got it')); }
+      return wire();
+    }
+    s.t0 = Date.now();
+    const head = bar() + (s.retry ? '<p class="eyebrow">Once more</p>' : '');
+    if (s.k === 'year') {
+      q = { t: 'yr', done: 0 }; draw(); side(head + '<h1>Which year is this map?</h1><div class="ch"></div>' + next('', 1)); wire();
+      return opts([s.y, ...sh(years().filter(y => y !== s.y)).slice(0, 3)].sort((a, b) => a - b), x => end(x === s.y, String(x)));
+    }
+    if (s.k === 'who') {
+      const c = chgOf(u); setY(c.f); q = { t: 'who', done: 0 }; ring = c.p; view = c.v; draw();
+      side(head + `<h1>This is ${esc(c.n)} in ${c.f}.</h1><p class="hook">Who had it in ${c.t}?</p><div class="ch"></div>` + next('', 1)); wire();
+      return opts(c.o, x => end(x === c.a, x));
+    }
+    const a = by(u), when = `<p class="fine">The map shows ${yr}.</p>`;
+    q = { t: s.k, n: u, done: 0 }; view = last(a); sel = s.k === 'name' ? u : null; draw();
+    if (s.k === 'find') { side(head + when + (a.e ? `<h1>Where did it happen?</h1><p class="hook">${D.f[u].q}</p><p>Tap the star.</p>` : `<h1>Find ${the(u)}${esc(u)}</h1><p>${a.d ? 'Tap it on the map.' : 'Tap its dot.'}</p>`) + next('', 1)); return wire(); }
+    const title = a.d ? 'Who held this land?' : a.e ? 'What happened here?' : 'Which town is this?', like = (a.d ? Zs() : D.t.filter(x => !x.e === !a.e)).filter(x => x !== a);
+    // Events are always picked from a list. Lands and towns are typed once they are known a little, as on the other maps.
+    if (!a.e && !s.first && C.askMode('name', st().c[u + '|name']) === 'type') {
+      side(head + when + `<h1>${title}</h1><form class="typed" autocomplete="off"><input id="sna-ans" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Type the name" aria-label="Type the name"><button class="p">Check</button></form><p class="fine"><button class="link" id="sna-idk">I don’t know</button></p>` + next('', 1)); wire();
+      const inp = $('ans'); setTimeout(() => inp.isConnected && inp.focus(), 50);
+      $('side').querySelector('form').onsubmit = e => { e.preventDefault(); const v = inp.value.trim(); if (v) { const m = C.matchNames(v, names(u), like.filter(x => !x.d === !a.d).map(x => x.n)); end(m.ok, v, m); } };
+      $('idk').onclick = () => { s.idk = true; end(false, ''); };
+      return;
+    }
+    const o = sh([a, ...sh(like).sort((x, y) => (last(y) === last(a)) - (last(x) === last(a))).slice(0, C.kid() ? 1 : 3)]);
+    side(head + when + `<h1>${title}</h1><div class="ch"></div>` + next('', 1)); wire();
+    opts(o.map(x => x.n), x => end(x === u, x));
+  }
+  // Other names a typed answer may use.
+  const ALSO = { 'Haudenosaunee': ['Iroquois', 'Iroquois Confederacy'], 'Wendat': ['Huron'], 'Quebec (province)': ['Quebec', 'Province of Quebec'], 'Creek': ['Muscogee'], 'Lakota': ['Sioux'], 'Republic of Texas': ['Texas'] };
+  const names = u => [u, ...(ALSO[u] || [])];
+  function opts(o, f) {
+    $('side').querySelector('.ch').innerHTML = o.map((x, i) => `<button data-i="${i}">${esc(String(x))}</button>`).join('');
+    $('side').querySelectorAll('[data-i]').forEach(b => b.onclick = () => f(o[b.dataset.i]));
+  }
+  // got: what was tapped, picked or typed. m: how a typed answer matched.
+  function end(ok, got, m) {
+    const s = R.l[R.i], u = s.u, key = u + '|' + s.k, secs = (Date.now() - s.t0) / 1000;
+    let grade = !ok ? 1 : m && !m.exact ? 2 : (s.k !== 'find' && !m) || secs > 12 || s.first ? 3 : 4;
+    st().c[key] = SRS.review(st().c[key] || {}, grade); st().s[u] = st().s[u] || today();
+    const won = ok ? prizes() : []; save();
+    R.n++; if (ok) R.ok++; else { R.miss.push(nameOf(u)); if (!s.retry) R.l.splice(Math.min(R.l.length, R.i + 5), 0, { t: 'q', u, k: s.k, y: s.y, retry: true }); }
+    if (s.k === 'who') { const v = view, r = ring; setY(s.y); view = v; ring = r; }
+    q.done = 1; if (s.k === 'find' || s.k === 'name') sel = u; draw();
+    const body = s.k === 'year' ? `<h2>${s.y}</h2><p>${D.w}</p>` : s.k === 'who' ? chgHTML(chgOf(u)) + `<p class="fine">The map now shows ${s.y}.</p>` : card(u);
+    const not = s.k === 'find' ? `That’s ${the(got)}${esc(got)}. The right place is marked.` : !got ? `This is ${the(u)}${esc(u)}.` : `Not ${the(got)}${esc(got)}.`;
+    // After "I don't know", the name is typed once before moving on.
+    const copy = s.idk ? `<form class="typed"><label for="sna-ans">Type it to remember it:</label><input id="sna-ans" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="${esc(u)}"><button>Check</button></form>` : '';
+    side(bar() + `<p class="${ok ? 'ok' : 'no'}">${ok ? 'Right.' + (m && !m.exact ? ` <span class="fine">(spelled ${esc(u)})</span>` : '') : not}</p>` + copy
+      + won.map(a => `<p class="ok">${a.place ? 'You won an object!' : 'You finished the whole map!'}</p>` + artCard(a)).join('') + body + (won.length || skills(u).length < 2 ? '' : prog(u)) + next('Next', s.idk));
+    wire();
+    if (s.idk) { const f = $('side').querySelector('form'); f.onsubmit = e => { e.preventDefault(); const r = C.matchNames($('ans').value.trim(), names(u), []); if (r.ok) { f.innerHTML = `<p class="ok">${esc(u)} ✓</p>`; $('nx').hidden = false; $('nx').focus(); } else $('ans').select(); }; }
+  }
+  function done() {
+    const m = [...new Set(R.miss)], r = R;
+    const msg = `<b>${r.ok} of ${r.n} right${r.nu ? ` · ${r.nu} new` : ''}.</b>${m.length ? ' Coming back soon: ' + m.map(esc).join(', ') + '.' : ''}`;
+    r.focus ? map(r.focus, msg) : home(msg);
+  }
+
+  // ---------- the list of maps, and one map ----------
+  const clear = () => { q = null; sel = null; ring = null; R = null; };
+  const roundNote = y => { const d = dueKeys(y).length, f = fresh(y, NEW_ROUND).some(([u]) => !u.startsWith('yr:')); return [d ? d + ' due for review' : '', f ? 'a few new things' : ''].filter(Boolean).join(' · ') || 'extra practice'; };
+  function home(msg) {
+    clear(); const on = years().filter(reached).pop() || years()[0]; setY(on); draw();
+    side(`<button class="link" id="sna-home">‹ Home</button><h1>Shifting North America</h1><p>${msg || 'Eleven maps, in order. Each round brings a few new things, and older ones come back just as you’re about to forget them.'}</p>
+      <button class="p big" id="sna-go">${msg ? 'Another round' : 'Today’s round'}<small>${roundNote()}</small></button>
+      <ul class="yl">${years().map(y => { const n = yearDone(y), t = places(y).length, d = dueKeys(y).length; return `<li><button data-y="${y}"><b>${y}</b><span>${reached(y) ? d ? d + ' due' : '' : 'not started'}</span><i></i><em>${n === t ? '★ ' : ''}${n}/${t}</em></button></li>`; }).join('')}</ul>
+      <p class="fine">The numbers show places learned. A place counts as learned when you’ve been right on it on ${NEED} different days.</p>
+      ${C.kid() ? '' : `<button id="sna-arts">Artifacts: ${ART.filter(a => st().w[a.id]).length} of ${ART.length}</button>`}`);
+    $('home').onclick = close; $('go').onclick = () => start(0);
+    if ($('arts')) $('arts').onclick = shelf;
+    $('side').querySelectorAll('[data-y]').forEach(b => b.onclick = () => map(+b.dataset.y));
+  }
+  const key = () => { const ks = [...new Set(Zs().map(z => z.p))], before = Object.keys(Y).filter(y => y < yr).pop();
+    return `<p class="fine key">${ks.map(c => `<span><i style="background:${Array.isArray(COL[c]) ? `linear-gradient(135deg,${COL[c].map((x, i, a) => `${x} ${i * 100 / a.length}% ${(i + 1) * 100 / a.length}%`).join(',')})` : COL[c]}"></i>${c === 'england' && yr < 1707 ? 'England' : T[c]}</span>`).join('')}<span><i style="background:#f3eddf"></i>Other Native lands</span>${D.t.some(t => t.w) ? `<span><i style="background:#f2b632;border-radius:9px;width:12px"></i>New town since ${before}</span>` : ''}</p>`; };
+  function map(y, msg) {
+    clear(); setY(y); C.player().shiftYear = y; draw();
+    side(`<button class="link" id="sna-bk">‹ All eleven maps</button><h1>${y}</h1><p class="fine">${yearDone(y)} of ${places(y).length} places learned</p>${msg ? `<p>${msg}</p>` : ''}
+      <button class="p big" id="sna-go">${reached(y) ? 'Practice' : 'Start'} ${y}<small>${roundNote(y)}</small></button>
+      <p>${D.i}</p>${key()}<p class="fine">${D.e}</p>`);
+    $('bk').onclick = () => home(); $('go').onclick = () => start(y);
+  }
+  function pick(n) { sel = n; draw(); side(card(n) + prog(n) + '<div class="row"><button id="sna-bk">Back</button></div>'); $('bk').onclick = () => map(yr); }
+
+  // ---------- objects ----------
+  // A place's object is won when the place is learned; a map's prize, when everything on it is.
+  function prizes() {
+    if (C.kid()) return [];
+    const g = st(), won = [];
+    for (const a of ART) if (!g.w[a.id] && (a.place ? a.years.some(v => reached(v) && learned(a.place[v])) : reached(a.years[0]) && yearDone(a.years[0]) === places(a.years[0]).length)) {
+      g.w[a.id] = today(); won.push(a);
+      if ((window.ARTIFACTS || []).some(x => x.id === a.id)) { const p = C.player(); p.arts = p.arts || {}; p.arts[a.id] = p.arts[a.id] || { at: Date.now() }; }
+    }
+    return won;
+  }
+  const artCard=a=>`<div class="art"><img src="${a.img}" alt="${esc(a.name)}" loading="lazy"><h2>${esc(a.name)}</h2><p class="kind">${esc(a.when)} · ${esc(a.where)}</p><p>${esc(a.note)}</p>${a.museum?`<p class="fine">${esc(a.museum)}</p>`:''}<p class="fine">Photo: ${esc(a.by)} · ${esc(a.lic)} · <a href="${a.file}" target="_blank" rel="noopener">Wikimedia Commons</a></p><p class="fine">Source: ${(a.src||[]).map(t=>`<a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/${encodeURIComponent(t.replace(/ /g,'_'))}">Wikipedia, “${esc(t)}”</a>`).join(' · ')}</p></div>`;
+  const artOf = (y, n) => !C.kid() && ART.find(a => a.place && a.place[y] === n);
+  function prog(n) {
+    const a = artOf(yr, n), d = daysOf(n);
+    if (a && st().w[a.id]) return '<p class="fine">You won this:</p>' + artCard(a);
+    if (learned(n)) return '<p class="fine">Learned.</p>';
+    return `<p class="fine">${a ? '<b>There is an object to win here.</b> ' : ''}Right on ${Math.min(d, NEED)} of ${NEED} days.${d >= NEED ? rightOnce(n, 'find') ? ' Now name it once.' : ' Now find it once.' : ''}</p>`;
+  }
+  function shelf() {
+    clear(); draw();
+    side(`<h1>Artifacts</h1><p>Get a place right on ${NEED} different days to win its object. Learn every place on a map to win that map’s prize. What you win stays yours.</p>${ART.map(a => st().w[a.id] ? artCard(a) : `<div class="slot"><b>?</b><span>${a.place ? `${esc(a.place[a.years[0]])}, ${a.years[0]}<br>Right on ${Math.min(NEED, Math.max(...a.years.map(y => daysOf(a.place[y]))))} of ${NEED} days` : `The whole ${a.years[0]} map<br>${yearDone(a.years[0])} of ${places(a.years[0]).length} places learned`}</span></div>`).join('')}<div class="row"><button id="sna-bk">Back</button></div>`);
+    $('bk').onclick = () => home();
+  }
+
+  const tap = e => {
+    if (q) { if (q.done || q.t !== 'find') return; const a = by(q.n), h = hit(e, a.d ? 'zone' : 'town', a.e); if (!h || h === 'sea' || h === 'land') return; return end(h === a, h.n); }
+    if (R) return; // reading a new card: the map waits
+    const h = hit(e), back = t => { sel = null; draw(); side(t + '<div class="row"><button id="sna-bk">Back</button></div>'); $('bk').onclick = () => map(yr); };
+    if (h === 'land') back(`<h2>Native land</h2><p>Native nations lived here, and no colony had settled it in ${yr}.</p>`);
+    else if (h && h.b) back(`<h2>${esc(h.b)}</h2><p>${esc(h.t)}</p><p class="fine">You won’t be tested on this one.</p>`);
+    else if (h && h !== 'sea') pick(h.n);
+  };
+
+  // Cards due now, for the home screen (needs no map data).
+  const due = p => Object.values((p.shift || {}).c || {}).filter(c => c.due <= Date.now()).length;
+  window.Shift = { init: c => { C = c; }, open, due, won: p => Object.keys((p.shift || {}).w || {}).length };
 })();
