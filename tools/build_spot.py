@@ -171,6 +171,9 @@ for tid, tname, places in S.TOPICS:
             g = dissolve(gs) if len(gs) > 1 else gs[0]
             # The Colorado Desert is the Sonoran Desert's California part: west of the Colorado River, north of Mexico.
             if pid == 'sc-colorado-desert': g = clip_ll(g, [((-114.6, 40), (-114.6, 30)), ((-117.12, 32.534), (-114.72, 32.718))])
+            # The Central Valley's two halves meet in the Delta: cut it there, at 38.1 north.
+            if pid == 'sc-sacramento-valley': g = clip_ll(g, [((-125, 38.1), (-113, 38.1))])
+            if pid == 'sc-san-joaquin-valley': g = clip_ll(g, [((-113, 38.1), (-125, 38.1))])
             F[pid] = poly_feat(KIND.get(kind, 'range'), g, TOL, 0.3)
         elif shape in ('band:', 'blob:', 'land:', 'water:', 'islands:'):
             # Drawn by hand in the spec (SHAPES): a band along a valley, a rounded outline, one cut to the shore

@@ -897,7 +897,15 @@
     map.setFocus(k);
     if (k === 'city') map.setCities(cityPeers(it).map(c => ({ id: c.id, pt: c.geo.pt, cap: c.capRank })));
     else map.setCities([]);
-    if (framing === 'scope') map.fit(scopeBox(it), 30);
+    // California's cities crowd together around Los Angeles and the Bay: start close enough to tell the dots apart.
+    if (framing === 'scope' && k === 'city' && it.region === 'cal') {
+      const d = unionBox(cityPeers(it).map(c => c.geo.b)), cx = (d[0] + d[2]) / 2, cy = (d[1] + d[3]) / 2, r = Math.max(d[2] - d[0], d[3] - d[1], 200) * 0.6;
+      map.fit([cx - r, cy - r, cx + r, cy + r], 30);
+    } else if (framing === 'scope' && k === 'region' && it.region === 'cal' && Math.max(it.geo.b[2] - it.geo.b[0], it.geo.b[3] - it.geo.b[1]) < 90) {
+      // The small regions (the South Bay, Orange County) are a speck on the whole state: start on the Bay Area or on
+      // Los Angeles and San Diego, always the same two views, so the view itself never points at the answer.
+      map.fit(it.geo.c[1] > 650 ? [480, 710, 800, 980] : [140, 350, 380, 590], 20);
+    } else if (framing === 'scope') map.fit(scopeBox(it), 30);
     else map.fit(contextBox(it), 30);
   }
   function scopeBox(it) {
@@ -1075,9 +1083,29 @@
   }
   // Words a typed answer may leave off: "Mississippi" for the Mississippi River.
   const OPTIONAL = /\b(river|lake|mountains|mountain|mount|range|sea|bay|gulf of|gulf|ocean|strait of|strait|straits of|sound|desert|peninsula|island|islands|plateau|channel|passage|state|province|territory|city)\b/g;
+  // A numbered highway: the number is enough ("280", "I-280", "the 280", "Highway 50"). The number itself must be right,
+  // and a type that is named must be this road's: "Interstate 50" isn't U.S. Route 50, though "Highway 50" is.
+  const ROAD_TYPES = { I: /^(interstate|i)$/, US: /^(us|u s|us route|u s route|us highway|u s highway|us hwy)$/, SR: /^(sr|state route|ca|california|california state route|state highway)$/ };
+  const roadNumber = s => (norm(s).match(/^(.*?) ?(\d+)$/) || []).slice(1);
+  function matchRoad(v, it) {
+    const [, num] = roadNumber(it.name), [type, n] = roadNumber(v);
+    if (n !== num) return false;
+    const mine = /^Interstate/.test(it.name) ? 'I' : /^U\.?S/.test(it.name) ? 'US' : 'SR', t = type.trim();
+    return /^(|highway|hwy|route|rte|rt|road|freeway|number)$/.test(t) || ROAD_TYPES[mine].test(t);
+  }
+  // "Nile" for the Nile River, even where the short name is also a state or city (Mississippi, Sacramento): the question
+  // shows a river, so there is no doubt which is meant. Not when another river on the same map has that short name too.
+  const shortRiver = s => norm(s).replace(/\briver\b/g, '').replace(/\s+/g, ' ').trim();
+  const riverNames = o => [o.name, ...(o.alt || [])].map(shortRiver);
+  function matchRiver(v, it) {
+    const g = shortRiver(v);
+    return !!g && riverNames(it).includes(g) && !peers(it).some(o => o !== it && riverNames(o).includes(g));
+  }
   function matchAnswer(v, it, skill) {
     const answers = skill === 'capital' ? [it.cap, ...(it.capAlt || [])] : [it.name, ...(it.alt || [])];
     const g = norm(v), g2 = g.replace(OPTIONAL, '').replace(/\s+/g, ' ').trim();
+    if (it.kind === 'road' && roadNumber(it.name).length && /\d/.test(v)) { const ok = matchRoad(v, it); return { ok, exact: ok }; }
+    if (it.kind === 'river' && skill !== 'capital' && matchRiver(v, it)) return { ok: true, exact: true };
     const exactly = answers.some(a => norm(a) === g);
     // Naming a different real place is wrong, however close the spelling (Main → Maine is fine; Iowa ≠ Ohio).
     if (!exactly && Object.values(ITEMS).some(o => o !== it && [o.name, ...(o.alt || []), o.cap || ''].some(a => a && norm(a) === g))) return { ok: false };
@@ -1144,9 +1172,9 @@
     show(`${progressBar()}${head}${cheer}${card}${copy}${factCard(it, { brief: !ok })}<button class="btn primary big" id="next"${s.idk ? ' hidden' : ''}>Next</button>`);
     if (kid() && ok) confetti();
     $('#next').onclick = () => { round.i++; step(); };
-    wireCopy(s, skill === 'capital' ? [it.cap, ...(it.capAlt || [])] : [it.name, ...(it.alt || [])]);
+    wireCopy(s, skill === 'capital' ? [it.cap, ...(it.capAlt || [])] : [it.name, ...(it.alt || [])], skill === 'capital' ? null : it);
   }
-  function wireCopy(s, want) {
+  function wireCopy(s, want, it) {
     if (s.idk) {
       const need = s.idk; let typed = 0;
       s.idk = false;
@@ -1155,7 +1183,7 @@
       f.onsubmit = e => {
         e.preventDefault();
         if (!inp.value.trim()) return;
-        const hit = want.find(a => norm(a) === norm(inp.value));
+        const hit = want.find(a => norm(a) === norm(inp.value)) || (it && ['river', 'road'].includes(it.kind) && matchAnswer(inp.value, it, 'name').exact && it.name);
         if (hit && ++typed < need) {
           hint.hidden = false;
           hint.innerHTML = `${esc(hit)} ✓ ${typed} of ${need}. Again.`;
@@ -1718,7 +1746,7 @@
     if (map === 'US') parts.push('<a href="https://www.census.gov/" target="_blank" rel="noopener">U.S. Census Bureau</a> outlines when zoomed in, via <a href="https://www.geoboundaries.org/" target="_blank" rel="noopener">geoBoundaries</a>');
     if (map === 'MOJ') parts.push('<a href="https://www.epa.gov/eco-research/ecoregions" target="_blank" rel="noopener">U.S. EPA</a> outline (Mojave Basin and Range ecoregion)');
     // Spotlight: California (tools/build_spot.py).
-    if (map === 'CAL') parts.splice(parts.length - 1, 1, 'map from <a href="https://www.census.gov/" target="_blank" rel="noopener">U.S. Census Bureau</a> outlines via <a href="https://www.geoboundaries.org/" target="_blank" rel="noopener">geoBoundaries</a>, <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> rivers, lakes and roads, <a href="https://www.epa.gov/eco-research/ecoregions" target="_blank" rel="noopener">U.S. EPA</a> ecoregions and Wikipedia’s coordinates; valleys, bays, parks and coasts drawn by hand, approximate');
+    if (map === 'CAL') parts.splice(parts.length - 1, 1, 'map from <a href="https://www.census.gov/" target="_blank" rel="noopener">U.S. Census Bureau</a> outlines via <a href="https://www.geoboundaries.org/" target="_blank" rel="noopener">geoBoundaries</a>, <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> rivers, lakes and roads, <a href="https://www.epa.gov/eco-research/ecoregions" target="_blank" rel="noopener">U.S. EPA</a> ecoregions and Wikipedia’s coordinates; some regions, valleys, bays, parks and coasts drawn by hand, approximate');
     // Spotlight: Ancient Greece (tools/build_spot_grc.py). Sea routes are drawn by hand along the coasts their articles name.
     if (map === 'GRC') parts.splice(parts.length - 1, 1, '<a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> coasts and seas, Wikipedia’s coordinates');
     if (map === 'GRC-A') parts.splice(parts.length - 1, 1, 'rough outline drawn from the borders these articles describe, on <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> coasts');
