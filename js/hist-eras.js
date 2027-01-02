@@ -300,7 +300,7 @@
       setTimeout(() => {
         map.layers.hl.innerHTML = ''; mark(u, ok ? 'h-ok' : 'h-mark');
         map.setLabels([labelFor(u, true)].filter(Boolean));
-        answer(ok, ok ? '' : `This is ${theOf(u.n)}<b>${C.esc(u.n)}</b>.`, u);
+        answer(ok, ok ? '' : `This is ${theOf(u.n)}<b>${C.esc(u.n)}</b>.`, u, !ok && !C.kid());
       }, ok ? 350 : 900);
     });
   }
@@ -314,9 +314,16 @@
     ok ? round.right++ : round.wrong++;
     if (!ok) { round.misses.push(u.n); if (!s.retry) round.steps.splice(Math.min(round.steps.length, round.i + 4), 0, { t: 'q', key: s.key, retry: true }); }
   }
-  function answer(ok, note, u) {
+  // type: after a wrong name, the right one is typed before moving on, as on the modern maps.
+  function answer(ok, note, u, type) {
     const v = ok ? `<p class="verdict ok">${C.pickLine(C.kid() ? ['Yes!', 'That’s it!', 'Right!'] : ['Right.', 'Correct.', 'Yes.'])}</p>` : `<p class="verdict no">${note}</p>`;
-    C.show(`${top()}${v}${ok ? '' : cardHTML(u, round.e)}<button class="btn primary big" id="next">Next</button>`);
+    const copy = type ? `<form class="typed copy" autocomplete="off"><label for="copy">Type it to remember it:</label><input id="copy" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="${C.esc(u.n)}"><button class="btn primary">Check</button></form>` : '';
+    C.show(`${top()}${v}${copy}${ok ? '' : cardHTML(u, round.e)}<button class="btn primary big" id="next"${type ? ' hidden' : ''}>Next</button>`);
+    if (type) {
+      const f = C.panel().querySelector('form.copy'), inp = f.querySelector('input'), nx = document.getElementById('next');
+      setTimeout(() => inp.isConnected && inp.focus(), 50);
+      f.onsubmit = e => { e.preventDefault(); if (C.matchNames(inp.value.trim(), [u.n], []).ok) { f.innerHTML = `<p class="verdict ok">${C.esc(u.n)} ✓</p>`; nx.hidden = false; nx.focus(); } else inp.select(); };
+    }
     document.getElementById('next').onclick = () => { round.i++; step(); };
   }
   function end() {

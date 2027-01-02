@@ -26,7 +26,7 @@
       toShelf ? shelf() : home();
     }, () => alert('The history maps couldn’t load. Connect to the internet and try again.'));
   }
-  function close() { if (!root) return; window.removeEventListener('resize', draw); cancelAnimationFrame(anim); root.remove(); root = null; q = null; cam = null; lit = ''; C.home(); }
+  function close() { if (!root) return; window.removeEventListener('resize', draw); cancelAnimationFrame(anim); root.remove(); root = null; q = null; cam = null; pic = null; lit = ''; C.home(); }
 
   const setY=y=>{yr=+y;D=Y[y];view=0;sel=null;ring=null;bad=null;aim=null};
   const Zs=()=>D.z.filter(z=>!z.x),by=n=>[...Zs(),...D.t].find(a=>a.n===n),el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const i in a)e.setAttribute(i,a[i]);p&&p.appendChild(e);return e};
@@ -39,13 +39,26 @@
   // fit: a box widened to the screen's shape, no wider than the whole map and never outside it.
   const MAXZOOM = 12, still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   function fit(b, whole) {
-    const r = S.getBoundingClientRect(), a = r.width / r.height || 1, w = Math.max(b[2], b[3] * a), f = (W, x = b[0] + b[2] / 2, y = b[1] + b[3] / 2) => [x - W / 2, y - W / a / 2, W, W / a];
+    const r = rect(), a = r.width / r.height || 1, w = Math.max(b[2], b[3] * a), f = (W, x = b[0] + b[2] / 2, y = b[1] + b[3] / 2) => [x - W / 2, y - W / a / 2, W, W / a];
     if (whole) return f(w);
     const o = fit(D.v[0][1], 1), c = f(Math.min(o[2], Math.max(o[2] / MAXZOOM, w)));
     for (const i of [0, 1]) c[i] = Math.min(Math.max(c[i], o[i]), o[i] + o[i + 2] - c[i + 2]);
     return c;
   }
-  const look = b => { cam = b; S.setAttribute('viewBox', b.map(x => x.toFixed(2)).join(' ')); };
+  // Redrawing the coasts on every frame is rough on an iPad. So while the map moves, the picture already drawn is slid and scaled as one piece,
+  // and it is drawn afresh only at rest, or when the move runs off its edge or blows it up too far. The drawing is EXTRA times the size of the window on it.
+  const EXTRA = 1.5, rect = () => $('map').getBoundingClientRect();
+  let pic = null, hands = 0;
+  const spotAt = e => { const r = rect(); return { x: cam[0] + (e.clientX - r.left) / r.width * cam[2], y: cam[1] + (e.clientY - r.top) / r.height * cam[3] }; };
+  function look(b, moving) {
+    const out = cam && b[2] > cam[2], grow = (b, f) => [b[0] - b[2] * (f - 1) / 2, b[1] - b[3] * (f - 1) / 2, b[2] * f, b[3] * f];
+    cam = b;
+    const big = pic && grow(pic, EXTRA), fits = big && b[0] >= big[0] && b[1] >= big[1] && b[0] + b[2] <= big[0] + big[2] && b[1] + b[3] <= big[1] + big[3];
+    if (!moving || !fits || pic[2] / b[2] > 2.6) { pic = moving && out ? grow(b, 1.6) : b; S.setAttribute('viewBox', grow(pic, EXTRA).map(x => x.toFixed(2)).join(' ')); }
+    root.classList.toggle('moving', !!moving);
+    const u = rect().width / b[2];
+    S.style.transform = moving ? `translate(${((pic[0] + pic[2] / 2 - b[0] - b[2] / 2) * u).toFixed(2)}px,${((pic[1] + pic[3] / 2 - b[1] - b[3] / 2) * u).toFixed(2)}px) scale(${(pic[2] / b[2]).toFixed(4)})` : '';
+  }
   function glide(to) {
     cancelAnimationFrame(anim); root.classList.remove('go');
     if (!cam || still() || cam.every((x, i) => Math.abs(x - to[i]) < to[2] / 200)) return look(to);
@@ -54,7 +67,7 @@
     const f = now => {
       const t = Math.min(1, Math.max(0, (now - t0) / GLIDE)), e = t * t * (3 - 2 * t), w = from[2] * Math.exp(g * e), m = Math.abs(g) < .01 ? e : (w - from[2]) / (to[2] - from[2]);
       if (!root) return;
-      look(t === 1 ? to : [A[0] + (B[0] - A[0]) * m - w / 2, A[1] + (B[1] - A[1]) * m - w * to[3] / to[2] / 2, w, w * to[3] / to[2]]);
+      look(t === 1 ? to : [A[0] + (B[0] - A[0]) * m - w / 2, A[1] + (B[1] - A[1]) * m - w * to[3] / to[2] / 2, w, w * to[3] / to[2]], t < 1);
       t < 1 ? anim = requestAnimationFrame(f) : root.classList.remove('go');
     };
     anim = requestAnimationFrame(f);
@@ -76,31 +89,35 @@
   function move(f, x, y, dx = 0, dy = 0) {
     cancelAnimationFrame(anim); root.classList.remove('go');
     const o = fit(D.v[0][1], 1)[2], w = Math.min(o, Math.max(o / MAXZOOM, cam[2] / f)), z = w / cam[2];
-    aim = fit([x - (x - cam[0]) * z - dx, y - (y - cam[1]) * z - dy, w, cam[3] * z]); cam0 = aim; look(aim);
-    clearTimeout(move.t); move.t = setTimeout(() => root && draw(), 90); // sizes of names and dots catch up when the hand rests
+    aim = fit([x - (x - cam[0]) * z - dx, y - (y - cam[1]) * z - dy, w, cam[3] * z]); cam0 = aim; look(aim, true);
+    const size = rect().width / cam[2] / k; root.classList.toggle('go', size > 1.35 || size < .74); // names far from their right size fade until the map rests
+    rest();
   }
+  // Once the hand is off the map, it is drawn sharp again, with names and dots at their usual sizes.
+  function rest() { clearTimeout(rest.t); rest.t = setTimeout(() => { if (root) hands ? rest() : draw(); }, 140); }
   let dragged = false;
   function gestures() {
-    const P = new Map(), at = e => new DOMPoint(e.clientX, e.clientY).matrixTransform(S.getScreenCTM().inverse());
+    const P = new Map(), lift = e => { P.delete(e.pointerId); hands = P.size; };
+    hands = 0;
     const sum = () => { const p = [...P.values()], x = p.reduce((a, b) => a + b.x, 0) / p.length, y = p.reduce((a, b) => a + b.y, 0) / p.length; return { x, y, d: p.length > 1 ? Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y) : 0 }; };
-    S.addEventListener('pointerdown', e => { if (!P.size) dragged = false; P.set(e.pointerId, { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY }); if (P.size > 1) dragged = true; });
+    S.addEventListener('pointerdown', e => { if (!P.size) dragged = false; P.set(e.pointerId, { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY }); hands = P.size; if (P.size > 1) dragged = true; });
     S.addEventListener('pointermove', e => {
       const p = P.get(e.pointerId); if (!p) return;
       if (!dragged && Math.hypot(e.clientX - p.x0, e.clientY - p.y0) < 8) return;
       if (!dragged) { dragged = true; p.x = e.clientX; p.y = e.clientY; }
       if (!S.hasPointerCapture(e.pointerId)) try { S.setPointerCapture(e.pointerId); } catch (x) {}
-      const a = sum(); p.x = e.clientX; p.y = e.clientY; const b = sum(), c = at({ clientX: a.x, clientY: a.y }), u = cam[2] / S.getBoundingClientRect().width;
+      const a = sum(); p.x = e.clientX; p.y = e.clientY; const b = sum(), c = spotAt({ clientX: a.x, clientY: a.y }), u = cam[2] / rect().width;
       move(a.d && b.d ? b.d / a.d : 1, c.x, c.y, (b.x - a.x) * u, (b.y - a.y) * u);
     });
-    for (const t of ['pointerup', 'pointercancel']) S.addEventListener(t, e => P.delete(e.pointerId));
-    S.addEventListener('pointerleave', e => { if (!S.hasPointerCapture(e.pointerId)) P.delete(e.pointerId); });
-    S.addEventListener('wheel', e => { e.preventDefault(); const c = at(e); move(Math.exp(-Math.max(-60, Math.min(60, e.deltaY)) * (e.ctrlKey ? .012 : .004)), c.x, c.y); }, { passive: false });
+    for (const t of ['pointerup', 'pointercancel']) S.addEventListener(t, lift);
+    S.addEventListener('pointerleave', e => { if (!S.hasPointerCapture(e.pointerId)) lift(e); });
+    S.addEventListener('wheel', e => { e.preventDefault(); const c = spotAt(e); move(Math.exp(-Math.max(-60, Math.min(60, e.deltaY)) * (e.ctrlKey ? .012 : .004)), c.x, c.y); }, { passive: false });
     const step = f => { const b = cam0, w = b[2] / f, h = b[3] / f; aim = fit([b[0] + (b[2] - w) / 2, b[1] + (b[3] - h) / 2, w, h]); draw(); };
     $('in').onclick = () => step(1.7); $('out').onclick = () => step(1 / 1.7);
   }
 
   const shown=a=>a.v.some(i=>fit(D.v[i][1],1)[2]>=cam0[2]*.98);
-  function draw(){const r=S.getBoundingClientRect();cam0=fit(aim||D.v[view][1]);glide(cam0);k=r.width/cam0[2]||1;
+  function draw(){const r=rect();cam0=fit(aim||D.v[view][1]);glide(cam0);k=r.width/cam0[2]||1;
    const ph=r.width<560;$('vw').innerHTML='';D.v.forEach((x,i)=>{const b=document.createElement('button');b.textContent=x[0];b.setAttribute('aria-pressed',view===i&&!aim);b.onclick=()=>{view=i;aim=null;draw()};$('vw').appendChild(b)});S.querySelectorAll('pattern').forEach(p=>p.setAttribute('patternTransform','rotate(45) scale('+3/k+')'));
    $('l1').setAttribute('stroke-width',1.6/k);$('l2').setAttribute('stroke-width',.5/k);$('lk').setAttribute('stroke-width',.4/k);
    for(const g of['zones','towns','lab','hl','fx'])$(g).innerHTML='';
@@ -115,7 +132,7 @@
     if(names){const e=el('text',{class:'tn',x:t.x+(t.left?-1:1)*(on?22:t.e?11:8)/k,y:t.y+(4+(t.dy||0))/k,'font-size':(ph?11:12.5)/k,'stroke-width':3/k,'text-anchor':t.left?'end':'start',opacity},$('lab'));e.textContent=t.s||t.n}}
    if(names)for(const z of Zs())if(show(z)||sel===z.n||bad===z.n){const f=(z.s?ph?9.5:13:ph?13:18)/k,L=(z.s||z.n).split('|'),e=el('text',{class:'zn',x:z.l[0],y:z.l[1],'font-size':f,'stroke-width':3.5/k,opacity:dim(z.n)},$('lab'));L.forEach((t,i)=>{el('tspan',{x:z.l[0],dy:i?f:0},e).textContent=t})}
    const kept=[],lb=n=>n?(by(n).s||n).replace('|',''):0,top=e=>(e.textContent===lb(sel))*2+(e.textContent===lb(bad));for(const e of [...$('lab').querySelectorAll('text')].sort((a,b)=>top(b)-top(a)||(b.classList.contains('zn')-a.classList.contains('zn')))){const b=e.getBBox(),p=1/k;if(kept.some(c=>b.x+p<c.x+c.width&&c.x+p<b.x+b.width&&b.y+p*2<c.y+c.height&&c.y+p*2<b.y+b.height))e.remove();else kept.push(b)}}
-  function hit(e,kind,ev){const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(S.getScreenCTM().inverse());let b=null,bd=22/k;
+  function hit(e,kind,ev){const at=spotAt(e),p=new DOMPoint(at.x,at.y);let b=null,bd=22/k;
    if(kind!=='zone')for(const t of D.t){if(!shown(t)||(kind==='town'&&!t.e!==!ev))continue;const d=Math.hypot(t.x-p.x,t.y-p.y);if(d<bd){bd=d;b=t}}if(b||kind==='town')return b;
    const ps=[...$('zones').children];let i=0;const own=D.z.flatMap(z=>z.d.map(()=>z));for(i=ps.length-1;i>=0;i--)if(ps[i].isPointInFill(p))return own[i].b&&!q?own[i]:own[i].x?'land':own[i];
    if(!$('l1').isPointInFill(p))return 'sea';return 'land'}
@@ -249,7 +266,7 @@
       side(head + when + `<h1>${title}</h1><form class="typed" autocomplete="off"><input id="sna-ans" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Type the name" aria-label="Type the name"><button class="p">Check</button></form><p class="fine"><button class="link" id="sna-idk">I don’t know</button></p>` + next('', 1)); wire();
       const inp = $('ans'); setTimeout(() => inp.isConnected && inp.focus(), 50);
       $('side').querySelector('form').onsubmit = e => { e.preventDefault(); const v = inp.value.trim(); if (v) { const m = C.matchNames(v, names(u), like.filter(x => !x.d === !a.d).map(x => x.n)); end(m.ok, v, m); } };
-      $('idk').onclick = () => { s.idk = true; end(false, ''); };
+      $('idk').onclick = () => end(false, '');
       return;
     }
     const o = sh([a, ...sh(like).sort((x, y) => (last(y) === last(a)) - (last(x) === last(a))).slice(0, C.kid() ? 1 : 3)]);
@@ -274,7 +291,8 @@
     q.done = 1; if (s.k === 'find') { sel = u; bad = ok ? null : got; aim = ok ? near(u) : near(u, got); } draw();
     const body = s.k === 'year' ? `<h2>${s.y}</h2><p>${D.w}</p>` : s.k === 'who' ? chgHTML(chgOf(u)) + `<p class="fine">The map now shows ${s.y}.</p>` : card(u);
     const not = s.k === 'find' ? `That’s ${the(got)}${esc(got)}. ${by(u).d ? 'The right place is outlined in green.' : 'The right place has the red ring.'}` : !got ? `This is ${the(u)}${esc(u)}.` : `Not ${the(got)}${esc(got)}.`;
-    // After "I don't know", the name is typed once before moving on.
+    // A land or town whose name was wrong, or not known, is typed once before moving on.
+    s.idk = !ok && s.k === 'name' && !by(u).e && (!got || !C.kid());
     const copy = s.idk ? `<form class="typed"><label for="sna-ans">Type it to remember it:</label><input id="sna-ans" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="${esc(u)}"><button>Check</button></form>` : '';
     side(bar() + `<p class="${ok ? 'ok' : 'no'}">${ok ? 'Right.' + (m && !m.exact ? ` <span class="fine">(spelled ${esc(u)})</span>` : '') : not}</p>` + copy
       + won.map(a => `<p class="ok">${a.place ? 'You won an object!' : 'You finished the whole map!'}</p>` + artCard(a)).join('') + body + (won.length || skills(u).length < 2 ? '' : prog(u)) + next('Next', s.idk));

@@ -98,7 +98,7 @@
     if (!r || map.region === r || !GEOS[r]) return;
     window.GEO = GEOS[r]; map.region = r; map.setGeo(GEO);
   }
-  const idkCount = {}; // "I don't know" per player and place, this sitting only
+  const missCount = {}; // names not known or got wrong, per player and place, this sitting only
   const inSpot = () => SPOTS.some(x => x.id === homeRegion());
   const homeRegion = () => (player && player.region && GEOS[player.region]) ? player.region : 'na';
   const here = it => it.region === map.region;
@@ -1098,11 +1098,7 @@
       const m = check(v);
       answer(it, skill, m.ok, null, v, m);
     };
-    $('#idk').onclick = () => {
-      // "I don't know" is counted per place in this sitting (not saved); from the third time on, the answer is typed three times.
-      const k = player.name + '|' + it.id; idkCount[k] = (idkCount[k] || 0) + 1;
-      s.idk = idkCount[k] > 2 ? 3 : 1; answer(it, skill, false, null, '');
-    };
+    $('#idk').onclick = () => answer(it, skill, false, null, '');
   }
 
   // ---------- typed answers: forgiving about accents, case, "St." and small typos ----------
@@ -1192,6 +1188,8 @@
   }
   function answer(it, skill, ok, tappedId, given, m) {
     const s = round.steps[round.i];
+    // A name that was wrong, or not known, is typed once before moving on; from the third time in a sitting, three times. Children only after "I don't know".
+    if (!ok && given != null && !tappedId && (!given || !kid())) { const k = player.name + '|' + it.id; missCount[k] = (missCount[k] || 0) + 1; s.idk = missCount[k] > 2 ? 3 : 1; }
     const secs = (Date.now() - s.t0) / 1000;
     const grade = !ok ? 1 : (m && !m.exact) ? 2 : (s.mode === 'pick' || secs > 12) ? 3 : 4;
     const got = tally(it, skill, ok, s.first && grade === 4 ? 3 : grade, s);
@@ -1219,7 +1217,6 @@
       : `<p class="verdict no">${tapped ? `That’s ${esc(tapped.name)}. ` : given ? `Not ${esc(given)}. ` : ''}This is <b>${esc(skill === 'capital' ? it.cap : it.name)}</b>${skill === 'capital' ? `${sayWord(it.cap, it.region)}, the capital of ${esc(it.name)}` : ''}.</p>`;
     const cheer = kid() && ok && STREAK[round.streak] ? mapotaurSays(STREAK[round.streak]) : '';
     const card = got ? `<div class="newcard"><p class="eyebrow">New animal card!</p>${animalTile(got, { big: true })}</div>` : '';
-    // After "I don't know", the player types the answer once before moving on, to fix it and its spelling in mind.
     const copy = copyHTML(s, skill === 'capital' ? it.cap : it.name);
     show(`${progressBar()}${head}${cheer}${card}${copy}${factCard(it, { brief: !ok })}<button class="btn primary big" id="next"${s.idk ? ' hidden' : ''}>Next</button>`);
     if (kid() && ok) confetti();
@@ -2157,7 +2154,7 @@
   });
 
   HistEras.init({
-    map, show, esc, sayText, sayWord, useRegion, home: renderHome, shuffle, pickLine, mapotaurSays, kid, age, panel: () => panel,
+    map, show, esc, matchNames, sayText, sayWord, useRegion, home: renderHome, shuffle, pickLine, mapotaurSays, kid, age, panel: () => panel,
     player: () => player, topics: () => renderTopics(null), starHTML: names => celebrate(names), setScreen: s => { screen = s; },
   });
 

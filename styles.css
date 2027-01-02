@@ -866,8 +866,8 @@ body:not([data-look="kid"]) .ledger .topic { background: none; border: 0; border
   --s-line: #b9ad97; --s-dim: #6a5d4c; --s-card: #fffdf6; --s-red: #8e3b26; --s-ok: #3c6b3a; }
 [data-theme="night"] #shift { background: #14233d; color: #f0e4c6; --s-line: #3b5377; --s-dim: #bccadd; --s-card: #1c2f50; --s-red: #f0944a; --s-ok: #93cf9b; }
 #shift * { box-sizing: border-box; }
-#sna-map { flex: 1; min-width: 0; min-height: 0; position: relative; background: #c3d6e2; }
-#sna-map svg { width: 100%; height: 100%; display: block; touch-action: none; user-select: none; -webkit-user-select: none; }
+#sna-map { flex: 1; min-width: 0; min-height: 0; position: relative; overflow: hidden; background: #c3d6e2; }
+#sna-map svg { position: absolute; left: -25%; top: -25%; width: 150%; height: 150%; display: block; touch-action: none; user-select: none; -webkit-user-select: none; }
 [data-theme="night"] #sna-map svg { filter: brightness(.8); }
 [data-theme="night"] #sna-map { background: #9cabb5; }
 #sna-side { width: 380px; padding: 18px 24px 28px; overflow: auto; -webkit-overflow-scrolling: touch; border-left: 1px solid var(--s-line); }
@@ -928,6 +928,7 @@ body:not([data-look="kid"]) .ledger .topic { background: none; border: 0; border
 #shift .zoom { position: absolute; right: 12px; bottom: 12px; display: grid; gap: 6px; }
 #shift .zoom button { width: 44px; padding: 0; font-size: 24px; line-height: 1; }
 #sna-lab { transition: opacity .25s; }
+#shift.moving #sna-s { will-change: transform; }
 #shift.go #sna-lab { opacity: 0; transition-duration: .1s; }
 #sna-hl .edge { stroke-width: var(--w); }
 #sna-fx .spot { transform-box: fill-box; transform-origin: center; }
