@@ -597,6 +597,7 @@
       ${nDays ? `<p class="daysline">You have practiced ${esc(placeName)} on <b>${nDays} day${nDays === 1 ? '' : 's'}</b>${player.days[homeRegion()].includes(today) ? ', today included' : ''}.</p>` : ''}
       <button class="btn primary big" id="go-daily">${doneToday ? 'Another round' : 'Today’s round'}<span class="sub">${roundNote}</span></button>
       ${roundupReady() || coldReady() ? `<div class="grid2">${roundupReady() ? `<button class="btn tile wide" id="go-roundup"><b>Daily roundup</b><span>${roundupReady()} missed or due places, from all your maps</span></button>` : ''}${coldReady() ? `<button class="btn tile wide" id="go-cold"><b>Cold check</b><span>${coldReady()} places you haven’t seen in weeks: what stuck?</span></button>` : ''}</div>` : ''}
+      ${homeRegion() === 'grc' ? `<div class="grid2"><button class="btn tile wide" id="go-persia"><b>The Persian Wars</b><span>${Persia.due(player) ? `${Persia.due(player)} due for review` : 'Five maps of the war with Persia, 499–449 BC'}</span></button></div>` : ''}
       <div class="tabs3">${tabHTML('go-topics', 'tabmaps', 'Maps')}${hasHist ? tabHTML('go-hist', 'tabhist', 'History') : ''}${tabHTML('go-arts', 'tabcoll', 'Collection')}</div>
       ${spotsHTML()}
       ${regionsHTML()}
@@ -612,6 +613,7 @@
     if ($('#go-cover')) $('#go-cover').onclick = renderAreas;
     if ($('#go-plate')) { $('#go-plate').onclick = renderAreas; paintPlate(); inkGrain(); }
     if ($('#go-hist')) $('#go-hist').onclick = () => HistWorld.explore();
+    if ($('#go-persia')) $('#go-persia').onclick = () => Persia.open();
     if ($('#go-zoo')) $('#go-zoo').onclick = renderZoo;
     if ($('#go-arts')) $('#go-arts').onclick = Artifacts.render;
     $('#go-settings').onclick = renderSettings;
@@ -624,7 +626,7 @@
   const dueOn = r => Object.entries(player.cards).filter(([k, c]) => ITEMS[k.split('|')[0]] && ITEMS[k.split('|')[0]].region === r && c.due <= Date.now()).length;
   // A small number beside a Spotlight: how much is due for review there.
   const spotsHTML = () => `<div class="spots">${[['modern', 'Modern', ['cal']], ['historical', 'Historical', ['grc', 'shift']]].map(([piece, name, ids]) =>
-    `<div role="group" aria-label="Spotlights: ${name}">${pressImg(piece, '')}${ids.map(id => { const n = id === 'shift' ? Shift.due(player) : dueOn(id); return `<button type="button" ${id === 'shift' ? 'data-shift' : `data-r="${id}"`} aria-label="${id === 'shift' ? 'Shifting North America' : esc(SPOTS.find(x => x.id === id).name)}${n ? `, ${n} due for review` : ''}">${n ? `<span class="due">${n}</span>` : ''}</button>`; }).join('')}</div>`).join('')}</div>`;
+    `<div role="group" aria-label="Spotlights: ${name}">${pressImg(piece, '')}${ids.map(id => { const n = id === 'shift' ? Shift.due(player) : dueOn(id) + (id === 'grc' ? Persia.due(player) : 0); return `<button type="button" ${id === 'shift' ? 'data-shift' : `data-r="${id}"`} aria-label="${id === 'shift' ? 'Shifting North America' : esc(SPOTS.find(x => x.id === id).name)}${n ? `, ${n} due for review` : ''}">${n ? `<span class="due">${n}</span>` : ''}</button>`; }).join('')}</div>`).join('')}</div>`;
   // The seven main maps, one tap each, with what is due on the others.
   const regionsHTML = () => `<div class="regs" role="group" aria-label="Regions">${pressImg('regions', '')}${REGIONS.map(r => { const on = r.id === homeRegion(), n = on ? 0 : dueOn(r.id); return `<button type="button" data-r="${r.id}" aria-pressed="${on}" aria-label="${esc(r.name)}${n ? `, ${n} due for review` : ''}">${n ? `<span class="due">${n}</span>` : ''}</button>`; }).join('')}</div>`;
   function bindAreas() {
@@ -2161,7 +2163,7 @@
   // ---------- start ----------
   panel.addEventListener('click', e => { if (e.target.closest('[data-leave]')) $('#brand').onclick(); });
   panel.addEventListener('click', e => { if (e.target.closest('[data-artifacts]')) Artifacts.render(); });
-  Shift.init({ esc, kid, shuffle, roundSize, askMode, matchNames, player: () => player, home: renderHome, setScreen: s => { screen = s; } });
+  for (const s of [Shift, Persia]) s.init({ esc, kid, shuffle, roundSize, askMode, matchNames, player: () => player, home: renderHome, setScreen: s => { screen = s; } });
   if (window.Artifacts) Artifacts.init({ map, show, esc, kid, panel: () => panel, player: () => player, home: renderHome, setScreen: s => { screen = s; } });
   $('#who-chip').onclick = () => { if (screen === 'quiz' && round && !confirm('Leave this round?')) return; renderWho(); };
   $('#brand').onclick = () => { if (!player) return; if (screen === 'quiz' && round && round.i > 0 && !confirm('Leave this round?')) return; if (speed) clearInterval(speed.timer); speed = null; renderHome(); };

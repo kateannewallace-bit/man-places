@@ -63,11 +63,11 @@
       <div class="crumbs"><button class="link" id="a-home">‹ Home</button></div>
       <h1 class="screen-title">Artifacts</h1>
       <p class="fine">Master the history questions about a country in one era to win a real object from that time and place. Once won, it stays yours. ${count(p)} of ${total()} so far.</p>
-      ${window.Shift ? `<button class="btn" id="a-shift" type="button">Shifting North America has its own objects: ${Shift.won(p)} won</button>` : ''}
+      ${window.Shift ? `<button class="btn" id="a-shift" type="button">Shifting North America has its own objects: ${Shift.won(p)} won</button>${p.look === 'kid' ? '' : `<button class="btn" id="a-persia" type="button">The Persian Wars has its own objects: ${Persia.won(p)} won</button>`}` : ''}
       <div id="a-open"></div>
       ${groups.map(([name, list]) => `<h2 class="zh">${C.esc(name)}</h2><div class="zoo arts">${list.map(tile).join('')}</div>`).join('')}`);
     document.getElementById('a-home').onclick = C.home;
-    if (window.Shift) document.getElementById('a-shift').onclick = () => Shift.open(true);
+    if (window.Shift) { document.getElementById('a-shift').onclick = () => Shift.open(true); const b = document.getElementById('a-persia'); if (b) b.onclick = () => Persia.open(true); }
     C.panel().querySelectorAll('.art-tile').forEach(b => b.onclick = () => {
       const box = document.getElementById('a-open');
       box.innerHTML = `${card(byId(b.dataset.id))}<button class="btn" id="a-close" type="button">Close</button>`;

@@ -104,9 +104,9 @@
     out.roundup = [a.roundup, b.roundup].filter(Boolean).sort().pop();
     out.cold = [...new Map([...(a.cold || []), ...(b.cold || [])].map(c => [c.at, c])).values()].sort((x, y) => x.at - y.at).slice(-24);
     out.arts = Object.assign({}, b.arts, a.arts); // artifacts won on either device
-    // Shifting North America: everything met and won on either device (d is how version 194 kept it).
-    if (a.shift || b.shift) {
-      const A = a.shift || {}, B = b.shift || {}, d = out.shift = { d: {}, w: Object.assign({}, B.w, A.w), s: Object.assign({}, B.s, A.s) };
+    // Shifting North America and The Persian Wars: everything met and won on either device (d is how version 194 kept it).
+    for (const key of ['shift', 'persia']) if (a[key] || b[key]) {
+      const A = a[key] || {}, B = b[key] || {}, d = out[key] = { d: {}, w: Object.assign({}, B.w, A.w), s: Object.assign({}, B.s, A.s) };
       for (const k of new Set([...Object.keys(A.d || {}), ...Object.keys(B.d || {})])) {
         const x = (A.d || {})[k] || {}, y = (B.d || {})[k] || {}, both = t => [...new Set([...(x[t] || []), ...(y[t] || [])])].sort();
         d.d[k] = { find: both('find'), name: both('name') };

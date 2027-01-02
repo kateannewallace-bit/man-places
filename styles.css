@@ -593,6 +593,7 @@ body:not([data-look="kid"]) .homeh ~ .daysline { font-family: var(--serif); text
 :is([data-theme="night"] body:not([data-look="kid"]), [data-theme="day"] body:not([data-look="kid"]):has(.spread.printed)) .spread.printed #go-topics { --block: var(--p-topics) 0 0 / 100% auto no-repeat; }
 :is([data-theme="night"] body:not([data-look="kid"]), [data-theme="day"] body:not([data-look="kid"]):has(.spread.printed)) .spread.printed #go-cold { --block: var(--p-cold) 0 0 / 100% auto no-repeat; }
 :is([data-theme="night"] body:not([data-look="kid"]), [data-theme="day"] body:not([data-look="kid"]):has(.spread.printed)) .spread.printed #go-roundup { --block: var(--p-roundup) 0 0 / 100% auto no-repeat; }
+:is([data-theme="night"] body:not([data-look="kid"]), [data-theme="day"] body:not([data-look="kid"]):has(.spread.printed)) .spread.printed #go-persia { --block: url("img/press/grc-persian.jpg") 0 0 / 100% auto no-repeat; }
 :is([data-theme="night"] body:not([data-look="kid"]), [data-theme="day"] body:not([data-look="kid"]):has(.spread.printed)) .spread.printed #go-explore { --block: var(--p-map) 0 0 / 100% auto no-repeat; }
 :is([data-theme="night"] body:not([data-look="kid"]), [data-theme="day"] body:not([data-look="kid"]):has(.spread.printed)) .spread.printed #go-explore.wide { --block: var(--p-mapwide) 0 0 / 100% auto no-repeat; }
 :is([data-theme="night"] body:not([data-look="kid"]), [data-theme="day"] body:not([data-look="kid"]):has(.spread.printed)) .spread.printed #go-hist { --block: var(--p-history) 0 0 / 100% auto no-repeat; }
@@ -946,3 +947,27 @@ body:not([data-look="kid"]) .ledger .topic { background: none; border: 0; border
 .regs button:focus-visible { outline: 3px solid #a8453f; outline-offset: -2px; }
 .regs .due { position: absolute; right: 7px; top: 50%; transform: translateY(-50%); min-width: 24px; padding: 4px 6px; background: #2a2220; color: #f2ebd5; font: 700 13px/1.2 var(--gill, sans-serif); text-align: center; }
 @media (min-width: 700px) and (orientation: portrait) { .spread.printed.front { min-height: calc(100dvh - 120px); align-content: center; } }
+/* The Persian Wars (js/persia.js): tappable names, the box they open, "why there" */
+#shift button.lk { display: inline; min-height: 0; padding: 0; border: 0; border-bottom: 2px dotted var(--s-dim); background: none; font: inherit; color: var(--s-ok); }
+#shift .why { background: #efe5cd; padding: 11px 13px; }
+[data-theme="night"] #shift .why { background: #1c2f50; }
+#shift .part { border-bottom: 1px solid var(--s-line); padding-bottom: 12px; }
+#shift .say { color: var(--s-dim); }
+#shift .say small { font-size: 14px; }
+#shift h1 .say, #shift h2 .say { display: block; font-size: 18px; margin: 3px 0 4px; }
+#shift .yl b.two { font-size: 21px; line-height: 1.1; }
+#shift .yl b.two small { display: block; font: 14px/1.3 Avenir, Helvetica, Arial, sans-serif; text-shadow: none; color: var(--s-dim); margin-top: 3px; }
+#shift .key svg { width: 32px; height: 12px; margin-right: 5px; vertical-align: -1px; }
+#per-pop { position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center; padding: 18px; background: rgba(20, 18, 16, .5); }
+#per-pop > div { width: 440px; max-width: 100%; max-height: 92%; overflow: auto; padding: 22px 24px; background: #faf5ea; border: 1px solid var(--s-dim); }
+[data-theme="night"] #per-pop > div { background: #14233d; }
+#per-pop figure { margin: 0 0 14px; }
+#per-pop img { display: block; height: 210px; max-width: 100%; object-fit: contain; object-position: left; margin-bottom: 6px; }
+@media (max-width: 760px) { #per-pop img { height: 160px; } }
+#per-strip { display: none; }
+@media (max-width: 760px) {
+  #per-strip { display: flex; gap: 6px; padding: 6px 8px; border-top: 1px solid var(--s-line); }
+  #shift #per-strip .views { position: static; flex: 1; min-width: 0; overflow-x: auto; }
+  #per-strip .views button { white-space: nowrap; flex: none; }
+  #shift #per-strip .zoom { position: static; display: flex; }
+}
