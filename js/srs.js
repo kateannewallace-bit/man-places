@@ -101,6 +101,7 @@
     // Places mixed up: the newer record of each pair. Cold checks: every one, in order.
     out.mix = Object.assign({}, a.mix);
     for (const k in b.mix || {}) if (!out.mix[k] || (b.mix[k].at || 0) > (out.mix[k].at || 0)) out.mix[k] = b.mix[k];
+    out.roundup = [a.roundup, b.roundup].filter(Boolean).sort().pop();
     out.cold = [...new Map([...(a.cold || []), ...(b.cold || [])].map(c => [c.at, c])).values()].sort((x, y) => x.at - y.at).slice(-24);
     out.arts = Object.assign({}, b.arts, a.arts); // artifacts won on either device
     out.updatedAt = Math.max(a.updatedAt || 0, b.updatedAt || 0);

@@ -579,6 +579,7 @@
       ${kid() ? '' : '</div><div class="acts">'}
       <h2 class="homeh"><span>Practice</span></h2>
       ${nDays ? `<p class="daysline">You have practiced ${esc(placeName)} on <b>${nDays} day${nDays === 1 ? '' : 's'}</b>${player.days[homeRegion()].includes(today) ? ', today included' : ''}.</p>` : ''}
+      ${roundupReady() ? `<div class="grid2"><button class="btn tile wide" id="go-roundup"><b>Daily roundup</b><span>${roundupReady()} missed or due places, from all your maps</span></button></div>` : ''}
       <button class="btn primary big" id="go-daily">${doneToday ? 'Another round' : 'Today’s round'}<span class="sub">${esc(placeName)} · ${roundSize()} questions${due ? ` · ${due} due for review` : ''}${player.off && Object.values(player.off).some(Boolean) ? ' · some topics off' : ''}</span></button>
       <div class="grid2"><button class="btn tile wide" id="go-topics"><b>Topics</b><span>Practice one thing, like rivers or capitals</span></button>${coldReady() ? `<button class="btn tile wide" id="go-cold"><b>Cold check</b><span>${coldReady()} places you haven’t seen in weeks: what stuck?</span></button>` : ''}</div>
       <h2 class="homeh"><span>Explore</span></h2>
@@ -598,6 +599,7 @@
     map.fitAll(true);
     panel.querySelectorAll('.places [data-r]').forEach(b => b.onclick = () => { player.region = b.dataset.r; SRS.touch(player); renderHome(); });
     $('#go-daily').onclick = () => startRound(null);
+    if ($('#go-roundup')) $('#go-roundup').onclick = startRoundup;
     $('#go-topics').onclick = () => renderTopics(null);
     if ($('#go-cold')) $('#go-cold').onclick = startCold;
     $('#go-explore').onclick = renderExplore;
@@ -739,7 +741,7 @@
   // The home screen as printed matter: a cover and panels for every area, in inks sampled from Imperial Airways timetables of 1930-39,
   // drawn outside the game (~/Claude code/man-places-press, to_game.sh) and kept in img/press. Names and headings are in the pictures; counts, days and dates are live text on top of them.
   // The printed look goes on (class "printed") only once all of an area's pictures are here, so without them the older look shows.
-  const PRESS = ['cover', 'contents', 'round', 'again', 'topics', 'cold', 'map', 'mapwide', 'history', 'artifacts'], pressed = {};
+  const PRESS = ['cover', 'contents', 'round', 'again', 'topics', 'cold', 'map', 'mapwide', 'history', 'artifacts', 'roundup'], pressed = {};
   const pressFile = (area, piece) => `img/press/${area}-${piece}.jpg`;
   function pressHTML() {
     const r = REGIONS.concat(SPOTS).find(x => x.id === homeRegion());
@@ -1360,7 +1362,41 @@
     player.cold = (player.cold || []).concat({ at: Date.now(), day: SRS.dayKey(), right: r.right, of }).slice(-24);
     return `<p>After three weeks or more, <b>${r.right} of ${of}</b> had stayed with you.${past ? ` Last time it was ${past.right} of ${past.of}.` : ''} The next cold check is in a month.</p>`;
   }
-  const WHY = { warm: 'One that got away', pair: 'Now the other one', cold: 'Cold check' };
+  // The daily roundup: once a day, places that were missed or are due for review, mixed together from every modern map.
+  // Ancient Greece is left out: history is kept apart from the modern maps (Katie, 2027-01-01).
+  const ROUNDUP_SKIP = new Set(['grc']), ROUNDUP_MIN = 5;
+  function roundupPool(now = Date.now()) {
+    const today = SRS.dayKey(now), best = {};
+    for (const k in player.cards) {
+      const [id, sk] = k.split('|'), c = player.cards[k];
+      if (!ITEMS[id] || (sk !== 'where' && sk !== 'name') || itemOff(id) || ROUNDUP_SKIP.has(ITEMS[id].region)) continue;
+      if (!c.last || SRS.dayKey(c.last) === today) continue;
+      const miss = c.ok !== c.last;
+      if (!miss && c.due > now) continue;
+      const q = { card: k, miss, r: SRS.R(c, now) }, old = best[id];
+      if (!old || q.miss - old.miss > 0 || (q.miss === old.miss && q.r < old.r)) best[id] = q;  // one question per place
+    }
+    return Object.values(best).sort((a, b) => b.miss - a.miss || a.r - b.r).slice(0, Math.min(12, roundSize()));
+  }
+  function roundupReady() {
+    if (player.roundup === SRS.dayKey()) return 0;
+    const n = roundupPool().length;
+    return n >= ROUNDUP_MIN ? n : 0;
+  }
+  function startRoundup() {
+    const left = shuffle(roundupPool()), reg = q => ITEMS[q.card.split('|')[0]].region, out = [];
+    // Mixed on purpose: a different map each time where that's possible.
+    while (left.length) {
+      const last = out.length ? reg(out[out.length - 1]) : '', n = {};
+      left.forEach(q => { n[reg(q)] = (n[reg(q)] || 0) + 1; });
+      const pick = left.filter(q => reg(q) !== last).sort((a, b) => n[reg(b)] - n[reg(a)])[0] || left[0];
+      out.push(left.splice(left.indexOf(pick), 1)[0]);
+    }
+    if (!out.length) return renderHome();
+    round = { steps: out.map(q => ({ t: 'q', card: q.card, why: q.miss ? 'warm' : 'due' })), i: 0, right: 0, wrong: 0, asked: 0, focus: null, roundup: true, misses: [], newIds: [], startedAt: Date.now() };
+    screen = 'quiz'; step();
+  }
+  const WHY = { warm: 'One that got away', due: 'Still remember this one?', pair: 'Now the other one', cold: 'Cold check' };
 
   // ----- where on Earth a spot on the map is -----
   // Each map's projection, as tools/build_geo.py, build_spot.py and build_spot_grc.py drew it: center, scale, corner. Oceania is a flat grid; the rest are equal-area.
@@ -1680,6 +1716,7 @@
   function endRound() {
     map.setSkin('');
     const r = round;
+    if (r.roundup) player.roundup = SRS.dayKey();
     const stars = checkStars(), cold = r.cold ? coldLine(r) : '';
     SRS.touch(player);
     map.clearMarks(); map.setLabels(politicalLabels()); map.setCities(cityDots(40)); map.setLayerMode('political'); map.setFocus('');
@@ -1688,14 +1725,16 @@
     const missed = [...new Set(r.misses)].map(id => ITEMS[id].name);
     show(`
       ${kid() ? mapotaurSays(closeLine(r)) : ''}
-      <h1 class="screen-title">${r.cold ? 'Cold check' : kid() ? 'Round done' : 'Done'}</h1>
+      <h1 class="screen-title">${r.cold ? 'Cold check' : r.roundup ? 'Roundup done' : kid() ? 'Round done' : 'Done'}</h1>
       ${r.cold ? '' : `<p class="score"><b>${r.right}</b> of ${total} right${r.newIds.length ? ` · ${r.newIds.length} new place${r.newIds.length > 1 ? 's' : ''}` : ''}</p>`}
       ${cold}
       ${celebrate(stars, checkStars.kept || [])}
       ${kid() && Cast.hasLetters() && player.letterDay !== SRS.dayKey() && Math.random() < 0.5 ? (player.letterDay = SRS.dayKey(), Cast.letter()) : ''}
       ${missed.length ? `<p class="fine">Coming back soon: ${missed.map(esc).join(', ')}</p>` : ''}
-      <button class="btn primary big" id="home">Home</button>`);
+      ${r.roundup ? '<button class="btn primary big" id="onward">On to today’s round</button>' : ''}
+      <button class="btn${r.roundup ? '' : ' primary'} big" id="home">Home</button>`);
     $('#home').onclick = renderHome;
+    if ($('#onward')) $('#onward').onclick = () => startRound(null);
     round = null;
   }
 
