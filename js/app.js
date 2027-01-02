@@ -389,7 +389,7 @@
     if ($('#g-wipe')) $('#g-wipe').onclick = () => { gConfirm = 'wipe'; renderGrownups(); };
     if ($('#g-rm')) $('#g-rm').onclick = () => { gConfirm = 'remove'; renderGrownups(); };
     if ($('#g-wipe-yes')) $('#g-wipe-yes').onclick = () => {
-      Object.assign(player, { cards: {}, stars: {}, speed: {}, seen: {}, arts: {}, daily: null, history: [], days: {} });
+      Object.assign(player, { cards: {}, stars: {}, speed: {}, seen: {}, arts: {}, shift: { d: {}, w: {} }, daily: null, history: [], days: {} });
       gConfirm = null; redo();
     };
     if ($('#g-rm-yes')) $('#g-rm-yes').onclick = () => { player.removed = true; SRS.touchRoster(); gConfirm = null; player = null; renderWho(); };
@@ -570,17 +570,17 @@
     const hasHist = homeRegion() === 'na' || HistWorld.has(homeRegion());
     const chip = (r, spot) => { const on = r.id === homeRegion(), d = on ? 0 : dueIn(r.id);
       return `<button class="chip${on ? ' on' : ''}${spot ? ' spot' : ''}" data-r="${r.id}" aria-pressed="${on}"><span>${esc(r.name)}${d ? ` <span class="badge">${d}</span>` : ''}</span><i class="lead" aria-hidden="true"></i><small>${spot ? '<span class="sp">Spotlight · </span>' : ''}${daysIn(r.id) ? `${daysIn(r.id)} day${daysIn(r.id) === 1 ? '' : 's'}` : 'new'}</small></button>`; };
-    show(`
-      ${kid() ? mapotaurSays(homeLine(due, known)) : ''}
-      ${kid() ? `<h1 class="screen-title">Hello, ${esc(player.name)}</h1>` : `<div class="spread"><div class="cover">${mastHTML()}${pressHTML()}</div><div class="toc"><h2 class="homeh"><span>Contents</span></h2>`}
+    const roundNote = `${esc(placeName)} · ${roundSize()} questions${due ? ` · ${due} due for review` : ''}${player.off && Object.values(player.off).some(Boolean) ? ' · some topics off' : ''}`;
+    if (kid()) show(`
+      ${mapotaurSays(homeLine(due, known))}
+      <h1 class="screen-title">Hello, ${esc(player.name)}</h1>
       <div class="places">
         <div class="chips">${REGIONS.map(r => chip(r, 0)).join('')}<p class="spothead" aria-hidden="true">Spotlight</p>${SPOTS.map(r => chip(r, 1)).join('')}</div>
       </div>
-      ${kid() ? '' : '</div><div class="acts">'}
       <h2 class="homeh"><span>Practice</span></h2>
       ${nDays ? `<p class="daysline">You have practiced ${esc(placeName)} on <b>${nDays} day${nDays === 1 ? '' : 's'}</b>${player.days[homeRegion()].includes(today) ? ', today included' : ''}.</p>` : ''}
       ${roundupReady() ? `<div class="grid2"><button class="btn tile wide" id="go-roundup"><b>Daily roundup</b><span>${roundupReady()} missed or due places, from all your maps</span></button></div>` : ''}
-      <button class="btn primary big" id="go-daily">${doneToday ? 'Another round' : 'Today’s round'}<span class="sub">${esc(placeName)} · ${roundSize()} questions${due ? ` · ${due} due for review` : ''}${player.off && Object.values(player.off).some(Boolean) ? ' · some topics off' : ''}</span></button>
+      <button class="btn primary big" id="go-daily">${doneToday ? 'Another round' : 'Today’s round'}<span class="sub">${roundNote}</span></button>
       <div class="grid2"><button class="btn tile wide" id="go-topics"><b>Topics</b><span>Practice one thing, like rivers or capitals</span></button>${coldReady() ? `<button class="btn tile wide" id="go-cold"><b>Cold check</b><span>${coldReady()} places you haven’t seen in weeks: what stuck?</span></button>` : ''}</div>
       <h2 class="homeh"><span>Explore</span></h2>
       <div class="grid2">
@@ -588,28 +588,57 @@
         ${hasHist ? '<button class="btn tile" id="go-hist"><b>History</b><span>The map through time</span></button>' : ''}
       </div>
       <h2 class="homeh"><span>My collection</span></h2>
-      <div class="grid2">
-        ${!kid() && window.Artifacts && Artifacts.total() ? `<button class="btn tile wide" id="go-arts"><b>Artifacts</b><span>${Artifacts.count(player)} of ${Artifacts.total()} collected</span></button>` : ''}
-        ${kid() ? `<button class="btn tile wide" id="go-zoo"><b>Animal cards</b><span>${allAnimals().filter(k => zoo()[k]).length} of ${allAnimals().length} collected</span></button>` : ''}
-      </div>
+      <div class="grid2"><button class="btn tile wide" id="go-zoo"><b>Animal cards</b><span>${allAnimals().filter(k => zoo()[k]).length} of ${allAnimals().length} collected</span></button></div>
       <p class="stat">${esc(placeName)}: ${known} place${known === 1 ? '' : 's'} met · ${Object.values(ITEMS).filter(it => it.region === homeRegion() && itemMastered(it.id, now)).length} mastered${stars.length ? ` · ${stars.length} ★` : ''}</p>
-      ${kid() ? '' : `<p class="fine dateline">${esc(longDate())} · For ${esc(player.name)}</p>`}
-      <p class="fine"><button class="link" id="go-settings">${grownTitle()}</button> · <button class="link" id="go-who">Switch player</button></p>${kid() ? '' : '</div></div>'}`);
+      <p class="fine"><button class="link" id="go-settings">${grownTitle()}</button> · <button class="link" id="go-who">Switch player</button></p>`);
+    // Grown-ups: the cover (tap it to change maps), today's round, three tabs and the Spotlights. Nothing else.
+    else show(`<div class="spread front"><div class="cover">${mastHTML()}${pressHTML()}</div><div class="acts">
+      <h2 class="homeh"><span>${esc(placeName)}</span></h2>
+      ${nDays ? `<p class="daysline">You have practiced ${esc(placeName)} on <b>${nDays} day${nDays === 1 ? '' : 's'}</b>${player.days[homeRegion()].includes(today) ? ', today included' : ''}.</p>` : ''}
+      <button class="btn primary big" id="go-daily">${doneToday ? 'Another round' : 'Today’s round'}<span class="sub">${roundNote}</span></button>
+      ${roundupReady() || coldReady() ? `<div class="grid2">${roundupReady() ? `<button class="btn tile wide" id="go-roundup"><b>Daily roundup</b><span>${roundupReady()} missed or due places, from all your maps</span></button>` : ''}${coldReady() ? `<button class="btn tile wide" id="go-cold"><b>Cold check</b><span>${coldReady()} places you haven’t seen in weeks: what stuck?</span></button>` : ''}</div>` : ''}
+      <div class="tabs3">${tabHTML('go-topics', 'tabmaps', 'Maps')}${hasHist ? tabHTML('go-hist', 'tabhist', 'History') : ''}${tabHTML('go-arts', 'tabcoll', 'Collection')}</div>
+      ${spotsHTML()}
+      <p class="fine foot"><span>${esc(longDate())} · For ${esc(player.name)}</span><span><button class="link" id="go-settings">${grownTitle()}</button><button class="link" id="go-who">Switch player</button></span></p></div></div>`);
     if (!kid()) pressOn(doneToday > 0);
     map.fitAll(true);
-    panel.querySelectorAll('.places [data-r]').forEach(b => b.onclick = () => { player.region = b.dataset.r; SRS.touch(player); renderHome(); });
+    bindAreas();
     $('#go-daily').onclick = () => startRound(null);
     if ($('#go-roundup')) $('#go-roundup').onclick = startRoundup;
     $('#go-topics').onclick = () => renderTopics(null);
     if ($('#go-cold')) $('#go-cold').onclick = startCold;
-    $('#go-explore').onclick = renderExplore;
-    if ($('#go-cover')) $('#go-cover').onclick = renderExplore;
-    if ($('#go-plate')) { $('#go-plate').onclick = renderExplore; paintPlate(); inkGrain(); }
+    if ($('#go-explore')) $('#go-explore').onclick = renderExplore;
+    if ($('#go-cover')) $('#go-cover').onclick = renderAreas;
+    if ($('#go-plate')) { $('#go-plate').onclick = renderAreas; paintPlate(); inkGrain(); }
     if ($('#go-hist')) $('#go-hist').onclick = () => HistWorld.explore();
     if ($('#go-zoo')) $('#go-zoo').onclick = renderZoo;
     if ($('#go-arts')) $('#go-arts').onclick = Artifacts.render;
     $('#go-settings').onclick = renderSettings;
     $('#go-who').onclick = renderWho;
+  }
+
+  // Printed pieces of the front page (img/press): the name shows in plain type if a picture can't load.
+  const pressImg = (piece, alt) => `<img src="img/press/${homeRegion()}-${piece}.jpg" alt="${esc(alt)}">`;
+  const tabHTML = (id, piece, name) => `<button id="${id}" type="button">${pressImg(piece, name)}</button>`;
+  const spotsHTML = () => `<div class="spots">${[['modern', 'Modern', ['cal']], ['historical', 'Historical', ['grc', 'shift']]].map(([piece, name, ids]) =>
+    `<div role="group" aria-label="Spotlights: ${name}">${pressImg(piece, '')}${ids.map(id => `<button type="button" ${id === 'shift' ? 'data-shift' : `data-r="${id}"`} aria-label="${id === 'shift' ? 'Shifting North America' : esc(SPOTS.find(x => x.id === id).name)}"></button>`).join('')}</div>`).join('')}</div>`;
+  function bindAreas() {
+    panel.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { player.region = b.dataset.r; SRS.touch(player); renderHome(); });
+    panel.querySelectorAll('[data-shift]').forEach(b => b.onclick = () => Shift.open());
+  }
+  // Choose a map: the continents with the days practiced on each, then the Spotlights.
+  function renderAreas() {
+    screen = 'areas';
+    const now = Date.now(), days = r => ((player.days || {})[r] || []).length;
+    const due = r => Object.entries(player.cards).filter(([k, c]) => ITEMS[k.split('|')[0]] && ITEMS[k.split('|')[0]].region === r && c.due <= now).length;
+    show(`<div class="spread areas"><header class="mast"><h1><span>Man,</span> <span>Places</span></h1></header><button class="link back" id="ar-home">‹ Home</button>
+      <h1 class="band">${pressImg('hchoose', 'Choose a Map')}</h1>
+      <div class="places"><div class="chips">${REGIONS.map(r => { const on = r.id === homeRegion(), d = on ? 0 : due(r.id);
+        return `<button class="chip${on ? ' on' : ''}" data-r="${r.id}" aria-pressed="${on}"><span>${esc(r.name)}${d ? ` <span class="badge">${d}</span>` : ''}</span><i class="lead" aria-hidden="true"></i><small>${days(r.id) ? `${days(r.id)} day${days(r.id) === 1 ? '' : 's'}` : 'new'}</small></button>`; }).join('')}</div></div>
+      ${spotsHTML()}</div>`);
+    pressOn();
+    $('#ar-home').onclick = renderHome;
+    bindAreas();
   }
 
   // The top of the grown-ups' home screen, set like the cover of an illustrated magazine of about 1905: rules, capitals, an engraved globe.
@@ -741,11 +770,11 @@
   // The home screen as printed matter: a cover and panels for every area, in inks sampled from Imperial Airways timetables of 1930-39,
   // drawn outside the game (~/Claude code/man-places-press, to_game.sh) and kept in img/press. Names and headings are in the pictures; counts, days and dates are live text on top of them.
   // The printed look goes on (class "printed") only once all of an area's pictures are here, so without them the older look shows.
-  const PRESS = ['cover', 'contents', 'round', 'again', 'topics', 'cold', 'map', 'mapwide', 'history', 'artifacts', 'roundup'], pressed = {};
+  const PRESS = ['cover', 'contents', 'round', 'again', 'cold', 'roundup', 'tabmaps', 'tabhist', 'tabcoll', 'modern', 'historical', 'htopics', 'hchoose'], pressed = {};
   const pressFile = (area, piece) => `img/press/${area}-${piece}.jpg`;
   function pressHTML() {
     const r = REGIONS.concat(SPOTS).find(x => x.id === homeRegion());
-    return r ? `<button class="pcover" id="go-cover" aria-label="Man, Places: ${esc(r.name)}. Open the map"></button>` : '';
+    return r ? `<button class="pcover" id="go-cover" aria-label="Man, Places: ${esc(r.name)}. Change map"><small>Change map ›</small></button>` : '';
   }
   function pressLoad(area) {
     return pressed[area] || (pressed[area] = Promise.all(PRESS.map(n => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = pressFile(area, n); })))
@@ -1848,7 +1877,7 @@
     const parent = parentId ? TOPIC[parentId] : null;
     const list = parent ? parent.children : TOPICS.filter(t => t.region === homeRegion());
     useRegion(parent ? parent.region : homeRegion());
-    const now = Date.now();
+    const now = Date.now(), placeName = regionName(homeRegion()).replace(/^Spotlight: /, '');
     map.clearMarks(); map.setLabels(parent ? [] : politicalLabels()); map.setCities([]);
     if (parent) {
       const items = itemsUnder(parent);
@@ -1878,12 +1907,14 @@
       return `<li><button class="topic" data-histmaps="${r}"><span class="tname">History maps: ${esc(HistEras.regName(r) || regionName(r))}</span><span class="tmeta">${s.star ? '<span class="star">★</span>' : ''}<span class="bar"><span style="width:${pct}%"></span></span><span class="count">${s.done}/${s.total}</span></span></button></li>`; };
     const histRow = () => { const s = History.status(player); const pct = Math.round(100 * s.done / Math.max(1, s.total));
       return `<li><button class="topic" data-hist><span class="tname">History: the United States, 1607–1959</span><span class="tmeta">${s.star ? '<span class="star">★</span>' : ''}<span class="bar"><span style="width:${pct}%"></span></span><span class="count">${s.done}/${s.total}</span></span></button></li>`; };
-    show(`
+    const ledger = !parent && !kid(); // grown-ups' list of topics: a page of its own, printed like a timetable
+    show(`${ledger ? '<div class="ledger">' : ''}
       <div class="crumbs"><button class="link" id="t-up">${parent ? '‹ ' + esc(parent.parent ? parent.parent.name : 'All topics') : '‹ Home'}</button></div>
-      <h1 class="screen-title">${parent ? esc(parent.name) : 'Topics' + (REGIONS.length > 1 ? ': ' + esc(regionName(homeRegion()).replace(/^Spotlight: /, '')) : '')}</h1>
-      ${parent ? `<div class="row"><button class="btn primary" id="t-practice">Practice this</button>${leavesUnder(parent).length === 1 || itemsUnder(parent).length <= 60 ? `<button class="btn" id="t-speed">Speed run</button>` : ''}</div>` : '<p class="fine">A gold star means every place in it was answered right on 3 different days. Keep it up, or after 3 months it fades.</p>'}
+      ${ledger ? `<div class="sheet"><h1 class="band">${pressImg('htopics', 'Topics')}</h1><div class="lhead"><span>${esc(placeName)}</span><span>Learned</span></div>` : ''}<h1 class="screen-title"${ledger ? ' hidden' : ''}>${parent ? esc(parent.name) : 'Topics' + (REGIONS.length > 1 ? ': ' + esc(regionName(homeRegion()).replace(/^Spotlight: /, '')) : '')}</h1>
+      ${parent ? `<div class="row"><button class="btn primary" id="t-practice">Practice this</button>${leavesUnder(parent).length === 1 || itemsUnder(parent).length <= 60 ? `<button class="btn" id="t-speed">Speed run</button>` : ''}</div>` : ledger ? '' : '<p class="fine">A gold star means every place in it was answered right on 3 different days. Keep it up, or after 3 months it fades.</p>'}
       ${parent && parent.items ? `<ul class="itemlist">${parent.items.map(id => `<li class="${itemMastered(id, now) ? 'm' : player.seen[id] ? 's' : ''}">${esc(ITEMS[id].name)}${sayName(ITEMS[id])}</li>`).join('')}</ul>` : `<ul class="topics">${list.map(row).join('')}${parent || homeRegion() !== 'na' ? '' : histRow()}${parent ? '' : (inSpot() ? [homeRegion()] : [homeRegion(), ...REGIONS.map(x => x.id).filter(r => r !== homeRegion())]).filter(r => HistEras.has(r)).map(mapsRow).join('')}${parent || inSpot() ? '' : [homeRegion(), ...REGIONS.map(x => x.id).filter(r => r !== homeRegion())].filter(r => HistWorld.hasReg(r)).map(regRow).join('')}</ul>${parent ? '' : '<p class="fine"><button class="link" id="t-choose">Choose what’s in Today’s round</button></p>'}`}
-      ${parent ? `<label class="incl"><input type="checkbox" id="t-incl" ${topicOff(parent) ? '' : 'checked'} ${parent.parent && topicOff(parent.parent) ? 'disabled' : ''}> Include in Today’s round</label>` : ''}`);
+      ${parent ? `<label class="incl"><input type="checkbox" id="t-incl" ${topicOff(parent) ? '' : 'checked'} ${parent.parent && topicOff(parent.parent) ? 'disabled' : ''}> Include in Today’s round</label>` : ''}${ledger ? '<p class="fine">A gold star means every place in it was answered right on 3 different days. Keep it up, or after 3 months it fades.</p></div><button class="btn" id="t-map">Explore the map: tap any place</button></div>' : ''}`);
+    if (ledger) $('#t-map').onclick = renderExplore;
     $('#t-up').onclick = () => parent ? renderTopics(parent.parent ? parent.parent.id : null) : renderHome();
     panel.querySelectorAll('.topic[data-id]').forEach(b => b.onclick = () => renderTopics(b.dataset.id));
     const hb = $('[data-hist]', panel); if (hb) hb.onclick = () => { useRegion('na'); History.topic(); };
@@ -2114,6 +2145,7 @@
   // ---------- start ----------
   panel.addEventListener('click', e => { if (e.target.closest('[data-leave]')) $('#brand').onclick(); });
   panel.addEventListener('click', e => { if (e.target.closest('[data-artifacts]')) Artifacts.render(); });
+  Shift.init({ esc, kid, player: () => player, home: renderHome, setScreen: s => { screen = s; } });
   if (window.Artifacts) Artifacts.init({ map, show, esc, kid, panel: () => panel, player: () => player, home: renderHome, setScreen: s => { screen = s; } });
   $('#who-chip').onclick = () => { if (screen === 'quiz' && round && !confirm('Leave this round?')) return; renderWho(); };
   $('#brand').onclick = () => { if (!player) return; if (screen === 'quiz' && round && round.i > 0 && !confirm('Leave this round?')) return; if (speed) clearInterval(speed.timer); speed = null; renderHome(); };

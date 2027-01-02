@@ -175,3 +175,9 @@ Home → Settings (called "For grown-ups" for kid players) opens a full-screen p
 - **Progress** per region and topic, **Sync between iPads**, **Start over** (reset progress, with a second tap to confirm), **Remove this player**, **Switch player**.
 
 **How to say it.** `data/say.js` holds the Greek spelling and a plain pronunciation for Ancient Greece, and pronunciations for names in China. It is made by `man-places-factcheck/greek/gensay.py` from `grc_say.txt` and `cn_say.txt`; edit those, not the .js. Spellings were checked against Wikipedia, Wiktionary and Strabo's text. `sayText` in `js/app.js` adds a name's pronunciation the first time it comes up on a card.
+
+## Shifting North America (history Spotlight)
+`js/shift.js` is its own full-screen page; `data/shift-na.js` (maps, cards, objects) loads the first time it is opened and is written by `man-places-factcheck/colonial/togame.py`. Progress is `player.shift`. It stays out of Today's round and the daily roundup.
+
+## Home screen
+Grown-ups see the cover (tap it to choose a map), Today's round, the daily roundup and cold check when ready, three tabs (Maps, History, Collection) and two Spotlight cards, Modern and Historical. Printed pieces are in `img/press`. Kids keep the older list.

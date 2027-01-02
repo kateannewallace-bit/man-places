@@ -104,6 +104,14 @@
     out.roundup = [a.roundup, b.roundup].filter(Boolean).sort().pop();
     out.cold = [...new Map([...(a.cold || []), ...(b.cold || [])].map(c => [c.at, c])).values()].sort((x, y) => x.at - y.at).slice(-24);
     out.arts = Object.assign({}, b.arts, a.arts); // artifacts won on either device
+    // Shifting North America: every day each place was right on, and every object won, from either device.
+    if (a.shift || b.shift) {
+      const A = a.shift || {}, B = b.shift || {}, d = out.shift = { d: {}, w: Object.assign({}, B.w, A.w) };
+      for (const k of new Set([...Object.keys(A.d || {}), ...Object.keys(B.d || {})])) {
+        const x = (A.d || {})[k] || {}, y = (B.d || {})[k] || {}, both = t => [...new Set([...(x[t] || []), ...(y[t] || [])])].sort();
+        d.d[k] = { find: both('find'), name: both('name') };
+      }
+    }
     out.updatedAt = Math.max(a.updatedAt || 0, b.updatedAt || 0);
     return out;
   }
